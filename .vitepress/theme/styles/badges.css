@@ -16,7 +16,7 @@
 }
 
 .vt-badge.dev-only:before {
-  content: 'Dev only';
+  content: 'Yalnızca geliştirme';
 }
 
 .vt-badge.experimental:before {
