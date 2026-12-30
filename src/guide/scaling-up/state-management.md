@@ -2,7 +2,7 @@
 
 ## Durum Yönetimi Nedir? {#what-is-state-management}
 
-Teknik olarak her Vue bileşen örneği, kendi tepkisel durumunu "yönetir". Örnek olarak basit bir sayaç bileşenini ele alalım:
+Teknik olarak her Vue bileşen örneği (instance), kendi tepkisel durumunu (state) zaten "yönetir". Örnek olarak basit bir sayaç bileşenini ele alalım:
 
 <div class="composition-api">
 
@@ -52,8 +52,8 @@ export default {
 
 Aşağıdaki parçalardan oluşan kendi kendine yeten bir birimdir:
 
-- **Durum (state)**, uygulamamızı yöneten tek doğruluk kaynağıdır;
-- **Görünüm (view)**, **durumun** bildirimsel bir yansımasıdır;
+- **Durum**, uygulamamızı yöneten tek doğruluk kaynağıdır;
+- **Görünüm (view)**, **durumun** bildirimsel (declarative) bir yansımasıdır;
 - **Eylemler (actions)**, **görünümden** gelen kullanıcı girdilerine tepki olarak durumun değişebileceği olası yollardır.
 
 Bu, "tek yönlü veri akışı" kavramının basit bir temsilidir:
@@ -67,13 +67,13 @@ Ancak **ortak bir durumu paylaşan birden fazla bileşen** olduğunda bu sadelik
 1. Birden fazla görünüm aynı durum parçasına bağımlı olabilir.
 2. Farklı görünümlerden gelen eylemler aynı durum parçasını değiştirmek zorunda kalabilir.
 
-İlk durum için olası bir geçici çözüm, paylaşılan durumu ortak bir üst bileşene "yukarı taşımak" ve ardından props olarak aşağı aktarmaktır. Ancak bu, derin hiyerarşilere sahip bileşen ağaçlarında hızla zahmetli hâle gelir ve [Prop Drilling](/guide/components/provide-inject#prop-drilling) olarak bilinen başka bir soruna yol açar.
+Birinci senaryo için olası bir geçici çözüm, paylaşılan durumu ortak bir üst bileşene "yukarı taşımak" ve ardından prop olarak aşağı aktarmaktır. Ancak bu, derin hiyerarşilere sahip bileşen ağaçlarında hızla zahmetli hâle gelir ve [Prop Drilling](/guide/components/provide-inject#prop-drilling) olarak bilinen başka bir soruna yol açar.
 
-İkinci durum için ise sıklıkla şablon referansları (template refs) aracılığıyla doğrudan üst/alt bileşen örneklerine erişme veya yayılan olaylar (emit) ile durumun birden fazla kopyasını değiştirip senkronize etmeye çalışma gibi çözümlere başvurduğumuzu görürüz. Bu kalıpların ikisi de kırılgandır ve hızla bakımı zor bir koda yol açar.
+İkinci senaryoda ise sıklıkla şablon ref'leri (template ref) aracılığıyla doğrudan üst/alt bileşen örneklerine erişme veya emit edilen olaylarla durumun birden fazla kopyasını değiştirip senkronize etmeye çalışma gibi çözümlere başvururuz. Bu kalıpların ikisi de kırılgandır ve hızla bakımı zor bir koda yol açar.
 
 Daha sade ve doğrudan bir çözüm, paylaşılan durumu bileşenlerin dışına çıkarıp global bir singleton içinde yönetmektir. Böylece bileşen ağacımız büyük bir "görünüm" hâline gelir ve ağaçta nerede olursa olsun herhangi bir bileşen duruma erişebilir veya eylemleri tetikleyebilir!
 
-## Reactivity API ile Basit Durum Yönetimi {#simple-state-management-with-reactivity-api}
+## Tepkisellik API'si ile Basit Durum Yönetimi {#simple-state-management-with-reactivity-api}
 
 <div class="options-api">
 
@@ -194,7 +194,7 @@ export const store = reactive({
 Tıklama işleyicisinin `store.increment()` çağrısını parantezlerle kullandığına dikkat edin; bu, metot bir bileşen metodu olmadığı için onu doğru `this` bağlamıyla çağırmak adına gereklidir.
 :::
 
-Burada store olarak tek bir tepkisel nesne kullanıyor olsak da, `ref()` veya `computed()` gibi diğer [Reactivity API'leri](/api/reactivity-core) ile oluşturulan tepkisel durumu da paylaşabilir, hatta global durumu bir [Composable](/guide/reusability/composables) içinden döndürebilirsiniz:
+Burada store olarak tek bir tepkisel nesne kullanıyor olsak da, `ref()` veya `computed()` gibi diğer [Tepkisellik API'leri](/api/reactivity-core) ile oluşturulan tepkisel durumu da paylaşabilir, hatta global durumu bir [Composable](/guide/reusability/composables) içinden döndürebilirsiniz:
 
 ```js
 import { ref } from 'vue'
@@ -213,25 +213,25 @@ export function useCount() {
 }
 ```
 
-Vue'nun tepkisellik sisteminin bileşen modelinden ayrılmış olması onu son derece esnek kılar.
+Vue'nun tepkisellik (reactivity) sisteminin bileşen modelinden ayrılmış olması onu son derece esnek kılar.
 
 ## SSR ile İlgili Dikkat Edilmesi Gerekenler {#ssr-considerations}
 
-[Sunucu Tarafında Render (SSR)](./ssr) kullanan bir uygulama geliştiriyorsanız, yukarıdaki kalıp store'un birden fazla istek arasında paylaşılan bir singleton olması nedeniyle sorunlara yol açabilir. Bu konu SSR rehberinde [daha ayrıntılı](./ssr#cross-request-state-pollution) olarak ele alınır.
+[Sunucu tarafında render etmeden (SSR)](./ssr) yararlanan bir uygulama geliştiriyorsanız, yukarıdaki kalıp store'un birden fazla istek arasında paylaşılan bir singleton olması nedeniyle sorunlara yol açabilir. Bu konu SSR rehberinde [daha ayrıntılı](./ssr#cross-request-state-pollution) olarak ele alınır.
 
 ## Pinia {#pinia}
 
-Kendi yazdığımız durum yönetimi çözümü basit senaryolarda yeterli olsa da, büyük ölçekli üretim uygulamalarında dikkate alınması gereken çok daha fazla şey vardır:
+Kendi yazdığımız durum yönetimi (state management) çözümü basit senaryolarda yeterli olsa da, büyük ölçekli üretim uygulamalarında dikkate alınması gereken çok daha fazla şey vardır:
 
 - Ekip iş birliği için daha güçlü kurallar
-- Zaman çizelgesi, bileşen içi inceleme ve zamanda yolculuk hata ayıklaması dahil Vue DevTools ile entegrasyon
+- Zaman çizelgesi, bileşen içi inceleme ve zamanda yolculukla hata ayıklama dahil Vue DevTools ile entegrasyon
 - Hot Module Replacement
-- Sunucu Tarafında Render desteği
+- Sunucu tarafında render etme desteği
 
 [Pinia](https://pinia.vuejs.org), yukarıdakilerin tümünü uygulayan bir durum yönetimi kütüphanesidir. Vue çekirdek ekibi tarafından sürdürülür ve hem Vue 2 hem de Vue 3 ile çalışır.
 
-Mevcut kullanıcılar, Vue'nun önceki resmi durum yönetimi kütüphanesi olan [Vuex](https://vuex.vuejs.org/) ile aşina olabilir. Pinia ekosistemde aynı rolü üstlendiği için Vuex artık bakım modundadır. Hâlâ çalışır, ancak artık yeni özellikler almayacaktır. Yeni uygulamalar için Pinia kullanılması önerilir.
+Mevcut kullanıcılar, Vue'nun önceki resmi durum yönetimi kütüphanesi olan [Vuex'e](https://vuex.vuejs.org/) aşina olabilir. Pinia ekosistemde aynı rolü üstlendiği için Vuex artık bakım modundadır. Hâlâ çalışır, ancak artık yeni özellikler almayacaktır. Yeni uygulamalar için Pinia kullanılması önerilir.
 
-Pinia, Vuex'in bir sonraki yinelemesinin nasıl görünebileceğini araştıran bir çalışma olarak başladı ve Vuex 5 için çekirdek ekip tartışmalarındaki birçok fikri içine aldı. Sonunda Pinia'nın Vuex 5'te istediğimiz şeylerin çoğunu uyguladığını fark ettik ve bunun yerine onu yeni öneri hâline getirmeye karar verdik.
+Pinia, Vuex'in bir sonraki sürümünün nasıl görünebileceğini araştıran bir çalışma olarak başladı ve Vuex 5 için çekirdek ekip tartışmalarındaki birçok fikri içine aldı. Sonunda Pinia'nın Vuex 5'te istediğimiz şeylerin çoğunu zaten uyguladığını fark ettik ve bunun yerine onu yeni öneri hâline getirmeye karar verdik.
 
-Vuex ile karşılaştırıldığında Pinia, daha az kod kalabalığına (boilerplate) sahip daha sade bir API sunar, Composition API tarzı API'ler sağlar ve en önemlisi TypeScript ile kullanıldığında güçlü tür çıkarımı desteğine sahiptir.
+Vuex ile karşılaştırıldığında Pinia, daha az kod kalabalığı gerektiren, daha sade bir API sunar, Composition API tarzı API'ler sağlar ve en önemlisi TypeScript ile kullanıldığında güçlü tür çıkarımı (type inference) desteğine sahiptir.

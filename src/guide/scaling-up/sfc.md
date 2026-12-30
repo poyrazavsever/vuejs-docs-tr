@@ -2,7 +2,7 @@
 
 ## Giriş {#introduction}
 
-Vue Tek Dosyalı Bileşenleri (yani `*.vue` dosyaları, kısaltması **SFC**), bir Vue bileşeninin şablonunu, mantığını **ve** stillerini tek bir dosyada toplamamızı sağlayan özel bir dosya biçimidir. İşte bir SFC örneği:
+Vue Tek Dosyalı Bileşenleri (Single-File Component, yani `*.vue` dosyaları, kısaltması **SFC**), bir Vue bileşeninin şablonunu, mantığını **ve** stillerini tek bir dosyada toplamamızı sağlayan özel bir dosya biçimidir. İşte bir SFC örneği:
 
 <div class="options-api">
 
@@ -53,14 +53,14 @@ const greeting = ref('Hello World!')
 
 </div>
 
-Görüldüğü gibi Vue SFC, klasik HTML, CSS ve JavaScript üçlüsünün doğal bir uzantısıdır. `<template>`, `<script>` ve `<style>` blokları; bir bileşenin görünümünü, mantığını ve stilini aynı dosyada bir arada tutar. Tüm söz dizimi, [SFC Söz Dizimi Şartnamesi](/api/sfc-spec) içinde tanımlanmıştır.
+Görüldüğü gibi Vue SFC, klasik HTML, CSS ve JavaScript üçlüsünün doğal bir uzantısıdır. `<template>`, `<script>` ve `<style>` blokları; bir bileşenin görünümünü, mantığını ve stilini aynı dosyada bir arada tutar. Tüm söz dizimi, [SFC Söz Dizimi Belirtimi](/api/sfc-spec) sayfasında tanımlanmıştır.
 
 ## Neden SFC? {#why-sfc}
 
 SFC'ler bir derleme adımı (build step) gerektirse de karşılığında pek çok avantaj sunar:
 
 - Bildiğiniz HTML, CSS ve JavaScript söz dizimiyle modüler bileşenler yazma
-- [Doğası gereği bağlantılı ilgi alanlarının aynı yerde tutulması](#what-about-separation-of-concerns)
+- [Doğası gereği birbirine bağlı sorumlulukların aynı yerde tutulması](#what-about-separation-of-concerns)
 - Çalışma zamanı derleme maliyeti olmadan önceden derlenmiş şablonlar
 - [Bileşen kapsamına alınmış CSS](/api/sfc-css-features)
 - [Composition API ile çalışırken daha ergonomik söz dizimi](/api/sfc-script-setup)
@@ -72,7 +72,7 @@ SFC, Vue'yu bir framework olarak tanımlayan temel özelliklerden biridir ve aş
 
 - Tek Sayfalık Uygulamalar (SPA)
 - Statik Site Üretimi (SSG)
-- Daha iyi bir geliştirici deneyimi (DX) için derleme adımının gerekçelendirilebildiği, basit olmayan her ön yüz uygulaması
+- Daha iyi bir geliştirici deneyimi (DX) için derleme adımının gerekçelendirilebildiği, basit olmayan her frontend uygulaması
 
 Yine de SFC'lerin bazı durumlarda gereğinden fazla gelebileceğinin farkındayız. Bu yüzden Vue, bir derleme adımı olmadan düz JavaScript ile de kullanılabilir. Büyük ölçüde statik HTML sayfalarını hafif etkileşimlerle geliştirmek istiyorsanız, aşamalı geliştirme (progressive enhancement) için optimize edilmiş 6 kB'lık Vue alt kümesi [petite-vue](https://github.com/vuejs/petite-vue)'ya da göz atabilirsiniz.
 
@@ -96,12 +96,12 @@ SFC'lerle denemeler yapmak ve nasıl derlendiklerini görmek için [Vue SFC Play
 
 Gerçek projelerde SFC derleyicisini genellikle [Vite](https://vite.dev/) veya [Vue CLI](http://cli.vuejs.org/) ([webpack](https://webpack.js.org/) tabanlı) gibi bir derleme aracıyla entegre ederiz. Vue, SFC'lerle mümkün olan en hızlı şekilde başlamanız için resmi proje iskeleti oluşturma araçları sağlar. Daha fazla ayrıntı için [SFC Araçları](/guide/scaling-up/tooling) bölümüne bakın.
 
-## Sorumlulukların Ayrılması? {#what-about-separation-of-concerns}
+## Peki ya Sorumlulukların Ayrılması? {#what-about-separation-of-concerns}
 
-Geleneksel web geliştirme geçmişine sahip bazı kullanıcılar, SFC’lerin HTML, CSS ve JavaScript’in ayrı tutulması gereken sorumluluklarını aynı yerde birleştirdiği konusunda endişe duyabilir.
+Geleneksel web geliştirme geçmişine sahip bazı kullanıcılar, SFC'lerin farklı sorumlulukları aynı yerde karıştırdığından endişe duyabilir. Oysa HTML/CSS/JS'in amacı bunları ayırmaktı!
 
-Bu soruyu yanıtlamak için önce şu konuda uzlaşmamız önemli: **İlgi ayrımı, dosya türü ayrımıyla aynı şey değildir.** Mühendislik ilkelerinin nihai amacı kod tabanının sürdürülebilirliğini artırmaktır. İlgi ayrımı, dosya türü ayrımı olarak dogmatik biçimde uygulandığında, giderek karmaşıklaşan ön yüz uygulamaları bağlamında bu amaca ulaşmamıza yardımcı olmaz.
+Bu soruyu yanıtlamak için önce şu konuda uzlaşmamız önemli: **Sorumlulukların ayrılması, dosya türlerinin ayrılmasıyla aynı şey değildir.** Mühendislik ilkelerinin nihai amacı kod tabanının sürdürülebilirliğini artırmaktır. Sorumlulukların ayrılması ilkesi, dosya türlerini ayırmak olarak dogmatik biçimde uygulandığında, giderek karmaşıklaşan frontend uygulamaları bağlamında bu amaca ulaşmamıza yardımcı olmaz.
 
-Modern kullanıcı arayüzü geliştirmede, kod tabanını birbirine sıkı sıkıya bağlı üç büyük katmana bölmek yerine, gevşek bağlı bileşenlere ayırıp bunları bir araya getirmenin çok daha mantıklı olduğunu gördük. Bir bileşenin içinde şablon, mantık ve stiller doğası gereği birbirine bağlıdır; bunları aynı yerde tutmak bileşeni aslında daha uyumlu ve sürdürülebilir kılar.
+Modern kullanıcı arayüzü geliştirmede, kod tabanını iç içe geçmiş üç büyük katmana bölmek yerine, gevşek bağlı bileşenlere ayırıp bunları bir araya getirmenin çok daha mantıklı olduğunu gördük. Bir bileşenin içinde şablon, mantık ve stiller doğası gereği birbirine bağlıdır; bunları aynı yerde tutmak bileşeni aslında daha uyumlu ve sürdürülebilir kılar.
 
 Tek Dosyalı Bileşenler fikri hoşunuza gitmese bile, JavaScript ve CSS'inizi [Src Imports](/api/sfc-spec#src-imports) ile ayrı dosyalara ayırarak hâlâ anlık yeniden yükleme (hot-reload) ve önceden derleme özelliklerinden yararlanabilirsiniz.

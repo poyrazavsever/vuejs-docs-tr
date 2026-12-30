@@ -2,7 +2,7 @@
 
 ## version {#version}
 
-Vue'nun mevcut sürümünü sunar.
+Vue'nun mevcut sürümünü verir.
 
 - **Tür:** `string`
 
@@ -16,7 +16,7 @@ Vue'nun mevcut sürümünü sunar.
 
 ## nextTick() {#nexttick}
 
-Bir sonraki DOM güncelleme akışının tamamlanmasını beklemek için kullanılan bir yardımcı işlevdir.
+Bir sonraki DOM güncellemesinin uygulanmasını beklemek için kullanılan bir yardımcıdır.
 
 - **Tür**
 
@@ -24,11 +24,11 @@ Bir sonraki DOM güncelleme akışının tamamlanmasını beklemek için kullan�
   function nextTick(callback?: () => void): Promise<void>
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
-  Vue'da tepkisel durumu değiştirdiğinizde, ortaya çıkan DOM güncellemeleri eşzamanlı olarak uygulanmaz. Bunun yerine Vue, yaptığınız durum değişikliği sayısı ne olursa olsun her bileşenin yalnızca bir kez güncellenmesini sağlamak için bunları "next tick"e kadar arabelleğe alır.
+  Vue'da tepkisel durumu (state) değiştirdiğinizde ortaya çıkan DOM güncellemeleri senkron olarak uygulanmaz. Vue bunun yerine güncellemeleri "next tick"e kadar arabellekte tutar. Böylece kaç durum değişikliği yaparsanız yapın her bileşen yalnızca bir kez güncellenir.
 
-  `nextTick()`, bir durum değişikliğinden hemen sonra DOM güncellemelerinin tamamlanmasını beklemek için kullanılabilir. Callback'i bir argüman olarak geçebilir veya döndürülen Promise'i `await` edebilirsiniz.
+  `nextTick()`, DOM güncellemelerinin tamamlanmasını beklemek için durum değişikliğinden hemen sonra kullanılabilir. Argüman olarak bir callback geçirebilir veya döndürülen Promise'i `await` ile bekleyebilirsiniz.
 
 - **Örnek**
 
@@ -92,21 +92,21 @@ Bir sonraki DOM güncelleme akışının tamamlanmasını beklemek için kullan�
 
   </div>
 
-- **Ayrıca bkz.** [`this.$nextTick()`](/api/component-instance#nexttick)
+- **Ayrıca bakınız** [`this.$nextTick()`](/api/component-instance#nexttick)
 
 ## defineComponent() {#definecomponent}
 
-Tür çıkarımıyla bir Vue bileşeni tanımlamak için kullanılan bir yardımcı türdür.
+Tür çıkarımı (type inference) desteğiyle Vue bileşeni tanımlamaya yarayan bir tür yardımcısıdır.
 
 - **Tür**
 
   ```ts
-  // seçenek sözdizimi
+  // seçenekler söz dizimi
   function defineComponent(
     component: ComponentOptions
   ): ComponentConstructor
 
-  // fonksiyon sözdizimi (3.3+ gerektirir)
+  // fonksiyon söz dizimi (3.3+ gerektirir)
   function defineComponent(
     setup: ComponentOptions['setup'],
     extraOptions?: ComponentOptions
@@ -115,13 +115,13 @@ Tür çıkarımıyla bir Vue bileşeni tanımlamak için kullanılan bir yardım
 
   > Tür, okunabilirlik için basitleştirilmiştir.
 
-- **Detaylar**
+- **Ayrıntılar**
 
-  İlk argüman bir bileşen seçenek nesnesi bekler. Fonksiyon, yalnızca tür çıkarımı amacıyla kullanılan ve çalışma zamanında esasen etkisiz (no-op) olduğundan, dönüş değeri aynı seçenek nesnesi olur.
+  İlk argüman olarak bir bileşen seçenekleri nesnesi beklenir. Fonksiyon yalnızca tür çıkarımı için vardır ve çalışma zamanında esasen hiçbir işlem yapmaz. Bu nedenle dönüş değeri aynı seçenekler nesnesidir.
 
-  Dönüş türünün biraz özel olduğunu unutmayın: Bu tür, örnek türü seçeneklere göre çıkarılan bileşen örnek türü olan bir yapıcı türü olacaktır. Bu, döndürülen tür TSX içinde etiket olarak kullanıldığında tür çıkarımı için kullanılır.
+  Dönüş türünün biraz özel olduğuna dikkat edin: Bu, örnek (instance) türü, seçeneklerden çıkarılan bileşen örneği türü olan bir yapıcı fonksiyon türüdür. Döndürülen tür TSX'te etiket olarak kullanıldığında tür çıkarımı için bundan yararlanılır.
 
-  Bir bileşenin örnek türünü (`this`'in seçenekler içindeki türüne eşdeğer) `defineComponent()` dönüş türünden şu şekilde çıkarabilirsiniz:
+  Bir bileşenin örnek türünü (seçeneklerindeki `this` türüne eşdeğerdir) `defineComponent()` fonksiyonunun dönüş türünden şöyle elde edebilirsiniz:
 
   ```ts
   const Foo = defineComponent(/* ... */)
@@ -130,18 +130,19 @@ Tür çıkarımıyla bir Vue bileşeni tanımlamak için kullanılan bir yardım
   ```
 
   ### Fonksiyon İmzası {#function-signature}
-  - Yalnızca 3.3+ sürümünde desteklenir
 
-  `defineComponent()`, Composition API ve [render fonksiyonları veya JSX](/guide/extras/render-function.html) ile kullanılmak üzere tasarlanmış alternatif bir imzaya da sahiptir.
+  - Yalnızca 3.3+ sürümlerinde desteklenir
 
-  Bir seçenek nesnesi geçirmek yerine bir fonksiyon beklenir. Bu fonksiyon, Composition API [`setup()`](/api/composition-api-setup.html#composition-api-setup) fonksiyonuyla aynı şekilde çalışır: Props'u ve setup bağlamını alır. Dönüş değeri bir render fonksiyonu olmalıdır; hem `h()` hem de JSX desteklenir:
+  `defineComponent()` fonksiyonunun, Composition API ve [render fonksiyonları veya JSX](/guide/extras/render-function.html) ile kullanılmak üzere tasarlanmış alternatif bir imzası da vardır.
+
+  Bu imzada seçenekler nesnesi yerine bir fonksiyon beklenir. Bu fonksiyon, Composition API'nin [`setup()`](/api/composition-api-setup.html#composition-api-setup) fonksiyonuyla aynı şekilde çalışır: prop'ları ve setup bağlamını alır. Dönüş değeri bir render fonksiyonu (render function) olmalıdır. Hem `h()` hem de JSX desteklenir:
 
   ```js
   import { ref, h } from 'vue'
 
   const Comp = defineComponent(
     (props) => {
-      // Composition API'yi burada <script setup>'taki gibi kullanın
+      // Composition API'yi burada <script setup> içindeki gibi kullanın
       const count = ref(0)
 
       return () => {
@@ -149,7 +150,7 @@ Tür çıkarımıyla bir Vue bileşeni tanımlamak için kullanılan bir yardım
         return h('div', count.value)
       }
     },
-    // ek seçenekler, ör. props ve emits'i bildirme
+    // ek seçenekler, örn. props ve emits bildirimi
     {
       props: {
         /* ... */
@@ -158,12 +159,12 @@ Tür çıkarımıyla bir Vue bileşeni tanımlamak için kullanılan bir yardım
   )
   ```
 
-  Bu imzanın başlıca kullanım senaryosu, generics desteklediği için TypeScript (özellikle de TSX) ile kullanımdır:
+  Bu imzanın başlıca kullanım senaryosu TypeScript'tir (özellikle de TSX) çünkü generic'leri destekler:
 
   ```tsx
   const Comp = defineComponent(
     <T extends string | number>(props: { msg: T; list: T[] }) => {
-      // Composition API'yi burada <script setup>'taki gibi kullanın
+      // Composition API'yi burada <script setup> içindeki gibi kullanın
       const count = ref(0)
 
       return () => {
@@ -171,32 +172,32 @@ Tür çıkarımıyla bir Vue bileşeni tanımlamak için kullanılan bir yardım
         return <div>{count.value}</div>
       }
     },
-    // çalışma zamanında manuel props bildirimi şu anda hâlâ gereklidir.
+    // çalışma zamanı props bildirimini elle yazmak şu anda hâlâ gereklidir.
     {
       props: ['msg', 'list']
     }
   )
   ```
 
-  İleride, çalışma zamanı props'larını otomatik olarak çıkarıp ekleyen bir Babel eklentisi sunmayı planlıyoruz (`SFC`'lerdeki `defineProps` benzeri); böylece çalışma zamanı props bildirimi atlanabilecektir.
+  İleride, çalışma zamanı prop'larını otomatik olarak çıkarıp ekleyen bir Babel plugin'i sunmayı planlıyoruz (Tek Dosyalı Bileşenlerdeki (SFC) `defineProps` gibi). Böylece çalışma zamanı props bildirimi yazılmayabilecek.
 
-  ### webpack Treeshaking Hakkında {#note-on-webpack-treeshaking}
+  ### webpack ve Tree-shaking Hakkında Not {#note-on-webpack-treeshaking}
 
-  `defineComponent()` bir fonksiyon çağrısı olduğu için, webpack gibi bazı build araçlarına yan etki üretiyormuş gibi görünebilir. Bu da, bileşen hiç kullanılmasa bile tree-shake edilmesini engeller.
+  `defineComponent()` bir fonksiyon çağrısı olduğu için webpack gibi bazı derleme araçlarına yan etki (side effect) üretiyormuş gibi görünebilir. Bu, bileşen hiç kullanılmasa bile tree-shaking ile çıkarılmasını engeller.
 
-  Bu fonksiyon çağrısının tree-shake edilmesinin güvenli olduğunu webpack'e belirtmek için, fonksiyon çağrısından önce `/*#__PURE__*/` yorum notasyonunu ekleyebilirsiniz:
+  Bu fonksiyon çağrısının tree-shaking ile güvenle çıkarılabileceğini webpack'e bildirmek için çağrının önüne `/*#__PURE__*/` yorumunu ekleyebilirsiniz:
 
   ```js
   export default /*#__PURE__*/ defineComponent(/* ... */)
   ```
 
-  Vite kullanıyorsanız buna gerek yoktur; çünkü Vite'ın kullandığı temel production paketleyicisi olan Rollup, `defineComponent()` çağrısının manuel anotasyonlara gerek kalmadan gerçekte yan etkisiz olduğunu anlayacak kadar akıllıdır.
+  Vite kullanıyorsanız buna gerek yoktur. Çünkü Vite'ın üretim için arka planda kullandığı paketleyici (bundler) olan Rollup, `defineComponent()` çağrısının gerçekte yan etkisiz olduğunu elle eklenen anotasyonlara gerek kalmadan belirleyecek kadar akıllıdır.
 
-- **Ayrıca bkz.** [Kılavuz - Vue'yu TypeScript ile Kullanma](/guide/typescript/overview#general-usage-notes)
+- **Ayrıca bakınız** [Rehber - Vue'yu TypeScript ile Kullanma](/guide/typescript/overview#general-usage-notes)
 
 ## defineAsyncComponent() {#defineasynccomponent}
 
-Yalnızca render edildiğinde lazy load edilen bir asenkron bileşen tanımlar. Argüman, bir yükleyici fonksiyonu veya yükleme davranışını daha gelişmiş şekilde kontrol etmek için bir seçenek nesnesi olabilir.
+Yalnızca render edildiğinde lazy load edilen bir asenkron bileşen (async component) tanımlar. Argüman bir yükleyici fonksiyon veya yükleme davranışını daha ayrıntılı kontrol etmek için bir seçenekler nesnesi olabilir.
 
 - **Tür**
 
@@ -223,4 +224,4 @@ Yalnızca render edildiğinde lazy load edilen bir asenkron bileşen tanımlar. 
   }
   ```
 
-- **Ayrıca bkz.** [Kılavuz - Asenkron Bileşenler](/guide/components/async)
+- **Ayrıca bakınız** [Rehber - Asenkron Bileşenler](/guide/components/async)

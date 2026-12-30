@@ -1,8 +1,8 @@
-# Kompozisyon API’si: <br> Bağımlılık Enjeksiyonu {#composition-api-dependency-injection}
+# Composition API: <br>Bağımlılık Enjeksiyonu {#composition-api-dependency-injection}
 
 ## provide() {#provide}
 
-Alt bileşenler tarafından enjekte edilebilecek bir değer sağlar.
+Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
 
 - **Tür**
 
@@ -10,14 +10,13 @@ Alt bileşenler tarafından enjekte edilebilecek bir değer sağlar.
   function provide<T>(key: InjectionKey<T> | string, value: T): void
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
-  `provide()` iki argüman alır: string veya symbol olabilen bir anahtar ve enjekte edilecek değer.
+  `provide()` iki argüman alır: string veya symbol olabilen anahtar ve inject edilecek değer.
 
-  TypeScript kullanırken, anahtar, `InjectionKey` olarak dönüştürülmüş bir sembol olabilir; bu, `Symbol` türünü genişleten ve `provide()` ile `inject()` arasında değer türünü senkronize etmek için kullanılabilen, Vue tarafından sağlanan bir yardımcı türdür.
+  TypeScript kullanırken anahtar, `InjectionKey` türüne dönüştürülmüş bir symbol olabilir. `InjectionKey`, Vue'nun sağladığı ve `Symbol`'ü genişleten bir yardımcı türdür. `provide()` ile `inject()` arasındaki değer türünü eşitlemek için kullanılabilir.
 
-
-  Yaşam döngüsü kancası kayıt API'lerine benzer şekilde, `provide()` işlevi bir bileşenin `setup()` aşamasında senkron olarak çağrılmalıdır.
+  Yaşam döngüsü kancası (lifecycle hook) kaydeden API'lere benzer şekilde `provide()` da bileşenin `setup()` aşamasında senkron olarak çağrılmalıdır.
 
 - **Örnek**
 
@@ -39,12 +38,12 @@ Alt bileşenler tarafından enjekte edilebilecek bir değer sağlar.
   ```
 
 - **Ayrıca bakınız**
-  - [Kılavuz - Sağlamak / Enjekte Etmek](/guide/components/provide-inject)
-  - [Kılavuz - Sağlamak / Enjekte Etmek İçin Tür Tanımlamaları](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
+  - [Rehber - Provide / Inject](/guide/components/provide-inject)
+  - [Rehber - Provide / Inject Türlerini Belirtme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
 
 ## inject() {#inject}
 
-Bir üst bileşen veya uygulama (`app.provide()` aracılığıyla) tarafından sağlanan bir değeri enjekte eder.
+Üst bileşen zincirindeki bir bileşenin veya uygulamanın (`app.provide()` ile) sağladığı bir değeri inject eder.
 
 - **Tür**
 
@@ -52,10 +51,10 @@ Bir üst bileşen veya uygulama (`app.provide()` aracılığıyla) tarafından s
   // varsayılan değer olmadan
   function inject<T>(key: InjectionKey<T> | string): T | undefined
 
-  // varsayılan değer ile
+  // varsayılan değerle
   function inject<T>(key: InjectionKey<T> | string, defaultValue: T): T
 
-  // fabrika fonksiyonu ile
+  // üretici fonksiyonla
   function inject<T>(
     key: InjectionKey<T> | string,
     defaultValue: () => T,
@@ -63,57 +62,56 @@ Bir üst bileşen veya uygulama (`app.provide()` aracılığıyla) tarafından s
   ): T
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
-  İlk argüman enjeksiyon anahtarıdır. Vue, eşleşen bir anahtarla sağlanan değeri bulmak için ebeveyn zincirinde yukarı doğru çıkar. Ebeveyn zincirindeki birden fazla bileşen aynı anahtarı sağlıyorsa, enjekte eden bileşene en yakın olanı, zincirde daha yukarıda olanları "gölgeler" ve onun değeri kullanılır. Eşleşen anahtara sahip hiçbir değer bulunamazsa ve varsayılan bir değer sağlanmamışsa, `inject()` işlevi `undefined` döndürür.
+  İlk argüman, inject edilecek değerin anahtarıdır. Vue, anahtarı eşleşen bir değer bulmak için üst bileşen zincirinde yukarı doğru ilerler. Zincirdeki birden fazla bileşen aynı anahtarı sağlıyorsa inject eden bileşene en yakın olan, daha yukarıdakileri "gölgeler" ve onun değeri kullanılır. Anahtarı eşleşen bir değer bulunamazsa ve varsayılan değer de verilmemişse `inject()`, `undefined` döndürür.
 
   İkinci argüman isteğe bağlıdır ve eşleşen bir değer bulunamadığında kullanılacak varsayılan değerdir.
 
-  İkinci argüman ayrıca, oluşturulması maliyetli olan değerleri döndüren bir fabrika fonksiyon da olabilir. Bu durumda, fonksiyonun değerin kendisi yerine bir fabrika fonksiyonu olarak kullanılması gerektiğini belirtmek için üçüncü argüman olarak `true` geçilmelidir.
+  İkinci argüman, oluşturulması maliyetli değerler döndüren bir üretici fonksiyon (factory function) da olabilir. Bu durumda fonksiyonun değerin kendisi olarak değil, üretici olarak kullanılması gerektiğini belirtmek için üçüncü argüman olarak `true` geçirilmelidir.
 
-  Yaşam döngüsü kancası kayıt API'lerine benzer şekilde, `inject()` bir bileşenin `setup()` aşamasında senkron olarak çağrılmalıdır.
+  Yaşam döngüsü kancası kaydeden API'lere benzer şekilde `inject()` de bileşenin `setup()` aşamasında senkron olarak çağrılmalıdır.
 
-  TypeScript kullanırken anahtar, `InjectionKey` türünde olabilir. Bu, `provide()` ve `inject()` arasındaki değer türünü senkronize etmek için kullanılabilen, `Symbol` türünü genişleten ve Vue tarafından sağlanan bir yardımcı program türüdür.
-
+  TypeScript kullanırken anahtar `InjectionKey` türünde olabilir. `InjectionKey`, Vue'nun sağladığı ve `Symbol`'ü genişleten bir yardımcı türdür. `provide()` ile `inject()` arasındaki değer türünü eşitlemek için kullanılabilir.
 
 - **Örnek**
 
-  Bir ebeveyn bileşenin önceki `provide()` örneğinde gösterildiği gibi değerler sağladığını varsayarsak:
+  Bir üst bileşenin, önceki `provide()` örneğindeki değerleri sağladığını varsayalım:
 
   ```vue
   <script setup>
   import { inject } from 'vue'
   import { countSymbol } from './injectionSymbols'
 
-  // varsayılan olmadan statik değeri enjekte et
+  // varsayılan değer olmadan statik değeri inject et
   const path = inject('path')
 
-  // tepkisel değeri enjekte et
+  // tepkisel değeri inject et
   const count = inject('count')
 
-  // Symbol anahtarlarıyla enjekte et
+  // Symbol anahtarlarıyla inject et
   const count2 = inject(countSymbol)
 
-  // varsayılan değerle enjekte et
+  // varsayılan değerle inject et
   const bar = inject('path', '/default-path')
 
-  // fonksiyon olan varsayılan değerle enjekte et
+  // varsayılan değeri fonksiyon olacak şekilde inject et
   const fn = inject('function', () => {})
 
-  // fabrika fonksiyonu varsayılan değeriyle enjekte et
+  // varsayılan değeri üretici fonksiyonla vererek inject et
   const baz = inject('factory', () => new ExpensiveObject(), true)
   </script>
   ```
   
 - **Ayrıca bakınız**
-  - [Kılavuz - Sağlamak / Enjekte Etmek](/guide/components/provide-inject)
-  - [Kılavuz - Sağlamak / Enjekte Etmek İçin Tür Tanımlamaları](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
+  - [Rehber - Provide / Inject](/guide/components/provide-inject)
+  - [Rehber - Provide / Inject Türlerini Belirtme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
 
 ## hasInjectionContext() {#has-injection-context}
 
-- 3.3+ sürümlerinde desteklenir
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-[inject()](#inject) işlevi yanlış bir yerde (örneğin `setup()` dışında) çağrıldığına dair bir uyarı vermeden kullanılabiliyorsa `true` döndürür. Bu metot, son kullanıcıya bir uyarı tetiklemeden dahili olarak `inject()` kullanmak isteyen kütüphaneler tarafından kullanılmak üzere tasarlanmıştır.
+[inject()](#inject) yanlış yerde (örneğin `setup()` dışında) çağrıldığına dair bir uyarı vermeden kullanılabiliyorsa `true` döndürür. Bu metot, son kullanıcıya uyarı göstermeden dahili olarak `inject()` kullanmak isteyen kütüphaneler için tasarlanmıştır.
 
 - **Tür**
 
