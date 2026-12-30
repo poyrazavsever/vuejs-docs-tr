@@ -122,6 +122,9 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 | separation of concerns | sorumlulukların ayrılması |
 | type annotation / type guard | tür anotasyonu / tür koruyucusu |
 | inheritance | kalıtım |
+| React Hooks | React Hook'ları (özel ad, çevrilmez) |
+| pass (prop, argüman) | aktarmak |
+| children | alt elementler / alt düğümler |
 | typing X (başlık ve link) | X'e Tür Verme |
 | type augmentation | tür genişletme |
 | synchronous / asynchronous | senkron / asenkron |

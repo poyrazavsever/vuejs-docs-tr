@@ -10,7 +10,7 @@
 
 ## Temel Örnek {#basic-example}
 
-Şablon içindeki ifadeler çok kullanışlıdır, ancak basit işlemler için tasarlanmıştır. Şablonlarda çok fazla işlem yaparsanız şablonlar kalabalıklaşabilir ve bakımları zorlaşabilir. Örneğin, içinde bir dizi bulunan bir nesnemiz olsun.
+Şablon içindeki ifadeler çok kullanışlıdır, ancak basit işlemler için tasarlanmıştır. Şablonlarda çok fazla işlem yaparsanız şablonlar kalabalıklaşabilir ve bakımları zorlaşabilir. Örneğin, içinde bir dizi bulunan bir nesnemiz olsun:
 
 <div class="options-api">
 
@@ -47,7 +47,7 @@ const author = reactive({
 
 </div>
 
-`author` nesnesindeki yazarın daha önce kitap yayımlayıp yayımlamadığına göre farklı mesajlar göstermek istiyoruz.
+`author` nesnesindeki yazarın daha önce kitap yayımlayıp yayımlamadığına göre farklı mesajlar göstermek istiyoruz:
 
 ```vue-html
 <p>Has published books:</p>
@@ -56,7 +56,7 @@ const author = reactive({
 
 Şablon bu hâliyle biraz kalabalıklaşmaya başlar. `author.books` değerine bağlı bir hesaplama yaptığını anlamak için bir an durup bakmamız gerekir. Daha da önemlisi, bu hesaplamaya şablonda birden fazla yerde ihtiyaç duyarsak muhtemelen aynı ifadeyi tekrar yazmak istemeyiz.
 
-Bu yüzden tepkisel veri kullanan karmaşık işlemlerde **hesaplanan özellik** (computed property) kullanmanızı öneririz. Aşağıda aynı örneği bu yaklaşımla yeniden düzenledik.
+Bu yüzden tepkisel veri kullanan karmaşık işlemlerde **hesaplanan özellik** (computed property) kullanmanızı öneririz. Aşağıda aynı örneği bu yaklaşımla yeniden düzenledik:
 
 <div class="options-api">
 
@@ -140,7 +140,7 @@ Ayrıca [`computed()`'a Tür Verme](/guide/typescript/composition-api#typing-com
 
 ## Hesaplanan Özelliklerde Önbelleğe Alma ve Metotlar {#computed-caching-vs-methods}
 
-İfade içinde bir metot çağırarak da aynı sonucu elde edebileceğimizi fark etmiş olabilirsiniz.
+İfade içinde bir metot çağırarak da aynı sonucu elde edebileceğimizi fark etmiş olabilirsiniz:
 
 ```vue-html
 <p>{{ calculateBooksMessage() }}</p>
@@ -172,7 +172,7 @@ function calculateBooksMessage() {
 
 Aynı fonksiyonu hesaplanan özellik yerine metot olarak da tanımlayabiliriz. İki yaklaşım da tam olarak aynı sonucu verir. Ancak **Vue, hesaplanan özelliklerin değerlerini tepkisel bağımlılıklarına göre önbelleğe alır (caching).** Hesaplanan bir özellik, yalnızca tepkisel bağımlılıklarından en az biri değiştiğinde yeniden hesaplanır. Yani `author.books` değişmediği sürece `publishedBooksMessage` değerine her eriştiğimizde getter fonksiyonunu tekrar çalıştırmaya gerek kalmadan önceki hesaplamanın sonucunu hemen alırız.
 
-`Date.now()` tepkisel bir bağımlılık değildir. Bu nedenle aşağıdaki hesaplanan özellik hiçbir zaman güncellenmez.
+`Date.now()` tepkisel bir bağımlılık değildir. Bu nedenle aşağıdaki hesaplanan özellik hiçbir zaman güncellenmez:
 
 <div class="options-api">
 
@@ -200,7 +200,7 @@ const now = computed(() => Date.now())
 
 ## Yazılabilir Hesaplanan Özellikler {#writable-computed}
 
-Varsayılan olarak hesaplanan özelliklerin yalnızca getter'ı vardır. Bir hesaplanan özelliğe yeni bir değer atamaya çalışırsanız çalışma zamanında bir uyarı alırsınız. Yazılabilir hesaplanan özelliğe (writable computed) ihtiyaç duyduğunuz nadir durumlarda hem getter hem de setter sağlayarak böyle bir özellik oluşturabilirsiniz.
+Varsayılan olarak hesaplanan özelliklerin yalnızca getter'ı vardır. Bir hesaplanan özelliğe yeni bir değer atamaya çalışırsanız çalışma zamanında bir uyarı alırsınız. Yazılabilir hesaplanan özelliğe (writable computed) ihtiyaç duyduğunuz nadir durumlarda hem getter hem de setter sağlayarak böyle bir özellik oluşturabilirsiniz:
 
 <div class="options-api">
 
@@ -265,12 +265,12 @@ Artık `fullName.value = 'John Doe'` satırını çalıştırdığınızda sette
 
 <p class="options-api">
 Gerekirse hesaplanan özelliğin döndürdüğü önceki değeri
-getter'ın ikinci argümanından alabilirsiniz.
+getter'ın ikinci argümanından alabilirsiniz:
 </p>
 
 <p class="composition-api">
 Gerekirse hesaplanan özelliğin döndürdüğü önceki değeri
-getter'ın ilk argümanından alabilirsiniz.
+getter'ın ilk argümanından alabilirsiniz:
 </p>
 
 <div class="options-api">
@@ -320,7 +320,7 @@ const alwaysSmall = computed((previous) => {
 ```
 </div>
 
-Yazılabilir bir hesaplanan özellik kullanıyorsanız önceki değeri şöyle alabilirsiniz.
+Yazılabilir bir hesaplanan özellik kullanıyorsanız önceki değeri şöyle alabilirsiniz:
 
 <div class="options-api">
 

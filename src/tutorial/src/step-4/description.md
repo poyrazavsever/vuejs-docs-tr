@@ -1,12 +1,12 @@
 # Olay Dinleyicileri {#event-listeners}
 
-DOM olaylarını `v-on` yönergesiyle (directive) dinleyebiliriz.
+DOM olaylarını `v-on` yönergesiyle (directive) dinleyebiliriz:
 
 ```vue-html
 <button v-on:click="increment">{{ count }}</button>
 ```
 
-Sık kullanıldığı için `v-on`'un kısa yazımı da vardır.
+Sık kullanıldığı için `v-on`'un kısa yazımı da vardır:
 
 ```vue-html
 <button @click="increment">{{ count }}</button>
@@ -14,7 +14,7 @@ Sık kullanıldığı için `v-on`'un kısa yazımı da vardır.
 
 <div class="options-api">
 
-Burada `increment`, `methods` seçeneğiyle tanımlanan bir fonksiyonu gösterir.
+Burada `increment`, `methods` seçeneğiyle tanımlanan bir fonksiyonu gösterir:
 
 <div class="sfc">
 
@@ -63,7 +63,7 @@ Bir metodun içinden `this` ile bileşen örneğine (instance) erişebiliriz. Bi
 
 <div class="sfc">
 
-Burada `increment`, `<script setup>` içinde tanımlanan bir fonksiyonu gösterir.
+Burada `increment`, `<script setup>` içinde tanımlanan bir fonksiyonu gösterir:
 
 ```vue{6-9}
 <script setup>
@@ -82,7 +82,7 @@ function increment() {
 
 <div class="html">
 
-Burada `increment`, `setup()`'ın döndürdüğü nesnedeki bir metodu gösterir.
+Burada `increment`, `setup()`'ın döndürdüğü nesnedeki bir metodu gösterir:
 
 ```js{$}
 setup() {
@@ -106,6 +106,6 @@ Fonksiyonun içinde ref'leri değiştirerek bileşenin durumunu güncelleyebilir
 
 </div>
 
-Olay işleyicilerinde satır içi ifadeler (inline expression) de kullanabilir, değiştiricilerle (modifier) sık yapılan işlemleri sadeleştirebiliriz. Bu ayrıntıları rehberdeki <a target="_blank" href="/guide/essentials/event-handling.html">Olay İşleme</a> sayfasında ele alıyoruz.
+Olay işleyicilerinde ayrıca satır içi ifadeler kullanabilir, sık yaptığımız işlemleri değiştiricilerle (modifier) kolaylaştırabiliriz. Bu ayrıntıları rehberdeki <a target="_blank" href="/guide/essentials/event-handling.html">Olay İşleme</a> sayfasında ele alıyoruz.
 
 Şimdi `increment` <span class="options-api">metodunu</span><span class="composition-api">fonksiyonunu</span> kendiniz yazmayı ve `v-on` ile düğmeye bağlamayı deneyin.

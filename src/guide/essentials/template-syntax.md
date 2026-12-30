@@ -12,7 +12,7 @@ Sanal DOM kavramlarına aşinaysanız ve JavaScript'in sunduğu olanaklardan do�
 
 ## Metin İnterpolasyonu {#text-interpolation}
 
-Veri bağlamanın en temel biçimi olan metin interpolasyonu (interpolation), aşağıdaki gibi çift süslü parantez (mustache) söz dizimini kullanır.
+Veri bağlamanın en temel biçimi olan metin interpolasyonu (interpolation), aşağıdaki gibi çift süslü parantez (mustache) söz dizimini kullanır:
 
 ```vue-html
 <span>Message: {{ msg }}</span>
@@ -22,7 +22,7 @@ Vue, çift süslü parantezli etiketin yerine [ilgili bileşen örneğindeki](/g
 
 ## Ham HTML {#raw-html}
 
-Vue, çift süslü parantezlerin içindeki veriyi HTML olarak yorumlamaz, düz metin olarak gösterir. Veriyi HTML olarak göstermek için aşağıdaki gibi [`v-html` yönergesini](/api/built-in-directives#v-html) kullanmanız gerekir.
+Vue, çift süslü parantezlerin içindeki veriyi HTML olarak yorumlamaz, düz metin olarak gösterir. Veriyi HTML olarak göstermek için aşağıdaki gibi [`v-html` yönergesini](/api/built-in-directives#v-html) kullanmanız gerekir:
 
 ```vue-html
 <p>Using text interpolation: {{ rawHtml }}</p>
@@ -48,7 +48,7 @@ Web sitenizde herhangi bir HTML içeriğini dinamik olarak render etmek, [XSS a�
 
 ## Nitelik Bağlamaları {#attribute-bindings}
 
-HTML niteliklerinin içinde çift süslü parantez kullanamazsınız. Aşağıdaki gibi [`v-bind` yönergesini](/api/built-in-directives#v-bind) kullanın.
+HTML niteliklerinin içinde çift süslü parantez kullanamazsınız. Aşağıdaki gibi [`v-bind` yönergesini](/api/built-in-directives#v-bind) kullanın:
 
 ```vue-html
 <div v-bind:id="dynamicId"></div>
@@ -58,7 +58,7 @@ HTML niteliklerinin içinde çift süslü parantez kullanamazsınız. Aşağıda
 
 ### Kısa Yazım {#shorthand}
 
-`v-bind` çok sık kullanıldığı için aşağıdaki gibi kendine özgü bir kısa yazımı vardır.
+`v-bind` çok sık kullanıldığı için aşağıdaki gibi kendine özgü bir kısa yazımı vardır:
 
 ```vue-html
 <div :id="dynamicId"></div>
@@ -72,7 +72,7 @@ HTML niteliklerinin içinde çift süslü parantez kullanamazsınız. Aşağıda
 
 - Yalnızca 3.4+ sürümlerinde desteklenir
 
-Niteliğin adı, değerini bağladığınız JavaScript değişkeninin adıyla aynıysa nitelik değerini yazmayarak söz dizimini daha da kısaltabilirsiniz.
+Niteliğin adı, değerini bağladığınız JavaScript değişkeninin adıyla aynıysa nitelik değerini yazmayarak söz dizimini daha da kısaltabilirsiniz:
 
 ```vue-html
 <!-- :id="id" ile aynı -->
@@ -88,7 +88,7 @@ Bu söz dizimi, JavaScript'te nesne tanımlarken özellikler için kullanılan k
 
 [Boolean nitelikleri](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes), bir elementte bulunup bulunmadıklarına göre doğru veya yanlış değerini belirtebilen niteliklerdir. Örneğin [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled), en sık kullanılan Boolean niteliklerinden biridir.
 
-Bu durumda `v-bind` biraz farklı çalışır. Aşağıdaki örneğe bakalım.
+Bu durumda `v-bind` biraz farklı çalışır. Aşağıdaki örneğe bakalım:
 
 ```vue-html
 <button :disabled="isButtonDisabled">Button</button>
@@ -98,7 +98,7 @@ Bu durumda `v-bind` biraz farklı çalışır. Aşağıdaki örneğe bakalım.
 
 ### Birden Çok Niteliği Dinamik Olarak Bağlama {#dynamically-binding-multiple-attributes}
 
-Birden çok niteliği temsil eden aşağıdaki gibi bir JavaScript nesneniz olduğunu varsayalım.
+Birden çok niteliği temsil eden aşağıdaki gibi bir JavaScript nesneniz olduğunu varsayalım:
 
 <div class="composition-api">
 
@@ -126,7 +126,7 @@ data() {
 
 </div>
 
-Bu nitelikleri tek bir elemente bağlamak için `v-bind`'i aşağıdaki gibi argüman vermeden kullanabilirsiniz.
+Bu nitelikleri tek bir elemente bağlamak için `v-bind`'i aşağıdaki gibi argüman vermeden kullanabilirsiniz:
 
 ```vue-html
 <div v-bind="objectOfAttrs"></div>
@@ -134,7 +134,7 @@ Bu nitelikleri tek bir elemente bağlamak için `v-bind`'i aşağıdaki gibi arg
 
 ## JavaScript İfadelerini Kullanma {#using-javascript-expressions}
 
-Şimdiye kadar şablonlarımızdaki bağlamalarda yalnızca basit özellik anahtarları kullandık. Oysa aşağıdaki örneklerde görüldüğü gibi Vue'daki tüm veri bağlamalarında JavaScript ifadelerinin sunduğu olanakların tamamından yararlanabilirsiniz.
+Şimdiye kadar şablonlarımızdaki bağlamalarda yalnızca basit özellik anahtarları kullandık. Oysa aşağıdaki örneklerde görüldüğü gibi Vue'daki tüm veri bağlamalarında JavaScript ifadelerinin sunduğu olanakların tamamından yararlanabilirsiniz:
 
 ```vue-html
 {{ number + 1 }}
@@ -148,7 +148,7 @@ Bu nitelikleri tek bir elemente bağlamak için `v-bind`'i aşağıdaki gibi arg
 
 Vue, bu ifadeleri mevcut bileşen örneğinin veri kapsamında JavaScript olarak değerlendirir.
 
-Vue şablonlarında JavaScript ifadelerini şu yerlerde kullanabilirsiniz.
+Vue şablonlarında JavaScript ifadelerini şu yerlerde kullanabilirsiniz:
 
 - Metin interpolasyonlarında (çift süslü parantezlerin içinde)
 - Herhangi bir Vue yönergesinin (`v-` ile başlayan özel bir niteliğin) değerinde
@@ -157,7 +157,7 @@ Vue şablonlarında JavaScript ifadelerini şu yerlerde kullanabilirsiniz.
 
 Her bağlama **yalnızca tek bir ifade** içerebilir. İfade, değerlendirildiğinde bir değer üreten kod parçasıdır. Bir kod parçasının ifade olup olmadığını anlamanın bir yolu, `return`'den sonra kullanılıp kullanılamadığına bakmaktır.
 
-Bu nedenle aşağıdaki örnekler **çalışmaz**.
+Bu nedenle aşağıdaki örnekler **çalışmaz**:
 
 ```vue-html
 <!-- bu kod parçası bir deyimdir, ifade değildir: -->
@@ -169,7 +169,7 @@ Bu nedenle aşağıdaki örnekler **çalışmaz**.
 
 ### Fonksiyon Çağırma {#calling-functions}
 
-Bir bileşenin dışa açtığı metodu aşağıdaki gibi bağlama ifadesi içinde çağırabilirsiniz.
+Bir bileşenin dışa açtığı metodu aşağıdaki gibi bağlama ifadesi içinde çağırabilirsiniz:
 
 ```vue-html
 <time :title="toTitleDate(date)" :datetime="date">
@@ -191,7 +191,7 @@ Vue, bağlama ifadelerindeki fonksiyonları bileşen her güncellendiğinde ça�
 
 Yönergeler, `v-` öneki taşıyan özel niteliklerdir. Vue, yukarıda tanıttığımız `v-html` ve `v-bind` dahil olmak üzere bir dizi [yerleşik yönerge](/api/built-in-directives) sağlar.
 
-Vue, her yönergenin nitelik değerinin tek bir JavaScript ifadesi olmasını bekler. İleride kendi bölümlerinde ele alacağımız `v-for`, `v-on` ve `v-slot` bunun istisnalarıdır. Bir yönergenin görevi, ifadesinin değeri değiştiğinde DOM'u tepkisel olarak güncellemektir. Örnek olarak [`v-if`](/api/built-in-directives#v-if) yönergesine bakalım.
+Vue, her yönergenin nitelik değerinin tek bir JavaScript ifadesi olmasını bekler. İleride kendi bölümlerinde ele alacağımız `v-for`, `v-on` ve `v-slot` bunun istisnalarıdır. Bir yönergenin görevi, ifadesinin değeri değiştiğinde DOM'u tepkisel olarak güncellemektir. Örnek olarak [`v-if`](/api/built-in-directives#v-if) yönergesine bakalım:
 
 ```vue-html
 <p v-if="seen">Now you see me</p>
@@ -201,7 +201,7 @@ Burada `seen` ifadesi doğru değerliyse `v-if` yönergesi `<p>` elementini DOM'
 
 ### Argümanlar {#arguments}
 
-Bazı yönergeler bir “argüman” alabilir. Argüman, yönergenin adından sonra iki nokta konarak belirtilir. Örneğin `v-bind` yönergesi, aşağıdaki gibi bir HTML niteliğini tepkisel olarak güncellemek için kullanılır.
+Bazı yönergeler bir “argüman” alabilir. Argüman, yönergenin adından sonra iki nokta konarak belirtilir. Örneğin `v-bind` yönergesi, aşağıdaki gibi bir HTML niteliğini tepkisel olarak güncellemek için kullanılır:
 
 ```vue-html
 <a v-bind:href="url"> ... </a>
@@ -212,7 +212,7 @@ Bazı yönergeler bir “argüman” alabilir. Argüman, yönergenin adından so
 
 Buradaki `href` argümanı, `v-bind` yönergesine elementin `href` niteliğini `url` ifadesinin değerine bağlamasını söyler. Kısa yazımda argümandan önce gelen kısmın tamamı (`v-bind:`) tek bir karaktere (`:`) iner.
 
-Bir başka örnek, DOM olaylarını dinleyen `v-on` yönergesidir.
+Bir başka örnek, DOM olaylarını dinleyen `v-on` yönergesidir:
 
 ```vue-html
 <a v-on:click="doSomething"> ... </a>
@@ -225,7 +225,7 @@ Burada `click` argümanı, dinlenecek olayın adıdır. `v-on` yönergesinin kı
 
 ### Dinamik Argümanlar {#dynamic-arguments}
 
-Köşeli parantez içine alarak bir JavaScript ifadesini de yönerge argümanı olarak kullanabilirsiniz.
+Köşeli parantez içine alarak bir JavaScript ifadesini de yönerge argümanı olarak kullanabilirsiniz:
 
 ```vue-html
 <!--
@@ -240,7 +240,7 @@ Aşağıdaki "Dinamik Argüman Değeri Kısıtlamaları" ve "Dinamik Argüman S�
 
 Vue, burada `attributeName`'i bir JavaScript ifadesi olarak dinamik biçimde değerlendirir ve elde ettiği değeri argümanın son değeri olarak kullanır. Örneğin bileşen örneğinizde `"href"` değerine sahip `attributeName` adlı bir veri özelliği varsa bu bağlama `v-bind:href` ile eşdeğer olur.
 
-Benzer biçimde, bir olay işleyicisini dinamik bir olay adına bağlamak için de aşağıdaki gibi dinamik argüman kullanabilirsiniz.
+Benzer biçimde, bir olay işleyicisini dinamik bir olay adına bağlamak için de aşağıdaki gibi dinamik argüman kullanabilirsiniz:
 
 ```vue-html
 <a v-on:[eventName]="doSomething"> ... </a>
@@ -257,7 +257,7 @@ Dinamik bir argüman değerlendirildiğinde sonucun bir dize olması beklenir. T
 
 #### Dinamik Argüman Söz Dizimi Kısıtlamaları {#dynamic-argument-syntax-constraints}
 
-Boşluk ve tırnak işareti gibi bazı karakterler HTML nitelik adlarında geçersiz olduğu için dinamik argüman ifadelerinin söz diziminde bazı kısıtlamalar vardır. Örneğin aşağıdaki kullanım geçersizdir.
+Boşluk ve tırnak işareti gibi bazı karakterler HTML nitelik adlarında geçersiz olduğu için dinamik argüman ifadelerinin söz diziminde bazı kısıtlamalar vardır. Örneğin aşağıdaki kullanım geçersizdir:
 
 ```vue-html
 <!-- Bu kullanım derleyici uyarısına yol açar. -->
@@ -266,7 +266,7 @@ Boşluk ve tırnak işareti gibi bazı karakterler HTML nitelik adlarında geçe
 
 Karmaşık bir dinamik argüman vermeniz gerekiyorsa bir [hesaplanan özellik](./computed) (computed property) kullanmak muhtemelen daha iyi olur. Hesaplanan özellikleri birazdan ele alacağız.
 
-DOM içi şablonlar (doğrudan bir HTML dosyasına yazılan şablonlar) kullanırken anahtar adlarında büyük harf kullanmaktan da kaçınmalısınız. Tarayıcılar nitelik adlarını küçük harfe dönüştürür.
+DOM içi şablonlar (doğrudan bir HTML dosyasına yazılan şablonlar) kullanırken anahtar adlarında büyük harf kullanmaktan da kaçınmalısınız. Tarayıcılar nitelik adlarını küçük harfe dönüştürür:
 
 ```vue-html
 <a :[someAttr]="value"> ... </a>
@@ -276,7 +276,7 @@ DOM içi şablonlarda yukarıdaki nitelik adı `:[someattr]` biçimine dönüş�
 
 ### Değiştiriciler {#modifiers}
 
-Değiştiriciler (modifier), noktayla başlayan ve bir yönergenin özel bir biçimde bağlanması gerektiğini belirten son eklerdir. Örneğin `.prevent` değiştiricisi, `v-on` yönergesine tetiklenen olay üzerinde `event.preventDefault()` metodunu çağırmasını söyler.
+Değiştiriciler (modifier), noktayla başlayan ve bir yönergenin özel bir biçimde bağlanması gerektiğini belirten son eklerdir. Örneğin `.prevent` değiştiricisi, `v-on` yönergesine tetiklenen olay üzerinde `event.preventDefault()` metodunu çağırmasını söyler:
 
 ```vue-html
 <form @submit.prevent="onSubmit">...</form>
@@ -284,7 +284,7 @@ Değiştiriciler (modifier), noktayla başlayan ve bir yönergenin özel bir bi�
 
 İleride [`v-on`](./event-handling#event-modifiers) ve [`v-model`](./forms#modifiers) özelliklerini incelerken başka değiştirici örnekleri de göreceksiniz.
 
-Son olarak aşağıdaki şema, yönerge söz diziminin tamamını gösterir.
+Son olarak aşağıdaki şema, yönerge söz diziminin tamamını gösterir:
 
 ![Yönerge adı, argüman, değiştiriciler ve değer dahil olmak üzere yönerge söz diziminin tamamını gösteren şema](./images/directive.png)
 

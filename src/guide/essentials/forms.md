@@ -29,7 +29,7 @@ const options = ref([
   <VueSchoolLink href="https://vueschool.io/lessons/vue-fundamentals-capi-user-inputs-in-vue" title="Vue.js ile Kullanıcı Girdileri Üzerine Ücretsiz Ders"/>
 </div>
 
-Frontend'de formlarla çalışırken çoğu zaman formdaki girdi elementlerinin durumunu (state) JavaScript'teki karşılığıyla eşitlememiz gerekir. Değer bağlamalarını ve değişiklikleri izleyen olay dinleyicilerini elle ayarlamak zahmetli olabilir.
+Frontend'de formlarla çalışırken çoğu zaman formdaki girdi elementlerinin durumunu (state) JavaScript'teki karşılığıyla eşitlememiz gerekir. Değer bağlamalarını ve değişiklikleri izleyen olay dinleyicilerini elle ayarlamak zahmetli olabilir:
 
 ```vue-html
 <input
@@ -37,13 +37,13 @@ Frontend'de formlarla çalışırken çoğu zaman formdaki girdi elementlerinin 
   @input="event => text = event.target.value">
 ```
 
-`v-model` yönergesi (directive) ile yukarıdaki kodu şöyle sadeleştirebiliriz.
+`v-model` yönergesi (directive) ile yukarıdaki kodu şöyle sadeleştirebiliriz:
 
 ```vue-html
 <input v-model="text">
 ```
 
-`v-model` farklı türlerdeki girdilerde, `<textarea>` ve `<select>` elementlerinde de kullanılabilir. Vue, `v-model`'i kullanıldığı elemente göre otomatik olarak bir DOM özelliği bağlamasına ve bir olay dinleyicisine dönüştürür.
+`v-model` farklı türlerdeki girdilerde, `<textarea>` ve `<select>` elementlerinde de kullanılabilir. Vue, `v-model`'i kullanıldığı elemente göre otomatik olarak bir DOM özelliği bağlamasına ve bir olay dinleyicisine dönüştürür:
 
 - Metin türündeki `<input>` elementleri ve `<textarea>` elementleri `value` özelliğini ve `input` olayını kullanır.
 - `<input type="checkbox">` ve `<input type="radio">`, `checked` özelliğini ve `change` olayını kullanır.
@@ -120,7 +120,7 @@ Frontend'de formlarla çalışırken çoğu zaman formdaki girdi elementlerinin 
 
 ### Onay Kutusu {#checkbox}
 
-Bu örnekte tek bir onay kutusunu (checkbox) bir boolean değere bağlıyoruz.
+Bu örnekte tek bir onay kutusunu (checkbox) bir boolean değere bağlıyoruz:
 
 ```vue-html
 <input type="checkbox" id="checkbox" v-model="checked" />
@@ -143,7 +143,7 @@ Bu örnekte tek bir onay kutusunu (checkbox) bir boolean değere bağlıyoruz.
 
 </div>
 
-Birden fazla onay kutusunu aynı diziye veya [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) değerine de bağlayabiliriz.
+Birden fazla onay kutusunu aynı diziye veya [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) değerine de bağlayabiliriz:
 
 <div class="composition-api">
 
@@ -240,7 +240,7 @@ Bu durumda `checkedNames` dizisi her zaman o anda işaretli olan kutuların değ
 
 ### Seçim Listesi {#select}
 
-Bu örnek, tek seçimli bir listeyi (single select) gösterir.
+Bu örnek, tek seçimli bir listeyi (single select) gösterir:
 
 ```vue-html
 <div>Selected: {{ selected }}</div>
@@ -278,7 +278,7 @@ Bu örnek, tek seçimli bir listeyi (single select) gösterir.
 `v-model` ifadenizin başlangıç değeri seçeneklerin hiçbiriyle eşleşmezse `<select>` elementi hiçbir seçenek seçili olmadan render edilir. iOS bu durumda `change` olayını tetiklemediği için kullanıcı ilk seçeneği seçemez. Bu nedenle yukarıdaki örnekte olduğu gibi değeri boş olan ve devre dışı bırakılmış bir seçenek eklemenizi öneririz.
 :::
 
-Bu örnekte çok seçimli liste (multiple select) bir diziye bağlıdır.
+Bu örnekte çok seçimli liste (multiple select) bir diziye bağlıdır:
 
 ```vue-html
 <div>Selected: {{ selected }}</div>
@@ -311,7 +311,7 @@ Bu örnekte çok seçimli liste (multiple select) bir diziye bağlıdır.
 
 </div>
 
-Seçim listesinin seçeneklerini `v-for` ile dinamik olarak render edebilirsiniz.
+Seçim listesinin seçeneklerini `v-for` ile dinamik olarak render edebilirsiniz:
 
 <div class="composition-api">
 
@@ -377,7 +377,7 @@ export default {
 
 ## Değer Bağlamaları {#value-bindings}
 
-Radyo düğmelerinde (radio button), onay kutularında ve seçim listelerindeki seçeneklerde `v-model` ile bağlanan değerler genellikle sabit dizelerdir (onay kutularında boolean değerler de olabilir).
+Radyo düğmelerinde (radio button), onay kutularında ve seçim listelerindeki seçeneklerde `v-model` ile bağlanan değerler genellikle sabit dizelerdir (onay kutularında boolean değerler de olabilir):
 
 ```vue-html
 <!-- Düğme seçildiğinde `picked`, "a" dizesidir -->
@@ -404,7 +404,7 @@ Bazen değeri o anda etkin olan örneğin (instance) dinamik bir özelliğine ba
   false-value="no" />
 ```
 
-`true-value` ve `false-value`, Vue'ya özgü niteliklerdir ve yalnızca `v-model` ile çalışır. Bu örnekte kutu işaretlendiğinde `toggle` özelliği `'yes'`, kutunun işareti kaldırıldığında ise `'no'` değerini alır. Bu nitelikleri `v-bind` ile dinamik değerlere de bağlayabilirsiniz.
+`true-value` ve `false-value`, Vue'ya özgü niteliklerdir ve yalnızca `v-model` ile çalışır. Bu örnekte kutu işaretlendiğinde `toggle` özelliği `'yes'`, kutunun işareti kaldırıldığında ise `'no'` değerini alır. Bu nitelikleri `v-bind` ile dinamik değerlere de bağlayabilirsiniz:
 
 ```vue-html
 <input
@@ -442,7 +442,7 @@ Bazen değeri o anda etkin olan örneğin (instance) dinamik bir özelliğine ba
 
 ### `.lazy` {#lazy}
 
-`v-model` varsayılan olarak her `input` olayından sonra girdiyi veriyle eşitler ([yukarıda belirtildiği gibi](#vmodel-ime-tip), IME ile metin oluşturma bunun dışındadır). Eşitlemenin `change` olaylarından sonra gerçekleşmesi için `lazy` değiştiricisini (modifier) ekleyebilirsiniz.
+`v-model` varsayılan olarak her `input` olayından sonra girdiyi veriyle eşitler ([yukarıda belirtildiği gibi](#vmodel-ime-tip), IME ile metin oluşturma bunun dışındadır). Eşitlemenin `change` olaylarından sonra gerçekleşmesi için `lazy` değiştiricisini (modifier) ekleyebilirsiniz:
 
 ```vue-html
 <!-- "input" yerine "change" olayından sonra eşitlenir -->
@@ -451,7 +451,7 @@ Bazen değeri o anda etkin olan örneğin (instance) dinamik bir özelliğine ba
 
 ### `.number` {#number}
 
-Kullanıcı girdisinin otomatik olarak sayı türüne dönüştürülmesini istiyorsanız `v-model` ile yönettiğiniz girdilere `number` değiştiricisini ekleyebilirsiniz.
+Kullanıcı girdisinin otomatik olarak sayı türüne dönüştürülmesini istiyorsanız `v-model` ile yönettiğiniz girdilere `number` değiştiricisini ekleyebilirsiniz:
 
 ```vue-html
 <input v-model.number="age" />
@@ -463,7 +463,7 @@ Girdide `type="number"` varsa `number` değiştiricisi otomatik olarak uygulanı
 
 ### `.trim` {#trim}
 
-Kullanıcı girdisinin başındaki ve sonundaki boşluk karakterlerinin (whitespace) otomatik olarak kırpılmasını istiyorsanız `v-model` ile yönettiğiniz girdilere `trim` değiştiricisini ekleyebilirsiniz.
+Kullanıcı girdisinin başındaki ve sonundaki boşluk karakterlerinin (whitespace) otomatik olarak kırpılmasını istiyorsanız `v-model` ile yönettiğiniz girdilere `trim` değiştiricisini ekleyebilirsiniz:
 
 ```vue-html
 <input v-model.trim="msg" />

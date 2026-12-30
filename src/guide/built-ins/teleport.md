@@ -19,7 +19,7 @@ Aşağıdaki HTML yapısını ele alalım.
 </div>
 ```
 
-`<MyModal>` bileşenini şöyle yazabiliriz.
+`<MyModal>` bileşenini şöyle yazabiliriz:
 
 <div class="composition-api">
 
@@ -90,13 +90,13 @@ export default {
 
 Bileşende pencerenin açılmasını tetikleyen bir `<button>` ve sınıfı `.modal` olan bir `<div>` bulunur. Bu `<div>`, pencerenin içeriğini ve pencereyi kapatan bir düğmeyi barındırır.
 
-Bu bileşeni baştaki HTML yapısı içinde kullandığımızda şu sorunlarla karşılaşabiliriz.
+Bu bileşeni baştaki HTML yapısı içinde kullandığımızda şu sorunlarla karşılaşabiliriz:
 
 - `position: fixed` ile bir elementin görünüm alanına (viewport) göre konumlandırılması için DOM ağacında onu kapsayan elementlerin hiçbirinde `transform`, `perspective` veya `filter` özelliği ayarlanmamış olmalıdır. Örneğin, pencereyi kapsayan `<div class="outer">` elementine bir CSS dönüşümüyle animasyon uygularsak pencerenin yerleşimi bozulur!
 
 - Pencerenin `z-index` değerini onu kapsayan elementler sınırlar. Başka bir element `<div class="outer">` ile örtüşür ve daha yüksek bir `z-index` değerine sahipse penceremizin üzerini kapatır.
 
-`<Teleport>`, iç içe DOM yapısının dışına çıkmamızı sağlayarak bu sorunları aşmanın sade bir yolunu sunar. `<MyModal>` bileşenini `<Teleport>` kullanacak şekilde değiştirelim.
+`<Teleport>`, iç içe DOM yapısının dışına çıkmamızı sağlayarak bu sorunları aşmanın sade bir yolunu sunar. `<MyModal>` bileşenini `<Teleport>` kullanacak şekilde değiştirelim:
 
 ```vue-html{3,8}
 <button @click="open = true">Open Modal</button>
@@ -111,7 +111,7 @@ Bu bileşeni baştaki HTML yapısı içinde kullandığımızda şu sorunlarla k
 
 `<Teleport>` bileşeninin hedefini belirtmek için `to` prop'una dize olarak bir CSS seçicisi (CSS selector) veya doğrudan bir DOM düğümü veririz. Bu örnekte Vue'ya "Bu şablon parçasını **`body`** etiketinin **içine** **ışınla**" diyoruz.
 
-Aşağıdaki düğmeye tıklayıp tarayıcınızın devtools panelinde `<body>` etiketini inceleyebilirsiniz.
+Aşağıdaki düğmeye tıklayıp tarayıcınızın devtools panelinde `<body>` etiketini inceleyebilirsiniz:
 
 <script setup>
 import { ref } from 'vue'
@@ -159,7 +159,7 @@ Böylece üst bileşenden inject edilen değerler de beklendiği gibi çalışı
 
 ## Teleport'u Devre Dışı Bırakma {#disabling-teleport}
 
-Bazı durumlarda `<Teleport>` bileşenini koşula bağlı olarak devre dışı bırakmak isteyebiliriz. Örneğin, bir bileşeni masaüstünde bir üst katman (overlay) olarak, mobilde ise satır içi render etmek isteyebiliriz. `<Teleport>`, dinamik olarak açıp kapatabileceğimiz `disabled` prop'unu destekler.
+Bazı durumlarda `<Teleport>` bileşenini koşula bağlı olarak devre dışı bırakmak isteyebiliriz. Örneğin, bir bileşeni masaüstünde bir üst katman (overlay) olarak, mobilde ise satır içi render etmek isteyebiliriz. `<Teleport>`, dinamik olarak açıp kapatabileceğimiz `disabled` prop'unu destekler:
 
 ```vue-html
 <Teleport :disabled="isMobile">
@@ -173,7 +173,7 @@ Ardından `isMobile` değerini dinamik olarak güncelleyebiliriz.
 
 Yaygın bir kullanım senaryosunda, yeniden kullanılabilir bir `<Modal>` bileşeninin birden fazla örneği (instance) aynı anda etkin olabilir. Bu tür durumlarda birden fazla `<Teleport>` bileşeni, içeriğini aynı hedef elemente mount edebilir. Her içerik hedef elementin sonuna eklenir. Böylece sonradan mount edilen içerikler öncekilerin ardından gelir ve hepsi hedef elementin içinde yer alır.
 
-Aşağıdaki kullanımı ele alalım.
+Aşağıdaki kullanımı ele alalım:
 
 ```vue-html
 <Teleport to="#modals">
@@ -184,7 +184,7 @@ Aşağıdaki kullanımı ele alalım.
 </Teleport>
 ```
 
-Render edilen sonuç şöyle olur.
+Render edilen sonuç şöyle olur:
 
 ```html
 <div id="modals">
@@ -195,7 +195,7 @@ Render edilen sonuç şöyle olur.
 
 ## Ertelenmiş Teleport <sup class="vt-badge" data-text="3.5+" /> {#deferred-teleport}
 
-Vue 3.5 ve sonraki sürümlerde, `defer` prop'uyla Teleport'un hedefini çözümleme işlemini uygulamanın diğer bölümleri mount edilene kadar erteleyebiliriz. Böylece Teleport, Vue'nun bileşen ağacının daha ilerideki bir bölümünde render ettiği bir kapsayıcı elementi hedefleyebilir.
+Vue 3.5 ve sonraki sürümlerde, `defer` prop'uyla Teleport'un hedefini çözümleme işlemini uygulamanın diğer bölümleri mount edilene kadar erteleyebiliriz. Böylece Teleport, Vue'nun bileşen ağacının daha ilerideki bir bölümünde render ettiği bir kapsayıcı elementi hedefleyebilir:
 
 ```vue-html
 <Teleport defer to="#late-div">...</Teleport>

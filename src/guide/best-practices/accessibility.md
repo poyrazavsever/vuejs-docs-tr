@@ -10,7 +10,7 @@ Başlamaya hazırsınız ama nereden başlayacağınızı bilmiyor musunuz?
 
 Kullanıcıların birden çok web sayfasında tekrarlanan içeriği atlayabilmesi için her sayfanın başına doğrudan ana içerik alanına götüren bir atlama bağlantısı (skip link) eklemelisiniz.
 
-Bu bağlantıyı genellikle `App.vue` dosyasının en üstüne eklersiniz. Böylece bağlantı tüm sayfalarınızda odaklanılabilen ilk element olur.
+Bu bağlantıyı genellikle `App.vue` dosyasının en üstüne eklersiniz. Böylece bağlantı tüm sayfalarınızda odaklanılabilen ilk element olur:
 
 ```vue-html
 <span ref="backToTop" tabindex="-1" />
@@ -21,7 +21,7 @@ Bu bağlantıyı genellikle `App.vue` dosyasının en üstüne eklersiniz. Böyl
 </ul>
 ```
 
-Bağlantının yalnızca odak aldığında görünmesi için aşağıdaki stili ekleyebilirsiniz.
+Bağlantının yalnızca odak aldığında görünmesi için aşağıdaki stili ekleyebilirsiniz:
 
 ```css
 .skip-links {
@@ -44,7 +44,7 @@ Bağlantının yalnızca odak aldığında görünmesi için aşağıdaki stili 
 }
 ```
 
-Kullanıcı rota değiştirdiğinde odağı sayfanın en başına, atlama bağlantısının hemen önüne geri getirin. `vue-router` kullanıyorsanız bunu `backToTop` şablon ref'inin (template ref) `focus()` metodunu çağırarak yapabilirsiniz.
+Kullanıcı rota değiştirdiğinde odağı sayfanın en başına, atlama bağlantısının hemen önüne geri getirin. `vue-router` kullanıyorsanız bunu `backToTop` şablon ref'inin (template ref) `focus()` metodunu çağırarak yapabilirsiniz:
 
 <div class="options-api">
 
@@ -90,7 +90,7 @@ Erişilebilirlik açısından en önemli noktalardan biri, tasarımın erişileb
 
 ### Başlıklar {#headings}
 
-Kullanıcılar başlıklar aracılığıyla uygulama içinde gezinebilir. Uygulamanızın her bölümünde açıklayıcı bir başlık kullanırsanız kullanıcılar o bölümde ne bulacaklarını daha rahat tahmin eder. Başlıklarda erişilebilirlik için şu uygulamalar önerilir.
+Kullanıcılar başlıklar aracılığıyla uygulama içinde gezinebilir. Uygulamanızın her bölümünde açıklayıcı bir başlık kullanırsanız kullanıcılar o bölümde ne bulacaklarını daha rahat tahmin eder. Başlıklarda erişilebilirlik için şu uygulamalar önerilir:
 
 - Başlıkları `<h1>`'den `<h6>`'ya doğru seviyelerine göre iç içe yerleştirin
 - Bir bölüm içinde başlık seviyesi atlamayın
@@ -137,7 +137,7 @@ Kullanıcılar başlıklar aracılığıyla uygulama içinde gezinebilir. Uygula
 
 Form oluştururken `<form>`, `<label>`, `<input>`, `<textarea>` ve `<button>` elementlerini kullanabilirsiniz.
 
-Etiketler genellikle form alanlarının üstüne veya soluna yerleştirilir.
+Etiketler genellikle form alanlarının üstüne veya soluna yerleştirilir:
 
 ```vue-html
 <form action="/dataCollectionLocation" method="post" autocomplete="on">
@@ -158,19 +158,19 @@ Form elementine `autocomplete='on'` eklediğinizde bu ayar formunuzdaki tüm gir
 
 ### Etiketler {#labels}
 
-Her form denetiminin (form control) amacını açıklayan bir etiket ekleyin. `for` ve `id` niteliklerini eşleştirerek etiketi denetime bağlayın.
+Her form denetiminin (form control) amacını açıklayan bir etiket ekleyin. `for` ve `id` niteliklerini eşleştirerek etiketi denetime bağlayın:
 
 ```vue-html
 <label for="name">Name: </label>
 <input type="text" name="name" id="name" v-model="name" />
 ```
 
-Bu elementi Chrome DevTools'ta inceleyip Elements sekmesinin içindeki Accessibility sekmesini açarsanız giriş alanının adını etiketten nasıl aldığını görebilirsiniz.
+Bu elementi Chrome DevTools'ta inceleyip Elements sekmesinin içindeki Accessibility sekmesini açarsanız giriş alanının adını etiketten nasıl aldığını görebilirsiniz:
 
 ![Chrome Geliştirici Araçları, giriş alanının etiketten aldığı erişilebilir adı gösteriyor](./images/AccessibleLabelChromeDevTools.png)
 
 :::warning Uyarı:
-Giriş alanlarını aşağıdaki gibi sarmalayan etiketler görmüş olabilirsiniz.
+Giriş alanlarını aşağıdaki gibi sarmalayan etiketler görmüş olabilirsiniz:
 
 ```vue-html
 <label>
@@ -197,13 +197,13 @@ Giriş alanına [`aria-label`](https://developer.mozilla.org/en-US/docs/Web/Acce
 />
 ```
 
-Erişilebilir adın nasıl değiştiğini görmek için bu elementi Chrome DevTools'ta inceleyebilirsiniz.
+Erişilebilir adın nasıl değiştiğini görmek için bu elementi Chrome DevTools'ta inceleyebilirsiniz:
 
 ![Chrome Geliştirici Araçları, giriş alanının aria-label niteliğinden aldığı erişilebilir adı gösteriyor](./images/AccessibleARIAlabelDevTools.png)
 
 #### `aria-labelledby` {#aria-labelledby}
 
-[`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby) ile `aria-label` benzer şekilde kullanılır. Aralarındaki fark, etiket metni ekranda görünüyorsa `aria-labelledby` kullanılmasıdır. Bu nitelikle giriş alanını diğer elementlere `id` değerleri üzerinden bağlayabilirsiniz. Birden fazla `id` değeri belirtebilirsiniz.
+[`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby) ile `aria-label` benzer şekilde kullanılır. Aralarındaki fark, etiket metni ekranda görünüyorsa `aria-labelledby` kullanılmasıdır. Bu nitelikle giriş alanını diğer elementlere `id` değerleri üzerinden bağlayabilirsiniz. Birden fazla `id` değeri belirtebilirsiniz:
 
 ```vue-html
 <form
@@ -232,7 +232,7 @@ Erişilebilir adın nasıl değiştiğini görmek için bu elementi Chrome DevTo
 Bu kalıbı yeniden kullanılabilir bir bileşende uygularken kimlikleri doğrudan
 koda yazmak yerine [`useId()`](/api/composition-api-helpers.html#useid) ile oluşturun.
 Böylece görünür metni form denetimine bağlarken her bileşen örneğinin (instance)
-`id` değerlerini benzersiz tutarsınız.
+`id` değerlerini benzersiz tutarsınız:
 
 ```vue
 <script setup>
@@ -259,7 +259,7 @@ const nameId = useId()
 
 #### `aria-describedby` {#aria-describedby}
 
-[aria-describedby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby) niteliği `aria-labelledby` ile aynı şekilde kullanılır. Farkı, kullanıcının ihtiyaç duyabileceği ek bilgileri içeren bir açıklama sağlamasıdır. Bu nitelikle herhangi bir giriş alanına girilecek değerin hangi ölçütleri karşılaması gerektiğini açıklayabilirsiniz.
+[aria-describedby](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby) niteliği `aria-labelledby` ile aynı şekilde kullanılır. Farkı, kullanıcının ihtiyaç duyabileceği ek bilgileri içeren bir açıklama sağlamasıdır. Bu nitelikle herhangi bir giriş alanına girilecek değerin hangi ölçütleri karşılaması gerektiğini açıklayabilirsiniz:
 
 ```vue-html
 <form
@@ -285,7 +285,7 @@ const nameId = useId()
 </form>
 ```
 
-Chrome DevTools'ta inceleme yaparak açıklamayı görebilirsiniz.
+Chrome DevTools'ta inceleme yaparak açıklamayı görebilirsiniz:
 
 ![Chrome Geliştirici Araçları, giriş alanının aria-labelledby ile aldığı erişilebilir adı ve aria-describedby ile aldığı açıklamayı gösteriyor](./images/AccessibleARIAdescribedby.png)
 
@@ -293,7 +293,7 @@ Chrome DevTools'ta inceleme yaparak açıklamayı görebilirsiniz.
 
 Yer tutucular (placeholder) pek çok kullanıcının kafasını karıştırabilir. Bunları kullanmaktan kaçının.
 
-Yer tutucularla ilgili sorunlardan biri, varsayılan olarak [renk kontrastı ölçütlerini](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) karşılamamalarıdır. Renk kontrastını düzelttiğinizde ise yer tutucu, giriş alanına önceden girilmiş veri gibi görünür. Aşağıdaki örnekte renk kontrastı ölçütlerini karşılayan "Last Name" yer tutucusunun önceden girilmiş veri gibi göründüğünü görebilirsiniz.
+Yer tutucularla ilgili sorunlardan biri, varsayılan olarak [renk kontrastı ölçütlerini](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) karşılamamalarıdır. Renk kontrastını düzelttiğinizde ise yer tutucu, giriş alanına önceden girilmiş veri gibi görünür. Aşağıdaki örnekte renk kontrastı ölçütlerini karşılayan "Last Name" yer tutucusunun önceden girilmiş veri gibi göründüğünü görebilirsiniz:
 
 ![Erişilebilir yer tutucu](./images/AccessiblePlaceholder.png)
 
@@ -359,7 +359,7 @@ Ek talimatlar verebilir ve [`aria-labelledby`](https://developer.mozilla.org/en-
 </fieldset>
 ```
 
-Talimatları giriş alanına [`aria-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby) ile de bağlayabilirsiniz.
+Talimatları giriş alanına [`aria-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby) ile de bağlayabilirsiniz:
 
 ```vue-html
 <fieldset>
@@ -374,7 +374,7 @@ Talimatları giriş alanına [`aria-describedby`](https://developer.mozilla.org/
 
 Giriş alanının erişilebilir bir adı olsa bile etiketi görsel olarak gizlemek genellikle önerilmez. Ancak giriş alanının işlevi çevresindeki içerikten anlaşılabiliyorsa görünür etiketi gizleyebiliriz.
 
-Şu arama alanına bakalım.
+Şu arama alanına bakalım:
 
 ```vue-html
 <form role="search">
@@ -386,7 +386,7 @@ Giriş alanının erişilebilir bir adı olsa bile etiketi görsel olarak gizlem
 
 Etiketi gizleyebiliriz çünkü arama düğmesi, ekranı görebilen kullanıcıların giriş alanının amacını anlamasına yardımcı olur.
 
-CSS ile elementleri görsel olarak gizleyip yardımcı teknolojiler için erişilebilir tutabiliriz.
+CSS ile elementleri görsel olarak gizleyip yardımcı teknolojiler için erişilebilir tutabiliriz:
 
 ```css
 .hidden-visually {
@@ -414,7 +414,7 @@ CSS ile elementleri görsel olarak gizleyip yardımcı teknolojiler için erişi
 ### Düğmeler {#buttons}
 
 Form içinde düğme kullanırken formun gönderilmesini önlemek için düğmenin türünü belirtmeniz gerekir.
-Düğme oluşturmak için bir giriş elementi de kullanabilirsiniz.
+Düğme oluşturmak için bir giriş elementi de kullanabilirsiniz:
 
 ```vue-html
 <form action="/dataCollectionLocation" method="post" autocomplete="on">
@@ -464,7 +464,7 @@ Düğme oluşturmak için bir giriş elementi de kullanabilirsiniz.
 
 ## Standartlar {#standards}
 
-World Wide Web Konsorsiyumunun (W3C) Web Erişilebilirliği Girişimi (WAI), farklı bileşenlere yönelik web erişilebilirliği standartları geliştirir.
+World Wide Web Konsorsiyumunun (W3C) Web Erişilebilirliği Girişimi (WAI), farklı bileşenlere yönelik web erişilebilirliği standartları geliştirir:
 
 - [Kullanıcı Aracısı Erişilebilirlik Yönergeleri (UAAG)](https://www.w3.org/WAI/standards-guidelines/uaag/)
   - Web tarayıcılarını, medya oynatıcılarını ve yardımcı teknolojilerin bazı yönlerini kapsar
@@ -536,14 +536,14 @@ W3C'nin WAI-ARIA standardı, dinamik içeriğin ve gelişmiş kullanıcı arayü
 
 Dünya Sağlık Örgütü, dünya nüfusunun %15'inin bir tür engeli olduğunu ve bu kişilerin %2–4'ünün ağır engelli olduğunu tahmin ediyor. Bu, dünya genelinde yaklaşık 1 milyar kişiye karşılık gelir. Engelli kişiler bu sayıyla dünyanın en büyük azınlık grubunu oluşturur.
 
-Engellilik çok farklı biçimlerde karşımıza çıkar ve kabaca dört kategoriye ayrılabilir.
+Engellilik çok farklı biçimlerde karşımıza çıkar ve kabaca dört kategoriye ayrılabilir:
 
 - _[Görme](https://webaim.org/articles/visual/)_ - Bu kullanıcılar ekran okuyuculardan, ekran büyütmeden, ekran kontrastını ayarlama olanağından veya Braille ekranlardan yararlanabilir.
 - _[İşitme](https://webaim.org/articles/auditory/)_ - Bu kullanıcılar açıklamalı altyazılardan, yazılı dökümlerden veya işaret dili içeren videolardan yararlanabilir.
 - _[Motor](https://webaim.org/articles/motor/)_ - Bu kullanıcılar [motor beceri kısıtlılıklarına yönelik yardımcı teknolojilerden](https://webaim.org/articles/motor/assistive) yararlanabilir. Bunlar arasında ses tanıma yazılımı, göz takibi, tek bir anahtarla erişim, başa takılan işaret çubuğu, emme ve üflemeyle çalışan anahtar, büyük iz topu olan fare, uyarlanabilir klavye ve diğer yardımcı teknolojiler bulunur.
 - _[Bilişsel](https://webaim.org/articles/cognitive/)_ - Bu kullanıcılar destekleyici medya içeriklerinden, içeriğin yapılandırılmasından ve açık, sade bir anlatımdan yararlanabilir.
 
-Kullanıcıların deneyimlerini anlamak için WebAim'in aşağıdaki bağlantılarına göz atın.
+Kullanıcıların deneyimlerini anlamak için WebAim'in aşağıdaki bağlantılarına göz atın:
 
 - [Web Erişilebilirliğine Bakış: Herkes İçin Etkilerini ve Faydalarını Keşfedin](https://www.w3.org/WAI/perspective-videos/)
 - [Web Kullanıcılarının Hikâyeleri](https://www.w3.org/WAI/people-use-web/user-stories/)

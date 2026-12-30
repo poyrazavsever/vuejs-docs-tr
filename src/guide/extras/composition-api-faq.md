@@ -134,7 +134,7 @@ Artık Vue 3 ile Class API kullanmanızı önermiyoruz. Composition API iyi bir 
 
 Composition API, React Hooks ile aynı düzeyde mantık birleştirme olanağı sunar, ancak aralarında bazı önemli farklar vardır.
 
-Bir bileşen her güncellendiğinde React kancaları yeniden çağrılır. Bu yüzden dikkat etmeniz gereken bazı noktalar deneyimli React geliştiricilerinin bile kafasını karıştırabilir. Ayrıca bu durum geliştirme deneyimini ciddi biçimde etkileyebilen performans optimizasyonu sorunlarına yol açar. Birkaç örnek:
+Bir bileşen her güncellendiğinde React Hook'ları yeniden çağrılır. Bu yüzden dikkat etmeniz gereken bazı noktalar deneyimli React geliştiricilerinin bile kafasını karıştırabilir. Ayrıca bu durum geliştirme deneyimini ciddi biçimde etkileyebilen performans optimizasyonu sorunlarına yol açar. Birkaç örnek:
 
 - Kancalarda çağrı sırası önemlidir ve kancalar koşula bağlı olarak çağrılamaz.
 

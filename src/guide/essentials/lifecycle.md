@@ -4,7 +4,7 @@ Her Vue bileşen örneği (instance) oluşturulurken bir dizi başlatma adımın
 
 ## Yaşam Döngüsü Kancalarını Kaydetme {#registering-lifecycle-hooks}
 
-Örneğin bileşen ilk render işlemini tamamlayıp DOM düğümlerini oluşturduktan sonra kod çalıştırmak için <span class="composition-api">`onMounted`</span><span class="options-api">`mounted`</span> kancasını kullanabilirsiniz.
+Örneğin bileşen ilk render işlemini tamamlayıp DOM düğümlerini oluşturduktan sonra kod çalıştırmak için <span class="composition-api">`onMounted`</span><span class="options-api">`mounted`</span> kancasını kullanabilirsiniz:
 
 <div class="composition-api">
 
@@ -41,7 +41,7 @@ Her yaşam döngüsü kancası çağrıldığında `this` bağlamı, kancayı ç
 
 <div class="composition-api">
 
-`onMounted` fonksiyonunu çağırdığınızda Vue, kaydettiğiniz callback fonksiyonunu o anda etkin olan bileşen örneğiyle otomatik olarak ilişkilendirir. Bu nedenle kancaları bileşenin kurulum aşamasında **senkron olarak** kaydetmeniz gerekir. Örneğin aşağıdaki gibi bir kod yazmayın.
+`onMounted` fonksiyonunu çağırdığınızda Vue, kaydettiğiniz callback fonksiyonunu o anda etkin olan bileşen örneğiyle otomatik olarak ilişkilendirir. Bu nedenle kancaları bileşenin kurulum aşamasında **senkron olarak** kaydetmeniz gerekir. Örneğin aşağıdaki gibi bir kod yazmayın:
 
 ```js
 setTimeout(() => {

@@ -1,28 +1,28 @@
-# Vue and Web Components {#vue-and-web-components}
+# Vue ve Web Bileşenleri {#vue-and-web-components}
 
-[Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) is an umbrella term for a set of web native APIs that allows developers to create reusable custom elements.
+[Web Bileşenleri](https://developer.mozilla.org/en-US/docs/Web/Web_Components) (Web Components), geliştiricilerin yeniden kullanılabilir custom element'ler oluşturmasını sağlayan bir dizi yerleşik web API'sinin ortak adıdır.
 
-We consider Vue and Web Components to be primarily complementary technologies. Vue has excellent support for both consuming and creating custom elements. Whether you are integrating custom elements into an existing Vue application, or using Vue to build and distribute custom elements, you are in good company.
+Vue'yu ve Web Bileşenlerini öncelikle birbirini tamamlayan teknolojiler olarak görüyoruz. Vue, custom element'leri hem kullanmak hem de oluşturmak için güçlü destek sunar. İster custom element'leri mevcut bir Vue uygulamasına entegre edin ister Vue ile custom element'ler oluşturup dağıtın, bu yolu izleyen pek çok geliştirici var.
 
-## Using Custom Elements in Vue {#using-custom-elements-in-vue}
+## Vue'da Custom Element Kullanma {#using-custom-elements-in-vue}
 
-Vue [scores a perfect 100% in the Custom Elements Everywhere tests](https://custom-elements-everywhere.com/libraries/vue/results/results.html). Consuming custom elements inside a Vue application largely works the same as using native HTML elements, with a few things to keep in mind:
+Vue, [Custom Elements Everywhere testlerinden %100 puan alır](https://custom-elements-everywhere.com/libraries/vue/results/results.html). Bir Vue uygulamasında custom element kullanımı, birkaç noktaya dikkat ettiğiniz sürece büyük ölçüde yerleşik HTML elementlerinin kullanımıyla aynıdır:
 
-### Skipping Component Resolution {#skipping-component-resolution}
+### Bileşen Çözümlemesini Atlama {#skipping-component-resolution}
 
-By default, Vue will attempt to resolve a non-native HTML tag as a registered Vue component before falling back to rendering it as a custom element. This will cause Vue to emit a "failed to resolve component" warning during development. To let Vue know that certain elements should be treated as custom elements and skip component resolution, we can specify the [`compilerOptions.isCustomElement` option](/api/application#app-config-compileroptions).
+Vue varsayılan olarak, yerleşik olmayan bir HTML etiketini custom element olarak render etmeden önce onu kayıtlı bir Vue bileşeni olarak çözümlemeye çalışır. Çözümleme başarısız olursa Vue, geliştirme sırasında "failed to resolve component" uyarısını verir. Vue'nun belirli elementleri custom element olarak ele alıp bileşen çözümlemesini (component resolution) atlaması için [`compilerOptions.isCustomElement` seçeneğini](/api/application#app-config-compileroptions) belirtebilirsiniz.
 
-If you are using Vue with a build setup, the option should be passed via build configs since it is a compile-time option.
+Vue'yu derleme araçlarıyla kullanıyorsanız bu seçeneği derleme yapılandırmasında belirtmelisiniz çünkü seçenek derleme zamanında uygulanır.
 
-#### Example In-Browser Config {#example-in-browser-config}
+#### Tarayıcı İçi Yapılandırma Örneği {#example-in-browser-config}
 
 ```js
-// Only works if using in-browser compilation.
-// If using build tools, see config examples below.
+// Yalnızca derleme tarayıcıda yapıldığında çalışır.
+// Derleme araçları kullanıyorsanız aşağıdaki yapılandırma örneklerine bakın.
 app.config.compilerOptions.isCustomElement = (tag) => tag.includes('-')
 ```
 
-#### Example Vite Config {#example-vite-config}
+#### Vite Yapılandırma Örneği {#example-vite-config}
 
 ```js [vite.config.js]
 import vue from '@vitejs/plugin-vue'
@@ -32,7 +32,7 @@ export default {
     vue({
       template: {
         compilerOptions: {
-          // treat all tags with a dash as custom elements
+          // Kısa çizgi içeren tüm etiketleri custom element olarak ele alın
           isCustomElement: (tag) => tag.includes('-')
         }
       }
@@ -41,7 +41,7 @@ export default {
 }
 ```
 
-#### Example Vue CLI Config {#example-vue-cli-config}
+#### Vue CLI Yapılandırma Örneği {#example-vue-cli-config}
 
 ```js [vue.config.js]
 module.exports = {
@@ -52,7 +52,7 @@ module.exports = {
       .tap((options) => ({
         ...options,
         compilerOptions: {
-          // treat any tag that starts with ion- as custom elements
+          // ion- ile başlayan tüm etiketleri custom element olarak ele alın
           isCustomElement: (tag) => tag.startsWith('ion-')
         }
       }))
@@ -60,26 +60,26 @@ module.exports = {
 }
 ```
 
-### Passing DOM Properties {#passing-dom-properties}
+### DOM Özelliklerini Geçirme {#passing-dom-properties}
 
-Since DOM attributes can only be strings, we need to pass complex data to custom elements as DOM properties. When setting props on a custom element, Vue 3 automatically checks DOM-property presence using the `in` operator and will prefer setting the value as a DOM property if the key is present. This means that, in most cases, you won't need to think about this if the custom element follows the [recommended best practices](https://web.dev/custom-elements-best-practices/).
+DOM nitelikleri yalnızca dize olabildiğinden karmaşık verileri custom element'lere DOM özelliği olarak geçirmemiz gerekir. Vue 3, bir custom element'in prop'larını ayarlarken DOM özelliğinin varlığını `in` operatörüyle otomatik olarak kontrol eder. Anahtar varsa değeri DOM özelliği olarak ayarlamayı tercih eder. Bu nedenle custom element [önerilen uygulamaları](https://web.dev/custom-elements-best-practices/) izliyorsa çoğu durumda bunu düşünmeniz gerekmez.
 
-However, there could be rare cases where the data must be passed as a DOM property, but the custom element does not properly define/reflect the property (causing the `in` check to fail). In this case, you can force a `v-bind` binding to be set as a DOM property using the `.prop` modifier:
+Nadiren, veriyi DOM özelliği olarak geçirmeniz gerektiği hâlde custom element bu özelliği doğru tanımlamayabilir ya da yansıtmayabilir. Böylece `in` kontrolü başarısız olur. Bu durumda `.prop` değiştiricisini (modifier) kullanarak Vue'yu `v-bind` ile bağlanan değeri DOM özelliği olarak ayarlamaya zorlayabilirsiniz:
 
 ```vue-html
 <my-element :user.prop="{ name: 'jack' }"></my-element>
 
-<!-- shorthand equivalent -->
+<!-- kısa yazım karşılığı -->
 <my-element .user="{ name: 'jack' }"></my-element>
 ```
 
-## Building Custom Elements with Vue {#building-custom-elements-with-vue}
+## Vue ile Custom Element Oluşturma {#building-custom-elements-with-vue}
 
-The primary benefit of custom elements is that they can be used with any framework, or even without a framework. This makes them ideal for distributing components where the end consumer may not be using the same frontend stack, or when you want to insulate the end application from the implementation details of the components it uses.
+Custom element'lerin başlıca avantajı, herhangi bir framework ile, hatta framework olmadan da kullanılabilmeleridir. Bileşenleri kullanacak geliştirici farklı frontend teknolojileri kullanıyor olabilir. Ayrıca uygulamayı, kullandığı bileşenlerin iç işleyişinden bağımsız tutmak isteyebilirsiniz. Custom element'ler her iki durumda da bileşen dağıtmak için idealdir.
 
 ### defineCustomElement {#definecustomelement}
 
-Vue supports creating custom elements using exactly the same Vue component APIs via the [`defineCustomElement`](/api/custom-elements#definecustomelement) method. The method accepts the same argument as [`defineComponent`](/api/general#definecomponent), but instead returns a custom element constructor that extends `HTMLElement`:
+[`defineCustomElement`](/api/custom-elements#definecustomelement) metodu sayesinde Vue bileşenleri için kullandığınız API'lerle custom element de oluşturabilirsiniz. Bu metot [`defineComponent`](/api/general#definecomponent) ile aynı argümanı alır. Aralarındaki fark, `defineCustomElement` metodunun `HTMLElement` sınıfını genişleten bir custom element kurucusu (constructor) döndürmesidir:
 
 ```vue-html
 <my-vue-element></my-vue-element>
@@ -89,48 +89,48 @@ Vue supports creating custom elements using exactly the same Vue component APIs 
 import { defineCustomElement } from 'vue'
 
 const MyVueElement = defineCustomElement({
-  // normal Vue component options here
+  // Standart Vue bileşen seçenekleri burada yer alır
   props: {},
   emits: {},
   template: `...`,
 
-  // defineCustomElement only: CSS to be injected into shadow root
+  // Yalnızca defineCustomElement için geçerli. Gölge köküne eklenecek CSS
   styles: [`/* inlined css */`]
 })
 
-// Register the custom element.
-// After registration, all `<my-vue-element>` tags
-// on the page will be upgraded.
+// Custom element'i kaydedin.
+// Kayıttan sonra sayfadaki tüm `<my-vue-element>` etiketleri
+// bu custom element tanımına yükseltilir.
 customElements.define('my-vue-element', MyVueElement)
 
-// You can also programmatically instantiate the element:
-// (can only be done after registration)
+// Elementin bir örneğini kodla da oluşturabilirsiniz
+// (bu işlem yalnızca kayıttan sonra yapılabilir).
 document.body.appendChild(
   new MyVueElement({
-    // initial props (optional)
+    // Başlangıç prop'ları (isteğe bağlı)
   })
 )
 ```
 
-#### Lifecycle {#lifecycle}
+#### Yaşam Döngüsü {#lifecycle}
 
-- A Vue custom element will mount an internal Vue component instance inside its shadow root when the element's [`connectedCallback`](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#using_the_lifecycle_callbacks) is called for the first time.
+- Bir Vue custom element'inin [`connectedCallback`](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#using_the_lifecycle_callbacks) metodu ilk kez çağrıldığında element, kendi gölge köküne (shadow root) dahili bir Vue bileşeni örneğini (instance) mount eder.
 
-- When the element's `disconnectedCallback` is invoked, Vue will check whether the element is detached from the document after a microtask tick.
+- Elementin `disconnectedCallback` metodu çağrıldığında Vue, bir mikro görev (microtask) döngüsü bekleyip elementin belgeden ayrılıp ayrılmadığını kontrol eder.
 
-  - If the element is still in the document, it's a move and the component instance will be preserved;
+  - Element hâlâ belgedeyse yer değiştirmiştir ve Vue bileşen örneğini korur.
 
-  - If the element is detached from the document, it's a removal and the component instance will be unmounted.
+  - Element belgeden ayrılmışsa kaldırılmıştır ve Vue bileşen örneğini unmount eder.
 
-#### Props {#props}
+#### Prop'lar {#props}
 
-- All props declared using the `props` option will be defined on the custom element as properties. Vue will automatically handle the reflection between attributes / properties where appropriate.
+- Vue, `props` seçeneğiyle bildirilen tüm prop'ları custom element üzerinde özellik olarak tanımlar. Uygun durumlarda niteliklerle özellikler arasındaki yansıtmayı (reflection) otomatik olarak yönetir.
 
-  - Attributes are always reflected to corresponding properties.
+  - Nitelikler her zaman karşılık gelen özelliklere yansıtılır.
 
-  - Properties with primitive values (`string`, `boolean` or `number`) are reflected as attributes.
+  - İlkel değer (primitive value) taşıyan özellikler (`string`, `boolean` veya `number`) nitelik olarak yansıtılır.
 
-- Vue also automatically casts props declared with `Boolean` or `Number` types into the desired type when they are set as attributes (which are always strings). For example, given the following props declaration:
+- Vue, `Boolean` veya `Number` türünde bildirilen prop'lar nitelik olarak ayarlandığında, her zaman dize olan bu nitelik değerlerini otomatik olarak istenen türe dönüştürür. Örneğin aşağıdaki prop bildirimini ele alalım:
 
   ```js
   props: {
@@ -139,25 +139,25 @@ document.body.appendChild(
   }
   ```
 
-  And the custom element usage:
+  Custom element'i şu şekilde kullanalım:
 
   ```vue-html
   <my-element selected index="1"></my-element>
   ```
 
-  In the component, `selected` will be cast to `true` (boolean) and `index` will be cast to `1` (number).
+  Vue, bileşen içinde `selected` prop'unu `true` (mantıksal değer), `index` prop'unu da `1` (sayı) değerine dönüştürür.
 
-#### Events {#events}
+#### Olaylar {#events}
 
-Events emitted via `this.$emit` or setup `emit` are dispatched as native [CustomEvents](https://developer.mozilla.org/en-US/docs/Web/Events/Creating_and_triggering_events#adding_custom_data_%E2%80%93_customevent) on the custom element. Additional event arguments (payload) will be exposed as an array on the CustomEvent object as its `detail` property.
+`this.$emit` veya setup içindeki `emit` ile emit edilen olaylar, custom element üzerinde yerleşik [CustomEvent olayları](https://developer.mozilla.org/en-US/docs/Web/Events/Creating_and_triggering_events#adding_custom_data_%E2%80%93_customevent) olarak tetiklenir. Vue, olayın ek argümanlarını (payload) CustomEvent nesnesinin `detail` özelliğinde bir dizi olarak dışa açar.
 
-#### Slots {#slots}
+#### Slot'lar {#slots}
 
-Inside the component, slots can be rendered using the `<slot/>` element as usual. However, when consuming the resulting element, it only accepts [native slots syntax](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots):
+Bileşenin içinde slot'ları her zamanki gibi `<slot/>` elementiyle render edebilirsiniz. Ancak oluşturduğunuz element yalnızca [yerleşik slot söz dizimini](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots) kabul eder:
 
-- [Scoped slots](/guide/components/slots#scoped-slots) are not supported.
+- [Kapsamlı slot](/guide/components/slots#scoped-slots) (scoped slot) desteği yoktur.
 
-- When passing named slots, use the `slot` attribute instead of the `v-slot` directive:
+- İsimli slot'ları geçirmek için `v-slot` yönergesi (directive) yerine `slot` niteliğini kullanın:
 
   ```vue-html
   <my-element>
@@ -167,11 +167,11 @@ Inside the component, slots can be rendered using the `<slot/>` element as usual
 
 #### Provide / Inject {#provide-inject}
 
-The [Provide / Inject API](/guide/components/provide-inject#provide-inject) and its [Composition API equivalent](/api/composition-api-dependency-injection#provide) also work between Vue-defined custom elements. However, note that this works **only between custom elements**. i.e. a Vue-defined custom element won't be able to inject properties provided by a non-custom-element Vue component.
+[Provide / Inject API'si](/guide/components/provide-inject#provide-inject) ve [Composition API'deki karşılığı](/api/composition-api-dependency-injection#provide), Vue ile tanımlanan custom element'ler arasında da çalışır. Bunun **yalnızca custom element'ler arasında** çalıştığına dikkat edin. Yani Vue ile tanımlanan bir custom element, custom element olmayan bir Vue bileşeninin sağladığı özellikleri inject edemez.
 
-#### App Level Config <sup class="vt-badge" data-text="3.5+" /> {#app-level-config}
+#### Uygulama Düzeyinde Yapılandırma <sup class="vt-badge" data-text="3.5+" /> {#app-level-config}
 
-You can configure the app instance of a Vue custom element using the `configureApp` option:
+Bir Vue custom element'inin uygulama örneğini `configureApp` seçeneğiyle yapılandırabilirsiniz:
 
 ```js
 defineCustomElement(MyComponent, {
@@ -183,13 +183,13 @@ defineCustomElement(MyComponent, {
 })
 ```
 
-### SFC as Custom Element {#sfc-as-custom-element}
+### Custom Element Olarak SFC {#sfc-as-custom-element}
 
-`defineCustomElement` also works with Vue Single-File Components (SFCs). However, with the default tooling setup, the `<style>` inside the SFCs will still be extracted and merged into a single CSS file during production build. When using an SFC as a custom element, it is often desirable to inject the `<style>` tags into the custom element's shadow root instead.
+`defineCustomElement`, Vue'nun Tek Dosyalı Bileşenleriyle (SFC) de çalışır. Ancak araçların varsayılan yapılandırması, üretim derlemesi sırasında SFC'lerdeki `<style>` içeriğini yine çıkarıp tek bir CSS dosyasında birleştirir. Bir SFC'yi custom element olarak kullanırken genellikle bunun yerine `<style>` etiketlerini custom element'in gölge köküne eklemek istersiniz.
 
-The official SFC toolings support importing SFCs in "custom element mode" (requires `@vitejs/plugin-vue@^1.4.0` or `vue-loader@^16.5.0`). An SFC loaded in custom element mode inlines its `<style>` tags as strings of CSS and exposes them under the component's `styles` option. This will be picked up by `defineCustomElement` and injected into the element's shadow root when instantiated.
+Resmî SFC araçları, SFC'leri "custom element modunda" içe aktarmayı destekler (`@vitejs/plugin-vue@^1.4.0` veya `vue-loader@^16.5.0` gerekir). Bu modda yüklenen bir SFC, `<style>` etiketlerini CSS dizeleri olarak satır içine alır ve bunları bileşenin `styles` seçeneği altında dışa açar. `defineCustomElement`, bu stilleri alır ve elementin örneği oluşturulduğunda bunları gölge köküne ekler.
 
-To opt-in to this mode, simply end your component file name with `.ce.vue`:
+Bu modu etkinleştirmek için bileşen dosyanızın adını `.ce.vue` ile bitirin:
 
 ```js
 import { defineCustomElement } from 'vue'
@@ -197,25 +197,25 @@ import Example from './Example.ce.vue'
 
 console.log(Example.styles) // ["/* inlined css */"]
 
-// convert into custom element constructor
+// Custom element kurucusuna dönüştürün
 const ExampleElement = defineCustomElement(Example)
 
-// register
+// Kaydedin
 customElements.define('my-example', ExampleElement)
 ```
 
-If you wish to customize what files should be imported in custom element mode (for example, treating _all_ SFCs as custom elements), you can pass the `customElement` option to the respective build plugins:
+Hangi dosyaların custom element modunda içe aktarılacağını özelleştirmek isterseniz (örneğin SFC'lerin _tümünü_ custom element olarak ele almak için) ilgili derleme plugin'lerine `customElement` seçeneğini geçirebilirsiniz:
 
 - [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#using-vue-sfcs-as-custom-elements)
 - [vue-loader](https://github.com/vuejs/vue-loader/tree/next#v16-only-options)
 
-### Tips for a Vue Custom Elements Library {#tips-for-a-vue-custom-elements-library}
+### Vue ile Custom Element Kütüphanesi Oluşturma İpuçları {#tips-for-a-vue-custom-elements-library}
 
-When building custom elements with Vue, the elements will rely on Vue's runtime. There is a ~16kb baseline size cost depending on how many features are being used. This means it is not ideal to use Vue if you are shipping a single custom element - you may want to use vanilla JavaScript, [petite-vue](https://github.com/vuejs/petite-vue), or frameworks that specialize in small runtime size. However, the base size is more than justifiable if you are shipping a collection of custom elements with complex logic, as Vue will allow each component to be authored with much less code. The more elements you are shipping together, the better the trade-off.
+Vue ile oluşturduğunuz custom element'ler Vue'nun çalışma zamanına bağımlıdır. Vue'nun çalışma zamanı, kullandığınız özelliklerin sayısına bağlı olarak toplam boyuta yaklaşık 16 kb ekler. Bu nedenle, tek bir custom element dağıtıyorsanız Vue ideal bir seçim değildir. Saf JavaScript (vanilla JavaScript), [petite-vue](https://github.com/vuejs/petite-vue) ya da küçük bir çalışma zamanı sunmaya odaklanan framework'leri tercih edebilirsiniz. Ancak karmaşık işlemler yapan bir grup custom element dağıtıyorsanız Vue her bir bileşeni çok daha az kodla yazmanızı sağlar ve bu kazanç boyut maliyetine fazlasıyla değer. Birlikte dağıttığınız element sayısı arttıkça bu ödünleşim sizin için daha avantajlı hâle gelir.
 
-If the custom elements will be used in an application that is also using Vue, you can choose to externalize Vue from the built bundle so that the elements will be using the same copy of Vue from the host application.
+Custom element'ler Vue kullanan bir uygulamada kullanılacaksa Vue'yu derlemenin ürettiği bundle'ın dışında tutabilirsiniz. Böylece elementler, ana uygulamanın kullandığı Vue kopyasını kullanır.
 
-It is recommended to export the individual element constructors to give your users the flexibility to import them on-demand and register them with desired tag names. You can also export a convenience function to automatically register all elements. Here's an example entry point of a Vue custom element library:
+Kullanıcılarınızın ihtiyaç duydukları element kurucularını içe aktarabilmeleri ve istedikleri etiket adlarıyla kaydedebilmeleri için kurucuları ayrı ayrı dışa aktarmanızı öneririz. Tüm elementleri otomatik olarak kaydeden bir yardımcı fonksiyonu da dışa aktarabilirsiniz. Aşağıda Vue ile oluşturulan bir custom element kütüphanesinin giriş noktası (entry point) örneği yer alıyor:
 
 ```js [elements.js]
 
@@ -226,7 +226,7 @@ import Bar from './MyBar.ce.vue'
 const MyFoo = defineCustomElement(Foo)
 const MyBar = defineCustomElement(Bar)
 
-// export individual elements
+// Elementleri ayrı ayrı dışa aktarın
 export { MyFoo, MyBar }
 
 export function register() {
@@ -235,7 +235,7 @@ export function register() {
 }
 ```
 
-A consumer can use the elements in a Vue file:
+Kütüphaneyi kullanan bir geliştirici elementleri bir Vue dosyasında kullanabilir:
 
 ```vue
 <script setup>
@@ -250,7 +250,7 @@ register()
 </template>
 ```
 
-Or in any other framework such as one with JSX, and with custom names:
+Elementleri başka herhangi bir framework'te, örneğin JSX destekleyen bir framework'te, kendi seçtiği adlarla da kullanabilir:
 
 ```jsx
 import { MyFoo, MyBar } from 'path/to/elements.js'
@@ -267,108 +267,108 @@ export function MyComponent() {
 }
 ```
 
-### Vue-based Web Components and TypeScript {#web-components-and-typescript}
+### Vue Tabanlı Web Bileşenleri ve TypeScript {#web-components-and-typescript}
 
-When writing Vue SFC templates, you may want to [type check](/guide/scaling-up/tooling.html#typescript) your Vue components, including those that are defined as custom elements.
+Vue SFC şablonları yazarken custom element olarak tanımladıklarınız dahil olmak üzere Vue bileşenlerinize [tür denetimi](/guide/scaling-up/tooling.html#typescript) uygulamak isteyebilirsiniz.
 
-Custom elements are registered globally in browsers using their built-in APIs, and by default they won't have type inference when used in Vue templates. To provide type support for Vue components registered as custom elements, we can register global component typings by augmenting the [`GlobalComponents` interface](https://github.com/vuejs/language-tools/wiki/Global-Component-Types) for type checking in Vue templates (JSX users can augment the [JSX.IntrinsicElements](https://www.typescriptlang.org/docs/handbook/jsx.html#intrinsic-elements) type instead, which is not shown here).
+Custom element'ler, tarayıcıların yerleşik API'leriyle global olarak kaydedilir. Vue şablonlarında kullanıldıklarında varsayılan olarak tür çıkarımı (type inference) yapılmaz. Custom element olarak kaydedilen Vue bileşenlerinin türlerini Vue şablonlarında denetleyebilmek için [`GlobalComponents` arayüzünü](https://github.com/vuejs/language-tools/wiki/Global-Component-Types) genişleterek global bileşen türlerini kaydedebiliriz. JSX kullanıyorsanız bunun yerine [JSX.IntrinsicElements](https://www.typescriptlang.org/docs/handbook/jsx.html#intrinsic-elements) türünü genişletebilirsiniz. JSX için bu işlemi burada göstermiyoruz.
 
-Here is how to define the type for a custom element made with Vue:
+Vue ile oluşturduğunuz bir custom element'in türünü şöyle tanımlayabilirsiniz:
 
 ```typescript
 import { defineCustomElement } from 'vue'
 
-// Import the Vue component.
+// Vue bileşenini içe aktarın.
 import SomeComponent from './src/components/SomeComponent.ce.vue'
 
-// Turn the Vue component into a Custom Element class.
+// Vue bileşenini bir custom element sınıfına dönüştürün.
 export const SomeElement = defineCustomElement(SomeComponent)
 
-// Remember to register the element class with the browser.
+// Element sınıfını tarayıcıya kaydetmeyi unutmayın.
 customElements.define('some-element', SomeElement)
 
-// Add the new element type to Vue's GlobalComponents type.
+// Yeni element türünü Vue'nun GlobalComponents türüne ekleyin.
 declare module 'vue' {
   interface GlobalComponents {
-    // Be sure to pass in the Vue component type here 
-    // (SomeComponent, *not* SomeElement).
-    // Custom Elements require a hyphen in their name, 
-    // so use the hyphenated element name here.
+    // Burada Vue bileşeninin türünü geçirdiğinizden emin olun
+    // (SomeElement *yerine* SomeComponent).
+    // Custom element adları kısa çizgi içermelidir.
+    // Bu nedenle burada kısa çizgili element adını kullanın.
     'some-element': typeof SomeComponent
   }
 }
 ```
 
-## Non-Vue Web Components and TypeScript {#non-vue-web-components-and-typescript}
+## Vue Kullanmayan Web Bileşenleri ve TypeScript {#non-vue-web-components-and-typescript}
 
-Here is the recommended way to enable type checking in SFC templates of Custom Elements that are not built with Vue.
+Vue ile oluşturulmamış custom element'ler için SFC şablonlarında tür denetimini etkinleştirmenin önerilen yolu aşağıda açıklanıyor.
 
-:::tip Note
-This approach is one possible way to do it, but it may vary depending on the framework being used to create the custom elements.
+:::tip Not
+Bu, kullanabileceğiniz yaklaşımlardan biridir. İzleyeceğiniz yol, custom element'leri oluşturmak için kullandığınız framework'e göre değişebilir.
 :::
 
-Suppose we have a custom element with some JS properties and events defined, and it is shipped in a library called `some-lib`:
+Bazı JavaScript özellikleri ve olayları tanımlanmış bir custom element'imiz olduğunu ve bu elementin `some-lib` adlı bir kütüphanenin parçası olarak dağıtıldığını varsayalım:
 
 ```ts [some-lib/src/SomeElement.ts]
-// Define a class with typed JS properties.
+// JavaScript özelliklerinin türleri belirtilmiş bir sınıf tanımlayın.
 export class SomeElement extends HTMLElement {
   foo: number = 123
   bar: string = 'blah'
 
   lorem: boolean = false
 
-  // This method should not be exposed to template types.
+  // Bu metot şablon türlerine açılmamalıdır.
   someMethod() {
     /* ... */
   }
 
-  // ... implementation details omitted ...
-  // ... assume the element dispatches events named "apple-fell" ...
+  // ... uygulama ayrıntıları gösterilmiyor ...
+  // ... elementin "apple-fell" adlı olayları tetiklediğini varsayın ...
 }
 
 customElements.define('some-element', SomeElement)
 
-// This is a list of properties of SomeElement that will be selected for type
-// checking in framework templates (f.e. Vue SFC templates). Any other
-// properties will not be exposed.
+// Bu liste, framework şablonlarında (örneğin Vue SFC şablonlarında)
+// tür denetimine dahil edilecek SomeElement özelliklerini içerir.
+// Diğer özellikler dışa açılmaz.
 export type SomeElementAttributes = 'foo' | 'bar'
 
-// Define the event types that SomeElement dispatches.
+// SomeElement'in tetiklediği olayların türlerini tanımlayın.
 export type SomeElementEvents = {
   'apple-fell': AppleFellEvent
 }
 
 export class AppleFellEvent extends Event {
-  /* ... details omitted ... */
+  /* ... ayrıntılar gösterilmiyor ... */
 }
 ```
 
-The implementation details have been omitted, but the important part is that we have type definitions for two things: prop types and event types.
+Uygulama ayrıntılarını burada göstermedik. Önemli olan, hem prop'lar hem de olaylar için tür tanımlarımızın olmasıdır.
 
-Let's create a type helper for easily registering custom element type definitions in Vue:
+Custom element tür tanımlarını Vue'ya kaydetmeyi kolaylaştıran bir yardımcı tür oluşturalım:
 
 ```ts [some-lib/src/DefineCustomElement.ts]
-// We can reuse this type helper for each element we need to define.
+// Tanımlamamız gereken her element için bu yardımcı türü yeniden kullanabiliriz.
 type DefineCustomElement<
   ElementType extends HTMLElement,
   Events extends EventMap = {},
   SelectedAttributes extends keyof ElementType = keyof ElementType
 > = new () => ElementType & {
-  // Use $props to define the properties exposed to template type checking. Vue
-  // specifically reads prop definitions from the `$props` type. Note that we
-  // combine the element's props with the global HTML props and Vue's special
-  // props.
-  /** @deprecated Do not use the $props property on a Custom Element ref, 
-    this is for template prop types only. */
+  // Şablon tür denetimine açılan özellikleri $props ile tanımlayın.
+  // Vue, prop tanımlarını özellikle `$props` türünden okur.
+  // Elementin prop'larını global HTML prop'ları ve
+  // Vue'nun özel prop'larıyla birleştirdiğimize dikkat edin.
+  /** @deprecated Custom element ref'i üzerinde $props özelliğini kullanmayın.
+    Bu özellik yalnızca şablondaki prop türleri içindir. */
   $props: HTMLAttributes &
     Partial<Pick<ElementType, SelectedAttributes>> &
     PublicProps
 
-  // Use $emit to specifically define event types. Vue specifically reads event
-  // types from the `$emit` type. Note that `$emit` expects a particular format
-  // that we map `Events` to.
-  /** @deprecated Do not use the $emit property on a Custom Element ref, 
-    this is for template prop types only. */
+  // Olay türlerini $emit ile tanımlayın.
+  // Vue, olay türlerini doğrudan `$emit` türünden okur.
+  // `Events` türünü `$emit`'in beklediği belirli biçime dönüştürdüğümüze dikkat edin.
+  /** @deprecated Custom element ref'i üzerinde $emit özelliğini kullanmayın.
+    Bu özellik yalnızca şablondaki prop türleri içindir. */
   $emit: VueEmit<Events>
 }
 
@@ -376,17 +376,17 @@ type EventMap = {
   [event: string]: Event
 }
 
-// This maps an EventMap to the format that Vue's $emit type expects.
+// Bu tür, EventMap'i Vue'nun $emit türünün beklediği biçime dönüştürür.
 type VueEmit<T extends EventMap> = EmitFn<{
   [K in keyof T]: (event: T[K]) => void
 }>
 ```
 
-:::tip Note
-We marked `$props` and `$emit` as deprecated so that when we get a `ref` to a custom element we will not be tempted to use these properties, as these properties are for type checking purposes only when it comes to custom elements. These properties do not actually exist on the custom element instances.
+:::tip Not
+Bir custom element'e `ref` ile eriştiğimizde `$props` ve `$emit` özelliklerini yanlışlıkla kullanmayalım diye bu özellikleri “kullanımdan kaldırılacak” olarak işaretledik. Custom element'lerde bu özellikler yalnızca tür denetimine yarar. Aslında custom element örneklerinde bu özellikler bulunmaz.
 :::
 
-Using the type helper we can now select the JS properties that should be exposed for type checking in Vue templates:
+Artık bu yardımcı türle Vue şablonlarında tür denetimine açmak istediğimiz JavaScript özelliklerini seçebiliriz:
 
 ```ts [some-lib/src/SomeElement.vue.ts]
 import {
@@ -397,7 +397,7 @@ import {
 import type { Component } from 'vue'
 import type { DefineCustomElement } from './DefineCustomElement'
 
-// Add the new element type to Vue's GlobalComponents type.
+// Yeni element türünü Vue'nun GlobalComponents türüne ekleyin.
 declare module 'vue' {
   interface GlobalComponents {
     'some-element': DefineCustomElement<
@@ -409,16 +409,16 @@ declare module 'vue' {
 }
 ```
 
-Suppose that `some-lib` builds its source TypeScript files into a `dist/` folder. A user of `some-lib` can then import `SomeElement` and use it in a Vue SFC like so:
+`some-lib` kütüphanesinin TypeScript kaynak dosyalarını derleyip çıktıyı `dist/` klasörüne yazdığını varsayalım. `some-lib` kullanan bir geliştirici `SomeElement`'i içe aktarıp bir Vue SFC'sinde aşağıdaki gibi kullanabilir:
 
 ```vue [SomeElementImpl.vue]
 <script setup lang="ts">
-// This will create and register the element with the browser.
+// Bu içe aktarma elementi oluşturur ve tarayıcıya kaydeder.
 import 'some-lib/dist/SomeElement.js'
 
-// A user that is using TypeScript and Vue should additionally import the
-// Vue-specific type definition (users of other frameworks may import other
-// framework-specific type definitions).
+// TypeScript ve Vue kullanıyorsanız Vue'ya özgü tür tanımını da içe aktarmalısınız
+// (başka framework'leri kullananlar kendi framework'lerine özgü
+// tür tanımlarını içe aktarabilir).
 import type {} from 'some-lib/dist/SomeElement.vue.js'
 
 import { useTemplateRef, onMounted } from 'vue'
@@ -433,37 +433,37 @@ onMounted(() => {
     el.value!.someMethod()
   )
 
-  // Do not use these props, they are `undefined`
-  // IDE will show them crossed out
+  // Bu prop'ları kullanmayın çünkü değerleri `undefined`
+  // IDE bunları üstü çizili gösterir
   el.$props
   el.$emit
 })
 </script>
 
 <template>
-  <!-- Now we can use the element, with type checking: -->
+  <!-- Artık elementi tür denetimiyle kullanabiliriz: -->
   <some-element
     ref="el"
     :foo="456"
     :blah="'hello'"
     @apple-fell="
       (event) => {
-        // The type of `event` is inferred here to be `AppleFellEvent`
+        // Burada `event`'in türü `AppleFellEvent` olarak çıkarılır
       }
     "
   ></some-element>
 </template>
 ```
 
-If an element does not have type definitions, the types of the properties and events can be defined in a more manual fashion:
+Bir elementin tür tanımları yoksa özellik ve olay türlerini elle belirleyebilirsiniz:
 
 ```vue [SomeElementImpl.vue]
 <script setup lang="ts">
-// Suppose that `some-lib` is plain JS without type definitions, and TypeScript
-// cannot infer the types:
+// `some-lib` kütüphanesinin tür tanımı içermeyen yalın JavaScript'ten oluştuğunu
+// ve TypeScript'in türleri çıkaramadığını varsayalım.
 import { SomeElement } from 'some-lib'
 
-// We'll use the same type helper as before.
+// Önceki örnekteki yardımcı türü kullanacağız.
 import { DefineCustomElement } from './DefineCustomElement'
 
 type SomeElementProps = { foo?: number; bar?: string }
@@ -472,7 +472,7 @@ interface AppleFellEvent extends Event {
   /* ... */
 }
 
-// Add the new element type to Vue's GlobalComponents type.
+// Yeni element türünü Vue'nun GlobalComponents türüne ekleyin.
 declare module 'vue' {
   interface GlobalComponents {
     'some-element': DefineCustomElement<
@@ -482,38 +482,38 @@ declare module 'vue' {
   }
 }
 
-// ... same as before, use a reference to the element ...
+// ... önceki örnekte olduğu gibi, elemente işaret eden bir referans kullanın ...
 </script>
 
 <template>
-  <!-- ... same as before, use the element in the template ... -->
+  <!-- ... önceki örnekte olduğu gibi, elementi şablonda kullanın ... -->
 </template>
 ```
 
-Custom Element authors should not automatically export framework-specific custom element type definitions from their libraries, for example they should not export them from an `index.ts` file that also exports the rest of the library, otherwise users will have unexpected module augmentation errors. Users should import the framework-specific type definition file that they need.
+Custom element geliştiricileri, framework'e özgü custom element tür tanımlarını kütüphanelerinden otomatik olarak dışa aktarmamalıdır. Örneğin bu tanımları, kütüphanenin geri kalanını da dışa aktaran bir `index.ts` dosyasından dışa aktarmamalıdırlar. Aksi hâlde kullanıcılar beklenmedik modül genişletme (module augmentation) hatalarıyla karşılaşır. Kullanıcılar, ihtiyaç duydukları framework'e özgü tür tanımı dosyasını içe aktarmalıdır.
 
-## Web Components vs. Vue Components {#web-components-vs-vue-components}
+## Web Bileşenleri ile Vue Bileşenlerinin Karşılaştırması {#web-components-vs-vue-components}
 
-Some developers believe that framework-proprietary component models should be avoided, and that exclusively using Custom Elements makes an application "future-proof". Here we will try to explain why we believe that this is an overly simplistic take on the problem.
+Bazı geliştiriciler, framework'e özgü bileşen modellerinden kaçınmak gerektiğini ve yalnızca custom element kullanmanın bir uygulamayı "gelecekteki değişikliklere karşı dayanıklı" kıldığını düşünüyor. Burada bu bakış açısının konuyu neden fazla basite indirgediğini düşündüğümüzü açıklamaya çalışacağız.
 
-There is indeed a certain level of feature overlap between Custom Elements and Vue Components: they both allow us to define reusable components with data passing, event emitting, and lifecycle management. However, Web Components APIs are relatively low-level and bare-bones. To build an actual application, we need quite a few additional capabilities which the platform does not cover:
+Custom element'lerle Vue bileşenlerinin bazı özellikleri gerçekten örtüşür. Her ikisiyle de yeniden kullanılabilir bileşenler tanımlayabilir, bu bileşenlere veri aktarabilir, bileşenlerden olay emit edebilir ve bileşenlerin yaşam döngüsünü (lifecycle) yönetebiliriz. Ancak Web Bileşenleri API'leri görece düşük seviyelidir ve temel işlevlerle sınırlıdır. Gerçek bir uygulama geliştirmek için platformun sunmadığı pek çok ek olanağa ihtiyaç duyarız:
 
-- A declarative and efficient templating system;
+- Bildirimsel (declarative) ve verimli bir şablon sistemi.
 
-- A reactive state management system that facilitates cross-component logic extraction and reuse;
+- Mantığı bileşenlerden ayırıp farklı bileşenlerde yeniden kullanmayı kolaylaştıran tepkisel bir durum yönetimi (state management) sistemi.
 
-- A performant way to render the components on the server and hydrate them on the client (SSR), which is important for SEO and [Web Vitals metrics such as LCP](https://web.dev/vitals/). Native custom elements SSR typically involves simulating the DOM in Node.js and then serializing the mutated DOM, while Vue SSR compiles into string concatenation whenever possible, which is much more efficient.
+- Bileşenleri sunucuda render edip istemcide hydrate etmek için performanslı bir yol. Sunucu tarafında render etme (SSR), SEO ve [LCP gibi Web Vitals metrikleri](https://web.dev/vitals/) için önemlidir. Tarayıcının yerleşik API'leriyle oluşturulan custom element'lerde SSR genellikle DOM'u Node.js'te simüle etmeyi, ardından değiştirilen DOM'u serileştirmeyi (serialization) gerektirir. Vue SSR ise mümkün olduğunda şablonları dize birleştirme işlemlerine (string concatenation) derler ve bu çok daha verimlidir.
 
-Vue's component model is designed with these needs in mind as a coherent system.
+Vue'nun bileşen modeli, bu ihtiyaçlar gözetilerek bütünlüklü bir sistem olarak tasarlanmıştır.
 
-With a competent engineering team, you could probably build the equivalent on top of native Custom Elements - but this also means you are taking on the long-term maintenance burden of an in-house framework, while losing out on the ecosystem and community benefits of a mature framework like Vue.
+Yetkin bir mühendislik ekibiyle muhtemelen tarayıcının yerleşik custom element desteği üzerine eşdeğer bir sistem kurabilirsiniz. Ancak böylece kendi framework'ünüzün uzun vadeli bakım yükünü üstlenir ve Vue gibi olgun bir framework'ün ekosisteminin ve topluluğunun sağladığı avantajlardan mahrum kalırsınız.
 
-There are also frameworks built using Custom Elements as the basis of their component model, but they all inevitably have to introduce their proprietary solutions to the problems listed above. Using these frameworks entails buying into their technical decisions on how to solve these problems - which, despite what may be advertised, doesn't automatically insulate you from potential future churns.
+Bileşen modelini custom element'ler üzerine kuran framework'ler de var. Ancak bunların hepsi, yukarıdaki sorunlara kaçınılmaz olarak kendi çözümlerini getirmek zorundadır. Bu framework'leri kullanmak, söz konusu sorunları nasıl çözeceklerine ilişkin teknik kararlarını benimsemek anlamına gelir. Tanıtımlarında ne söylenirse söylensin, bu seçim sizi ileride yaşanabilecek değişikliklerden kendiliğinden korumaz.
 
-There are also some areas where we find custom elements to be limiting:
+Custom element'lerin sınırlayıcı olduğunu düşündüğümüz başka noktalar da var:
 
-- Eager slot evaluation hinders component composition. Vue's [scoped slots](/guide/components/slots#scoped-slots) are a powerful mechanism for component composition, which can't be supported by custom elements due to native slots' eager nature. Eager slots also mean the receiving component cannot control when or whether to render a piece of slot content.
+- Slot içeriğinin baştan değerlendirilmesi (eager evaluation), bileşenleri bir araya getirmeyi zorlaştırır. Vue'nun [kapsamlı slot'ları](/guide/components/slots#scoped-slots), bileşenleri bir araya getirmek için güçlü bir mekanizma sunar. Yerleşik slot'lar baştan değerlendirildiği için custom element'ler bu mekanizmayı destekleyemez. İçeriğin baştan değerlendirilmesi, slot'u alan bileşenin slot içeriğinin bir parçasını ne zaman render edeceğine ya da render edip etmeyeceğine karar verememesi anlamına da gelir.
 
-- Shipping custom elements with shadow DOM scoped CSS today requires embedding the CSS inside JavaScript so that they can be injected into shadow roots at runtime. They also result in duplicated styles in markup in SSR scenarios. There are [platform features](https://github.com/whatwg/html/pull/4898/) being worked on in this area - but as of now they are not yet universally supported, and there are still production performance / SSR concerns to be addressed. In the meanwhile, Vue SFCs provide [CSS scoping mechanisms](/api/sfc-css-features) that support extracting the styles into plain CSS files.
+- Günümüzde bir custom element'i dağıtırken CSS kurallarının kapsamını gölge DOM (shadow DOM) ile sınırlıyorsanız CSS'i JavaScript koduna gömmeniz gerekir. Böylece stiller çalışma zamanında gölge köklerine eklenebilir. Bu kullanım, SSR senaryolarında stillerin işaretleme (markup) içinde tekrarlanmasına da yol açar. Bu alanda [platform özellikleri](https://github.com/whatwg/html/pull/4898/) geliştiriliyor. Ancak bu özellikler henüz her yerde desteklenmiyor. Üretim ortamındaki performans ve SSR konusunda hâlâ çözülmesi gereken sorunlar var. Bu arada Vue SFC'leri, stilleri düz CSS dosyalarına çıkarmayı destekleyen [CSS kapsamlandırma mekanizmaları](/api/sfc-css-features) sunar.
 
-Vue will always stay up to date with the latest standards in the web platform, and we will happily leverage whatever the platform provides if it makes our job easier. However, our goal is to provide solutions that work well and work today. That means we have to incorporate new platform features with a critical mindset - and that involves filling the gaps where the standards fall short while that is still the case.
+Vue, web platformunun en güncel standartlarına her zaman ayak uyduracak. İşimizi kolaylaştırdıkları sürece platformun sunduğu olanaklardan memnuniyetle yararlanacağız. Ancak amacımız bugün kullanılabilen ve iyi çalışan çözümler sunmak. Bu nedenle yeni platform özelliklerini eleştirel bir gözle değerlendirerek kullanmamız ve standartların eksik kaldığı yerlerde bu eksikler giderilene kadar boşlukları doldurmamız gerekiyor.

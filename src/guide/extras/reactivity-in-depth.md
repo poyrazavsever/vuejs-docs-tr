@@ -6,19 +6,19 @@ outline: deep
 import SpreadSheet from './demos/SpreadSheet.vue'
 </script>
 
-# Reactivity in Depth {#reactivity-in-depth}
+# Derinlemesine Tepkisellik {#reactivity-in-depth}
 
-One of Vue’s most distinctive features is the unobtrusive reactivity system. Component state consists of reactive JavaScript objects. When you modify them, the view updates. It makes state management simple and intuitive, but it’s also important to understand how it works to avoid some common gotchas. In this section, we are going to dig into some of the lower-level details of Vue’s reactivity system.
+Vue'nun en ayırt edici özelliklerinden biri, arka planda işleyen tepkisellik (reactivity) sistemidir. Bileşen durumu (state), tepkisel JavaScript nesnelerinden oluşur. Bu nesneleri değiştirdiğinizde görünüm güncellenir. Bu sistem, durum yönetimini (state management) sade ve sezgisel kılar. Sık karşılaşılan bazı sorunlardan kaçınmak için sistemin nasıl çalıştığını anlamak da önemlidir. Bu bölümde Vue'nun tepkisellik sisteminin iç işleyişine dair bazı ayrıntıları inceleyeceğiz.
 
-## What is Reactivity? {#what-is-reactivity}
+## Tepkisellik Nedir? {#what-is-reactivity}
 
-This term comes up in programming quite a bit these days, but what do people mean when they say it? Reactivity is a programming paradigm that allows us to adjust to changes in a declarative manner. The canonical example that people usually show, because it’s a great one, is an Excel spreadsheet:
+Bu terim bugünlerde programlamada sık karşımıza çıkıyor. Peki bu terimle ne kastediliyor? Tepkisellik, değişikliklere bildirimsel (declarative) biçimde uyum sağlamamıza olanak tanıyan bir programlama paradigmasıdır. Tepkiselliği çok iyi gösterdiği için genellikle Excel çalışma sayfası örnek verilir:
 
 <SpreadSheet />
 
-Here cell A2 is defined via a formula of `= A0 + A1` (you can click on A2 to view or edit the formula), so the spreadsheet gives us 3. No surprises there. But if you update A0 or A1, you'll notice that A2 automagically updates too.
+Burada A2 hücresi `= A0 + A1` formülüyle tanımlanır (formülü görmek veya düzenlemek için A2'ye tıklayabilirsiniz). Çalışma sayfası bu yüzden 3 sonucunu verir. Buraya kadar her şey beklendiği gibi. A0 veya A1'i güncellerseniz A2'nin de kendiliğinden güncellendiğini görürsünüz.
 
-JavaScript doesn’t usually work like this. If we were to write something comparable in JavaScript:
+JavaScript genellikle böyle çalışmaz. JavaScript'te benzer bir örnek şöyle görünür:
 
 ```js
 let A0 = 1
@@ -28,12 +28,12 @@ let A2 = A0 + A1
 console.log(A2) // 3
 
 A0 = 2
-console.log(A2) // Still 3
+console.log(A2) // Hâlâ 3
 ```
 
-When we mutate `A0`, `A2` does not change automatically.
+`A0`'ı değiştirdiğimizde `A2` kendiliğinden değişmez.
 
-So how would we do this in JavaScript? First, in order to re-run the code that updates `A2`, let's wrap it in a function:
+Peki bunu JavaScript'te nasıl yaparız? Önce `A2`'yi güncelleyen kodu yeniden çalıştırabilmek için bir fonksiyon içine alalım:
 
 ```js
 let A2
@@ -43,31 +43,31 @@ function update() {
 }
 ```
 
-Then, we need to define a few terms:
+Ardından birkaç terimi tanımlamamız gerekir:
 
-- The `update()` function produces a **side effect**, or **effect** for short, because it modifies the state of the program.
+- `update()` fonksiyonu programın durumunu değiştirdiği için bir **yan etki** (side effect), kısaca **etki** (effect) oluşturur.
 
-- `A0` and `A1` are considered **dependencies** of the effect, as their values are used to perform the effect. The effect is said to be a **subscriber** to its dependencies.
+- Etki, `A0` ve `A1` değerlerini kullandığı için bu iki değişken etkinin **bağımlılıkları** (dependency) sayılır. Etki de bu bağımlılıkların **abonesidir** (subscriber).
 
-What we need is a magic function that can invoke `update()` (the **effect**) whenever `A0` or `A1` (the **dependencies**) change:
+İhtiyacımız olan, `A0` veya `A1` (**bağımlılıklar**) her değiştiğinde `update()`'i (**etkiyi**) çağırabilen sihirli bir fonksiyon:
 
 ```js
 whenDepsChange(update)
 ```
 
-This `whenDepsChange()` function has the following tasks:
+Bu `whenDepsChange()` fonksiyonunun görevleri şunlardır:
 
-1. Track when a variable is read. E.g. when evaluating the expression `A0 + A1`, both `A0` and `A1` are read.
+1. Bir değişkenin ne zaman okunduğunu takip etmek. Örneğin, `A0 + A1` ifadesini değerlendirirken hem `A0` hem de `A1` okunur.
 
-2. If a variable is read when there is a currently running effect, make that effect a subscriber to that variable. E.g. because `A0` and `A1` are read when `update()` is being executed, `update()` becomes a subscriber to both `A0` and `A1` after the first call.
+2. Bir etki çalışırken bir değişken okunursa o etkiyi değişkene abone etmek. Örneğin, `update()` çalışırken `A0` ve `A1` okunduğu için `update()` ilk çağrıdan sonra hem `A0`'a hem de `A1`'e abone olur.
 
-3. Detect when a variable is mutated. E.g. when `A0` is assigned a new value, notify all its subscriber effects to re-run.
+3. Bir değişkenin ne zaman değiştirildiğini saptamak. Örneğin, `A0`'a yeni bir değer atandığında ona abone olan tüm etkilere yeniden çalışmaları için bildirim göndermek.
 
-## How Reactivity Works in Vue {#how-reactivity-works-in-vue}
+## Vue'da Tepkisellik Nasıl Çalışır? {#how-reactivity-works-in-vue}
 
-We can't really track the reading and writing of local variables like in the example. There's just no mechanism for doing that in vanilla JavaScript. What we **can** do though, is intercept the reading and writing of **object properties**.
+Örnekteki gibi yerel değişkenlerin okunmasını ve yazılmasını takip edemeyiz. JavaScript'in kendi başına sunduğu böyle bir mekanizma yoktur. Ancak **nesne özellikleri** okunurken ve yazılırken araya **girebiliriz**.
 
-There are two ways of intercepting property access in JavaScript: [getter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) / [setters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set#description) and [Proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy). Vue 2 used getter / setters exclusively due to browser support limitations. In Vue 3, Proxies are used for reactive objects and getter / setters are used for refs. Here's some pseudo-code that illustrates how they work:
+JavaScript'te özelliklere erişim sırasında araya girmenin iki yolu vardır. Bunlar [getter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) / [setter'lar](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set#description) ve [proxy'lerdir](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy). Vue 2, tarayıcı desteğindeki sınırlamalar nedeniyle yalnızca getter / setter kullanıyordu. Vue 3, tepkisel nesneler için proxy, ref'ler için getter / setter kullanır. Aşağıdaki sözde kod (pseudocode) bunların nasıl çalıştığını gösterir:
 
 ```js{4,9,17,22}
 function reactive(obj) {
@@ -99,20 +99,20 @@ function ref(value) {
 ```
 
 :::tip
-Code snippets here and below are meant to explain the core concepts in the simplest form possible, so many details are omitted, and edge cases ignored.
+Buradaki ve aşağıdaki kod parçaları temel kavramları olabildiğince yalın biçimde açıklamayı amaçlar. Bu yüzden birçok ayrıntı ve uç durum kapsam dışında kalır.
 :::
 
-This explains a few [limitations of reactive objects](/guide/essentials/reactivity-fundamentals#limitations-of-reactive) that we have discussed in the fundamentals section:
+Bu işleyiş, Tepkiselliğin Temelleri bölümünde ele aldığımız [tepkisel nesnelerin bazı sınırlamalarını](/guide/essentials/reactivity-fundamentals#limitations-of-reactive) açıklar:
 
-- When you assign or destructure a reactive object's property to a local variable, accessing or assigning to that variable is non-reactive because it no longer triggers the get / set proxy traps on the source object. Note this "disconnect" only affects the variable binding - if the variable points to a non-primitive value such as an object, mutating the object would still be reactive.
+- Tepkisel bir nesnenin özelliğini doğrudan veya yapı bozumu (destructure) yoluyla yerel bir değişkene atadığınızda, o değişkene erişmek veya değer atamak tepkisel değildir. Çünkü bu işlemler artık kaynak nesnedeki proxy'nin get / set tuzaklarını (proxy trap) tetiklemez. Bu bağın kopması yalnızca değişken bağlamasını etkiler. Değişken, nesne gibi ilkel olmayan bir değeri (non-primitive value) gösteriyorsa nesneyi değiştirmek hâlâ tepkisel bir işlemdir.
 
-- The returned proxy from `reactive()`, although behaving just like the original, has a different identity if we compare it to the original using the `===` operator.
+- `reactive()`'in döndürdüğü proxy özgün nesneyle aynı şekilde davranır. Ancak `===` operatörüyle karşılaştırdığımızda bu iki nesnenin farklı kimliklere (object identity) sahip olduğunu görürüz.
 
-Inside `track()`, we check whether there is a currently running effect. If there is one, we lookup the subscriber effects (stored in a Set) for the property being tracked, and add the effect to the Set:
+`track()` içinde o anda çalışan bir etki olup olmadığına bakarız. Varsa takip edilen özelliğe abone olan etkileri buluruz. Bu etkiler bir Set'te saklanır. Çalışan etkiyi de o Set'e ekleriz:
 
 ```js
-// This will be set right before an effect is about
-// to be run. We'll deal with this later.
+// Bu değişkene, etki çalıştırılmadan hemen önce değer atanır.
+// Buna daha sonra değineceğiz.
 let activeEffect
 
 function track(target, key) {
@@ -123,9 +123,9 @@ function track(target, key) {
 }
 ```
 
-Effect subscriptions are stored in a global `WeakMap<target, Map<key, Set<effect>>>` data structure. If no subscribing effects Set was found for a property (tracked for the first time), it will be created. This is what the `getSubscribersForProperty()` function does, in short. For simplicity, we will skip its details.
+Etki aboneliklerini global bir `WeakMap<target, Map<key, Set<effect>>>` veri yapısında saklarız. Bir özelliğe abone olan etkileri tutan bir Set bulamazsak (yani özelliği ilk kez takip ediyorsak) bir tane oluştururuz. `getSubscribersForProperty()` fonksiyonu kısaca bu işi yapar. Örneği yalın tutmak için fonksiyonun ayrıntılarına girmeyeceğiz.
 
-Inside `trigger()`, we again lookup the subscriber effects for the property. But this time we invoke them instead:
+`trigger()` içinde yine özelliğe abone olan etkileri buluruz. Bu kez onları çağırırız:
 
 ```js
 function trigger(target, key) {
@@ -134,7 +134,7 @@ function trigger(target, key) {
 }
 ```
 
-Now let's circle back to the `whenDepsChange()` function:
+Şimdi `whenDepsChange()` fonksiyonuna dönelim:
 
 ```js
 function whenDepsChange(update) {
@@ -147,11 +147,11 @@ function whenDepsChange(update) {
 }
 ```
 
-It wraps the raw `update` function in an effect that sets itself as the current active effect before running the actual update. This enables `track()` calls during the update to locate the current active effect.
+`whenDepsChange()`, özgün `update` fonksiyonunu bir etkinin içine alır. Bu etki, güncellemeyi başlatmadan önce kendisini o anda çalışan etki olarak kaydeder. Bu sayede güncelleme sırasında `track()` çağrıları çalışan etkiyi bulabilir.
 
-At this point, we have created an effect that automatically tracks its dependencies, and re-runs whenever a dependency changes. We call this a **Reactive Effect**.
+Böylece bağımlılıklarını otomatik olarak takip eden ve bağımlılıklarından herhangi biri değiştiğinde yeniden çalışan bir etki oluşturduk. Buna **tepkisel etki** (reactive effect) deriz.
 
-Vue provides an API that allows you to create reactive effects: [`watchEffect()`](/api/reactivity-core#watcheffect). In fact, you may have noticed that it works pretty similarly to the magical `whenDepsChange()` in the example. We can now rework the original example using actual Vue APIs:
+Vue, tepkisel etkiler oluşturmanız için [`watchEffect()`](/api/reactivity-core#watcheffect) API'sini sunar. Bunun örnekteki sihirli `whenDepsChange()` fonksiyonuna benzer biçimde çalıştığını fark etmiş olabilirsiniz. Artık ilk örneği Vue'nun gerçek API'leriyle yeniden yazabiliriz:
 
 ```js
 import { ref, watchEffect } from 'vue'
@@ -161,15 +161,15 @@ const A1 = ref(1)
 const A2 = ref()
 
 watchEffect(() => {
-  // tracks A0 and A1
+  // A0 ve A1'i takip eder
   A2.value = A0.value + A1.value
 })
 
-// triggers the effect
+// etkiyi tetikler
 A0.value = 2
 ```
 
-Using a reactive effect to mutate a ref isn't the most interesting use case - in fact, using a computed property makes it more declarative:
+Bir ref'i değiştirmek, tepkisel etkinin en ilgi çekici kullanım senaryosu sayılmaz. Hatta hesaplanan özellik (computed property) kullanmak örneği daha bildirimsel kılar:
 
 ```js
 import { ref, computed } from 'vue'
@@ -181,9 +181,9 @@ const A2 = computed(() => A0.value + A1.value)
 A0.value = 2
 ```
 
-Internally, `computed` manages its invalidation and re-computation using a reactive effect.
+`computed`, arka planda değerin geçersiz kılınmasını ve yeniden hesaplanmasını bir tepkisel etkiyle yönetir.
 
-So what's an example of a common and useful reactive effect? Well, updating the DOM! We can implement simple "reactive rendering" like this:
+Peki, sık kullanılan ve işe yarayan bir tepkisel etki örneği nedir? DOM'u güncellemek! Basit bir "tepkisel render etme" örneğini şöyle yazabiliriz:
 
 ```js
 import { ref, watchEffect } from 'vue'
@@ -194,33 +194,33 @@ watchEffect(() => {
   document.body.innerHTML = `Count is: ${count.value}`
 })
 
-// updates the DOM
+// DOM'u günceller
 count.value++
 ```
 
-In fact, this is pretty close to how a Vue component keeps the state and the DOM in sync - each component instance creates a reactive effect to render and update the DOM. Of course, Vue components use much more efficient ways to update the DOM than `innerHTML`. This is discussed in [Rendering Mechanism](./rendering-mechanism).
+Bu örnek, bir Vue bileşeninin DOM'u durumla uyumlu tutma biçimine oldukça yakındır. Her bileşen örneği (instance), DOM'u render etmek ve güncellemek için bir tepkisel etki oluşturur. Elbette Vue bileşenleri DOM'u güncellemek için `innerHTML`'den çok daha verimli yollar kullanır. Bu konu [Render Mekanizması](./rendering-mechanism) bölümünde ele alınır.
 
 <div class="options-api">
 
-The `ref()`, `computed()` and `watchEffect()` APIs are all part of the Composition API. If you have only been using Options API with Vue so far, you'll notice that Composition API is closer to how Vue's reactivity system works under the hood. In fact, in Vue 3 the Options API is implemented on top of the Composition API. All property access on the component instance (`this`) triggers getter / setters for reactivity tracking, and options like `watch` and `computed` invoke their Composition API equivalents internally.
+`ref()`, `computed()` ve `watchEffect()` API'lerinin tümü Composition API'nin parçasıdır. Vue ile şimdiye kadar yalnızca Options API'yi kullandıysanız Composition API'nin Vue'nun tepkisellik sisteminin arka plandaki işleyişine daha yakın olduğunu fark edeceksiniz. Nitekim Vue 3'te Options API, Composition API üzerine kuruludur. Bileşen örneğindeki (`this`) özelliklere her erişim, tepkisellik takibi için getter / setter'ları tetikler. `watch` ve `computed` gibi seçenekler ise arka planda Composition API'deki karşılıklarını çağırır.
 
 </div>
 
-## Runtime vs. Compile-time Reactivity {#runtime-vs-compile-time-reactivity}
+## Çalışma Zamanında ve Derleme Zamanında Tepkisellik {#runtime-vs-compile-time-reactivity}
 
-Vue's reactivity system is primarily runtime-based: the tracking and triggering are all performed while the code is running directly in the browser. The pros of runtime reactivity are that it can work without a build step, and there are fewer edge cases. On the other hand, this makes it constrained by the syntax limitations of JavaScript, leading to the need of value containers like Vue refs.
+Vue'nun tepkisellik sistemi ağırlıklı olarak çalışma zamanında işler. Takip ve tetikleme işlemlerinin tümü, kod doğrudan tarayıcıda çalışırken gerçekleşir. Çalışma zamanı tepkiselliği, derleme adımı (build step) olmadan çalışabilir ve daha az uç durum içerir. Öte yandan bu yaklaşım JavaScript'in söz dizimiyle sınırlıdır. Dolayısıyla Vue ref'leri gibi değer kapsayıcılarına (value container) ihtiyaç duyar.
 
-Some frameworks, such as [Svelte](https://svelte.dev/), choose to overcome such limitations by implementing reactivity during compilation. It analyzes and transforms the code in order to simulate reactivity. The compilation step allows the framework to alter the semantics of JavaScript itself - for example, implicitly injecting code that performs dependency analysis and effect triggering around access to locally defined variables. The downside is that such transforms require a build step, and altering JavaScript semantics is essentially creating a language that looks like JavaScript but compiles into something else.
+[Svelte](https://svelte.dev/) gibi bazı framework'ler, tepkiselliği derleme zamanında (compile-time) uygulayarak bu tür sınırlamaları aşmayı seçer. Svelte, tepkiselliği taklit etmek için kodu analiz eder ve dönüştürür. Framework, derleme adımında JavaScript'in kendi anlam kurallarını değiştirebilir. Örneğin, yerel değişkenlere erişildiği noktalara bağımlılık analizi yapan ve etkileri tetikleyen kodu örtük olarak ekleyebilir. Bu dönüşümlerin sakıncası, bir derleme adımı gerektirmeleridir. Ayrıca JavaScript'in anlam kurallarını değiştirmek, özünde JavaScript'e benzeyen ama derlendiğinde başka bir şeye dönüşen bir dil oluşturmak demektir.
 
-The Vue team did explore this direction via an experimental feature called [Reactivity Transform](/guide/extras/reactivity-transform), but in the end we have decided that it would not be a good fit for the project due to [the reasoning here](https://github.com/vuejs/rfcs/discussions/369#discussioncomment-5059028).
+Vue ekibi [Tepkisellik Dönüşümü](/guide/extras/reactivity-transform) adlı deneysel bir özellikle bu yaklaşımı inceledi. Ekip sonunda [burada açıklanan gerekçelerle](https://github.com/vuejs/rfcs/discussions/369#discussioncomment-5059028) yaklaşımın projeye uygun olmadığına karar verdi.
 
-## Reactivity Debugging {#reactivity-debugging}
+## Tepkisellikte Hata Ayıklama {#reactivity-debugging}
 
-It's great that Vue's reactivity system automatically tracks dependencies, but in some cases we may want to figure out exactly what is being tracked, or what is causing a component to re-render.
+Vue'nun tepkisellik sisteminin bağımlılıkları otomatik olarak takip etmesi işimize yarar. Yine de bazı durumlarda tam olarak neyin takip edildiğini veya bir bileşenin neden yeniden render edildiğini anlamak isteyebiliriz.
 
-### Component Debugging Hooks {#component-debugging-hooks}
+### Bileşenlerde Hata Ayıklama Kancaları {#component-debugging-hooks}
 
-We can debug what dependencies are used during a component's render and which dependency is triggering an update using the <span class="options-api">`renderTracked`</span><span class="composition-api">`onRenderTracked`</span> and <span class="options-api">`renderTriggered`</span><span class="composition-api">`onRenderTriggered`</span> lifecycle hooks. Both hooks will receive a debugger event which contains information on the dependency in question. It is recommended to place a `debugger` statement in the callbacks to interactively inspect the dependency:
+<span class="options-api">`renderTracked`</span><span class="composition-api">`onRenderTracked`</span> ve <span class="options-api">`renderTriggered`</span><span class="composition-api">`onRenderTriggered`</span> yaşam döngüsü kancaları (lifecycle hook) sayesinde bir bileşen render edilirken hangi bağımlılıkların kullanıldığını ve güncellemeyi hangi bağımlılığın tetiklediğini inceleyebiliriz. Her iki kanca da ilgili bağımlılık hakkında bilgi içeren bir hata ayıklama olayı (debugger event) alır. Bağımlılığı etkileşimli olarak incelemek için callback'lere bir `debugger` deyimi yerleştirmenizi öneririz:
 
 <div class="composition-api">
 
@@ -255,10 +255,10 @@ export default {
 </div>
 
 :::tip
-Component debug hooks only work in development mode.
+Bileşenlerin hata ayıklama kancaları yalnızca geliştirme modunda çalışır.
 :::
 
-The debug event objects have the following type:
+Hata ayıklama olayı nesnelerinin türü şöyledir:
 
 <span id="debugger-event"></span>
 
@@ -276,53 +276,53 @@ type DebuggerEvent = {
 }
 ```
 
-### Computed Debugging {#computed-debugging}
+### Hesaplanan Özelliklerde Hata Ayıklama {#computed-debugging}
 
 <div class="composition-api">
 
-We can debug computed properties by passing `computed()` a second options object with `onTrack` and `onTrigger` callbacks:
+Hesaplanan özelliklerde hata ayıklamak için `computed()` fonksiyonuna ikinci argüman olarak `onTrack` ve `onTrigger` callback'lerini içeren bir seçenek nesnesi verebiliriz:
 
-- `onTrack` will be called when a reactive property or ref is tracked as a dependency.
-- `onTrigger` will be called when the watcher callback is triggered by the mutation of a dependency.
+- `onTrack`, tepkisel bir özellik veya ref bağımlılık olarak takip edildiğinde çağrılır.
+- `onTrigger`, bir bağımlılığın değiştirilmesi izleyicinin (watcher) callback'ini tetiklediğinde çağrılır.
 
-Both callbacks will receive debugger events in the [same format](#debugger-event) as component debug hooks:
+Her iki callback'in aldığı hata ayıklama olayları, bileşenlerin hata ayıklama kancalarının aldığı olaylarla [aynı biçimdedir](#debugger-event):
 
 ```js
 const plusOne = computed(() => count.value + 1, {
   onTrack(e) {
-    // triggered when count.value is tracked as a dependency
+    // count.value bağımlılık olarak takip edildiğinde tetiklenir
     debugger
   },
   onTrigger(e) {
-    // triggered when count.value is mutated
+    // count.value değiştirildiğinde tetiklenir
     debugger
   }
 })
 
-// access plusOne, should trigger onTrack
+// plusOne'a erişim, onTrack'i tetiklemeli
 console.log(plusOne.value)
 
-// mutate count.value, should trigger onTrigger
+// count.value değişikliği, onTrigger'ı tetiklemeli
 count.value++
 ```
 
 :::tip
-`onTrack` and `onTrigger` computed options only work in development mode.
+Hesaplanan özelliklerin `onTrack` ve `onTrigger` seçenekleri yalnızca geliştirme modunda çalışır.
 :::
 
 </div>
 
 <div class="options-api">
 
-Computed debugging options are only available via the Composition API `computed()` function.
+Hesaplanan özelliklerde hata ayıklama seçenekleri yalnızca Composition API'nin `computed()` fonksiyonu üzerinden kullanılabilir.
 
 </div>
 
-### Watcher Debugging {#watcher-debugging}
+### İzleyicilerde Hata Ayıklama {#watcher-debugging}
 
 <div class="composition-api">
 
-Similar to `computed()`, watchers also support the `onTrack` and `onTrigger` options:
+İzleyiciler de `computed()` gibi `onTrack` ve `onTrigger` seçeneklerini destekler:
 
 ```js
 watch(source, callback, {
@@ -348,7 +348,7 @@ watchEffect(callback, {
 
 <div class="options-api">
 
-Watchers declared with the object syntax also support the `onTrack` and `onTrigger` options:
+Nesne söz dizimiyle tanımlanan izleyiciler de `onTrack` ve `onTrigger` seçeneklerini destekler:
 
 ```js
 export default {
@@ -371,22 +371,22 @@ export default {
 </div>
 
 :::tip
-`onTrack` and `onTrigger` watcher options only work in development mode.
+İzleyicilerin `onTrack` ve `onTrigger` seçenekleri yalnızca geliştirme modunda çalışır.
 :::
 
-## Integration with External State Systems {#integration-with-external-state-systems}
+## Harici Durum Sistemleriyle Entegrasyon {#integration-with-external-state-systems}
 
-Vue's reactivity system works by deeply converting plain JavaScript objects into reactive proxies. The deep conversion can be unnecessary or sometimes unwanted when integrating with external state management systems (e.g. if an external solution also uses Proxies).
+Vue'nun tepkisellik sistemi, düz JavaScript nesnelerini (plain object) iç içe tüm nesnelerle birlikte tepkisel proxy'lere dönüştürür. Harici durum yönetimi sistemleriyle entegrasyonda bu derinlemesine dönüşüm gereksiz olabilir. Hatta kimi zaman, örneğin harici çözüm de proxy kullanıyorsa, bu dönüşümü istemeyebilirsiniz.
 
-The general idea of integrating Vue's reactivity system with an external state management solution is to hold the external state in a [`shallowRef`](/api/reactivity-advanced#shallowref). A shallow ref is only reactive when its `.value` property is accessed - the inner value is left intact. When the external state changes, replace the ref value to trigger updates.
+Vue'nun tepkisellik sistemini harici bir durum yönetimi çözümüyle birleştirirken genel yaklaşım, harici durumu bir [`shallowRef`](/api/reactivity-advanced#shallowref) içinde tutmaktır. Sığ bir ref (shallow ref), yalnızca `.value` özelliğine erişildiğinde tepkiseldir. İçindeki değer olduğu gibi kalır. Harici durum değiştiğinde, güncellemeleri tetiklemek için ref'in değerini yenisiyle değiştirin.
 
-### Immutable Data {#immutable-data}
+### Değişmez Veri {#immutable-data}
 
-If you are implementing an undo / redo feature, you likely want to take a snapshot of the application's state on every user edit. However, Vue's mutable reactivity system isn't best suited for this if the state tree is large, because serializing the entire state object on every update can be expensive in terms of both CPU and memory costs.
+Geri alma ve yineleme özelliği geliştiriyorsanız muhtemelen kullanıcı her düzenleme yaptığında uygulama durumunun anlık görüntüsünü (snapshot) almak istersiniz. Ancak Vue'nun tepkisellik sistemi değiştirilebilir (mutable) duruma dayanır. Durum ağacı (state tree) büyükse bu sistem söz konusu iş için pek uygun değildir. Her güncellemede durum nesnesinin tamamını serileştirmek (serialize), hem işlemci hem de bellek kullanımı açısından maliyetli olabilir.
 
-[Immutable data structures](https://en.wikipedia.org/wiki/Persistent_data_structure) solve this by never mutating the state objects - instead, it creates new objects that share the same, unchanged parts with old ones. There are different ways of using immutable data in JavaScript, but we recommend using [Immer](https://immerjs.github.io/immer/) with Vue because it allows you to use immutable data while keeping the more ergonomic, mutable syntax.
+[Değişmez veri yapıları](https://en.wikipedia.org/wiki/Persistent_data_structure) bu sorunu durum nesnelerini hiç değiştirmeden çözer. Oluşturdukları yeni nesneler, değişmeyen kısımları eski nesnelerle paylaşır. JavaScript'te değişmez veri (immutable data) kullanmanın farklı yolları vardır. Vue ile [Immer](https://immerjs.github.io/immer/) kullanmanızı öneririz. Böylece değişmez verilerle çalışırken doğrudan değişiklik yapmaya dayalı, kullanımı daha rahat söz dizimini koruyabilirsiniz.
 
-We can integrate Immer with Vue via a simple composable:
+Immer'i Vue ile basit bir composable aracılığıyla birleştirebiliriz:
 
 ```js
 import { produce } from 'immer'
@@ -402,13 +402,13 @@ export function useImmer(baseState) {
 }
 ```
 
-[Try it in the Playground](https://play.vuejs.org/#eNp9VMFu2zAM/RXNl6ZAYnfoTlnSdRt66DBsQ7vtEuXg2YyjRpYEUU5TBPn3UZLtuE1RH2KLfCIfycfsk8/GpNsGkmkyw8IK4xiCa8wVV6I22jq2Zw3CbV2DZQe2srpmZ2km/PmMK8a4KrRCxxbCQY1j1pgyd3DrD0s27++OFh689z/0OOEkTBlPvkNuFfvbAE/Gra/UilzOko0Mh2A+ufcHwd9ij8KtWUjwMsAqlxgjcLU854qrVaMKJ7RiTleVDBRHQpWwO4/xB8xHoRg2v+oyh/MioJepT0ClvTsxhnSUi1LOsthN6iMdCGgkBacTY7NGhjd9ScG2k5W2c56M9rG6ceBPdbOWm1AxO0/a+uiZFjJHpFv7Fj10XhdSFBtyntTJkzaxf/ZtQnYguoFNJkUkmAWGs2xAm47onqT/jPWHxjjYuUkJhba57+yUSaFg4tZWN9X6Y9eIcC8ZJ1FQkzo36QNqRZILQXjroAqnXb+9LQzVD3vtnMFpljXKbKq00HWU3/X7i/QivcxKgS5aUglVXjxNAGvK8KnWZSNJWa0KDoGChzmk3L28jSVcQX1o1d1puwfgOpdSP97BqsfQxhCCK9gFTC+tXu7/coR7R71rxRWXBL2FpHOMOAAeYVGJhBvFL3s+kGKIkW5zSfKfd+RHA2u3gzZEpML9y9JS06YtAq5DLFmOMWXsjkM6rET1YjzUcSMk2J/G1/h8TKGOb8HmV7bdQbqzhmLziv0Bd3Govywg2O1x8Umvua3ARffN/Q/S1sDZDfMN5x2glo3nGGFfGlUS7QEusL0NcxWq+o03OwcKu6Ke/+fwhIb89Y3Sj3Qv0w+9xg7/AWfvyMs=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9VMFu2zAM/RXNl6ZAYnfoTlnSdRt66DBsQ7vtEuXg2YyjRpYEUU5TBPn3UZLtuE1RH2KLfCIfycfsk8/GpNsGkmkyw8IK4xiCa8wVV6I22jq2Zw3CbV2DZQe2srpmZ2km/PmMK8a4KrRCxxbCQY1j1pgyd3DrD0s27++OFh689z/0OOEkTBlPvkNuFfvbAE/Gra/UilzOko0Mh2A+ufcHwd9ij8KtWUjwMsAqlxgjcLU854qrVaMKJ7RiTleVDBRHQpWwO4/xB8xHoRg2v+oyh/MioJepT0ClvTsxhnSUi1LOsthN6iMdCGgkBacTY7NGhjd9ScG2k5W2c56M9rG6ceBPdbOWm1AxO0/a+uiZFjJHpFv7Fj10XhdSFBtyntTJkzaxf/ZtQnYguoFNJkUkmAWGs2xAm47onqT/jPWHxjjYuUkJhba57+yUSaFg4tZWN9X6Y9eIcC8ZJ1FQkzo36QNqRZILQXjroAqnXb+9LQzVD3vtnMFpljXKbKq00HWU3/X7i/QivcxKgS5aUglVXjxNAGvK8KnWZSNJWa0KDoGChzmk3L28jSVcQX1o1d1puwfgOpdSP97BqsfQxhCCK9gFTC+tXu7/coR7R71rxRWXBL2FpHOMOAAeYVGJhBvFL3s+kGKIkW5zSfKfd+RHA2u3gzZEpML9y9JS06YtAq5DLFmOMWXsjkM6rET1YjzUcSMk2J/G1/h8TKGOb8HmV7bdQbqzhmLziv0Bd3Govywg2O1x8Umvua3ARffN/Q/S1sDZDfMN5x2glo3nGGFfGlUS7QEusL0NcxWq+o03OwcKu6Ke/+fwhIb89Y3Sj3Qv0w+9xg7/AWfvyMs=)
 
-### State Machines {#state-machines}
+### Durum Makineleri {#state-machines}
 
-[State Machine](https://en.wikipedia.org/wiki/Finite-state_machine) is a model for describing all the possible states an application can be in, and all the possible ways it can transition from one state to another. While it may be overkill for simple components, it can help make complex state flows more robust and manageable.
+[Durum makinesi](https://en.wikipedia.org/wiki/Finite-state_machine), bir uygulamanın bulunabileceği tüm durumları ve bu durumlar arasındaki tüm olası geçişleri tanımlayan bir modeldir. Basit bileşenlerde durum makinesi (state machine) kullanmak gereksiz karmaşıklığa yol açabilir. Karmaşık durum akışlarını ise daha sağlam ve yönetilebilir kılmaya yardımcı olabilir.
 
-One of the most popular state machine implementations in JavaScript is [XState](https://xstate.js.org/). Here's a composable that integrates with it:
+[XState](https://xstate.js.org/), JavaScript'teki en popüler durum makinesi gerçeklemelerinden (implementation) biridir. Aşağıdaki composable, XState ile entegrasyonu sağlar:
 
 ```js
 import { createMachine, interpret } from 'xstate'
@@ -426,41 +426,41 @@ export function useMachine(options) {
 }
 ```
 
-[Try it in the Playground](https://play.vuejs.org/#eNp1U81unDAQfpWRL7DSFqqqUiXEJumhyqVVpDa3ugcKZtcJjC1syEqId8/YBu/uIRcEM9/P/DGz71pn0yhYwUpTD1JbMMKO+o6j7LUaLMwwGvGrqk8SBSzQDqqHJMv7EMleTMIRgGOt0Fj4a2xlxZ5EsPkHhytuOjucbApIrDoeO5HsfQCllVVHUYlVbeW0xr2OKcCzHCwkKQAK3fP56fHx5w/irSyqbfFMgA+h0cKBHZYey45jmYfeqWv6sKLXHbnTF0D5f7RWITzUnaxfD5y5ztIkSCY7zjwKYJ5DyVlf2fokTMrZ5sbZDu6Bs6e25QwK94b0svgKyjwYkEyZR2e2Z2H8n/pK04wV0oL8KEjWJwxncTicnb23C3F2slabIs9H1K/HrFZ9HrIPX7Mv37LPuTC5xEacSfa+V83YEW+bBfleFkuW8QbqQZDEuso9rcOKQQ/CxosIHnQLkWJOVdept9+ijSA6NEJwFGePaUekAdFwr65EaRcxu9BbOKq1JDqnmzIi9oL0RRDu4p1u/ayH9schrhlimGTtOLGnjeJRAJnC56FCQ3SFaYriLWjA4Q7SsPOp6kYnEXMbldKDTW/ssCFgKiaB1kusBWT+rkLYjQiAKhkHvP2j3IqWd5iMQ+M=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1U81unDAQfpWRL7DSFqqqUiXEJumhyqVVpDa3ugcKZtcJjC1syEqId8/YBu/uIRcEM9/P/DGz71pn0yhYwUpTD1JbMMKO+o6j7LUaLMwwGvGrqk8SBSzQDqqHJMv7EMleTMIRgGOt0Fj4a2xlxZ5EsPkHhytuOjucbApIrDoeO5HsfQCllVVHUYlVbeW0xr2OKcCzHCwkKQAK3fP56fHx5w/irSyqbfFMgA+h0cKBHZYey45jmYfeqWv6sKLXHbnTF0D5f7RWITzUnaxfD5y5ztIkSCY7zjwKYJ5DyVlf2fokTMrZ5sbZDu6Bs6e25QwK94b0svgKyjwYkEyZR2e2Z2H8n/pK04wV0oL8KEjWJwxncTicnb23C3F2slabIs9H1K/HrFZ9HrIPX7Mv37LPuTC5xEacSfa+V83YEW+bBfleFkuW8QbqQZDEuso9rcOKQQ/CxosIHnQLkWJOVdept9+ijSA6NEJwFGePaUekAdFwr65EaRcxu9BbOKq1JDqnmzIi9oL0RRDu4p1u/ayH9schrhlimGTtOLGnjeJRAJnC56FCQ3SFaYriLWjA4Q7SsPOp6kYnEXMbldKDTW/ssCFgKiaB1kusBWT+rkLYjQiAKhkHvP2j3IqWd5iMQ+M=)
 
 ### RxJS {#rxjs}
 
-[RxJS](https://rxjs.dev/) is a library for working with asynchronous event streams. The [VueUse](https://vueuse.org/) library provides the [`@vueuse/rxjs`](https://vueuse.org/rxjs/readme.html) add-on for connecting RxJS streams with Vue's reactivity system.
+[RxJS](https://rxjs.dev/), asenkron olay akışlarıyla (event stream) çalışmaya yarayan bir kütüphanedir. [VueUse](https://vueuse.org/) kütüphanesi, RxJS akışlarını Vue'nun tepkisellik sistemine bağlamak için [`@vueuse/rxjs`](https://vueuse.org/rxjs/readme.html) ek paketini sunar.
 
-## Connection to Signals {#connection-to-signals}
+## Sinyallerle Bağlantısı {#connection-to-signals}
 
-Quite a few other frameworks have introduced reactivity primitives similar to refs from Vue's Composition API, under the term "signals":
+Başka birçok framework, Vue'nun Composition API'sindeki ref'lere benzer tepkisellik yapı taşlarını (reactivity primitive) sinyal (signal) adıyla kullanıma sundu:
 
-- [Solid Signals](https://docs.solidjs.com/concepts/signals)
-- [Angular Signals](https://angular.dev/guide/signals)
-- [Preact Signals](https://preactjs.com/guide/v10/signals/)
-- [Qwik Signals](https://qwik.builder.io/docs/components/state/#usesignal)
+- [Solid Sinyalleri](https://docs.solidjs.com/concepts/signals)
+- [Angular Sinyalleri](https://angular.dev/guide/signals)
+- [Preact Sinyalleri](https://preactjs.com/guide/v10/signals/)
+- [Qwik Sinyalleri](https://qwik.builder.io/docs/components/state/#usesignal)
 
-Fundamentally, signals are the same kind of reactivity primitive as Vue refs. It's a value container that provides dependency tracking on access, and side-effect triggering on mutation. This reactivity-primitive-based paradigm isn't a particularly new concept in the frontend world: it dates back to implementations like [Knockout observables](https://knockoutjs.com/documentation/observables.html) and [Meteor Tracker](https://docs.meteor.com/api/tracker.html) from more than a decade ago. Vue Options API and the React state management library [MobX](https://mobx.js.org/) are also based on the same principles, but hide the primitives behind object properties.
+Temelde sinyaller de Vue ref'leriyle aynı türden tepkisellik yapı taşlarıdır. Bir sinyal, değerine erişildiğinde bağımlılık takibi (dependency tracking) yapan, değeri değiştirildiğinde ise yan etkileri tetikleyen bir değer kapsayıcısıdır. Tepkisellik yapı taşlarına dayanan bu paradigma frontend dünyasında pek yeni sayılmaz. Kökeni on yılı aşkın süre önce ortaya çıkan [Knockout gözlemlenebilirleri](https://knockoutjs.com/documentation/observables.html) ve [Meteor Tracker](https://docs.meteor.com/api/tracker.html) gibi uygulamalara dayanır. Vue'nun Options API'si ve React için durum yönetimi kütüphanesi olan [MobX](https://mobx.js.org/) de aynı ilkelere dayanır, ancak yapı taşlarını nesne özelliklerinin arkasında gizler.
 
-Although not a necessary trait for something to qualify as signals, today the concept is often discussed alongside the rendering model where updates are performed through fine-grained subscriptions. Due to the use of Virtual DOM, Vue currently [relies on compilers to achieve similar optimizations](/guide/extras/rendering-mechanism#compiler-informed-virtual-dom). However, we are also exploring a new Solid-inspired compilation strategy, called [Vapor Mode](https://github.com/vuejs/core-vapor), that does not rely on Virtual DOM and takes more advantage of Vue's built-in reactivity system.
+Sinyaller bugün genellikle güncellemelerin tek tek bağımlılıklara yapılan abonelikler (fine-grained subscription) üzerinden gerçekleştiği render modeliyle birlikte ele alınır. Yine de bu tür abonelikler bir yapının sinyal sayılması için şart değildir. Vue, sanal DOM kullandığından şu anda [benzer optimizasyonları derleyiciler yardımıyla gerçekleştirir](/guide/extras/rendering-mechanism#compiler-informed-virtual-dom). Bunun yanında, Solid'den esinlenen ve [Vapor Mode](https://github.com/vuejs/core-vapor) adını verdiğimiz yeni bir derleme stratejisini de araştırıyoruz. Bu strateji sanal DOM'a dayanmaz ve Vue'nun yerleşik tepkisellik sisteminden daha çok yararlanır.
 
-### API Design Trade-Offs {#api-design-trade-offs}
+### API Tasarımında Ödünleşimler {#api-design-trade-offs}
 
-The design of Preact and Qwik's signals are very similar to Vue's [shallowRef](/api/reactivity-advanced#shallowref): all three provide a mutable interface via the `.value` property. We will focus the discussion on Solid and Angular signals.
+Preact ve Qwik sinyallerinin tasarımı, Vue'nun [shallowRef](/api/reactivity-advanced#shallowref) API'sine çok benzer. Üçü de `.value` özelliği üzerinden değerin değiştirilebildiği bir arayüz sunar. Burada Solid ve Angular sinyallerine odaklanacağız.
 
-#### Solid Signals {#solid-signals}
+#### Solid Sinyalleri {#solid-signals}
 
-Solid's `createSignal()` API design emphasizes read / write segregation. Signals are exposed as a read-only getter and a separate setter:
+Solid'in `createSignal()` API'sinin tasarımı, okuma ve yazma işlemlerinin ayrılmasına ağırlık verir. Sinyaller, salt okunur bir getter ve ayrı bir setter olarak dışa açılır:
 
 ```js
 const [count, setCount] = createSignal(0)
 
-count() // access the value
-setCount(1) // update the value
+count() // değere erişir
+setCount(1) // değeri günceller
 ```
 
-Notice how the `count` signal can be passed down without the setter. This ensures that the state can never be mutated unless the setter is also explicitly exposed. Whether this safety guarantee justifies the more verbose syntax could be subject to the requirement of the project and personal taste - but in case you prefer this API style, you can easily replicate it in Vue:
+`count` sinyalinin setter olmadan alt bileşenlere aktarılabildiğine dikkat edin. Böylece setter da açıkça dışa açılmadığı sürece durumun değiştirilemeyeceği garanti edilir. Bu güvencenin daha uzun bir söz dizimine değip değmeyeceği projenin gereksinimlerine ve kişisel tercihlere bağlı olabilir. Bu API tarzını tercih ederseniz benzerini Vue'da da yazabilirsiniz:
 
 ```js
 import { shallowRef, triggerRef } from 'vue'
@@ -476,21 +476,21 @@ export function createSignal(value, options) {
 }
 ```
 
-[Try it in the Playground](https://play.vuejs.org/#eNpdUk1TgzAQ/Ss7uQAjgr12oNXxH+ix9IAYaDQkMV/qMPx3N6G0Uy9Msu/tvn2PTORJqcI7SrakMp1myoKh1qldI9iopLYwQadpa+krG0TLYYZeyxGSojSSs/d7E8vFh0ka0YhOCmPh0EknbB4mPYfTEeqbIelD1oiqXPRQCS+WjoojAW8A1Wmzm1A39KYZzHNVYiUib85aKeCx46z7rBuySqQe6h14uINN1pDIBWACVUcqbGwtl17EqvIiR3LyzwcmcXFuTi3n8vuF9jlYzYaBajxfMsDcomv6E/m9E51luN2NV99yR3OQKkAmgykss+SkMZerxMLEZFZ4oBYJGAA600VEryAaD6CPaJwJKwnr9ldR2WMedV1Dsi6WwB58emZlsAV/zqmH9LzfvqBfruUmNvZ4QN7VearjenP4aHwmWsABt4x/+tiImcx/z27Jqw==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpdUk1TgzAQ/Ss7uQAjgr12oNXxH+ix9IAYaDQkMV/qMPx3N6G0Uy9Msu/tvn2PTORJqcI7SrakMp1myoKh1qldI9iopLYwQadpa+krG0TLYYZeyxGSojSSs/d7E8vFh0ka0YhOCmPh0EknbB4mPYfTEeqbIelD1oiqXPRQCS+WjoojAW8A1Wmzm1A39KYZzHNVYiUib85aKeCx46z7rBuySqQe6h14uINN1pDIBWACVUcqbGwtl17EqvIiR3LyzwcmcXFuTi3n8vuF9jlYzYaBajxfMsDcomv6E/m9E51luN2NV99yR3OQKkAmgykss+SkMZerxMLEZFZ4oBYJGAA600VEryAaD6CPaJwJKwnr9ldR2WMedV1Dsi6WwB58emZlsAV/zqmH9LzfvqBfruUmNvZ4QN7VearjenP4aHwmWsABt4x/+tiImcx/z27Jqw==)
 
-#### Angular Signals {#angular-signals}
+#### Angular Sinyalleri {#angular-signals}
 
-Angular is undergoing some fundamental changes by foregoing dirty-checking and introducing its own implementation of a reactivity primitive. The Angular Signal API looks like this:
+Angular'da bazı köklü değişiklikler yapılıyor. Angular, kirli denetimi (dirty-checking) bırakıyor ve kendi tepkisellik yapı taşını kullanıma sunuyor. Angular'ın sinyal API'si şöyle görünür:
 
 ```js
 const count = signal(0)
 
-count() // access the value
-count.set(1) // set new value
-count.update((v) => v + 1) // update based on previous value
+count() // değere erişir
+count.set(1) // yeni değeri atar
+count.update((v) => v + 1) // önceki değere göre günceller
 ```
 
-Again, we can easily replicate the API in Vue:
+Bu API'nin benzerini de Vue'da yazabiliriz:
 
 ```js
 import { shallowRef } from 'vue'
@@ -508,11 +508,11 @@ export function signal(initialValue) {
 }
 ```
 
-[Try it in the Playground](https://play.vuejs.org/#eNp9Ul1v0zAU/SuWX9ZCSRh7m9IKGHuAB0AD8WQJZclt6s2xLX+ESlH+O9d2krbr1Df7nnPu17k9/aR11nmgt7SwleHaEQvO6w2TvNXKONITyxtZihWpVKu9g5oMZGtUS66yvJSNF6V5lyjZk71ikslKSeuQ7qUj61G+eL+cgFr5RwGITAkXiyVZb5IAn2/IB+QWeeoHO8GPg1aL0gH+CCl215u7mJ3bW9L3s3IYihyxifMlFRpJqewL1qN3TknysRK8el4zGjNlXtdYa9GFrjryllwvGY18QrisDLQgXZTnSX8pF64zzD7pDWDghbbI5/Hoip7tFL05eLErhVD/HmB75Edpyd8zc9DUaAbso3TrZeU4tjfawSV3vBR/SuFhSfrQUXLHBMvmKqe8A8siK7lmsi5gAbJhWARiIGD9hM7BIfHSgjGaHljzlDyGF2MEPQs6g5dpcAIm8Xs+2XxODTgUn0xVYdJ5RxPhKOd4gdMsA/rgLEq3vEEHlEQPYrbgaqu5APNDh6KWUTyuZC2jcWvfYswZD6spXu2gen4l/mT3Icboz3AWpgNGZ8yVBttM8P2v77DH9wy2qvYC2RfAB7BK+NBjon32ssa2j3ix26/xsrhsftv7vQNpp6FCo4E5RD6jeE93F0Y/tHuT3URd2OLwHyXleRY=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9Ul1v0zAU/SuWX9ZCSRh7m9IKGHuAB0AD8WQJZclt6s2xLX+ESlH+O9d2krbr1Df7nnPu17k9/aR11nmgt7SwleHaEQvO6w2TvNXKONITyxtZihWpVKu9g5oMZGtUS66yvJSNF6V5lyjZk71ikslKSeuQ7qUj61G+eL+cgFr5RwGITAkXiyVZb5IAn2/IB+QWeeoHO8GPg1aL0gH+CCl215u7mJ3bW9L3s3IYihyxifMlFRpJqewL1qN3TknysRK8el4zGjNlXtdYa9GFrjryllwvGY18QrisDLQgXZTnSX8pF64zzD7pDWDghbbI5/Hoip7tFL05eLErhVD/HmB75Edpyd8zc9DUaAbso3TrZeU4tjfawSV3vBR/SuFhSfrQUXLHBMvmKqe8A8siK7lmsi5gAbJhWARiIGD9hM7BIfHSgjGaHljzlDyGF2MEPQs6g5dpcAIm8Xs+2XxODTgUn0xVYdJ5RxPhKOd4gdMsA/rgLEq3vEEHlEQPYrbgaqu5APNDh6KWUTyuZC2jcWvfYswZD6spXu2gen4l/mT3Icboz3AWpgNGZ8yVBttM8P2v77DH9wy2qvYC2RfAB7BK+NBjon32ssa2j3ix26/xsrhsftv7vQNpp6FCo4E5RD6jeE93F0Y/tHuT3URd2OLwHyXleRY=)
 
-Compared to Vue refs, Solid and Angular's getter-based API style provide some interesting trade-offs when used in Vue components:
+Vue bileşenlerinde, Solid ve Angular'ın getter tabanlı API'leri Vue ref'lerine kıyasla şu ödünleşimleri getirir:
 
-- `()` is slightly less verbose than `.value`, but updating the value is more verbose.
-- There is no ref-unwrapping: accessing values always require `()`. This makes value access consistent everywhere. This also means you can pass raw signals down as component props.
+- `()`, `.value`'dan biraz daha kısadır, ancak değeri güncellemek daha uzun bir ifade gerektirir.
+- Ref'ler otomatik olarak açılmaz. Değerlere erişmek için her zaman `()` gerekir. Böylece değerlere her yerde aynı biçimde erişirsiniz. Ayrıca ham sinyalleri bileşen prop'ları olarak alt bileşenlere aktarabilirsiniz.
 
-Whether these API styles suit you is to some extent subjective. Our goal here is to demonstrate the underlying similarity and trade-offs between these different API designs. We also want to show that Vue is flexible: you are not really locked into the existing APIs. Should it be necessary, you can create your own reactivity primitive API to suit more specific needs.
+Bu API tarzlarının size uygun olup olmadığı bir ölçüde kişisel tercihe bağlıdır. Buradaki amacımız, bu farklı API tasarımlarının temelindeki benzerliği ve aralarındaki ödünleşimleri göstermek. Vue'nun esnekliğini de göstermek istiyoruz. Vue sizi mevcut API'lerle sınırlamaz. Gerekirse daha özel ihtiyaçlarınıza uygun bir tepkisellik yapı taşı için kendi API'nizi oluşturabilirsiniz.

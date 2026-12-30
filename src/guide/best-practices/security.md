@@ -8,7 +8,7 @@ Yeni güvenlik açıkları nadiren keşfedilse de uygulamanızın olabildiğince
 
 ## Birinci Kural: Güvenilmeyen Şablonları Asla Kullanmayın {#rule-no-1-never-use-non-trusted-templates}
 
-Vue kullanırken uymanız gereken en temel güvenlik kuralı, **güvenilmeyen içeriği bileşen şablonunuz olarak asla kullanmamaktır**. Böyle bir içerik kullanmak, uygulamanızda herhangi bir JavaScript kodunun çalıştırılmasına izin vermekle eşdeğerdir. Daha da kötüsü, kod sunucu tarafında render etme (SSR) sırasında çalıştırılırsa sunucunun güvenliği ihlal edilebilir. Aşağıdaki örnek böyle bir kullanımı gösterir.
+Vue kullanırken uymanız gereken en temel güvenlik kuralı, **güvenilmeyen içeriği bileşen şablonunuz olarak asla kullanmamaktır**. Böyle bir içerik kullanmak, uygulamanızda herhangi bir JavaScript kodunun çalıştırılmasına izin vermekle eşdeğerdir. Daha da kötüsü, kod sunucu tarafında render etme (SSR) sırasında çalıştırılırsa sunucunun güvenliği ihlal edilebilir. Aşağıdaki örnek böyle bir kullanımı gösterir:
 
 ```js
 Vue.createApp({
@@ -22,7 +22,7 @@ Vue şablonları JavaScript'e derlenir ve şablonlardaki ifadeler render işlemi
 
 ### HTML İçeriği {#html-content}
 
-Vue, hem şablonlarda hem de render fonksiyonlarında (render function) içeriği otomatik olarak kaçış dizileriyle kodlar (escaping). Aşağıdaki şablonu ele alalım.
+Vue, hem şablonlarda hem de render fonksiyonlarında (render function) içeriği otomatik olarak kaçış dizileriyle kodlar (escaping). Aşağıdaki şablonu ele alalım:
 
 ```vue-html
 <h1>{{ userProvidedString }}</h1>
@@ -34,7 +34,7 @@ Vue, hem şablonlarda hem de render fonksiyonlarında (render function) içeriğ
 '<script>alert("hi")</script>'
 ```
 
-Vue bu değeri kaçış dizileriyle kodlayarak aşağıdaki HTML'i üretir.
+Vue bu değeri kaçış dizileriyle kodlayarak aşağıdaki HTML'i üretir:
 
 ```vue-html
 &lt;script&gt;alert(&quot;hi&quot;)&lt;/script&gt;
@@ -44,7 +44,7 @@ Böylece betik enjeksiyonu (script injection) engellenir. Vue bu işlem için `t
 
 ### Nitelik Bağlamaları {#attribute-bindings}
 
-Vue benzer şekilde dinamik nitelik bağlamalarının değerlerini de otomatik olarak kaçış dizileriyle kodlar. Aşağıdaki şablonu ele alalım.
+Vue benzer şekilde dinamik nitelik bağlamalarının değerlerini de otomatik olarak kaçış dizileriyle kodlar. Aşağıdaki şablonu ele alalım:
 
 ```vue-html
 <h1 :title="userProvidedString">
@@ -58,7 +58,7 @@ Vue benzer şekilde dinamik nitelik bağlamalarının değerlerini de otomatik o
 '" onclick="alert(\'hi\')'
 ```
 
-Vue bu değeri kaçış dizileriyle kodlayarak aşağıdaki HTML'i üretir.
+Vue bu değeri kaçış dizileriyle kodlayarak aşağıdaki HTML'i üretir:
 
 ```vue-html
 &quot; onclick=&quot;alert('hi')
@@ -74,7 +74,7 @@ Bir web uygulamasında, kullanıcının sağladığı içeriğin arındırma (sa
 
 ### HTML Enjeksiyonu {#html-injection}
 
-Yukarıda gördüğünüz gibi Vue, HTML içeriğini otomatik olarak kaçış dizileriyle kodlayarak uygulamanıza yanlışlıkla çalıştırılabilir HTML enjekte etmenizi engeller. Ancak **HTML'in güvenli olduğunu bildiğiniz durumlarda** HTML içeriğini aşağıdaki yollarla açıkça render edebilirsiniz.
+Yukarıda gördüğünüz gibi Vue, HTML içeriğini otomatik olarak kaçış dizileriyle kodlayarak uygulamanıza yanlışlıkla çalıştırılabilir HTML enjekte etmenizi engeller. Ancak **HTML'in güvenli olduğunu bildiğiniz durumlarda** HTML içeriğini aşağıdaki yollarla açıkça render edebilirsiniz:
 
 - Şablon kullanarak
 
@@ -102,7 +102,7 @@ Kullanıcının sağladığı HTML, yalıtılmış bir iframe'de veya uygulaman�
 
 ### URL Enjeksiyonu {#url-injection}
 
-Aşağıdaki gibi bir URL bağlamasını ele alalım.
+Aşağıdaki gibi bir URL bağlamasını ele alalım:
 
 ```vue-html
 <a :href="userProvidedUrl">
@@ -114,7 +114,7 @@ URL, `javascript:` kullanılarak JavaScript çalıştırılmasını önleyecek b
 
 ### Stil Enjeksiyonu {#style-injection}
 
-Aşağıdaki örneği ele alalım.
+Aşağıdaki örneği ele alalım:
 
 ```vue-html
 <a
@@ -127,13 +127,13 @@ Aşağıdaki örneği ele alalım.
 
 `sanitizedUrl` değerinin arındırıldığını, dolayısıyla JavaScript kodu içermediğinden ve gerçek bir URL olduğundan emin olduğumuzu varsayalım. Kötü niyetli kullanıcılar yine de `userProvidedStyles` üzerinden CSS kullanarak tıklama kaçırma (clickjacking) saldırısı düzenleyebilir. Örneğin bağlantıyı "Oturum aç" düğmesinin üzerinde duran saydam bir kutu olarak biçimlendirebilirler. `https://user-controlled-website.com/` uygulamanızın oturum açma sayfasına benzeyecek biçimde hazırlanmışsa bir kullanıcının gerçek oturum açma bilgilerini ele geçirmiş olabilirler.
 
-Kullanıcının bir `<style>` elementinin içeriğini belirlemesine izin verirseniz tüm sayfayı dilediği gibi biçimlendirebilir. Bunun daha da büyük bir güvenlik açığı yaratacağını tahmin edebilirsiniz. Bu nedenle Vue, aşağıdaki gibi stil etiketlerinin şablon içinde render edilmesini engeller.
+Kullanıcının bir `<style>` elementinin içeriğini belirlemesine izin verirseniz tüm sayfayı dilediği gibi biçimlendirebilir. Bunun daha da büyük bir güvenlik açığı yaratacağını tahmin edebilirsiniz. Bu nedenle Vue, aşağıdaki gibi stil etiketlerinin şablon içinde render edilmesini engeller:
 
 ```vue-html
 <style>{{ userProvidedStyles }}</style>
 ```
 
-Kullanıcılarınızı tıklama kaçırma saldırılarından tamamen korumak için CSS üzerinde tam denetimi yalnızca yalıtılmış bir iframe içinde vermenizi öneririz. Kullanıcılara stil bağlamasıyla denetim vermeyi seçerseniz [nesne söz dizimini](/guide/essentials/class-and-style#binding-to-objects-1) kullanmanızı öneririz. Aşağıdaki örnekte olduğu gibi, kullanıcıların yalnızca değiştirmelerinde sakınca olmayan belirli özelliklere değer atamalarına izin vermenizi öneririz.
+Kullanıcılarınızı tıklama kaçırma saldırılarından tamamen korumak için CSS üzerinde tam denetimi yalnızca yalıtılmış bir iframe içinde vermenizi öneririz. Kullanıcılara stil bağlamasıyla denetim vermeyi seçerseniz [nesne söz dizimini](/guide/essentials/class-and-style#binding-to-objects-1) kullanmanızı öneririz. Aşağıdaki örnekte olduğu gibi, kullanıcıların yalnızca değiştirmelerinde sakınca olmayan belirli özelliklere değer atamalarına izin vermenizi öneririz:
 
 ```vue-html
 <a
@@ -157,7 +157,7 @@ Her HTML elementinin `onclick`, `onfocus` ve `onmouseenter` gibi, değer olarak 
 Kullanıcının sağladığı JavaScript, yalıtılmış bir iframe'de veya uygulamanın yalnızca içeriği yazan kullanıcının o içerikten etkilenebileceği bir bölümünde değilse asla %100 güvenli sayılamaz.
 :::
 
-Zaman zaman Vue şablonlarında siteler arası betik çalıştırmanın (XSS) nasıl mümkün olduğunu gösteren güvenlik açığı bildirimleri alıyoruz. Genellikle bu durumları gerçek birer güvenlik açığı olarak değerlendirmiyoruz. Çünkü geliştiricileri XSS'e olanak tanıyan aşağıdaki iki senaryodan korumanın pratik bir yolu yoktur.
+Zaman zaman Vue şablonlarında siteler arası betik çalıştırmanın (XSS) nasıl mümkün olduğunu gösteren güvenlik açığı bildirimleri alıyoruz. Genellikle bu durumları gerçek birer güvenlik açığı olarak değerlendirmiyoruz. Çünkü geliştiricileri XSS'e olanak tanıyan aşağıdaki iki senaryodan korumanın pratik bir yolu yoktur:
 
 1. Geliştirici, Vue'dan kullanıcının sağladığı arındırılmamış içeriği bir Vue şablonu olarak render etmesini açıkça ister. Bu, doğası gereği güvenli değildir ve Vue'nun içeriğin kaynağını bilmesinin bir yolu yoktur.
 
@@ -167,7 +167,7 @@ Zaman zaman Vue şablonlarında siteler arası betik çalıştırmanın (XSS) na
 
 Genel kural olarak, kullanıcının sağladığı içeriğin arındırılmadan HTML, JavaScript, hatta CSS olarak çalıştırılmasına izin verirseniz saldırılara açık hâle gelebilirsiniz. Bu tavsiye Vue'yla, başka bir framework'le ve hatta framework kullanmadan geliştirdiğiniz uygulamalar için de geçerlidir.
 
-[Olası Tehlikeler](#potential-dangers) bölümündeki önerilere ek olarak aşağıdaki kaynakları da incelemenizi öneririz.
+[Olası Tehlikeler](#potential-dangers) bölümündeki önerilere ek olarak aşağıdaki kaynakları da incelemenizi öneririz:
 
 - [HTML5 Güvenliği Hızlı Başvuru Kılavuzu](https://html5sec.org/)
 - [OWASP'ın Siteler Arası Betik Çalıştırmayı Önleme Hızlı Başvuru Kılavuzu](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
