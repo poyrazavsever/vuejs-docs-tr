@@ -4,7 +4,7 @@
 
 ## Prop Drilling {#prop-drilling}
 
-Üst bileşenden bir alt bileşene veri aktarmamız gerektiğinde genellikle [prop'ları](/guide/components/props) kullanırız. Büyük bir bileşen ağacının derinlerinde yer alan bir bileşenin, kendisinden çok daha yukarıdaki bir üst bileşenin verisine ihtiyaç duyduğunu düşünün. Yalnızca prop'ları kullanırsak aynı prop'u zincirdeki tüm bileşenler üzerinden aktarmamız gerekir.
+Üst bileşenden bir alt bileşene veri aktarmamız gerektiğinde genellikle [prop'ları](/guide/components/props) kullanırız. Büyük bir bileşen ağacının derinlerinde yer alan bir bileşenin, kendisinden çok daha yukarıdaki bir üst bileşenin verisine ihtiyaç duyduğunu düşünün. Yalnızca prop'ları kullanırsak aynı prop'u zincirdeki tüm bileşenler üzerinden aktarmamız gerekir:
 
 ![Prop'ların sırf bileşen ağacının derinlerindeki bir alt bileşene ulaşması için birden çok katmandan geçirildiğini gösteren diyagram](./images/prop-drilling.png)
 
@@ -22,7 +22,7 @@ Bu sorunu `provide` ve `inject` ile çözebiliriz. Bir üst bileşen, kendi alt 
 
 <div class="composition-api">
 
-Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide()`](/api/composition-api-dependency-injection#provide) fonksiyonunu kullanın.
+Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide()`](/api/composition-api-dependency-injection#provide) fonksiyonunu kullanın:
 
 ```vue
 <script setup>
@@ -32,7 +32,7 @@ provide(/* anahtar */ 'message', /* değer */ 'hello!')
 </script>
 ```
 
-`<script setup>` kullanmıyorsanız `provide()` fonksiyonunu `setup()` içinde senkron olarak çağırdığınızdan emin olun.
+`<script setup>` kullanmıyorsanız `provide()` fonksiyonunu `setup()` içinde senkron olarak çağırdığınızdan emin olun:
 
 ```js
 import { provide } from 'vue'
@@ -46,7 +46,7 @@ export default {
 
 `provide()` fonksiyonu iki argüman alır. İlk argümana **enjeksiyon anahtarı** (injection key) denir. Bu anahtar bir dize veya `Symbol` olabilir. Alt ağaçtaki bileşenler, inject etmek istedikleri değeri bu anahtarla bulur. Bir bileşen farklı değerler sağlamak için `provide()` fonksiyonunu farklı enjeksiyon anahtarlarıyla birden çok kez çağırabilir.
 
-İkinci argüman, sağlanan değerdir. Bu değer herhangi bir türde olabilir. Ref'ler gibi tepkisel durum (state) değerleri de sağlayabilirsiniz.
+İkinci argüman, sağlanan değerdir. Bu değer herhangi bir türde olabilir. Ref'ler gibi tepkisel durum (state) değerleri de sağlayabilirsiniz:
 
 ```js
 import { ref, provide } from 'vue'
@@ -61,7 +61,7 @@ Tepkisel bir değer sağladığınızda alt ağaçta bu değeri kullanan bileşe
 
 <div class="options-api">
 
-Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide`](/api/options-composition#provide) seçeneğini kullanın.
+Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide`](/api/options-composition#provide) seçeneğini kullanın:
 
 ```js
 export default {
@@ -73,7 +73,7 @@ export default {
 
 Alt bileşenler, `provide` nesnesindeki her özelliğin anahtarını kullanarak inject edecekleri değeri bulur ve o özelliğin değerini inject eder.
 
-Her bileşen örneğine (instance) özgü bir durum sağlamamız gerekiyorsa `provide` bir fonksiyon olmalıdır. `data()` ile tanımlanan veriler buna örnektir.
+Her bileşen örneğine (instance) özgü bir durum sağlamamız gerekiyorsa `provide` bir fonksiyon olmalıdır. `data()` ile tanımlanan veriler buna örnektir:
 
 ```js{7-12}
 export default {
@@ -97,7 +97,7 @@ Bu işlemin inject edilen değeri tepkisel hâle **getirmediğine** dikkat edin.
 
 ## Uygulama Düzeyinde Provide {#app-level-provide}
 
-Bir bileşen içinde veri sağlayabildiğimiz gibi uygulama düzeyinde de veri sağlayabiliriz.
+Bir bileşen içinde veri sağlayabildiğimiz gibi uygulama düzeyinde de veri sağlayabiliriz:
 
 ```js
 import { createApp } from 'vue'
@@ -113,7 +113,7 @@ Uygulama düzeyinde sağlanan değerlere uygulamada render edilen tüm bileşenl
 
 <div class="composition-api">
 
-Üst bileşen zincirindeki bir bileşenin sağladığı veriyi inject etmek için [`inject()`](/api/composition-api-dependency-injection#inject) fonksiyonunu kullanın.
+Üst bileşen zincirindeki bir bileşenin sağladığı veriyi inject etmek için [`inject()`](/api/composition-api-dependency-injection#inject) fonksiyonunu kullanın:
 
 ```vue
 <script setup>
@@ -129,7 +129,7 @@ Sağlanan değer bir ref ise olduğu gibi inject edilir ve otomatik olarak **aç
 
 [Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqFUUFugzAQ/MrKF1IpxfeIVKp66Kk/8MWFDXYFtmUbpArx967BhURRU9/WOzO7MzuxV+fKcUB2YlWovXYRAsbBvQije2d9hAk8Xo7gvB11gzDDxdseCuIUG+ZN6a7JjZIvVRIlgDCcw+d3pmvTglz1okJ499I0C3qB1dJQT9YRooVaSdNiACWdQ5OICj2WwtTWhAg9hiBbhHNSOxQKu84WT8LkNQ9FBhTHXyg1K75aJHNUROxdJyNSBVBp44YI43NvG+zOgmWWYGt7dcipqPhGZEe2ef07wN3lltD+lWN6tNkV/37+rdKjK2rzhRTt7f3u41xhe37/xJZGAL2PLECXa9NKdD/a6QTTtGnP88LgiXJtYv4BaLHhvg==)
 
-`<script setup>` kullanmıyorsanız aynı kural burada da geçerlidir. `inject()` fonksiyonunu yalnızca `setup()` içinde senkron olarak çağırmalısınız.
+`<script setup>` kullanmıyorsanız aynı kural burada da geçerlidir. `inject()` fonksiyonunu yalnızca `setup()` içinde senkron olarak çağırmalısınız:
 
 ```js
 import { inject } from 'vue'
@@ -146,7 +146,7 @@ export default {
 
 <div class="options-api">
 
-Üst bileşen zincirindeki bir bileşenin sağladığı veriyi inject etmek için [`inject`](/api/options-composition#inject) seçeneğini kullanın.
+Üst bileşen zincirindeki bir bileşenin sağladığı veriyi inject etmek için [`inject`](/api/options-composition#inject) seçeneğini kullanın:
 
 ```js
 export default {
@@ -157,7 +157,7 @@ export default {
 }
 ```
 
-Vue, inject edilen değerleri bileşenin kendi durumundan **önce** çözümler. Böylece inject edilen özelliklere `data()` içinde erişebilirsiniz.
+Vue, inject edilen değerleri bileşenin kendi durumundan **önce** çözümler. Böylece inject edilen özelliklere `data()` içinde erişebilirsiniz:
 
 ```js
 export default {
@@ -179,7 +179,7 @@ Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar aras�
 
 `inject` için dizi söz dizimini kullandığınızda Vue, inject edilen özellikleri bileşen örneğinde aynı anahtarla dışa açar. Yukarıdaki örnekte `"message"` anahtarıyla sağlanan özellik `this.message` olarak inject edilir. Yerel anahtar ile enjeksiyon anahtarı aynıdır.
 
-Özelliği farklı bir yerel anahtarla inject etmek istiyorsak `inject` seçeneğini nesne söz dizimiyle yazmamız gerekir.
+Özelliği farklı bir yerel anahtarla inject etmek istiyorsak `inject` seçeneğini nesne söz dizimiyle yazmamız gerekir:
 
 ```js
 export default {
@@ -199,7 +199,7 @@ Bu örnekte bileşen, `"message"` anahtarıyla sağlanan özelliği bulur ve `th
 
 `inject` varsayılan olarak üst bileşenlerden birinin belirtilen anahtarla bir değer sağlamasını bekler. Bu anahtarla bir değer sağlanmamışsa çalışma zamanında bir uyarı verilir.
 
-Inject edilen bir özelliğin, sağlayıcı bileşen olmadan da çalışmasını istiyorsak prop'larda olduğu gibi varsayılan bir değer tanımlamamız gerekir.
+Inject edilen bir özelliğin, sağlayıcı bileşen olmadan da çalışmasını istiyorsak prop'larda olduğu gibi varsayılan bir değer tanımlamamız gerekir:
 
 <div class="composition-api">
 
@@ -209,7 +209,7 @@ Inject edilen bir özelliğin, sağlayıcı bileşen olmadan da çalışmasını
 const value = inject('message', 'default value')
 ```
 
-Bazı durumlarda varsayılan değeri oluşturmak için bir fonksiyon çağırmak veya bir sınıfın yeni bir örneğini oluşturmak gerekebilir. İsteğe bağlı değer kullanılmadığında gereksiz hesaplamalardan veya yan etkilerden (side effect) kaçınmak için varsayılan değeri bir fabrika fonksiyonuyla (factory function) oluşturabiliriz.
+Bazı durumlarda varsayılan değeri oluşturmak için bir fonksiyon çağırmak veya bir sınıfın yeni bir örneğini oluşturmak gerekebilir. İsteğe bağlı değer kullanılmadığında gereksiz hesaplamalardan veya yan etkilerden (side effect) kaçınmak için varsayılan değeri bir fabrika fonksiyonuyla (factory function) oluşturabiliriz:
 
 ```js
 const value = inject('key', () => new ExpensiveClass(), true)
@@ -247,7 +247,7 @@ export default {
 
 Provide / inject ile tepkisel değerler kullanırken **mümkün olduğunda tepkisel durumu yalnızca değeri _sağlayan bileşen_ içinde değiştirmenizi öneririz**. Böylece sağlanan durum ve bu durumu değiştiren kod aynı bileşende kalır. Bu da ileride bakımı kolaylaştırır.
 
-Bazen veriyi inject eden bileşenin bu veriyi güncellemesi gerekebilir. Böyle durumlarda, durumu değiştiren bir fonksiyon sağlamanızı öneririz.
+Bazen veriyi inject eden bileşenin bu veriyi güncellemesi gerekebilir. Böyle durumlarda, durumu değiştiren bir fonksiyon sağlamanızı öneririz:
 
 ```vue{7-9,13}
 <!-- değeri sağlayan bileşenin içinde -->
@@ -295,7 +295,7 @@ provide('read-only-count', readonly(count))
 
 <div class="options-api">
 
-Inject edilen değerlerle bu değerleri sağlayan bileşen arasında tepkisel bir bağ kurmak için [computed()](/api/reactivity-core#computed) fonksiyonunu kullanarak hesaplanan özellik (computed property) sağlamamız gerekir.
+Inject edilen değerlerle bu değerleri sağlayan bileşen arasında tepkisel bir bağ kurmak için [computed()](/api/reactivity-core#computed) fonksiyonunu kullanarak hesaplanan özellik (computed property) sağlamamız gerekir:
 
 ```js{12}
 import { computed } from 'vue'
@@ -325,7 +325,7 @@ export default {
 
 Buraya kadarki örneklerde enjeksiyon anahtarı olarak dize kullandık. Çok sayıda bağımlılık sağlayıcısı olan büyük bir uygulama üzerinde çalışıyorsanız veya başka geliştiricilerin kullanacağı bileşenler yazıyorsanız olası anahtar çakışmalarını önlemek için enjeksiyon anahtarı olarak [Symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol) kullanmak en iyi yaklaşımdır.
 
-Symbol değerlerini bu iş için ayrılmış bir dosyadan dışa aktarmanızı öneririz.
+Symbol değerlerini bu iş için ayrılmış bir dosyadan dışa aktarmanızı öneririz:
 
 ```js [keys.js]
 export const myInjectionKey = Symbol()

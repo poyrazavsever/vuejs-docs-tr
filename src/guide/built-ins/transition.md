@@ -10,7 +10,7 @@ import BetweenComponents from './transition-demos/BetweenComponents.vue'
 
 # Transition {#transition}
 
-Vue, durum (state) değişikliklerine bağlı geçişler (transition) ve animasyonlar için iki yerleşik bileşen sunar.
+Vue, durum (state) değişikliklerine bağlı geçişler (transition) ve animasyonlar için iki yerleşik bileşen sunar:
 
 - `<Transition>`, bir element veya bileşen DOM'a girerken ve DOM'dan çıkarken animasyon uygular. Bu sayfada bu bileşeni ele alıyoruz.
 
@@ -20,14 +20,14 @@ Bu iki bileşenin yanı sıra Vue'da CSS sınıflarını ekleyip kaldırma veya 
 
 ## `<Transition>` Bileşeni {#the-transition-component}
 
-`<Transition>` yerleşik bir bileşendir. Kaydetmenize gerek kalmadan herhangi bir bileşenin şablonunda kullanabilirsiniz. Varsayılan slot'u üzerinden aldığı elementlere veya bileşenlere giriş ve çıkış animasyonları uygulayabilir. Aşağıdaki durumlardan herhangi biri girişi veya çıkışı tetikleyebilir.
+`<Transition>` yerleşik bir bileşendir. Kaydetmenize gerek kalmadan herhangi bir bileşenin şablonunda kullanabilirsiniz. Varsayılan slot'u üzerinden aldığı elementlere veya bileşenlere giriş ve çıkış animasyonları uygulayabilir. Aşağıdaki durumlardan herhangi biri girişi veya çıkışı tetikleyebilir:
 
 - `v-if` ile koşullu render etme
 - `v-show` ile koşullu gösterme
 - Özel `<component>` elementiyle dinamik bileşenler arasında geçiş yapma
 - Özel `key` niteliğini değiştirme
 
-En temel kullanımı aşağıdaki örnekte görebilirsiniz.
+En temel kullanımı aşağıdaki örnekte görebilirsiniz:
 
 ```vue-html
 <button @click="show = !show">Toggle</button>
@@ -66,7 +66,7 @@ En temel kullanımı aşağıdaki örnekte görebilirsiniz.
 `<Transition>`, slot içeriği olarak yalnızca tek bir element veya bileşen kabul eder. İçerik bir bileşense bu bileşenin de tek bir kök elementi olması gerekir.
 :::
 
-`<Transition>` bileşenindeki bir elementi eklerken veya kaldırırken Vue aşağıdaki adımları izler.
+`<Transition>` bileşenindeki bir elementi eklerken veya kaldırırken Vue aşağıdaki adımları izler:
 
 1. Vue, hedef elemente CSS geçişleri veya animasyonları uygulanıp uygulanmadığını otomatik olarak saptar. Uygulanıyorsa uygun anlarda ilgili [CSS geçiş sınıflarını](#transition-classes) ekler veya kaldırır.
 
@@ -100,7 +100,7 @@ Giriş ve çıkış geçişlerinde altı sınıf uygulanır.
 
 ### İsimli Geçişler {#named-transitions}
 
-`name` prop'uyla bir geçişe isim verebilirsiniz.
+`name` prop'uyla bir geçişe isim verebilirsiniz:
 
 ```vue-html
 <Transition name="fade">
@@ -108,7 +108,7 @@ Giriş ve çıkış geçişlerinde altı sınıf uygulanır.
 </Transition>
 ```
 
-Bir geçişe isim verdiğinizde Vue, geçiş sınıflarında ön ek olarak `v` yerine bu ismi kullanır. Örneğin, yukarıdaki geçişte `v-enter-active` sınıfı `fade-enter-active` adını alır. Solma geçişinin CSS'i aşağıdaki gibi olmalıdır.
+Bir geçişe isim verdiğinizde Vue, geçiş sınıflarında ön ek olarak `v` yerine bu ismi kullanır. Örneğin, yukarıdaki geçişte `v-enter-active` sınıfı `fade-enter-active` adını alır. Solma geçişinin CSS'i aşağıdaki gibi olmalıdır:
 
 ```css
 .fade-enter-active,
@@ -126,7 +126,7 @@ Bir geçişe isim verdiğinizde Vue, geçiş sınıflarında ön ek olarak `v` y
 
 Yukarıdaki temel örnekte gördüğünüz gibi `<Transition>` en sık [yerleşik CSS geçişleriyle](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Transitions/Using_CSS_transitions) birlikte kullanılır. CSS'teki `transition` özelliği, geçişin birden çok ayrıntısını tek seferde belirtmemizi sağlayan bir kısa yazımdır. Bunlar arasında animasyon uygulanacak özellikler, geçişin süresi ve [zamanlama eğrileri](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function) yer alır.
 
-Aşağıdaki daha gelişmiş örnek, birden fazla özelliğe geçiş uygular ve giriş ile çıkış için farklı süreler ve zamanlama eğrileri kullanır.
+Aşağıdaki daha gelişmiş örnek, birden fazla özelliğe geçiş uygular ve giriş ile çıkış için farklı süreler ve zamanlama eğrileri kullanır:
 
 ```vue-html
 <Transition name="slide-fade">
@@ -171,7 +171,7 @@ Aşağıdaki daha gelişmiş örnek, birden fazla özelliğe geçiş uygular ve 
 
 [Yerleşik CSS animasyonları](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations), CSS geçişleriyle aynı şekilde uygulanır. Ancak CSS animasyonlarında Vue, element eklenir eklenmez `*-enter-from` sınıfını kaldırmaz. Bu sınıfı `animationend` olayı gerçekleştiğinde kaldırır.
 
-Aşağıdaki örnekte olduğu gibi çoğu CSS animasyonunu `*-enter-active` ve `*-leave-active` sınıfları altında tanımlayabiliriz.
+Aşağıdaki örnekte olduğu gibi çoğu CSS animasyonunu `*-enter-active` ve `*-leave-active` sınıfları altında tanımlayabiliriz:
 
 ```vue-html
 <Transition name="bounce">
@@ -216,7 +216,7 @@ Aşağıdaki örnekte olduğu gibi çoğu CSS animasyonunu `*-enter-active` ve `
 
 ### Özel Geçiş Sınıfları {#custom-transition-classes}
 
-`<Transition>` bileşenine aşağıdaki prop'ları vererek özel geçiş sınıfları da belirleyebilirsiniz.
+`<Transition>` bileşenine aşağıdaki prop'ları vererek özel geçiş sınıfları da belirleyebilirsiniz:
 
 - `enter-from-class`
 - `enter-active-class`
@@ -225,10 +225,10 @@ Aşağıdaki örnekte olduğu gibi çoğu CSS animasyonunu `*-enter-active` ve `
 - `leave-active-class`
 - `leave-to-class`
 
-Belirttiğiniz sınıf adları, standart sınıf adlarının yerini alır. Bu, özellikle Vue'nun geçiş sistemini [Animate.css](https://daneden.github.io/animate.css/) gibi mevcut bir CSS animasyon kütüphanesiyle birlikte kullanmak istediğinizde işe yarar.
+Belirttiğiniz sınıf adları, standart sınıf adlarının yerini alır. Bu, özellikle Vue'nun geçiş sistemini [Animate.css](https://daneden.github.io/animate.css/) gibi mevcut bir CSS animasyon kütüphanesiyle birlikte kullanmak istediğinizde işe yarar:
 
 ```vue-html
-<!-- Animate.css'in sayfaya dâhil edildiği varsayılıyor -->
+<!-- Animate.css'in sayfaya dahil edildiği varsayılıyor -->
 <Transition
   name="custom-classes"
   enter-active-class="animate__animated animate__tada"
@@ -253,7 +253,7 @@ Belirttiğiniz sınıf adları, standart sınıf adlarının yerini alır. Bu, �
 
 Vue'nun bir geçişin ne zaman bittiğini bilmesi için olay dinleyicileri eklemesi gerekir. Uygulanan CSS kurallarının türüne bağlı olarak dinlenen olay `transitionend` veya `animationend` olabilir. İkisinden yalnızca birini kullanıyorsanız Vue doğru türü otomatik olarak saptayabilir.
 
-Ancak bazı durumlarda ikisini de aynı elementte kullanmak isteyebilirsiniz. Örneğin, bir elementte Vue'nun tetiklediği bir CSS animasyonu ve işaretçi elementin üzerine geldiğinde devreye giren bir CSS geçiş efekti olabilir. Bu durumlarda `type` prop'una `animation` veya `transition` değerini vererek Vue'nun hangi türü izleyeceğini açıkça belirtmeniz gerekir.
+Ancak bazı durumlarda ikisini de aynı elementte kullanmak isteyebilirsiniz. Örneğin, bir elementte Vue'nun tetiklediği bir CSS animasyonu ve işaretçi elementin üzerine geldiğinde devreye giren bir CSS geçiş efekti olabilir. Bu durumlarda `type` prop'una `animation` veya `transition` değerini vererek Vue'nun hangi türü izleyeceğini açıkça belirtmeniz gerekir:
 
 ```vue-html
 <Transition type="animation">...</Transition>
@@ -261,7 +261,7 @@ Ancak bazı durumlarda ikisini de aynı elementte kullanmak isteyebilirsiniz. Ö
 
 ### İç İçe Geçişler ve Geçiş Süresini Açıkça Belirtme {#nested-transitions-and-explicit-transition-durations}
 
-Geçiş sınıfları yalnızca `<Transition>` bileşeninin doğrudan altındaki elemente uygulanır. Ancak iç içe CSS seçicileri (CSS selector) kullanarak içteki elementlere de geçiş uygulayabiliriz.
+Geçiş sınıfları yalnızca `<Transition>` bileşeninin doğrudan altındaki elemente uygulanır. Ancak iç içe CSS seçicileri (CSS selector) kullanarak içteki elementlere de geçiş uygulayabiliriz:
 
 ```vue-html
 <Transition name="nested">
@@ -289,7 +289,7 @@ Geçiş sınıfları yalnızca `<Transition>` bileşeninin doğrudan altındaki 
 /* ... gereken diğer CSS kuralları gösterilmiyor */
 ```
 
-Hatta içteki elementin giriş geçişini geciktirerek kademeli (staggered) bir giriş animasyonu dizisi oluşturabiliriz.
+Hatta içteki elementin giriş geçişini geciktirerek kademeli (staggered) bir giriş animasyonu dizisi oluşturabiliriz:
 
 ```css{3}
 /* Kademeli bir etki için içteki elementin girişini geciktirin */
@@ -300,7 +300,7 @@ Hatta içteki elementin giriş geçişini geciktirerek kademeli (staggered) bir 
 
 Ancak bu, küçük bir soruna yol açar. `<Transition>` bileşeni varsayılan olarak geçişin kök elementindeki **ilk** `transitionend` veya `animationend` olayını dinleyerek geçişin ne zaman bittiğini otomatik olarak belirlemeye çalışır. İç içe geçişlerde ise içteki tüm elementlerin geçişleri bitene kadar beklenmelidir.
 
-Böyle durumlarda `<Transition>` bileşeninin `duration` prop'uyla geçiş süresini milisaniye cinsinden açıkça belirtebilirsiniz. Toplam süre, içteki elementin gecikmesiyle geçiş süresinin toplamına eşit olmalıdır.
+Böyle durumlarda `<Transition>` bileşeninin `duration` prop'uyla geçiş süresini milisaniye cinsinden açıkça belirtebilirsiniz. Toplam süre, içteki elementin gecikmesiyle geçiş süresinin toplamına eşit olmalıdır:
 
 ```vue-html
 <Transition :duration="550">...</Transition>
@@ -310,7 +310,7 @@ Böyle durumlarda `<Transition>` bileşeninin `duration` prop'uyla geçiş süre
 
 [Playground'da Deneyin](https://play.vuejs.org/#eNqVVd9v0zAQ/leO8LAfrE3HNKSFbgKmSYMHQNAHkPLiOtfEm2NHttN2mvq/c7bTNi1jgFop9t13d9995ziPyfumGc5bTLJkbLkRjQOLrm2uciXqRhsHj2BwBiuYGV3DAUEPcpUrrpUlaKUXcOkBh860eJSrcRqzUDxtHNaNZA5pBzCets5pBe+4FPz+Mk+66Bf+mSdXE12WEsdphMWQiWHKCicoLCtaw/yKIs/PR3kCitVIG4XWYUEJfATFFGIO84GYdRUIyCWzlra6dWg2wA66dgqlts7c+d8tSqk34JTQ6xqb9TjdUiTDOO21TFvrHqRfDkPpExiGKvBITjdl/L40ulVFBi8R8a3P17CiEKrM4GzULIOlFmpQoSgrl8HpKFpX3kFZu2y0BNhJxznvwaJCA1TEYcC4E3MkKp1VIptjZ43E3KajDJiUMBqeWUBmcUBUqJGYOT2GAiV7gJAA9Iy4GyoBKLH2z+N0W3q/CMC2yCCkyajM63Mbc+9z9mfvZD+b071MM23qLC69+j8PvX5HQUDdMC6cL7BOTtQXCJwpas/qHhWIBdYtWGgtDWNttWTmThu701pf1W6+v1Hd8Xbz+k+VQxmv8i7Fv1HZn+g/iv2nRkjzbd6npf/Rkz49DifQ3dLZBBYOJzC4rqgCwsUbmLYlCAUVU4XsCd1NrCeRHcYXb1IJC/RX2hEYCwJTvHYVMZoavbBI09FmU+LiFSzIh0AIXy1mqZiFKaKCmVhiEVJ7GftHZTganUZ56EYLL3FykjhL195MlMM7qxXdmEGDPOG6boRE86UJVPMki+p4H01WLz4Fm78hSdBo5xXy+yfsd3bpbXny1SA1M8c82fgcMyW66L75/hmXtN44a120ktDPOL+h1bL1HCPsA42DaPdwge3HcO/TOCb2ZumQJtA15Yl65Crg84S+BdfPtL6lezY8C3GkZ7L6Bc1zNR0=)
 
-Gerekirse bir nesne kullanarak giriş ve çıkış süreleri için ayrı değerler de belirtebilirsiniz.
+Gerekirse bir nesne kullanarak giriş ve çıkış süreleri için ayrı değerler de belirtebilirsiniz:
 
 ```vue-html
 <Transition :duration="{ enter: 500, leave: 800 }">...</Transition>
@@ -318,7 +318,7 @@ Gerekirse bir nesne kullanarak giriş ve çıkış süreleri için ayrı değerl
 
 ### Performans Açısından Dikkat Edilmesi Gerekenler {#performance-considerations}
 
-Yukarıdaki animasyonlarda çoğunlukla `transform` ve `opacity` gibi özelliklerin kullanıldığını fark edebilirsiniz. Bu özelliklere animasyon uygulamak iki nedenle verimlidir.
+Yukarıdaki animasyonlarda çoğunlukla `transform` ve `opacity` gibi özelliklerin kullanıldığını fark edebilirsiniz. Bu özelliklere animasyon uygulamak iki nedenle verimlidir:
 
 1. Animasyon sırasında belgenin yerleşimini (layout) etkilemezler. Böylece tarayıcının her animasyon karesinde maliyetli CSS yerleşim hesaplamaları yapması gerekmez.
 
@@ -328,7 +328,7 @@ Buna karşılık `height` veya `margin` gibi özellikler CSS yerleşim hesaplama
 
 ## JavaScript Kancaları {#javascript-hooks}
 
-`<Transition>` bileşenindeki olayları dinleyerek geçiş sürecine JavaScript ile müdahale edebilirsiniz.
+`<Transition>` bileşenindeki olayları dinleyerek geçiş sürecine JavaScript ile müdahale edebilirsiniz:
 
 ```vue-html
 <Transition
@@ -437,7 +437,7 @@ export default {
 
 Bu kancaları CSS geçişleriyle veya CSS animasyonlarıyla birlikte ya da tek başlarına kullanabilirsiniz.
 
-Geçişlerde yalnızca JavaScript kullanıyorsanız genellikle `:css="false"` prop'unu eklemenizi öneririz. Bu ayar, Vue'nun CSS geçişlerini otomatik algılama adımını atlamasını sağlar. Performansı biraz artırmanın yanı sıra CSS kurallarının geçişi istemeden etkilemesini de önler.
+Geçişlerde yalnızca JavaScript kullanıyorsanız genellikle `:css="false"` prop'unu eklemenizi öneririz. Bu ayar, Vue'nun CSS geçişlerini otomatik algılama adımını atlamasını sağlar. Performansı biraz artırmanın yanı sıra CSS kurallarının geçişi istemeden etkilemesini de önler:
 
 ```vue-html{3}
 <Transition
@@ -450,7 +450,7 @@ Geçişlerde yalnızca JavaScript kullanıyorsanız genellikle `:css="false"` pr
 
 `:css="false"` kullandığımızda geçişin ne zaman biteceğini belirleme sorumluluğu da tamamen bize aittir. Bu durumda `@enter` ve `@leave` kancaları için `done` callback'lerini kullanmak gerekir. Aksi hâlde kancalar senkron olarak çağrılır ve geçiş hemen biter.
 
-Aşağıdaki örnekte animasyonlar için [GSAP kütüphanesi](https://gsap.com/) kullanılır. Elbette [Anime.js](https://animejs.com/) veya [Motion One](https://motion.dev/) gibi istediğiniz başka bir animasyon kütüphanesini de kullanabilirsiniz.
+Aşağıdaki örnekte animasyonlar için [GSAP kütüphanesi](https://gsap.com/) kullanılır. Elbette [Anime.js](https://animejs.com/) veya [Motion One](https://motion.dev/) gibi istediğiniz başka bir animasyon kütüphanesini de kullanabilirsiniz:
 
 <JsHooks />
 
@@ -467,7 +467,7 @@ Aşağıdaki örnekte animasyonlar için [GSAP kütüphanesi](https://gsap.com/)
 
 ## Yeniden Kullanılabilir Geçişler {#reusable-transitions}
 
-Vue'nun bileşen sistemi sayesinde geçişleri yeniden kullanabiliriz. Yeniden kullanılabilir bir geçiş için `<Transition>` bileşenini sarmalayan ve slot içeriğini ona aktaran bir bileşen oluşturabiliriz.
+Vue'nun bileşen sistemi sayesinde geçişleri yeniden kullanabiliriz. Yeniden kullanılabilir bir geçiş için `<Transition>` bileşenini sarmalayan ve slot içeriğini ona aktaran bir bileşen oluşturabiliriz:
 
 ```vue{6} [MyTransition.vue]
 <script>
@@ -493,7 +493,7 @@ Vue'nun bileşen sistemi sayesinde geçişleri yeniden kullanabiliriz. Yeniden k
 </style>
 ```
 
-Artık `MyTransition` bileşenini içe aktarabilir ve yerleşik bileşen gibi kullanabilirsiniz.
+Artık `MyTransition` bileşenini içe aktarabilir ve yerleşik bileşen gibi kullanabilirsiniz:
 
 ```vue-html
 <MyTransition>
@@ -503,7 +503,7 @@ Artık `MyTransition` bileşenini içe aktarabilir ve yerleşik bileşen gibi ku
 
 ## İlk Görünümde Geçiş {#transition-on-appear}
 
-Bir düğüm ilk kez render edildiğinde de geçiş uygulamak istiyorsanız `appear` prop'unu ekleyebilirsiniz.
+Bir düğüm ilk kez render edildiğinde de geçiş uygulamak istiyorsanız `appear` prop'unu ekleyebilirsiniz:
 
 ```vue-html
 <Transition appear>
@@ -513,7 +513,7 @@ Bir düğüm ilk kez render edildiğinde de geçiş uygulamak istiyorsanız `app
 
 ## Elementler Arasında Geçiş {#transition-between-elements}
 
-Bir elementi `v-if` veya `v-show` ile gösterip gizlemenin yanı sıra `v-if`, `v-else` veya `v-else-if` kullanarak iki element arasında da geçiş yapabiliriz. Bunun için aynı anda yalnızca bir elementin görünmesini sağlamamız gerekir.
+Bir elementi `v-if` veya `v-show` ile gösterip gizlemenin yanı sıra `v-if`, `v-else` veya `v-else-if` kullanarak iki element arasında da geçiş yapabiliriz. Bunun için aynı anda yalnızca bir elementin görünmesini sağlamamız gerekir:
 
 ```vue-html
 <Transition>
@@ -531,7 +531,7 @@ Bir elementi `v-if` veya `v-show` ile gösterip gizlemenin yanı sıra `v-if`, `
 
 Önceki örnekte giriş ve çıkış yapan elementlerin animasyonları aynı anda çalışır. Her iki element de DOM'dayken oluşan yerleşim sorununu önlemek için elementlere `position: absolute` vermemiz gerekti.
 
-Ancak kimi durumlarda bu yaklaşım uygulanamaz veya istenen davranışı vermez. Çıkış yapan elementin önce animasyonla kaybolmasını, giriş yapan elementin ise ancak çıkış animasyonu bittikten **sonra** eklenmesini isteyebiliriz. Bu tür animasyonları elle sıraya koymak çok karmaşık olurdu. Neyse ki `<Transition>` bileşenine `mode` prop'unu vererek bu davranışı etkinleştirebiliriz.
+Ancak kimi durumlarda bu yaklaşım uygulanamaz veya istenen davranışı vermez. Çıkış yapan elementin önce animasyonla kaybolmasını, giriş yapan elementin ise ancak çıkış animasyonu bittikten **sonra** eklenmesini isteyebiliriz. Bu tür animasyonları elle sıraya koymak çok karmaşık olurdu. Neyse ki `<Transition>` bileşenine `mode` prop'unu vererek bu davranışı etkinleştirebiliriz:
 
 ```vue-html
 <Transition mode="out-in">
@@ -539,7 +539,7 @@ Ancak kimi durumlarda bu yaklaşım uygulanamaz veya istenen davranışı vermez
 </Transition>
 ```
 
-Önceki örneğin `mode="out-in"` ile nasıl çalıştığını aşağıda görebilirsiniz.
+Önceki örneğin `mode="out-in"` ile nasıl çalıştığını aşağıda görebilirsiniz:
 
 <BetweenElements mode="out-in" />
 
@@ -547,7 +547,7 @@ Ancak kimi durumlarda bu yaklaşım uygulanamaz veya istenen davranışı vermez
 
 ## Bileşenler Arasında Geçiş {#transition-between-components}
 
-`<Transition>` ile [dinamik bileşenleri](/guide/essentials/component-basics#dynamic-components) de sarmalayabilirsiniz.
+`<Transition>` ile [dinamik bileşenleri](/guide/essentials/component-basics#dynamic-components) de sarmalayabilirsiniz:
 
 ```vue-html
 <Transition name="fade" mode="out-in">
@@ -570,7 +570,7 @@ Ancak kimi durumlarda bu yaklaşım uygulanamaz veya istenen davranışı vermez
 
 ## Dinamik Geçişler {#dynamic-transitions}
 
-`<Transition>` bileşeninin `name` gibi prop'ları da dinamik olabilir! Böylece durum değiştikçe farklı geçişleri dinamik olarak uygulayabiliriz.
+`<Transition>` bileşeninin `name` gibi prop'ları da dinamik olabilir! Böylece durum değiştikçe farklı geçişleri dinamik olarak uygulayabiliriz:
 
 ```vue-html
 <Transition :name="transitionName">
@@ -586,7 +586,7 @@ JavaScript geçiş kancalarında bileşeninizin o anki durumuna göre farklı da
 
 Bazen bir geçişin gerçekleşmesi için Vue'yu bir DOM elementini yeniden render etmeye zorlamanız gerekir.
 
-Örnek olarak aşağıdaki sayaç bileşenine bakalım.
+Örnek olarak aşağıdaki sayaç bileşenine bakalım:
 
 <div class="composition-api">
 

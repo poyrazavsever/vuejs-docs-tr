@@ -12,7 +12,7 @@ outline: deep
 
 ## Asenkron Bağımlılıklar {#async-dependencies}
 
-`<Suspense>`'in hangi sorunu çözmeye çalıştığını ve bu asenkron bağımlılıklarla nasıl etkileşime girdiğini anlamak için aşağıdaki gibi bir bileşen hiyerarşisi düşünelim.
+`<Suspense>`'in hangi sorunu çözmeye çalıştığını ve bu asenkron bağımlılıklarla nasıl etkileşime girdiğini anlamak için aşağıdaki gibi bir bileşen hiyerarşisi düşünelim:
 
 ```
 <Suspense>
@@ -28,7 +28,7 @@ Bu ağaçta iç içe yer alan birden fazla bileşenin render edilebilmesi için 
 
 `<Suspense>` bileşeni, iç içe yer alan bu asenkron bağımlılıkların hazır olmasını beklerken yükleme ve hata durumlarını üst düzeyde göstermemizi sağlar.
 
-`<Suspense>` iki tür asenkron bağımlılığı bekleyebilir.
+`<Suspense>` iki tür asenkron bağımlılığı bekleyebilir:
 
 1. Asenkron bir `setup()` kancası olan bileşenler. `<script setup>` içinde üst düzey `await` ifadeleri kullanan bileşenler de buna dahildir.
 
@@ -36,7 +36,7 @@ Bu ağaçta iç içe yer alan birden fazla bileşenin render edilebilmesi için 
 
 ### `async setup()` {#async-setup}
 
-Composition API kullanan bir bileşenin `setup()` kancası aşağıdaki gibi asenkron olabilir.
+Composition API kullanan bir bileşenin `setup()` kancası aşağıdaki gibi asenkron olabilir:
 
 ```js
 export default {
@@ -50,7 +50,7 @@ export default {
 }
 ```
 
-`<script setup>` kullanıyorsanız üst düzey `await` ifadeleri bileşeni otomatik olarak asenkron bir bağımlılığa dönüştürür.
+`<script setup>` kullanıyorsanız üst düzey `await` ifadeleri bileşeni otomatik olarak asenkron bir bağımlılığa dönüştürür:
 
 ```vue
 <script setup>
@@ -109,7 +109,7 @@ Bekleme durumuna dönüldüğünde yedek içerik hemen gösterilmez. `<Suspense>
 
 Ayrıca bu bileşenler genellikle [Vue Router'daki](https://router.vuejs.org/) `<RouterView>` bileşeniyle birlikte kullanılır.
 
-Aşağıdaki örnek, hepsinin beklendiği gibi davranması için bu bileşenleri nasıl iç içe yerleştireceğinizi gösterir. Daha sade birleşimlerde ihtiyaç duymadığınız bileşenleri çıkarabilirsiniz.
+Aşağıdaki örnek, hepsinin beklendiği gibi davranması için bu bileşenleri nasıl iç içe yerleştireceğinizi gösterir. Daha sade birleşimlerde ihtiyaç duymadığınız bileşenleri çıkarabilirsiniz:
 
 ```vue-html
 <RouterView v-slot="{ Component }">
@@ -137,7 +137,7 @@ Vue Router, dinamik içe aktarım (dynamic import) yoluyla [bileşenlerin tembel
 
 - Yalnızca 3.3+ sürümlerinde desteklenir
 
-Aşağıdaki gibi birden fazla asenkron bileşenimiz olduğunu düşünelim. Bu, iç içe veya yerleşim tabanlı rotalarda sık görülür.
+Aşağıdaki gibi birden fazla asenkron bileşenimiz olduğunu düşünelim. Bu, iç içe veya yerleşim tabanlı rotalarda sık görülür:
 
 ```vue-html
 <Suspense>
@@ -149,7 +149,7 @@ Aşağıdaki gibi birden fazla asenkron bileşenimiz olduğunu düşünelim. Bu,
 
 `<Suspense>`, beklendiği gibi, kendi alt ağacındaki tüm asenkron bileşenlerin hazır olmasını bekleyen bir sınır (boundary) oluşturur. `DynamicAsyncOuter` değiştiğinde `<Suspense>` bu bileşenin hazır olmasını bekler. `DynamicAsyncInner` değiştiğinde ise içteki bileşen, hazır olana kadar önceki düğümün veya yedek slot'un yerine boş bir düğüm render eder.
 
-Bu sorunu çözmek için aşağıdaki gibi ilk Suspense'in içine ikinci bir Suspense yerleştirip alt bileşeni patch etme işini ona bırakabiliriz.
+Bu sorunu çözmek için aşağıdaki gibi ilk Suspense'in içine ikinci bir Suspense yerleştirip alt bileşeni patch etme işini ona bırakabiliriz:
 
 ```vue-html
 <Suspense>

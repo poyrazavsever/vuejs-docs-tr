@@ -1,8 +1,8 @@
-﻿# Plugins {#plugins}
+# Plugin'ler {#plugins}
 
-## Introduction {#introduction}
+## Giriş {#introduction}
 
-Plugins are self-contained code that usually add app-level functionality to Vue. This is how we install a plugin:
+Plugin'ler, genellikle Vue'ya uygulama düzeyinde işlevsellik kazandıran bağımsız kod parçalarıdır. Bir plugin'i şöyle kurarız:
 
 ```js
 import { createApp } from 'vue'
@@ -10,59 +10,59 @@ import { createApp } from 'vue'
 const app = createApp({})
 
 app.use(myPlugin, {
-  /* optional options */
+  /* isteğe bağlı seçenekler */
 })
 ```
 
-A plugin is defined as either an object that exposes an `install()` method, or simply a function that acts as the install function itself. The install function receives the [app instance](/api/application) along with additional options passed to `app.use()`, if any:
+Bir plugin'i `install()` metodunu dışa açan bir nesne olarak ya da kurulum işini doğrudan üstlenen bir fonksiyon olarak tanımlayabilirsiniz. Kurulum fonksiyonu [uygulama](/api/application) örneğini (instance) ve varsa `app.use()` çağrısına verilen ek seçenekleri alır:
 
 ```js
 const myPlugin = {
   install(app, options) {
-    // configure the app
+    // uygulamayı yapılandırın
   }
 }
 ```
 
-There is no strictly defined scope for a plugin, but common scenarios where plugins are useful include:
+Plugin'lerin kapsamı kesin sınırlarla belirlenmez. Plugin'lerin işe yaradığı yaygın kullanım senaryolarından bazıları şunlardır:
 
-1. Register one or more global components or custom directives with [`app.component()`](/api/application#app-component) and [`app.directive()`](/api/application#app-directive).
+1. [`app.component()`](/api/application#app-component) ve [`app.directive()`](/api/application#app-directive) ile bir veya daha fazla global bileşen ya da özel yönerge kaydetmek.
 
-2. Make a resource [injectable](/guide/components/provide-inject) throughout the app by calling [`app.provide()`](/api/application#app-provide).
+2. [`app.provide()`](/api/application#app-provide) çağrısıyla bir kaynağın uygulamanın her yerinde [inject edilebilmesini](/guide/components/provide-inject) sağlamak.
 
-3. Add some global instance properties or methods by attaching them to [`app.config.globalProperties`](/api/application#app-config-globalproperties).
+3. [`app.config.globalProperties`](/api/application#app-config-globalproperties) nesnesine özellikler veya metotlar ekleyerek bunları tüm bileşen örneklerinde kullanılabilir hâle getirmek.
 
-4. A library that needs to perform some combination of the above (e.g. [vue-router](https://github.com/vuejs/vue-router-next)).
+4. Yukarıdaki işlemlerden birkaçını bir arada yapması gereken bir kütüphane geliştirmek (örneğin [vue-router](https://github.com/vuejs/vue-router-next)).
 
-## Writing a Plugin {#writing-a-plugin}
+## Plugin Yazma {#writing-a-plugin}
 
-In order to better understand how to create your own Vue.js plugins, we will create a very simplified version of a plugin that displays `i18n` (short for [Internationalization](https://en.wikipedia.org/wiki/Internationalization_and_localization)) strings.
+Kendi Vue.js plugin'lerinizi nasıl yazacağınızı daha iyi anlamanız için `i18n` dizelerini gösteren bir plugin'in oldukça sadeleştirilmiş bir sürümünü oluşturacağız. `i18n`, [uluslararasılaştırma](https://en.wikipedia.org/wiki/Internationalization_and_localization) anlamına gelen İngilizce "internationalization" sözcüğünün kısaltmasıdır.
 
-Let's begin by setting up the plugin object. It is recommended to create it in a separate file and export it, as shown below to keep the logic contained and separate.
+Önce plugin nesnesini oluşturalım. Plugin'in mantığını tek yerde ve uygulamadan ayrı tutmak için nesneyi aşağıda gösterildiği gibi ayrı bir dosyada oluşturup dışa aktarmanızı öneririz.
 
 ```js [plugins/i18n.js]
 export default {
   install: (app, options) => {
-    // Plugin code goes here
+    // Plugin kodu buraya gelir
   }
 }
 ```
 
-We want to create a translation function. This function will receive a dot-delimited `key` string, which we will use to look up the translated string in the user-provided options. This is the intended usage in templates:
+Bir çeviri fonksiyonu oluşturmak istiyoruz. Bu fonksiyon, parçaları noktayla ayrılmış bir `key` dizesi alacak. Bu dizeyle, kullanıcının verdiği seçeneklerde çevrilmiş dizeyi bulacağız. Fonksiyonu şablonlarda şöyle kullanacağız:
 
 ```vue-html
 <h1>{{ $translate('greetings.hello') }}</h1>
 ```
 
-Since this function should be globally available in all templates, we will make it so by attaching it to `app.config.globalProperties` in our plugin:
+Bu fonksiyon tüm şablonlarda global olarak kullanılabilmeli. Bunun için plugin'imizde fonksiyonu `app.config.globalProperties` nesnesine ekleyeceğiz:
 
 ```js{3-10} [plugins/i18n.js]
 export default {
   install: (app, options) => {
-    // inject a globally available $translate() method
+    // global olarak kullanılabilen bir $translate() metodu inject edin
     app.config.globalProperties.$translate = (key) => {
-      // retrieve a nested property in `options`
-      // using `key` as the path
+      // `options` nesnesindeki iç içe bir özelliğe erişin
+      // yol olarak `key` değerini kullanın
       return key.split('.').reduce((o, i) => {
         if (o) return o[i]
       }, options)
@@ -71,9 +71,9 @@ export default {
 }
 ```
 
-Our `$translate` function will take a string such as `greetings.hello`, look inside the user provided configuration and return the translated value.
+`$translate` fonksiyonumuz `greetings.hello` gibi bir dize alır, kullanıcının sağladığı yapılandırmada bu dizeye karşılık gelen çeviriyi bulup döndürür.
 
-The object containing the translated keys should be passed to the plugin during installation via additional parameters to `app.use()`:
+Çevrilmiş anahtarları içeren nesneyi kurulum sırasında `app.use()` çağrısındaki ek parametreler aracılığıyla plugin'e vermelisiniz:
 
 ```js
 import i18nPlugin from './plugins/i18n'
@@ -85,17 +85,17 @@ app.use(i18nPlugin, {
 })
 ```
 
-Now, our initial expression `$translate('greetings.hello')` will be replaced by `Bonjour!` at runtime.
+Artık baştaki `$translate('greetings.hello')` ifademizin yerini çalışma zamanında `Bonjour!` alır.
 
-See also: [Augmenting Global Properties](/guide/typescript/options-api#augmenting-global-properties) <sup class="vt-badge ts" />
+Ayrıca [Global Özelliklerin Türlerini Genişletme](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın. <sup class="vt-badge ts" />
 
 :::tip
-Use global properties scarcely, since it can quickly become confusing if too many global properties injected by different plugins are used throughout an app.
+Global özellikleri az kullanın. Farklı plugin'lerin inject ettiği çok sayıda global özellik uygulamanın her yerinde kullanılırsa işler kısa sürede karışabilir.
 :::
 
-### Provide / Inject with Plugins {#provide-inject-with-plugins}
+### Plugin'lerle Provide / Inject {#provide-inject-with-plugins}
 
-Plugins also allow us to use `provide` to give plugin users access to a function or attribute. For example, we can allow the application to have access to the `options` parameter to be able to use the translations object.
+Bir plugin'de `provide` kullanarak kullanıcıların bir fonksiyona veya niteliğe erişmesini de sağlayabiliriz. Örneğin `options` parametresini uygulamanın erişimine açabiliriz. Böylece uygulama çevirileri içeren nesneyi kullanabilir.
 
 ```js{3} [plugins/i18n.js]
 export default {
@@ -105,7 +105,7 @@ export default {
 }
 ```
 
-Plugin users will now be able to inject the plugin options into their components using the `i18n` key:
+Artık plugin'i kullananlar `i18n` anahtarıyla plugin seçeneklerini kendi bileşenlerine inject edebilir:
 
 <div class="composition-api">
 
@@ -133,6 +133,6 @@ export default {
 
 </div>
 
-### Bundle for NPM {#bundle-for-npm}
+### NPM için Paketleme {#bundle-for-npm}
 
-If you further want to build and publish your plugin for others to use, see [Vite's section on Library Mode](https://vite.dev/guide/build.html#library-mode).
+Plugin'inizi başkalarının kullanabilmesi için derleyip yayımlamak da istiyorsanız Vite dokümantasyonundaki [Kütüphane Modu](https://vite.dev/guide/build.html#library-mode) bölümüne bakın.

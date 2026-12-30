@@ -1,4 +1,4 @@
-# Composables {#composables}
+# Composable'lar {#composables}
 
 <script setup>
 import { useMouse } from './mouse'
@@ -6,20 +6,20 @@ const { x, y } = useMouse()
 </script>
 
 :::tip
-This section assumes basic knowledge of Composition API. If you have been learning Vue with Options API only, you can set the API Preference to Composition API (using the toggle at the top of the left sidebar) and re-read the [Reactivity Fundamentals](/guide/essentials/reactivity-fundamentals) and [Lifecycle Hooks](/guide/essentials/lifecycle) chapters.
+Bu bölüm, Composition API'yi temel düzeyde bildiğinizi varsayar. Vue'yu şimdiye kadar yalnızca Options API ile öğrendiyseniz sol kenar çubuğunun üst kısmındaki anahtarı kullanarak API Tercihi'ni Composition API olarak ayarlayabilir ve [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ile [Yaşam Döngüsü Kancaları](/guide/essentials/lifecycle) bölümlerini yeniden okuyabilirsiniz.
 :::
 
-## What is a "Composable"? {#what-is-a-composable}
+## Composable Nedir? {#what-is-a-composable}
 
-In the context of Vue applications, a "composable" is a function that leverages Vue's Composition API to encapsulate and reuse **stateful logic**.
+Vue uygulamalarında "composable", **durumlu mantığı** (stateful logic) kapsüllemek ve yeniden kullanmak için Vue'nun Composition API'sinden yararlanan bir fonksiyondur.
 
-When building frontend applications, we often need to reuse logic for common tasks. For example, we may need to format dates in many places, so we extract a reusable function for that. This formatter function encapsulates **stateless logic**: it takes some input and immediately returns expected output. There are many libraries out there for reusing stateless logic - for example [lodash](https://lodash.com/) and [date-fns](https://date-fns.org/), which you may have heard of.
+Frontend uygulamaları geliştirirken sık yapılan işlerin mantığını çoğu zaman yeniden kullanmamız gerekir. Örneğin birçok yerde tarihleri biçimlendirmemiz gerekebilir. Bunun için biçimlendirme mantığını yeniden kullanılabilir bir fonksiyona ayırırız. Bu fonksiyon **durumsuz mantığı** (stateless logic) kapsüller. Bir girdi alır ve beklenen çıktıyı hemen döndürür. Durumsuz mantığı yeniden kullanmak için pek çok kütüphane vardır. Adını duymuş olabileceğiniz [lodash](https://lodash.com/) ve [date-fns](https://date-fns.org/) bunlara örnektir.
 
-By contrast, stateful logic involves managing state that changes over time. A simple example would be tracking the current position of the mouse on a page. In real-world scenarios, it could also be more complex logic such as touch gestures or connection status to a database.
+Durumlu mantık ise zamanla değişen durumu (state) yönetmeyi içerir. Fare imlecinin sayfadaki anlık konumunu izlemek bunun temel bir örneğidir. Gerçek uygulamalarda bu mantık, dokunma hareketlerini izlemek veya veritabanı bağlantısının durumunu takip etmek gibi daha karmaşık işler de içerebilir.
 
-## Mouse Tracker Example {#mouse-tracker-example}
+## Fare Konumunu İzleme Örneği {#mouse-tracker-example}
 
-If we were to implement the mouse tracking functionality using the Composition API directly inside a component, it would look like this:
+Fare konumunu izleme işlevini Composition API ile doğrudan bir bileşenin içinde yazsaydık kod şöyle görünürdü:
 
 ```vue [MouseComponent.vue]
 <script setup>
@@ -40,34 +40,34 @@ onUnmounted(() => window.removeEventListener('mousemove', update))
 <template>Mouse position is at: {{ x }}, {{ y }}</template>
 ```
 
-But what if we want to reuse the same logic in multiple components? We can extract the logic into an external file, as a composable function:
+Peki aynı mantığı birden fazla bileşende yeniden kullanmak istersek ne yapabiliriz? Mantığı ayrı bir dosyaya composable olarak taşıyabiliriz:
 
 ```js [mouse.js]
 import { ref, onMounted, onUnmounted } from 'vue'
 
-// by convention, composable function names start with "use"
+// adlandırma geleneğine göre composable fonksiyonlarının adları "use" ile başlar
 export function useMouse() {
-  // state encapsulated and managed by the composable
+  // composable'ın kapsüllediği ve yönettiği durum
   const x = ref(0)
   const y = ref(0)
 
-  // a composable can update its managed state over time.
+  // composable, yönettiği durumu zaman içinde güncelleyebilir.
   function update(event) {
     x.value = event.pageX
     y.value = event.pageY
   }
 
-  // a composable can also hook into its owner component's
-  // lifecycle to setup and teardown side effects.
+  // composable, yan etkileri başlatıp temizlemek için
+  // kendisini kullanan bileşenin yaşam döngüsünden de yararlanabilir.
   onMounted(() => window.addEventListener('mousemove', update))
   onUnmounted(() => window.removeEventListener('mousemove', update))
 
-  // expose managed state as return value
+  // yönetilen durumu dönüş değeri olarak dışa aç
   return { x, y }
 }
 ```
 
-And this is how it can be used in components:
+Bileşenlerde de şöyle kullanabiliriz:
 
 ```vue [MouseComponent.vue]
 <script setup>
@@ -80,29 +80,29 @@ const { x, y } = useMouse()
 ```
 
 <div class="demo">
-  Mouse position is at: {{ x }}, {{ y }}
+  Fare imlecinin konumu: {{ x }}, {{ y }}
 </div>
 
-[Try it in the Playground](https://play.vuejs.org/#eNqNkj1rwzAQhv/KocUOGKVzSAIdurVjoQUvJj4XlfgkJNmxMfrvPcmJkkKHLrbu69H7SlrEszFyHFDsxN6drDIeHPrBHGtSvdHWwwKDwzfNHwjQWd1DIbd9jOW3K2qq6aTJxb6pgpl7Dnmg3NS0365YBnLgsTfnxiNHACvUaKe80gTKQeN3sDAIQqjignEhIvKYqMRta1acFVrsKtDEQPLYxuU7cV8Msmg2mdTilIa6gU5p27tYWKKq1c3ENphaPrGFW25+yMXsHWFaFlfiiOSvFIBJjs15QJ5JeWmaL/xYS/Mfpc9YYrPxl52ULOpwhIuiVl9k07Yvsf9VOY+EtizSWfR6xKK6itgkvQ/+fyNs6v4XJXIsPwVL+WprCiL8AEUxw5s=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNkj1rwzAQhv/KocUOGKVzSAIdurVjoQUvJj4XlfgkJNmxMfrvPcmJkkKHLrbu69H7SlrEszFyHFDsxN6drDIeHPrBHGtSvdHWwwKDwzfNHwjQWd1DIbd9jOW3K2qq6aTJxb6pgpl7Dnmg3NS0365YBnLgsTfnxiNHACvUaKe80gTKQeN3sDAIQqjignEhIvKYqMRta1acFVrsKtDEQPLYxuU7cV8Msmg2mdTilIa6gU5p27tYWKKq1c3ENphaPrGFW25+yMXsHWFaFlfiiOSvFIBJjs15QJ5JeWmaL/xYS/Mfpc9YYrPxl52ULOpwhIuiVl9k07Yvsf9VOY+EtizSWfR6xKK6itgkvQ/+fyNs6v4XJXIsPwVL+WprCiL8AEUxw5s=)
 
-As we can see, the core logic remains identical - all we had to do was move it into an external function and return the state that should be exposed. Just like inside a component, you can use the full range of [Composition API functions](/api/#composition-api) in composables. The same `useMouse()` functionality can now be used in any component.
+Gördüğünüz gibi temel mantık aynı kalır. Mantığı ayrı bir fonksiyona taşıyıp dışa açmak istediğimiz durumu döndürdük. Tıpkı bileşenlerde olduğu gibi composable'larda da [Composition API fonksiyonlarının](/api/#composition-api) tümünü kullanabilirsiniz. Artık `useMouse()` ile fare konumunu istediğiniz bileşende izleyebilirsiniz.
 
-The cooler part about composables though, is that you can also nest them: one composable function can call one or more other composable functions. This enables us to compose complex logic using small, isolated units, similar to how we compose an entire application using components. In fact, this is why we decided to call the collection of APIs that make this pattern possible Composition API.
+Composable'ların daha ilginç yanı, onları iç içe de kullanabilmenizdir. Bir composable içinden bir ya da birden çok composable çağırabilirsiniz. Böylece bir uygulamanın tamamını bileşenlerden oluşturduğumuz gibi karmaşık mantığı da küçük, birbirinden yalıtılmış parçalardan oluşturabiliriz. Bu deseni mümkün kılan API'lerin bütününe bu yüzden Composition API adını verdik.
 
-For example, we can extract the logic of adding and removing a DOM event listener into its own composable:
+Örneğin bir DOM olay dinleyicisini ekleme ve kaldırma mantığını ayrı bir composable'a taşıyabiliriz:
 
 ```js [event.js]
 import { onMounted, onUnmounted } from 'vue'
 
 export function useEventListener(target, event, callback) {
-  // if you want, you can also make this
-  // support selector strings as target
+  // isterseniz hedef olarak seçici dizelerini de
+  // destekleyecek biçimde yazabilirsiniz
   onMounted(() => target.addEventListener(event, callback))
   onUnmounted(() => target.removeEventListener(event, callback))
 }
 ```
 
-And now our `useMouse()` composable can be simplified to:
+Böylece `useMouse()` composable'ını şu şekilde sadeleştirebiliriz:
 
 ```js{2,8-11} [mouse.js]
 import { ref } from 'vue'
@@ -122,12 +122,12 @@ export function useMouse() {
 ```
 
 :::tip
-Each component instance calling `useMouse()` will create its own copies of `x` and `y` state so they won't interfere with one another. If you want to manage shared state between components, read the [State Management](/guide/scaling-up/state-management) chapter.
+`useMouse()` fonksiyonunu çağıran her bileşen örneği (instance), `x` ve `y` durum değerlerinin kendi kopyalarını oluşturur. Böylece örnekler birbirini etkilemez. Bileşenler arasında paylaşılan durumu yönetmek istiyorsanız [Durum Yönetimi](/guide/scaling-up/state-management) bölümünü okuyun.
 :::
 
-## Async State Example {#async-state-example}
+## Asenkron Durum Örneği {#async-state-example}
 
-The `useMouse()` composable doesn't take any arguments, so let's take a look at another example that makes use of one. When doing async data fetching, we often need to handle different states: loading, success, and error:
+`useMouse()` composable'ı argüman almaz. Şimdi argüman alan başka bir örneğe bakalım. Asenkron olarak veri getirirken çoğu zaman yükleme, başarı ve hata durumlarını ayrı ayrı ele almamız gerekir:
 
 ```vue
 <script setup>
@@ -152,7 +152,7 @@ fetch('...')
 </template>
 ```
 
-It would be tedious to have to repeat this pattern in every component that needs to fetch data. Let's extract it into a composable:
+Veri getirmesi gereken her bileşende bu deseni tekrarlamak zahmetli olurdu. Bu deseni bir composable'a taşıyalım:
 
 ```js [fetch.js]
 import { ref } from 'vue'
@@ -170,7 +170,7 @@ export function useFetch(url) {
 }
 ```
 
-Now in our component we can just do:
+Artık bileşenimizde composable'ı şöyle kullanabiliriz:
 
 ```vue
 <script setup>
@@ -180,29 +180,29 @@ const { data, error } = useFetch('...')
 </script>
 ```
 
-### Accepting Reactive State {#accepting-reactive-state}
+### Tepkisel Durumu Kabul Etme {#accepting-reactive-state}
 
-`useFetch()` takes a static URL string as input - so it performs the fetch only once and is then done. What if we want it to re-fetch whenever the URL changes? In order to achieve this, we need to pass reactive state into the composable function, and let the composable create watchers that perform actions using the passed state.
+`useFetch()` girdi olarak sabit bir URL dizesi alır. Bu yüzden veriyi yalnızca bir kez getirir ve işi biter. Peki URL her değiştiğinde veriyi yeniden getirmesini istersek ne yapabiliriz? Bunun için composable'a argüman olarak tepkisel bir durum vermemiz ve composable'ın bu durumu kullanarak işlem yapan izleyiciler (watcher) oluşturmasını sağlamamız gerekir.
 
-For example, `useFetch()` should be able to accept a ref:
+Örneğin `useFetch()` bir ref'i kabul edebilmeli:
 
 ```js
 const url = ref('/initial-url')
 
 const { data, error } = useFetch(url)
 
-// this should trigger a re-fetch
+// bu değişiklik verinin yeniden getirilmesini tetiklemeli
 url.value = '/new-url'
 ```
 
-Or, accept a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description):
+Ya da bir [getter fonksiyonunu](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) kabul edebilmeli:
 
 ```js
-// re-fetch when props.id changes
+// props.id değiştiğinde veriyi yeniden getir
 const { data, error } = useFetch(() => `/posts/${props.id}`)
 ```
 
-We can refactor our existing implementation with the [`watchEffect()`](/api/reactivity-core.html#watcheffect) and [`toValue()`](/api/reactivity-utilities.html#tovalue) APIs:
+Mevcut kodumuzu [`watchEffect()`](/api/reactivity-core.html#watcheffect) ve [`toValue()`](/api/reactivity-utilities.html#tovalue) API'leriyle yeniden düzenleyebiliriz:
 
 ```js{7,12} [fetch.js]
 import { ref, watchEffect, toValue } from 'vue'
@@ -212,7 +212,7 @@ export function useFetch(url) {
   const error = ref(null)
 
   const fetchData = () => {
-    // reset state before fetching..
+    // veri getirmeden önce durumu sıfırla..
     data.value = null
     error.value = null
 
@@ -230,55 +230,55 @@ export function useFetch(url) {
 }
 ```
 
-`toValue()` is an API added in 3.3. It is designed to normalize refs or getters into values. If the argument is a ref, it returns the ref's value; if the argument is a function, it will call the function and return its return value. Otherwise, it returns the argument as-is. It works similarly to [`unref()`](/api/reactivity-utilities.html#unref), but with special treatment for functions.
+`toValue()`, 3.3 sürümünde eklenen bir API'dir. Ref'leri veya getter'ları bunların temsil ettiği değerlere dönüştürmek için tasarlanmıştır. Argüman bir ref ise ref'in değerini döndürür. Argüman bir fonksiyonsa fonksiyonu çağırır ve sonucunu döndürür. Diğer durumlarda argümanı olduğu gibi döndürür. [`unref()`](/api/reactivity-utilities.html#unref) gibi çalışır, ancak fonksiyonları özel olarak ele alır.
 
-Notice that `toValue(url)` is called **inside** the `watchEffect` callback. This ensures that any reactive dependencies accessed during the `toValue()` normalization are tracked by the watcher.
+`toValue(url)` çağrısının `watchEffect` callback'inin **içinde** yapıldığına dikkat edin. Böylece izleyici, `toValue()` değeri dönüştürürken erişilen tüm tepkisel bağımlılıkları takip eder.
 
-This version of `useFetch()` now accepts static URL strings, refs, and getters, making it much more flexible. The watch effect will run immediately, and will track any dependencies accessed during `toValue(url)`. If no dependencies are tracked (e.g. url is already a string), the effect runs only once; otherwise, it will re-run whenever a tracked dependency changes.
+`useFetch()`'in bu sürümü sabit URL dizelerini, ref'leri ve getter'ları kabul ettiği için çok daha esnektir. İzleme etkisi (watch effect) hemen çalışır ve `toValue(url)` çalışırken erişilen tüm bağımlılıkları takip eder. Takip edilen bir bağımlılık yoksa (örneğin URL zaten bir dizeyse) etki yalnızca bir kez çalışır. Aksi hâlde, takip edilen bir bağımlılık her değiştiğinde yeniden çalışır.
 
-Here's [the updated version of `useFetch()`](https://play.vuejs.org/#eNp9Vdtu20YQ/ZUpUUA0qpAOjL4YktCbC7Rom8BN8sSHrMihtfZql9iLZEHgv2dml6SpxMiDIWkuZ+acmR2fs1+7rjgEzG6zlaut7Dw49KHbVFruO2M9nMFiu4Ta7LvgsYEeWmv2sKCkxSwoOPwTfb2b/EU5mopHR5GVro12HrbC4UerYA2Lnfeduy3LR2d0p0SNO6MatIU/dbI2DRZUtPSmMa4kgJQuG8qkjvLF28XVaAwRb2wxz69gvZkK/UQ5xUGogBQ/ZpyhEV4sAa01lnpeTwRyApsFWvT2RO6Eea40THBMgfq6NLwlS1/pVZnUJB3ph8c98fNIvwD+MaKBzkQut2xYbYP3RsPhTWvsusokSA0/Vxn8UitZP7GFSX/+8Sz7z1W2OZ9BQt+vypQXS1R+1cgDQciW4iMrimR0wu8270znfoC7SBaJWdAeLTa3QFgxuNijc+IBIy5PPyYOjU19RDEI954/Z/UptKTy6VvqA5XD1AwLTTl/0Aco4s5lV51F5sG+VJJ+v4qxYbmkfiiKYvSvyknPbJnNtoyW+HJpj4Icd22LtV+CN5/ikC4XuNL4HFPaoGsvie3FIqSJp1WIzabl00HxkoyetEVfufhv1kAu3EnX8z0CKEtKofcGzhMb2CItAELL1SPlFMV1pwVj+GROc/vWPoc26oDgdxhfSArlLnbWaBOcOoEzIP3CgbeifqLXLRyICaDBDnVD+3KC7emCSyQ4sifspOx61Hh4Qy/d8BsaOEdkYb1sZS2FoiJKnIC6FbqhsaTVZfk8gDgK6cHLPZowFGUzAQTNWl/BUSrFbzRYHXmSdeAp28RMsI0fyFDaUJg9Spd0SbERZcvZDBRleCPdQMCPh8ARwdRRnBCTjGz5WkT0i0GlSMqixTR6VKyHmmWEHIfV+naSOETyRx8vEYwMv7pa8dJU+hU9Kz2t86ReqjcgaTzCe3oGpEOeD4uyJOcjTXe+obScHwaAi82lo9dC/q/wuyINjrwbuC5uZrS4WAQeyTN9ftOXIVwy537iecoX92kR4q/F1UvqIMsSbq6vo5XF6ekCeEcTauVDFJpuQESvMv53IBXadx3r4KqMrt0w0kwoZY5/R5u3AZejvd5h/fSK/dE9s63K3vN7tQesssnnhX1An9x3//+Hz/R9cu5NExRFf8d5zyIF7jGF/RZ0Q23P4mK3f8XLRmfhg7t79qjdSIobjXLE+Cqju/b7d6i/tHtT3MQ8VrH/Ahstp5A=), with an artificial delay and randomized error for demo purposes.
+[`useFetch()`'in güncellenmiş sürümünü](https://play.vuejs.org/#eNp9Vdtu20YQ/ZUpUUA0qpAOjL4YktCbC7Rom8BN8sSHrMihtfZql9iLZEHgv2dml6SpxMiDIWkuZ+acmR2fs1+7rjgEzG6zlaut7Dw49KHbVFruO2M9nMFiu4Ta7LvgsYEeWmv2sKCkxSwoOPwTfb2b/EU5mopHR5GVro12HrbC4UerYA2Lnfeduy3LR2d0p0SNO6MatIU/dbI2DRZUtPSmMa4kgJQuG8qkjvLF28XVaAwRb2wxz69gvZkK/UQ5xUGogBQ/ZpyhEV4sAa01lnpeTwRyApsFWvT2RO6Eea40THBMgfq6NLwlS1/pVZnUJB3ph8c98fNIvwD+MaKBzkQut2xYbYP3RsPhTWvsusokSA0/Vxn8UitZP7GFSX/+8Sz7z1W2OZ9BQt+vypQXS1R+1cgDQciW4iMrimR0wu8270znfoC7SBaJWdAeLTa3QFgxuNijc+IBIy5PPyYOjU19RDEI954/Z/UptKTy6VvqA5XD1AwLTTl/0Aco4s5lV51F5sG+VJJ+v4qxYbmkfiiKYvSvyknPbJnNtoyW+HJpj4Icd22LtV+CN5/ikC4XuNL4HFPaoGsvie3FIqSJp1WIzabl00HxkoyetEVfufhv1kAu3EnX8z0CKEtKofcGzhMb2CItAELL1SPlFMV1pwVj+GROc/vWPoc26oDgdxhfSArlLnbWaBOcOoEzIP3CgbeifqLXLRyICaDBDnVD+3KC7emCSyQ4sifspOx61Hh4Qy/d8BsaOEdkYb1sZS2FoiJKnIC6FbqhsaTVZfk8gDgK6cHLPZowFGUzAQTNWl/BUSrFbzRYHXmSdeAp28RMsI0fyFDaUJg9Spd0SbERZcvZDBRleCPdQMCPh8ARwdRRnBCTjGz5WkT0i0GlSMqixTR6VKyHmmWEHIfV+naSOETyRx8vEYwMv7pa8dJU+hU9Kz2t86ReqjcgaTzCe3oGpEOeD4uyJOcjTXe+obScHwaAi82lo9dC/q/wuyINjrwbuC5uZrS4WAQeyTN9ftOXIVwy537iecoX92kR4q/F1UvqIMsSbq6vo5XF6ekCeEcTauVDFJpuQESvMv53IBXadx3r4KqMrt0w0kwoZY5/R5u3AZejvd5h/fSK/dE9s63K3vN7tQesssnnhX1An9x3//+Hz/R9cu5NExRFf8d5zyIF7jGF/RZ0Q23P4mK3f8XLRmfhg7t79qjdSIobjXLE+Cqju/b7d6i/tHtT3MQ8VrH/Ahstp5A=) burada görebilirsiniz. Nasıl çalıştığını göstermek için örneğe yapay bir gecikme ekledik ve rastgele hata üretmesini sağladık.
 
-## Conventions and Best Practices {#conventions-and-best-practices}
+## Yaygın Kurallar ve İyi Uygulamalar {#conventions-and-best-practices}
 
-### Naming {#naming}
+### Adlandırma {#naming}
 
-It is a convention to name composable functions with camelCase names that start with "use".
+Composable fonksiyonlarına "use" ile başlayan camelCase adlar vermek yaygın bir kuraldır.
 
-### Input Arguments {#input-arguments}
+### Girdi Argümanları {#input-arguments}
 
-A composable can accept ref or getter arguments even if it doesn't rely on them for reactivity. If you are writing a composable that may be used by other developers, it's a good idea to handle the case of input arguments being refs or getters instead of raw values. The [`toValue()`](/api/reactivity-utilities#tovalue) utility function will come in handy for this purpose:
+Bir composable, tepkisellik (reactivity) için ihtiyaç duymasa bile ref veya getter türünde argümanlar kabul edebilir. Başka geliştiricilerin kullanabileceği bir composable yazıyorsanız girdi argümanlarının ham değerler yerine ref ya da getter olabileceğini hesaba katmanız iyi olur. [`toValue()`](/api/reactivity-utilities#tovalue) yardımcı fonksiyonu bu iş için kullanışlıdır:
 
 ```js
 import { toValue } from 'vue'
 
 function useFeature(maybeRefOrGetter) {
-  // If maybeRefOrGetter is a ref or a getter,
-  // its normalized value will be returned.
-  // Otherwise, it is returned as-is.
+  // maybeRefOrGetter bir ref veya getter ise
+  // temsil ettiği değer döndürülür.
+  // Aksi hâlde olduğu gibi döndürülür.
   const value = toValue(maybeRefOrGetter)
 }
 ```
 
-If your composable creates reactive effects when the input is a ref or a getter, make sure to either explicitly watch the ref / getter with `watch()`, or call `toValue()` inside a `watchEffect()` so that it is properly tracked.
+Composable'ınız, girdi bir ref veya getter olduğunda tepkisel etkiler (reactive effect) oluşturuyorsa girdinin doğru takip edildiğinden emin olun. Bunun için ref'i ya da getter'ı `watch()` ile açıkça izleyin veya `toValue()` çağrısını bir `watchEffect()` içinde yapın.
 
-The [useFetch() implementation discussed earlier](#accepting-reactive-state) provides a concrete example of a composable that accepts refs, getters and plain values as input argument.
+Daha önce ele aldığımız [useFetch() uygulaması](#accepting-reactive-state), girdi olarak ref'leri, getter'ları ve düz değerleri kabul eden bir composable'ın somut bir örneğidir.
 
-### Return Values {#return-values}
+### Dönüş Değerleri {#return-values}
 
-You have probably noticed that we have been exclusively using `ref()` instead of `reactive()` in composables. The recommended convention is for composables to always return a plain, non-reactive object containing multiple refs. This allows it to be destructured in components while retaining reactivity:
+Composable'larda `reactive()` yerine hep `ref()` kullandığımızı muhtemelen fark etmişsinizdir. Önerilen yaklaşım, composable'ların her zaman birden fazla ref içeren düz, tepkisel olmayan bir nesne döndürmesidir. Böylece bileşenlerde bu nesneye yapı bozumu (destructure) uygularken tepkiselliği koruyabilirsiniz:
 
 ```js
-// x and y are refs
+// x ve y birer ref'tir
 const { x, y } = useMouse()
 ```
 
-Returning a reactive object from a composable will cause such destructures to lose the reactivity connection to the state inside the composable, while the refs will retain that connection.
+Bir composable tepkisel bir nesne döndürürse bu tür bir yapı bozumu, elde edilen değişkenlerle composable içindeki durum arasındaki tepkisellik bağını koparır. Ref'ler ise bu bağı korur.
 
-If you prefer to use returned state from composables as object properties, you can wrap the returned object with `reactive()` so that the refs are unwrapped. For example:
+Composable'ların döndürdüğü durumu nesne özellikleri olarak kullanmayı tercih ederseniz döndürülen nesneyi `reactive()` ile sarmalayabilirsiniz. Böylece Vue ref'leri otomatik olarak açar. Örneğin:
 
 ```js
 const mouse = reactive(useMouse())
-// mouse.x is linked to original ref
+// mouse.x, özgün ref'e bağlıdır
 console.log(mouse.x)
 ```
 
@@ -286,31 +286,31 @@ console.log(mouse.x)
 Mouse position is at: {{ mouse.x }}, {{ mouse.y }}
 ```
 
-### Side Effects {#side-effects}
+### Yan Etkiler {#side-effects}
 
-It is OK to perform side effects (e.g. adding DOM event listeners or fetching data) in composables, but pay attention to the following rules:
+Composable'larda yan etkilere (side effect) yol açan işlemler yapabilirsiniz (örneğin DOM olay dinleyicisi ekleyebilir veya veri getirebilirsiniz). Ancak şu kurallara dikkat edin:
 
-- If you are working on an application that uses [Server-Side Rendering](/guide/scaling-up/ssr) (SSR), make sure to perform DOM-specific side effects in post-mount lifecycle hooks, e.g. `onMounted()`. These hooks are only called in the browser, so you can be sure that code inside them has access to the DOM.
+- [Sunucu Tarafında Render Etme](/guide/scaling-up/ssr) (SSR) kullanan bir uygulama üzerinde çalışıyorsanız DOM'a özgü yan etkileri, bileşen mount edildikten sonra çalışan bir yaşam döngüsü kancası (lifecycle hook) içinde gerçekleştirin. `onMounted()` bu kancalardan biridir. Vue bu kancaları yalnızca tarayıcıda çağırır. Böylece içlerindeki kodun DOM'a erişebildiğinden emin olabilirsiniz.
 
-- Remember to clean up side effects in `onUnmounted()`. For example, if a composable sets up a DOM event listener, it should remove that listener in `onUnmounted()` as we have seen in the `useMouse()` example. It can be a good idea to use a composable that automatically does this for you, like the `useEventListener()` example.
+- Yan etkileri `onUnmounted()` içinde temizlemeyi unutmayın. Örneğin bir composable bir DOM olay dinleyicisi eklerse `useMouse()` örneğinde gördüğümüz gibi bu dinleyiciyi `onUnmounted()` içinde kaldırmalı. `useEventListener()` örneğindeki gibi bu temizliği sizin yerinize otomatik olarak yapan bir composable kullanmak iyi bir seçenek olabilir.
 
-### Usage Restrictions {#usage-restrictions}
+### Kullanım Kısıtlamaları {#usage-restrictions}
 
-Composables should only be called in `<script setup>` or the `setup()` hook. They should also be called **synchronously** in these contexts. In some cases, you can also call them in lifecycle hooks like `onMounted()`.
+Composable'ları yalnızca `<script setup>` içinde veya `setup()` kancasında çağırmalısınız. Her iki durumda da composable'ları **senkron olarak** çağırmalısınız. Bazı durumlarda composable'ları `onMounted()` gibi yaşam döngüsü kancalarında da çağırabilirsiniz.
 
-These restrictions are important because these are the contexts where Vue is able to determine the current active component instance. Access to an active component instance is necessary so that:
+Bu kısıtlamalar önemlidir, çünkü Vue o anda hangi bileşen örneğinin etkin olduğunu bu bağlamlarda belirleyebilir. Etkin bir bileşen örneğine erişim şu işlemler için gerekir:
 
-1. Lifecycle hooks can be registered to it.
+1. Yaşam döngüsü kancalarını örneğe kaydetmek.
 
-2. Watchers can be linked to it, so that they can be disposed when the instance is unmounted to prevent memory leaks.
+2. İzleyicileri örneğe bağlamak. Böylece örnek unmount edildiğinde izleyiciler sonlandırılabilir ve bellek sızıntıları önlenebilir.
 
 :::tip
-`<script setup>` is the only place where you can call composables **after** using `await`. The compiler automatically restores the active instance context for you after the async operation.
+`await` kullandıktan **sonra** composable çağırabileceğiniz tek yer `<script setup>` bloğudur. Derleyici, asenkron işlemden sonra etkin örneğin bağlamını otomatik olarak geri yükler.
 :::
 
-## Extracting Composables for Code Organization {#extracting-composables-for-code-organization}
+## Kodu Düzenlemek İçin Mantığı Composable'lara Ayırma {#extracting-composables-for-code-organization}
 
-Composables can be extracted not only for reuse, but also for code organization. As the complexity of your components grows, you may end up with components that are too large to navigate and reason about. Composition API gives you the full flexibility to organize your component code into smaller functions based on logical concerns:
+Mantığı composable'lara ayırmak hem kodu yeniden kullanmanızı hem de düzenlemenizi sağlar. Bileşenleriniz karmaşıklaştıkça öyle büyüyebilir ki kod içinde gezinmek ve bileşenlerin nasıl çalıştığını anlamak zorlaşır. Composition API, bileşen kodunu sorumluluklarına göre daha küçük fonksiyonlara ayırırken size tam esneklik sağlar:
 
 ```vue
 <script setup>
@@ -324,11 +324,11 @@ const { qux } = useFeatureC(baz)
 </script>
 ```
 
-To some extent, you can think of these extracted composables as component-scoped services that can talk to one another.
+Bu şekilde ayırdığınız composable'ları bir ölçüde birbirleriyle iletişim kurabilen ve kapsamı bileşenle sınırlı olan servisler olarak düşünebilirsiniz.
 
-## Using Composables in Options API {#using-composables-in-options-api}
+## Options API ile Composable Kullanımı {#using-composables-in-options-api}
 
-If you are using Options API, composables must be called inside `setup()`, and the returned bindings must be returned from `setup()` so that they are exposed to `this` and the template:
+Options API kullanıyorsanız composable'ları `setup()` içinde çağırmanız ve bu çağrılardan gelen bağlamaları `setup()`'tan döndürmeniz gerekir. Böylece bağlamalar `this` ve şablon üzerinden erişilebilir olur:
 
 ```js
 import { useMouse } from './mouse.js'
@@ -341,42 +341,42 @@ export default {
     return { x, y, data, error }
   },
   mounted() {
-    // setup() exposed properties can be accessed on `this`
+    // setup() ile dışa açılan özelliklere `this` üzerinden erişilebilir
     console.log(this.x)
   }
-  // ...other options
+  // ...diğer seçenekler
 }
 ```
 
-## Comparisons with Other Techniques {#comparisons-with-other-techniques}
+## Diğer Tekniklerle Karşılaştırma {#comparisons-with-other-techniques}
 
-### vs. Mixins {#vs-mixins}
+### Mixin'lerle Karşılaştırma {#vs-mixins}
 
-Users coming from Vue 2 may be familiar with the [mixins](/api/options-composition#mixins) option, which also allows us to extract component logic into reusable units. There are three primary drawbacks to mixins:
+Vue 2'den gelen kullanıcılar, bileşen mantığını yeniden kullanılabilir parçalara ayırmamızı sağlayan [mixins](/api/options-composition#mixins) seçeneğini biliyor olabilir. Mixin'lerin üç temel sakıncası vardır:
 
-1. **Unclear source of properties**: when using many mixins, it becomes unclear which instance property is injected by which mixin, making it difficult to trace the implementation and understand the component's behavior. This is also why we recommend using the refs + destructure pattern for composables: it makes the property source clear in consuming components.
+1. **Özelliklerin kaynağının belirsizliği**: Çok sayıda mixin kullanıldığında hangi mixin'in hangi örnek özelliğini eklediğini anlamak zorlaşır. Bu da ilgili kodu bulmayı ve bileşenin davranışını anlamayı güçleştirir. Composable'larda ref'leri yapı bozumu ile almayı önermemizin nedeni de budur. Bu desen, özelliklerin kaynağını composable'ı kullanan bileşende açıkça gösterir.
 
-2. **Namespace collisions**: multiple mixins from different authors can potentially register the same property keys, causing namespace collisions. With composables, you can rename the destructured variables if there are conflicting keys from different composables.
+2. **Ad alanı çakışmaları**: Farklı kişilerin yazdığı mixin'ler aynı özellik anahtarlarını kaydedip ad alanı (namespace) çakışmalarına yol açabilir. Farklı composable'lardan gelen anahtarlar çakıştığında yapı bozumu ile elde ettiğiniz değişkenleri yeniden adlandırabilirsiniz.
 
-3. **Implicit cross-mixin communication**: multiple mixins that need to interact with one another have to rely on shared property keys, making them implicitly coupled. With composables, values returned from one composable can be passed into another as arguments, just like normal functions.
+3. **Mixin'ler arasında örtük iletişim**: Birbirleriyle etkileşime girmesi gereken mixin'ler ortak özellik anahtarlarına dayanmak zorundadır. Bu da aralarında örtük bir bağımlılık oluşturur. Composable'larda ise normal fonksiyonlarda olduğu gibi bir composable'ın döndürdüğü değerleri bir başkasına argüman olarak geçirebilirsiniz.
 
-For the above reasons, we no longer recommend using mixins in Vue 3. The feature is kept only for migration and familiarity reasons.
+Bu nedenlerle Vue 3'te mixin kullanmayı artık önermiyoruz. Mixin desteğini yalnızca sürüm geçişini kolaylaştırmak ve kullanıcıların alışkanlıklarını gözetmek için sürdürüyoruz.
 
-### vs. Renderless Components {#vs-renderless-components}
+### Render Etmeyen Bileşenlerle Karşılaştırma {#vs-renderless-components}
 
-In the component slots chapter, we discussed the [Renderless Component](/guide/components/slots#renderless-components) pattern based on scoped slots. We even implemented the same mouse tracking demo using renderless components.
+Bileşen slot'ları bölümünde, kapsamlı slot'lara (scoped slot) dayanan [Render Etmeyen Bileşenler](/guide/components/slots#renderless-components) desenini ele aldık. Hatta aynı fare izleme örneğini render etmeyen bileşenlerle (renderless component) gerçekleştirdik.
 
-The main advantage of composables over renderless components is that composables do not incur the extra component instance overhead. When used across an entire application, the amount of extra component instances created by the renderless component pattern can become a noticeable performance overhead.
+Composable'ların render etmeyen bileşenlere göre en önemli avantajı, ek bileşen örnekleri oluşturma maliyetini ortadan kaldırmalarıdır. Render etmeyen bileşen deseni uygulamanın tamamında kullanıldığında, oluşturulan ek bileşen örneklerinin sayısı fark edilir bir performans maliyetine yol açabilir.
 
-The recommendation is to use composables when reusing pure logic, and use components when reusing both logic and visual layout.
+Yalnızca mantığı yeniden kullanacaksanız composable, hem mantığı hem de görsel düzeni yeniden kullanacaksanız bileşen kullanmanızı öneririz.
 
-### vs. React Hooks {#vs-react-hooks}
+### React Kancalarıyla Karşılaştırma {#vs-react-hooks}
 
-If you have experience with React, you may notice that this looks very similar to custom React hooks. Composition API was in part inspired by React hooks, and Vue composables are indeed similar to React hooks in terms of logic composition capabilities. However, Vue composables are based on Vue's fine-grained reactivity system, which is fundamentally different from React hooks' execution model. This is discussed in more detail in the [Composition API FAQ](/guide/extras/composition-api-faq#comparison-with-react-hooks).
+React ile deneyiminiz varsa bu yaklaşımın özel React Hook'larına çok benzediğini fark edebilirsiniz. Composition API'yi tasarlarken kısmen React Hook'larından esinlendik. Vue composable'ları mantığı birleştirme olanakları açısından gerçekten de React Hook'larına benzer. Ancak Vue composable'ları, Vue'nun tek tek bağımlılıkları takip eden tepkisellik sistemine dayanır. Bu sistem ile React Hook'larının çalışma modeli arasında temel bir fark vardır. Bu konuyu [Composition API SSS](/guide/extras/composition-api-faq#comparison-with-react-hooks) bölümünde daha ayrıntılı ele alıyoruz.
 
-## Further Reading {#further-reading}
+## Ek Okumalar {#further-reading}
 
-- [Reactivity In Depth](/guide/extras/reactivity-in-depth): for a low-level understanding of how Vue's reactivity system works.
-- [State Management](/guide/scaling-up/state-management): for patterns of managing state shared by multiple components.
-- [Testing Composables](/guide/scaling-up/testing#testing-composables): tips on unit testing composables.
-- [VueUse](https://vueuse.org/): an ever-growing collection of Vue composables. The source code is also a great learning resource.
+- [Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth) bölümünde Vue'nun tepkisellik sisteminin nasıl çalıştığını alt düzeyde inceleyebilirsiniz.
+- [Durum Yönetimi](/guide/scaling-up/state-management) bölümünde birden fazla bileşenin paylaştığı durumu yönetmeye yönelik desenleri bulabilirsiniz.
+- [Composable Testleri](/guide/scaling-up/testing#testing-composables) bölümünde composable'ların birim testlerine ilişkin ipuçlarını bulabilirsiniz.
+- [VueUse](https://vueuse.org/) sürekli büyüyen bir Vue composable koleksiyonudur. Kaynak kodunu inceleyerek de çok şey öğrenebilirsiniz.

@@ -2,17 +2,17 @@
 outline: deep
 ---
 
-# Rendering Mechanism {#rendering-mechanism}
+# Render Mekanizması {#rendering-mechanism}
 
-How does Vue take a template and turn it into actual DOM nodes? How does Vue update those DOM nodes efficiently? We will attempt to shed some light on these questions here by diving into Vue's internal rendering mechanism.
+Vue bir şablonu nasıl gerçek DOM düğümlerine dönüştürür? Bu DOM düğümlerini nasıl verimli bir şekilde günceller? Vue'nun render mekanizmasının nasıl çalıştığına yakından bakarak bu sorulara ışık tutmaya çalışacağız.
 
-## Virtual DOM {#virtual-dom}
+## Sanal DOM {#virtual-dom}
 
-You have probably heard about the term "virtual DOM", which Vue's rendering system is based upon.
+Vue'nun render sisteminin temelini oluşturan "sanal DOM" terimini muhtemelen duymuşsunuzdur.
 
-The virtual DOM (VDOM) is a programming concept where an ideal, or “virtual”, representation of a UI is kept in memory and synced with the “real” DOM. The concept was pioneered by [React](https://react.dev/), and has been adopted in many other frameworks with different implementations, including Vue.
+Sanal DOM (VDOM), bir programlama kavramıdır. Bu yaklaşımda kullanıcı arayüzünün ideal, yani “sanal” bir temsili bellekte tutulur ve “gerçek” DOM ile eşleşmesi sağlanır. Bu kavrama [React](https://react.dev/) öncülük etti. Vue dahil pek çok başka framework de bu kavramı benimseyip farklı biçimlerde uyguladı.
 
-Virtual DOM is more of a pattern than a specific technology, so there is no one canonical implementation. We can illustrate the idea using a simple example:
+Sanal DOM, belirli bir teknolojiden çok bir kalıp olduğu için standart kabul edilen tek bir uygulaması yoktur. Bu fikri basit bir örnekle gösterebiliriz:
 
 ```js
 const vnode = {
@@ -21,89 +21,89 @@ const vnode = {
     id: 'hello'
   },
   children: [
-    /* more vnodes */
+    /* diğer sanal düğümler */
   ]
 }
 ```
 
-Here, `vnode` is a plain JavaScript object (a "virtual node") representing a `<div>` element. It contains all the information that we need to create the actual element. It also contains more children vnodes, which makes it the root of a virtual DOM tree.
+Burada `vnode`, bir `<div>` elementini temsil eden sıradan bir JavaScript nesnesidir. Bu nesneye "sanal düğüm" (vnode) denir. Gerçek elementi oluşturmak için gereken tüm bilgileri içerir. Altında başka sanal düğümler de bulunduğu için bir sanal DOM ağacının köküdür.
 
-A runtime renderer can walk a virtual DOM tree and construct a real DOM tree from it. This process is called **mount**.
+Çalışma zamanındaki render edici, bir sanal DOM ağacını dolaşıp ondan gerçek bir DOM ağacı oluşturabilir. Bu işleme **mount etme** denir.
 
-If we have two copies of virtual DOM trees, the renderer can also walk and compare the two trees, figuring out the differences, and apply those changes to the actual DOM. This process is called **patch**, also known as "diffing" or "reconciliation".
+Elimizde bir sanal DOM ağacının iki sürümü varsa render edici bu ağaçları dolaşıp karşılaştırabilir, aralarındaki farkları belirleyebilir ve bu değişiklikleri gerçek DOM'a uygulayabilir. Bu işleme **patch etme** denir. İşlem, "farkları belirleme" (diffing) veya "uzlaştırma" (reconciliation) olarak da bilinir.
 
-The main benefit of virtual DOM is that it gives the developer the ability to programmatically create, inspect and compose desired UI structures in a declarative way, while leaving the direct DOM manipulation to the renderer.
+Sanal DOM'un başlıca yararı, geliştiricinin istediği arayüz yapılarını program yoluyla ve bildirimsel (declarative) biçimde oluşturmasına, incelemesine ve birleştirmesine olanak tanımasıdır. DOM'u doğrudan değiştirme işini render edici üstlenir.
 
-## Render Pipeline {#render-pipeline}
+## Render Süreci {#render-pipeline}
 
-At the high level, this is what happens when a Vue component is mounted:
+Bir Vue bileşeni mount edilirken render süreci (render pipeline) genel hatlarıyla şu aşamalardan oluşur:
 
-1. **Compile**: Vue templates are compiled into **render functions**: functions that return virtual DOM trees. This step can be done either ahead-of-time via a build step, or on-the-fly by using the runtime compiler.
+1. **Derleme** aşamasında Vue, şablonları sanal DOM ağaçları döndüren **render fonksiyonlarına** (render function) derler. Bu işlem bir derleme adımıyla (build step) önceden veya çalışma zamanı derleyicisiyle ihtiyaç anında yapılabilir.
 
-2. **Mount**: The runtime renderer invokes the render functions, walks the returned virtual DOM tree, and creates actual DOM nodes based on it. This step is performed as a [reactive effect](./reactivity-in-depth), so it keeps track of all reactive dependencies that were used.
+2. **Mount etme** aşamasında çalışma zamanındaki render edici, render fonksiyonlarını çağırır, dönen sanal DOM ağacını dolaşır ve bu ağaca göre gerçek DOM düğümlerini oluşturur. Bu adım bir [tepkisel etki](./reactivity-in-depth) olarak çalışır. Etki, bu adımda kullanılan tüm tepkisel bağımlılıkları takip eder.
 
-3. **Patch**: When a dependency used during mount changes, the effect re-runs. This time, a new, updated Virtual DOM tree is created. The runtime renderer walks the new tree, compares it with the old one, and applies necessary updates to the actual DOM.
+3. **Patch etme** aşamasında, mount sırasında kullanılan bir bağımlılık değiştiğinde etki yeniden çalışır. Bu kez yeni ve güncel bir sanal DOM ağacı oluşur. Çalışma zamanındaki render edici, yeni ağacı dolaşıp eski ağaçla karşılaştırır ve gerekli güncellemeleri gerçek DOM'a uygular.
 
-![render pipeline](./images/render-pipeline.png)
+![render süreci](./images/render-pipeline.png)
 
 <!-- https://www.figma.com/file/elViLsnxGJ9lsQVsuhwqxM/Rendering-Mechanism -->
 
-## Templates vs. Render Functions {#templates-vs-render-functions}
+## Şablonlar ve Render Fonksiyonları {#templates-vs-render-functions}
 
-Vue templates are compiled into virtual DOM render functions. Vue also provides APIs that allow us to skip the template compilation step and directly author render functions. Render functions are more flexible than templates when dealing with highly dynamic logic, because you can work with vnodes using the full power of JavaScript.
+Vue, şablonları sanal DOM üreten render fonksiyonlarına derler. Vue ayrıca şablon derleme adımını atlayıp doğrudan render fonksiyonları yazmanızı sağlayan API'ler sunar. Render mantığı çok dinamik olduğunda render fonksiyonları şablonlardan daha esnektir. Çünkü sanal düğümlerle çalışırken JavaScript'in tüm olanaklarından yararlanabilirsiniz.
 
-So why does Vue recommend templates by default? There are a number of reasons:
+Peki Vue neden varsayılan olarak şablonları önerir? Bunun birkaç nedeni vardır:
 
-1. Templates are closer to actual HTML. This makes it easier to reuse existing HTML snippets, apply accessibility best practices, style with CSS, and for designers to understand and modify.
+1. Şablonlar gerçek HTML'e daha yakındır. Böylece mevcut HTML parçalarını yeniden kullanmak, erişilebilirlik (accessibility) için en iyi uygulamaları izlemek ve CSS ile stil vermek daha kolay olur. Tasarımcılar da şablonları daha rahat anlayıp değiştirebilir.
 
-2. Templates are easier to statically analyze due to their more deterministic syntax. This allows Vue's template compiler to apply many compile-time optimizations to improve the performance of the virtual DOM (which we will discuss below).
+2. Şablonların söz dizimi daha belirlenimci olduğu için statik olarak analiz edilmeleri daha kolaydır. Bu sayede Vue'nun şablon derleyicisi, sanal DOM'un performansını artırmak için derleme zamanında birçok optimizasyon uygulayabilir. Bu optimizasyonları aşağıda ele alacağız.
 
-In practice, templates are sufficient for most use cases in applications. Render functions are typically only used in reusable components that need to deal with highly dynamic rendering logic. Render function usage is discussed in more detail in [Render Functions & JSX](./render-function).
+Uygulamalarda karşılaşılan kullanım senaryolarının çoğu için şablonlar yeterlidir. Render fonksiyonları genellikle yalnızca oldukça dinamik bir render mantığına ihtiyaç duyan, yeniden kullanılabilir bileşenlerde kullanılır. Render fonksiyonlarının kullanımını [Render Fonksiyonları ve JSX](./render-function) bölümünde daha ayrıntılı ele alıyoruz.
 
-## Compiler-Informed Virtual DOM {#compiler-informed-virtual-dom}
+## Derleyici Bilgisine Dayalı Sanal DOM {#compiler-informed-virtual-dom}
 
-The virtual DOM implementation in React and most other virtual-DOM implementations are purely runtime: the reconciliation algorithm cannot make any assumptions about the incoming virtual DOM tree, so it has to fully traverse the tree and diff the props of every vnode in order to ensure correctness. In addition, even if a part of the tree never changes, new vnodes are always created for them on each re-render, resulting in unnecessary memory pressure. This is one of the most criticized aspect of virtual DOM: the somewhat brute-force reconciliation process sacrifices efficiency in return for declarativeness and correctness.
+React'teki sanal DOM uygulaması ve diğer sanal DOM uygulamalarının çoğu, bütünüyle çalışma zamanında işler. Uzlaştırma algoritması, gelen sanal DOM ağacı hakkında hiçbir varsayımda bulunamaz. Bu yüzden doğru sonuç almak için ağacın tamamını dolaşmak ve her sanal düğümün prop'larını karşılaştırmak zorundadır. Ayrıca ağacın bir bölümü hiç değişmese bile her yeniden render işleminde o bölüm için yeni sanal düğümler oluşturulur. Bu da bellek üzerinde gereksiz yük oluşturur. Sanal DOM'un en çok eleştirilen yönlerinden biri budur. Bir ölçüde kaba kuvvete dayanan uzlaştırma süreci, bildirimsel yaklaşım ve doğruluk uğruna verimlilikten ödün verir.
 
-But it doesn't have to be that way. In Vue, the framework controls both the compiler and the runtime. This allows us to implement many compile-time optimizations that only a tightly-coupled renderer can take advantage of. The compiler can statically analyze the template and leave hints in the generated code so that the runtime can take shortcuts whenever possible. At the same time, we still preserve the capability for the user to drop down to the render function layer for more direct control in edge cases. We call this hybrid approach **Compiler-Informed Virtual DOM**.
+Ancak böyle olmak zorunda değildir. Vue'da framework hem derleyiciyi hem de çalışma zamanını kontrol eder. Böylece derleme zamanında, yalnızca derleyiciyle sıkı biçimde bütünleşen bir render edicinin yararlanabileceği birçok optimizasyon uygulayabiliriz. Derleyici, şablonu statik olarak analiz edip ürettiği koda ipuçları bırakabilir. Böylece çalışma zamanı, mümkün olduğunda işlemleri daha kısa yoldan yapabilir. Uç durumlarda daha fazla kontrol isterseniz yine doğrudan render fonksiyonları yazabilirsiniz. Bu karma yaklaşıma **Derleyici Bilgisine Dayalı Sanal DOM** diyoruz.
 
-Below, we will discuss a few major optimizations done by the Vue template compiler to improve the virtual DOM's runtime performance.
+Aşağıda Vue'nun şablon derleyicisinin sanal DOM'un çalışma zamanı performansını iyileştirmek için uyguladığı başlıca optimizasyonlardan birkaçını ele alacağız.
 
-### Cache Static {#cache-static}
+### Statik İçeriği Önbelleğe Alma {#cache-static}
 
-Quite often there will be parts in a template that do not contain any dynamic bindings:
+Şablonlarda dinamik bağlama içermeyen bölümlere sıkça rastlanır:
 
 ```vue-html{2-3}
 <div>
-  <div>foo</div> <!-- cached -->
-  <div>bar</div> <!-- cached -->
+  <div>foo</div> <!-- önbelleğe alınır -->
+  <div>bar</div> <!-- önbelleğe alınır -->
   <div>{{ dynamic }}</div>
 </div>
 ```
 
-[Inspect in Template Explorer](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2PlxuICA8ZGl2PmZvbzwvZGl2PiA8IS0tIGNhY2hlZCAtLT5cbiAgPGRpdj5iYXI8L2Rpdj4gPCEtLSBjYWNoZWQgLS0+XG4gIDxkaXY+e3sgZHluYW1pYyB9fTwvZGl2PlxuPC9kaXY+XG4iLCJvcHRpb25zIjp7ImhvaXN0U3RhdGljIjp0cnVlfX0=)
+[Template Explorer'da İnceleyin](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2PlxuICA8ZGl2PmZvbzwvZGl2PiA8IS0tIGNhY2hlZCAtLT5cbiAgPGRpdj5iYXI8L2Rpdj4gPCEtLSBjYWNoZWQgLS0+XG4gIDxkaXY+e3sgZHluYW1pYyB9fTwvZGl2PlxuPC9kaXY+XG4iLCJvcHRpb25zIjp7ImhvaXN0U3RhdGljIjp0cnVlfX0=)
 
-The `foo` and `bar` divs are static - re-creating vnodes and diffing them on each re-render is unnecessary. The renderer creates these vnodes during the initial render, caches them, and reuses the same vnodes for every subsequent re-render. The renderer is also able to completely skip diffing them when it notices the old vnode and the new vnode are the same one.
+`foo` ve `bar` div'leri statiktir. Her yeniden render işleminde bunların sanal düğümlerini baştan oluşturup farklarını belirlemeye gerek yoktur. Render edici bu sanal düğümleri ilk render sırasında oluşturur, önbelleğe alır ve sonraki her render işleminde aynı düğümleri yeniden kullanır. Eski ve yeni sanal düğümün aslında aynı düğüm olduğunu fark ettiğinde karşılaştırmayı da tümüyle atlayabilir.
 
-In addition, when there are enough consecutive static elements, they will be condensed into a single "static vnode" that contains the plain HTML string for all these nodes ([Example](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2PlxuICA8ZGl2IGNsYXNzPVwiZm9vXCI+Zm9vPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJmb29cIj5mb288L2Rpdj5cbiAgPGRpdiBjbGFzcz1cImZvb1wiPmZvbzwvZGl2PlxuICA8ZGl2IGNsYXNzPVwiZm9vXCI+Zm9vPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJmb29cIj5mb288L2Rpdj5cbiAgPGRpdj57eyBkeW5hbWljIH19PC9kaXY+XG48L2Rpdj4iLCJzc3IiOmZhbHNlLCJvcHRpb25zIjp7ImhvaXN0U3RhdGljIjp0cnVlfX0=)). These static vnodes are mounted by directly setting `innerHTML`.
+Ayrıca art arda yeterince statik element varsa bunlar, hepsine karşılık gelen düz HTML dizesini içeren tek bir "statik sanal düğüm" (static vnode) hâlinde birleştirilir ([Örnek](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2PlxuICA8ZGl2IGNsYXNzPVwiZm9vXCI+Zm9vPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJmb29cIj5mb288L2Rpdj5cbiAgPGRpdiBjbGFzcz1cImZvb1wiPmZvbzwvZGl2PlxuICA8ZGl2IGNsYXNzPVwiZm9vXCI+Zm9vPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJmb29cIj5mb288L2Rpdj5cbiAgPGRpdj57eyBkeW5hbWljIH19PC9kaXY+XG48L2Rpdj4iLCJzc3IiOmZhbHNlLCJvcHRpb25zIjp7ImhvaXN0U3RhdGljIjp0cnVlfX0=)). Bu statik sanal düğümler, doğrudan `innerHTML` değeri ayarlanarak mount edilir.
 
-### Patch Flags {#patch-flags}
+### Patch Bayrakları {#patch-flags}
 
-For a single element with dynamic bindings, we can also infer a lot of information from it at compile time:
+Dinamik bağlamalar içeren tek bir elementten de derleme zamanında pek çok bilgi çıkarabiliriz:
 
 ```vue-html
-<!-- class binding only -->
+<!-- yalnızca class bağlaması -->
 <div :class="{ active }"></div>
 
-<!-- id and value bindings only -->
+<!-- yalnızca id ve value bağlamaları -->
 <input :id="id" :value="value">
 
-<!-- text children only -->
+<!-- yalnızca metin türünde alt düğümler -->
 <div>{{ dynamic }}</div>
 ```
 
-[Inspect in Template Explorer](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2IDpjbGFzcz1cInsgYWN0aXZlIH1cIj48L2Rpdj5cblxuPGlucHV0IDppZD1cImlkXCIgOnZhbHVlPVwidmFsdWVcIj5cblxuPGRpdj57eyBkeW5hbWljIH19PC9kaXY+Iiwib3B0aW9ucyI6e319)
+[Template Explorer'da İnceleyin](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2IDpjbGFzcz1cInsgYWN0aXZlIH1cIj48L2Rpdj5cblxuPGlucHV0IDppZD1cImlkXCIgOnZhbHVlPVwidmFsdWVcIj5cblxuPGRpdj57eyBkeW5hbWljIH19PC9kaXY+Iiwib3B0aW9ucyI6e319)
 
-When generating the render function code for these elements, Vue encodes the type of update each of them needs directly in the vnode creation call:
+Vue, bu elementler için render fonksiyonu kodunu üretirken her elementin ihtiyaç duyduğu güncelleme türünü doğrudan sanal düğümü oluşturan çağrıda kodlar:
 
 ```js{3}
 createElementVNode("div", {
@@ -111,55 +111,55 @@ createElementVNode("div", {
 }, null, 2 /* CLASS */)
 ```
 
-The last argument, `2`, is a [patch flag](https://github.com/vuejs/core/blob/main/packages/shared/src/patchFlags.ts). An element can have multiple patch flags, which will be merged into a single number. The runtime renderer can then check against the flags using [bitwise operations](https://en.wikipedia.org/wiki/Bitwise_operation) to determine whether it needs to do certain work:
+Son argüman olan `2`, bir [patch bayrağıdır](https://github.com/vuejs/core/blob/main/packages/shared/src/patchFlags.ts). Bir elementin birden fazla patch bayrağı (patch flag) olabilir. Bu bayraklar tek bir sayıda birleştirilir. Çalışma zamanındaki render edici, belirli bir işlemin gerekli olup olmadığını anlamak için bayrakları [bit düzeyinde işlemlerle](https://en.wikipedia.org/wiki/Bitwise_operation) kontrol edebilir:
 
 ```js
 if (vnode.patchFlag & PatchFlags.CLASS /* 2 */) {
-  // update the element's class
+  // elementin class niteliğini güncelle
 }
 ```
 
-Bitwise checks are extremely fast. With the patch flags, Vue is able to do the least amount of work necessary when updating elements with dynamic bindings.
+Bit düzeyinde işlemlerle (bitwise operation) yapılan kontroller son derece hızlıdır. Patch bayrakları sayesinde Vue, dinamik bağlamaları olan elementleri güncellerken işlem sayısını gereken en düşük düzeyde tutabilir.
 
-Vue also encodes the type of children a vnode has. For example, a template that has multiple root nodes is represented as a fragment. In most cases, we know for sure that the order of these root nodes will never change, so this information can also be provided to the runtime as a patch flag:
+Vue, sanal düğümün alt düğümlerinin türünü de kodlar. Örneğin, birden fazla kök düğümü olan şablon bir fragment ile temsil edilir. Çoğu durumda bu kök düğümlerin sırasının hiç değişmeyeceğini kesin olarak biliriz. Bu nedenle bu bilgi çalışma zamanına bir patch bayrağı olarak da iletilebilir:
 
 ```js{4}
 export function render() {
   return (_openBlock(), _createElementBlock(_Fragment, null, [
-    /* children */
+    /* alt düğümler */
   ], 64 /* STABLE_FRAGMENT */))
 }
 ```
 
-The runtime can thus completely skip child-order reconciliation for the root fragment.
+Böylece çalışma zamanı, kök fragment içindeki alt düğümlerin sırasını uzlaştırma işlemini tümüyle atlayabilir.
 
-### Tree Flattening {#tree-flattening}
+### Ağacı Düzleştirme {#tree-flattening}
 
-Taking another look at the generated code from the previous example, you'll notice the root of the returned virtual DOM tree is created using a special `createElementBlock()` call:
+Önceki örnekte üretilen koda tekrar baktığınızda, dönen sanal DOM ağacının kökünün özel bir `createElementBlock()` çağrısıyla oluşturulduğunu görürsünüz:
 
 ```js{2}
 export function render() {
   return (_openBlock(), _createElementBlock(_Fragment, null, [
-    /* children */
+    /* alt düğümler */
   ], 64 /* STABLE_FRAGMENT */))
 }
 ```
 
-Conceptually, a "block" is a part of the template that has stable inner structure. In this case, the entire template has a single block because it does not contain any structural directives like `v-if` and `v-for`.
+Kavramsal olarak "blok" (block), şablonun iç yapısı değişmeyen bir bölümüdür. Bu örnekte şablonun tamamı tek bloktan oluşur, çünkü şablonda `v-if` ve `v-for` gibi yapısal yönergeler (directive) bulunmaz.
 
-Each block tracks any descendant nodes (not just direct children) that have patch flags. For example:
+Her blok, alt ağacında patch bayrağı taşıyan tüm düğümleri takip eder. Buna hem doğrudan alt düğümler hem de daha derindeki düğümler dahildir. Aşağıdaki örnek bu takibi gösterir:
 
 ```vue-html{3,5}
-<div> <!-- root block -->
-  <div>...</div>         <!-- not tracked -->
-  <div :id="id"></div>   <!-- tracked -->
-  <div>                  <!-- not tracked -->
-    <div>{{ bar }}</div> <!-- tracked -->
+<div> <!-- kök blok -->
+  <div>...</div>         <!-- takip edilmez -->
+  <div :id="id"></div>   <!-- takip edilir -->
+  <div>                  <!-- takip edilmez -->
+    <div>{{ bar }}</div> <!-- takip edilir -->
   </div>
 </div>
 ```
 
-The result is a flattened array that contains only the dynamic descendant nodes:
+Sonuçta yalnızca alt ağaçtaki dinamik düğümleri içeren düzleştirilmiş bir dizi elde edilir:
 
 ```
 div (block root)
@@ -167,26 +167,26 @@ div (block root)
 - div with {{ bar }} binding
 ```
 
-When this component needs to re-render, it only needs to traverse the flattened tree instead of the full tree. This is called **Tree Flattening**, and it greatly reduces the number of nodes that need to be traversed during virtual DOM reconciliation. Any static parts of the template are effectively skipped.
+Bu bileşeni yeniden render etmek için ağacın tamamı yerine yalnızca düzleştirilmiş ağacı dolaşmak yeterlidir. Buna **ağacı düzleştirme** (tree flattening) denir. Bu işlem, sanal DOM uzlaştırması sırasında dolaşılması gereken düğüm sayısını büyük ölçüde azaltır. Böylece şablonun statik bölümleri fiilen atlanır.
 
-`v-if` and `v-for` directives will create new block nodes:
+`v-if` ve `v-for` yönergeleri yeni blok düğümleri oluşturur:
 
 ```vue-html
-<div> <!-- root block -->
+<div> <!-- kök blok -->
   <div>
-    <div v-if> <!-- if block -->
+    <div v-if> <!-- if bloğu -->
       ...
     </div>
   </div>
 </div>
 ```
 
-A child block is tracked inside the parent block's array of dynamic descendants. This retains a stable structure for the parent block.
+Üst blok, alt bloğu da alt ağacındaki dinamik düğümlerle aynı dizide takip eder. Böylece üst bloğun yapısı sabit kalır.
 
-### Impact on SSR Hydration {#impact-on-ssr-hydration}
+### SSR Hydration Performansına Etkisi {#impact-on-ssr-hydration}
 
-Both patch flags and tree flattening also greatly improve Vue's [SSR Hydration](/guide/scaling-up/ssr#client-hydration) performance:
+Hem patch bayrakları hem de ağacı düzleştirme, sunucu tarafında render etme (SSR) sonrasında Vue'nun [istemci tarafı hydration](/guide/scaling-up/ssr#client-hydration) performansını da büyük ölçüde artırır:
 
-- Single element hydration can take fast paths based on the corresponding vnode's patch flag.
+- Vue, tek bir elementi hydrate ederken ilgili sanal düğümün patch bayrağına göre işlemi daha kısa yoldan tamamlayabilir.
 
-- Only block nodes and their dynamic descendants need to be traversed during hydration, effectively achieving partial hydration at the template level.
+- Hydration sırasında yalnızca blok düğümlerinin ve bunların alt ağaçlarındaki dinamik düğümlerin dolaşılması gerekir. Böylece şablon düzeyinde fiilen kısmi hydration (partial hydration) sağlanır.

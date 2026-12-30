@@ -1,8 +1,8 @@
-# Özel Render Edici API'si {#custom-renderer-api}
+# Özel Render Edici {#custom-renderer-api}
 
 ## createRenderer() {#createrenderer}
 
-Özel bir render edici oluşturur. Platforma özgü düğüm oluşturma ve değiştirme API'lerini sağlayarak Vue'nun çekirdek çalışma zamanını DOM dışındaki ortamları hedeflemek için kullanabilirsiniz.
+Özel bir render edici oluşturur. Düğüm oluşturmak ve değiştirmek için platforma özgü API'ler sağlarsanız DOM'un bulunmadığı ortamlarda da Vue'nun çekirdek çalışma zamanından yararlanabilirsiniz.
 
 - **Tür**
 
@@ -74,4 +74,4 @@
   export * from '@vue/runtime-core'
   ```
 
-  Vue'nun kendi `@vue/runtime-dom` paketi de [aynı API kullanılarak geliştirilmiştir](https://github.com/vuejs/core/blob/main/packages/runtime-dom/src/index.ts). Daha sade bir uygulama için Vue'nun kendi birim testlerinde kullandığı özel paket olan [`@vue/runtime-test`](https://github.com/vuejs/core/blob/main/packages/runtime-test/src/index.ts) paketine göz atın.
+  Vue'nun kendi `@vue/runtime-dom` paketi de [aynı API kullanılarak geliştirilmiştir](https://github.com/vuejs/core/blob/main/packages/runtime-dom/src/index.ts). Daha sade bir örnek görmek için Vue'nun kendi birim testleri için kullandığı ve yayımlamadığı [`@vue/runtime-test`](https://github.com/vuejs/core/blob/main/packages/runtime-test/src/index.ts) paketine göz atın.

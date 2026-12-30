@@ -8,7 +8,7 @@ import SwitchComponent from './keep-alive-demos/SwitchComponent.vue'
 
 ## Temel Kullanım {#basic-usage}
 
-Bileşenlerin Temelleri bölümünde, [dinamik bileşenler](/guide/essentials/component-basics#dynamic-components) için özel `<component>` elementini kullanan söz dizimini tanıtmıştık.
+Bileşenlerin Temelleri bölümünde, [dinamik bileşenler](/guide/essentials/component-basics#dynamic-components) için özel `<component>` elementini kullanan söz dizimini tanıtmıştık:
 
 ```vue-html
 <component :is="activeComponent" />
@@ -16,13 +16,13 @@ Bileşenlerin Temelleri bölümünde, [dinamik bileşenler](/guide/essentials/co
 
 Varsayılan olarak Vue, başka bir bileşene geçtiğinizde etkin bileşen örneğini unmount eder. Böylece örneğin durumunda (state) yapılan tüm değişiklikler kaybolur. Bu bileşen yeniden görüntülendiğinde Vue, yalnızca başlangıç durumunu taşıyan yeni bir örnek oluşturur.
 
-Aşağıdaki örnekte durum tutan iki bileşen var. A bileşeninde bir sayaç, B bileşeninde ise `v-model` aracılığıyla bir giriş alanının değeriyle eşitlenen bir mesaj var. Bileşenlerden birinin durumunu değiştirin. Ardından diğer bileşene geçip durumunu değiştirdiğiniz bileşene geri dönün.
+Aşağıdaki örnekte durum tutan iki bileşen var. A bileşeninde bir sayaç, B bileşeninde ise `v-model` aracılığıyla bir giriş alanının değeriyle eşitlenen bir mesaj var. Bileşenlerden birinin durumunu değiştirin. Ardından diğer bileşene geçip durumunu değiştirdiğiniz bileşene geri dönün:
 
 <SwitchComponent />
 
 Bileşene geri döndüğünüzde daha önce değiştirdiğiniz durumun sıfırlandığını görürsünüz.
 
-Geçiş sırasında yeni bir bileşen örneği oluşturmak normalde işe yarar ama burada iki bileşen örneğini etkin olmadıklarında bile korumak isteriz. Bunun için dinamik bileşenimizi yerleşik `<KeepAlive>` bileşeniyle sarmalayabiliriz.
+Geçiş sırasında yeni bir bileşen örneği oluşturmak normalde işe yarar ama burada iki bileşen örneğini etkin olmadıklarında bile korumak isteriz. Bunun için dinamik bileşenimizi yerleşik `<KeepAlive>` bileşeniyle sarmalayabiliriz:
 
 ```vue-html
 <!-- Etkin olmayan bileşenler önbelleğe alınır! -->
@@ -31,7 +31,7 @@ Geçiş sırasında yeni bir bileşen örneği oluşturmak normalde işe yarar a
 </KeepAlive>
 ```
 
-Böylece bileşenler arasında geçiş yaptığımızda durum korunur.
+Böylece bileşenler arasında geçiş yaptığımızda durum korunur:
 
 <SwitchComponent use-KeepAlive />
 
@@ -52,7 +52,7 @@ Böylece bileşenler arasında geçiş yaptığımızda durum korunur.
 
 ## Dahil Etme / Hariç Tutma {#include-exclude}
 
-Varsayılan olarak `<KeepAlive>`, içindeki her bileşen örneğini önbelleğe alır. Bu davranışı `include` ve `exclude` prop'larıyla özelleştirebiliriz. Her iki prop da adların virgülle ayrıldığı bir dize, bir `RegExp` veya bu iki türden değerler içeren bir dizi alabilir.
+Varsayılan olarak `<KeepAlive>`, içindeki her bileşen örneğini önbelleğe alır. Bu davranışı `include` ve `exclude` prop'larıyla özelleştirebiliriz. Her iki prop da adların virgülle ayrıldığı bir dize, bir `RegExp` veya bu iki türden değerler içeren bir dizi alabilir:
 
 ```vue-html
 <!-- virgülle ayrılmış dize -->
@@ -93,7 +93,7 @@ Eşleşme, bileşenin [`name`](/api/options-misc#name) seçeneğine göre denetl
 
 <div class="composition-api">
 
-Önbellekte tutulan bir bileşen, bu iki durum için [`onActivated()`](/api/composition-api-lifecycle#onactivated) ve [`onDeactivated()`](/api/composition-api-lifecycle#ondeactivated) kullanarak yaşam döngüsü kancaları (lifecycle hook) kaydedebilir.
+Önbellekte tutulan bir bileşen, bu iki durum için [`onActivated()`](/api/composition-api-lifecycle#onactivated) ve [`onDeactivated()`](/api/composition-api-lifecycle#ondeactivated) kullanarak yaşam döngüsü kancaları (lifecycle hook) kaydedebilir:
 
 ```vue
 <script setup>
@@ -114,7 +114,7 @@ onDeactivated(() => {
 </div>
 <div class="options-api">
 
-Önbellekte tutulan bir bileşen, bu iki durumun yaşam döngüsü kancalarını [`activated`](/api/options-lifecycle#activated) ve [`deactivated`](/api/options-lifecycle#deactivated) ile kaydedebilir.
+Önbellekte tutulan bir bileşen, bu iki durumun yaşam döngüsü kancalarını [`activated`](/api/options-lifecycle#activated) ve [`deactivated`](/api/options-lifecycle#deactivated) ile kaydedebilir:
 
 ```js
 export default {
@@ -131,7 +131,7 @@ export default {
 
 </div>
 
-Aşağıdaki noktaları göz önünde bulundurun.
+Aşağıdaki noktaları göz önünde bulundurun:
 
 - <span class="composition-api">`onActivated`</span><span class="options-api">`activated`</span> kancası bileşen mount edildiğinde de, <span class="composition-api">`onDeactivated`</span><span class="options-api">`deactivated`</span> kancası ise bileşen unmount edildiğinde de çağrılır.
 

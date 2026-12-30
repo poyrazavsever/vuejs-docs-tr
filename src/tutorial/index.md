@@ -1,6 +1,6 @@
 ---
 page: true
-title: Tutorial
+title: Eğitim
 sidebar: false
 aside: false
 footer: false

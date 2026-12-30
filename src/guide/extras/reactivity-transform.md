@@ -14,7 +14,7 @@ Tepkisellik Dönüşümü yalnızca Composition API ile kullanılabilir ve bir d
 
 Composition API'nin kullanıma sunulmasından bu yana yanıt bekleyen başlıca sorulardan biri, ref'ler ile tepkisel nesneler arasında nasıl seçim yapılacağıdır. Tepkisel nesnelere yapı bozumu (destructure) uygularken tepkiselliği (reactivity) kaybedebilirsiniz. Ref'leri kullanırken de her yerde `.value` yazmak zahmetli olabilir. Ayrıca bir tür sistemi (type system) kullanmıyorsanız `.value` yazmayı unutabilirsiniz.
 
-[Vue Tepkisellik Dönüşümü](https://github.com/vuejs/core/tree/main/packages/reactivity-transform), derleme zamanında (compile-time) uygulanan ve aşağıdaki gibi kod yazmamızı sağlayan bir dönüşümdür.
+[Vue Tepkisellik Dönüşümü](https://github.com/vuejs/core/tree/main/packages/reactivity-transform), derleme zamanında (compile-time) uygulanan ve aşağıdaki gibi kod yazmamızı sağlayan bir dönüşümdür:
 
 ```vue
 <script setup>
@@ -34,7 +34,7 @@ function increment() {
 
 Buradaki `$ref()` metodu bir **derleme zamanı makrosudur** (compile-time macro). Çalışma zamanında çağrılacak gerçek bir metot değildir. Vue derleyicisine `count` değişkenini bir **tepkisel değişken** (reactive variable) olarak ele alması gerektiğini bildirir.
 
-Tepkisel değişkenlere normal değişkenler gibi erişebilir ve yeniden değer atayabilirsiniz. Derleyici bu işlemleri ref'lerin `.value` özelliğini kullanacak şekilde dönüştürür. Örneğin yukarıdaki bileşenin `<script>` bölümü derlendiğinde şu kod ortaya çıkar.
+Tepkisel değişkenlere normal değişkenler gibi erişebilir ve yeniden değer atayabilirsiniz. Derleyici bu işlemleri ref'lerin `.value` özelliğini kullanacak şekilde dönüştürür. Örneğin yukarıdaki bileşenin `<script>` bölümü derlendiğinde şu kod ortaya çıkar:
 
 ```js{5,8}
 import { ref } from 'vue'
@@ -48,7 +48,7 @@ function increment() {
 }
 ```
 
-Ref döndüren her tepkisellik API'sinin `$` önekli bir makro karşılığı vardır. Aşağıdaki API'ler bu gruba girer.
+Ref döndüren her tepkisellik API'sinin `$` önekli bir makro karşılığı vardır. Aşağıdaki API'ler bu gruba girer:
 
 - [`ref`](/api/reactivity-core#ref) -> `$ref`
 - [`computed`](/api/reactivity-core#computed) -> `$computed`
@@ -56,7 +56,7 @@ Ref döndüren her tepkisellik API'sinin `$` önekli bir makro karşılığı va
 - [`customRef`](/api/reactivity-advanced#customref) -> `$customRef`
 - [`toRef`](/api/reactivity-utilities#toref) -> `$toRef`
 
-Tepkisellik Dönüşümü etkin olduğunda bu makrolar global olarak kullanılabilir ve içe aktarılmaları gerekmez. Kullanımlarını daha açık hâle getirmek isterseniz makroları `vue/macros` üzerinden içe aktarabilirsiniz.
+Tepkisellik Dönüşümü etkin olduğunda bu makrolar global olarak kullanılabilir ve içe aktarılmaları gerekmez. Kullanımlarını daha açık hâle getirmek isterseniz makroları `vue/macros` üzerinden içe aktarabilirsiniz:
 
 ```js
 import { $ref } from 'vue/macros'
@@ -66,7 +66,7 @@ let count = $ref(0)
 
 ## `$()` ile Yapı Bozumu {#destructuring-with}
 
-Bileşim fonksiyonlarının (composition function) ref'lerden oluşan bir nesne döndürmesi yaygındır. Bu ref'leri almak için de sıklıkla yapı bozumu kullanılır. Tepkisellik Dönüşümü bu amaçla **`$()`** makrosunu sağlar.
+Bileşim fonksiyonlarının (composition function) ref'lerden oluşan bir nesne döndürmesi yaygındır. Bu ref'leri almak için de sıklıkla yapı bozumu kullanılır. Tepkisellik Dönüşümü bu amaçla **`$()`** makrosunu sağlar:
 
 ```js
 import { useMouse } from '@vueuse/core'
@@ -76,7 +76,7 @@ const { x, y } = $(useMouse())
 console.log(x, y)
 ```
 
-Derleme çıktısı aşağıdaki gibidir.
+Derleme çıktısı aşağıdaki gibidir:
 
 ```js
 import { toRef } from 'vue'
@@ -95,7 +95,7 @@ console.log(x.value, y.value)
 
 ## `$()` ile Mevcut Ref'leri Tepkisel Değişkenlere Dönüştürme {#convert-existing-refs-to-reactive-variables-with}
 
-Bazı durumlarda sarmaladığımız fonksiyonlar da ref döndürebilir. Ancak Vue derleyicisi bir fonksiyonun ref döndüreceğini önceden bilemez. Böyle durumlarda `$()` makrosunu mevcut herhangi bir ref'i tepkisel değişkene dönüştürmek için de kullanabilirsiniz.
+Bazı durumlarda sarmaladığımız fonksiyonlar da ref döndürebilir. Ancak Vue derleyicisi bir fonksiyonun ref döndüreceğini önceden bilemez. Böyle durumlarda `$()` makrosunu mevcut herhangi bir ref'i tepkisel değişkene dönüştürmek için de kullanabilirsiniz:
 
 ```js
 function myCreateRef() {
@@ -107,13 +107,13 @@ let count = $(myCreateRef())
 
 ## Tepkisel Prop'larda Yapı Bozumu {#reactive-props-destructure}
 
-`<script setup>` içinde `defineProps()` kullanımında şu anda iki sorun vardır.
+`<script setup>` içinde `defineProps()` kullanımında şu anda iki sorun vardır:
 
 1. `.value` kullanımında olduğu gibi, tepkiselliği korumak için prop'lara her zaman `props.x` biçiminde erişmeniz gerekir. Bu nedenle `defineProps` sonucuna yapı bozumu uygulayamazsınız. Elde edilen değişkenler tepkisel değildir ve güncellenmez.
 
 2. [Yalnızca tür belirten prop bildirimini](/api/sfc-script-setup#type-only-props-emit-declarations) kullandığınızda prop'ların varsayılan değerlerini belirtmenin pratik bir yolu yoktur. `withDefaults()` API'sini tam da bu amaçla sunduk, ancak kullanımı hâlâ zahmetlidir.
 
-`defineProps` ile yapı bozumu kullandığımızda bu sorunları derleme zamanında bir dönüşüm uygulayarak çözebiliriz. Bu dönüşüm, daha önce `$()` örneğinde gördüğümüze benzer.
+`defineProps` ile yapı bozumu kullandığımızda bu sorunları derleme zamanında bir dönüşüm uygulayarak çözebiliriz. Bu dönüşüm, daha önce `$()` örneğinde gördüğümüze benzer:
 
 ```html
 <script setup lang="ts">
@@ -139,7 +139,7 @@ let count = $(myCreateRef())
 </script>
 ```
 
-Derleyici yukarıdaki kodu eşdeğer bir çalışma zamanı bildirimine dönüştürür.
+Derleyici yukarıdaki kodu eşdeğer bir çalışma zamanı bildirimine dönüştürür:
 
 ```js
 export default {
@@ -158,11 +158,11 @@ export default {
 
 ## Fonksiyonlar Arasında Tepkiselliği Koruma {#retaining-reactivity-across-function-boundaries}
 
-Tepkisel değişkenler her yerde `.value` kullanma gereğini ortadan kaldırır. Ancak bu değişkenleri fonksiyonlar arasında aktarırken iki durumda "tepkisellik kaybı" yaşanabilir.
+Tepkisel değişkenler her yerde `.value` kullanma gereğini ortadan kaldırır. Ancak bu değişkenleri fonksiyonlar arasında aktarırken iki durumda "tepkisellik kaybı" yaşanabilir:
 
 ### Fonksiyona Argüman Olarak Geçirme {#passing-into-function-as-argument}
 
-Örneğin argüman olarak bir ref bekleyen şu fonksiyonu ele alalım.
+Örneğin argüman olarak bir ref bekleyen şu fonksiyonu ele alalım:
 
 ```ts
 function trackChange(x: Ref<number>) {
@@ -175,14 +175,14 @@ let count = $ref(0)
 trackChange(count) // çalışmaz!
 ```
 
-Yukarıdaki örnek beklendiği gibi çalışmaz çünkü derlendiğinde şu kod ortaya çıkar.
+Yukarıdaki örnek beklendiği gibi çalışmaz çünkü derlendiğinde şu kod ortaya çıkar:
 
 ```ts
 let count = ref(0)
 trackChange(count.value)
 ```
 
-Burada `trackChange` gerçek bir ref bekler. Ancak `count.value` bir sayı olarak iletilir. `count` değişkenini fonksiyona geçirmeden önce `$$()` ile sarmalayarak bunu düzeltebilirsiniz.
+Burada `trackChange` gerçek bir ref bekler. Ancak `count.value` bir sayı olarak iletilir. `count` değişkenini fonksiyona geçirmeden önce `$$()` ile sarmalayarak bunu düzeltebilirsiniz:
 
 ```diff
 let count = $ref(0)
@@ -190,7 +190,7 @@ let count = $ref(0)
 + trackChange($$(count))
 ```
 
-Derleyici yukarıdaki kodu şu hâle getirir.
+Derleyici yukarıdaki kodu şu hâle getirir:
 
 ```js
 import { ref } from 'vue'
@@ -203,7 +203,7 @@ Gördüğümüz gibi, `$$()` bir **dönüşümü atlama işareti** (escape hint)
 
 ### Fonksiyon Kapsamından Değer Döndürme {#returning-inside-function-scope}
 
-Döndürülen bir ifadede tepkisel değişkenleri doğrudan kullanırsanız tepkisellik yine kaybolabilir.
+Döndürülen bir ifadede tepkisel değişkenleri doğrudan kullanırsanız tepkisellik yine kaybolabilir:
 
 ```ts
 function useMouse() {
@@ -220,7 +220,7 @@ function useMouse() {
 }
 ```
 
-Yukarıdaki döndürme deyimi derlendiğinde şu kod ortaya çıkar.
+Yukarıdaki döndürme deyimi derlendiğinde şu kod ortaya çıkar:
 
 ```ts
 return {
@@ -231,7 +231,7 @@ return {
 
 Tepkiselliği korumak için ref'lerin o anki değerleri yerine ref'lerin kendilerini döndürmeliyiz.
 
-Bunu düzeltmek için yine `$$()` kullanabiliriz. Bu durumda `$$()` doğrudan döndürülen nesneye uygulanabilir. `$$()` çağrısı içinde kullandığımız her tepkisel değişken, karşılık geldiği ref'e başvurmaya devam eder.
+Bunu düzeltmek için yine `$$()` kullanabiliriz. Bu durumda `$$()` doğrudan döndürülen nesneye uygulanabilir. `$$()` çağrısı içinde kullandığımız her tepkisel değişken, karşılık geldiği ref'e başvurmaya devam eder:
 
 ```ts
 function useMouse() {
@@ -250,7 +250,7 @@ function useMouse() {
 
 ### Yapı Bozumu ile Alınan Prop'larda `$$()` Kullanma {#using-on-destructured-props}
 
-Yapı bozumu ile alınan prop'lar da tepkisel değişken olduğu için `$$()` bu prop'larda da çalışır. Derleyici, verimlilik için bu dönüşümde `toRef` kullanır.
+Yapı bozumu ile alınan prop'lar da tepkisel değişken olduğu için `$$()` bu prop'larda da çalışır. Derleyici, verimlilik için bu dönüşümde `toRef` kullanır:
 
 ```ts
 const { count } = defineProps<{ count: number }>()
@@ -258,7 +258,7 @@ const { count } = defineProps<{ count: number }>()
 passAsRef($$(count))
 ```
 
-Örnek derlendiğinde şu kod ortaya çıkar.
+Örnek derlendiğinde şu kod ortaya çıkar:
 
 ```js
 setup(props) {
@@ -273,7 +273,7 @@ Vue, global olarak kullanılabilen bu makrolar için tür tanımları (typings) 
 
 Böylece makrolar, Vue'nun Tek Dosyalı Bileşenlerinin (SFC) yanı sıra geçerli JS / TS kodu yazılabilen her dosyada çalışabilir.
 
-Makrolar global olarak kullanılabildiği için türlerine açıkça başvurmanız gerekir. Bunu örneğin bir `env.d.ts` dosyasında yapabilirsiniz.
+Makrolar global olarak kullanılabildiği için türlerine açıkça başvurmanız gerekir. Bunu örneğin bir `env.d.ts` dosyasında yapabilirsiniz:
 
 ```ts
 /// <reference types="vue/macros-global" />

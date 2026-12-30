@@ -1,4 +1,4 @@
-# Custom Directives {#custom-directives}
+# Özel Yönergeler {#custom-directives}
 
 <script setup>
 const vHighlight = {
@@ -19,19 +19,19 @@ const vHighlight = {
 }
 </style>
 
-## Introduction {#introduction}
+## Giriş {#introduction}
 
-In addition to the default set of directives shipped in core (like `v-model` or `v-show`), Vue also allows you to register your own custom directives.
+Vue çekirdeğinde `v-model` ve `v-show` gibi varsayılan yönergeler (directive) bulunur. Vue, kendi özel yönergelerinizi kaydetmenize de olanak tanır.
 
-We have introduced two forms of code reuse in Vue: [components](/guide/essentials/component-basics) and [composables](./composables). Components are the main building blocks, while composables are focused on reusing stateful logic. Custom directives, on the other hand, are mainly intended for reusing logic that involves low-level DOM access on plain elements.
+Şimdiye kadar [Bileşenlerin Temelleri](/guide/essentials/component-basics) ve [Composable'lar](./composables) bölümlerinde Vue'da kodu yeniden kullanmanın iki yolunu gördük. Bileşenler ana yapı taşlarıdır. Composable'lar ise durumlu mantığı (stateful logic) yeniden kullanmaya odaklanır. Özel yönergelerin temel amacı, sıradan DOM elementlerine düşük düzeyde erişim gerektiren mantığı yeniden kullanmaktır.
 
-A custom directive is defined as an object containing lifecycle hooks similar to those of a component. The hooks receive the element the directive is bound to. Here is an example of a directive that adds a class to an element when it is inserted into the DOM by Vue:
+Özel bir yönerge, bileşenlerdekine benzer yaşam döngüsü kancaları (lifecycle hook) içeren bir nesne olarak tanımlanır. Kancalar, yönergenin bağlandığı elementi alır. Aşağıdaki örnekte yönerge, Vue bir elementi DOM'a eklediğinde o elemente bir sınıf ekler:
 
 <div class="composition-api">
 
 ```vue
 <script setup>
-// enables v-highlight in templates
+// v-highlight yönergesini şablonlarda kullanılabilir kılar
 const vHighlight = {
   mounted: (el) => {
     el.classList.add('is-highlight')
@@ -55,7 +55,7 @@ const highlight = {
 
 export default {
   directives: {
-    // enables v-highlight in template
+    // v-highlight yönergesini şablonda kullanılabilir kılar
     highlight
   }
 }
@@ -68,14 +68,14 @@ export default {
 </div>
 
 <div class="demo">
-  <p v-highlight>This sentence is important!</p>
+  <p v-highlight>Bu cümle önemli!</p>
 </div>
 
 <div class="composition-api">
 
-In `<script setup>`, any camelCase variable that starts with the `v` prefix can be used as a custom directive. In the example above, `vHighlight` can be used in the template as `v-highlight`.
+`<script setup>` içinde `v` ön ekiyle başlayan camelCase biçimindeki her değişkeni özel yönerge olarak kullanabilirsiniz. Yukarıdaki örnekte `vHighlight` değişkenini şablonda `v-highlight` olarak kullanabilirsiniz.
 
-If you are not using `<script setup>`, custom directives can be registered using the `directives` option:
+`<script setup>` kullanmıyorsanız özel yönergeleri `directives` seçeneğiyle kaydedebilirsiniz:
 
 ```js
 export default {
@@ -83,7 +83,7 @@ export default {
     /*...*/
   },
   directives: {
-    // enables v-highlight in template
+    // v-highlight yönergesini şablonda kullanılabilir kılar
     highlight: {
       /* ... */
     }
@@ -95,36 +95,36 @@ export default {
 
 <div class="options-api">
 
-Similar to components, custom directives must be registered so that they can be used in templates. In the example above, we are using local registration via the `directives` option.
+Bileşenler gibi özel yönergelerin de şablonlarda kullanılabilmesi için kaydedilmesi gerekir. Yukarıdaki örnekte `directives` seçeneğiyle yerel kayıt yapıyoruz.
 
 </div>
 
-It is also common to globally register custom directives at the app level:
+Özel yönergeleri uygulama düzeyinde global olarak kaydetmek de yaygındır:
 
 ```js
 const app = createApp({})
 
-// make v-highlight usable in all components
+// v-highlight yönergesini tüm bileşenlerde kullanılabilir kılar
 app.directive('highlight', {
   /* ... */
 })
 ```
 
-It is possible to type global custom directives by extending the `GlobalDirectives` interface from `vue`
+`vue` paketindeki `GlobalDirectives` arayüzünü genişleterek global özel yönergelere tür verebilirsiniz.
 
-More Details: [Typing Custom Global Directives](/guide/typescript/composition-api#typing-global-custom-directives) <sup class="vt-badge ts" />
+[Global Özel Yönergelere Tür Verme](/guide/typescript/composition-api#typing-global-custom-directives) bölümünde daha fazla ayrıntı bulabilirsiniz. <sup class="vt-badge ts" />
 
-## When to use custom directives {#when-to-use}
+## Özel Yönergeler Ne Zaman Kullanılır? {#when-to-use}
 
-Custom directives should only be used when the desired functionality can only be achieved via direct DOM manipulation.
+Özel yönergeleri yalnızca istediğiniz işlev için DOM'a doğrudan müdahalenin zorunlu olduğu durumlarda kullanmalısınız.
 
-A common example of this is a `v-focus` custom directive that brings an element into focus.
+Bunun yaygın bir örneği, bir elementi odağa alan `v-focus` özel yönergesidir.
 
 <div class="composition-api">
 
 ```vue
 <script setup>
-// enables v-focus in templates
+// v-focus yönergesini şablonlarda kullanılabilir kılar
 const vFocus = {
   mounted: (el) => el.focus()
 }
@@ -146,7 +146,7 @@ const focus = {
 
 export default {
   directives: {
-    // enables v-focus in template
+    // v-focus yönergesini şablonda kullanılabilir kılar
     focus
   }
 }
@@ -158,88 +158,88 @@ export default {
 
 </div>
 
-This directive is more useful than the `autofocus` attribute because it works not just on page load - it also works when the element is dynamically inserted by Vue!
+Bu yönerge hem sayfa yüklenirken hem de Vue elementi dinamik olarak eklediğinde çalışır. Bu yüzden `autofocus` niteliğinden daha kullanışlıdır!
 
-Declarative templating with built-in directives such as `v-bind` is recommended when possible because they are more efficient and server-rendering friendly.
+Mümkün olduğunda `v-bind` gibi yerleşik yönergelerle bildirimsel (declarative) şablonlar yazmanızı öneririz. Bu yönergeler daha verimlidir ve sunucu tarafında render etmeye elverişlidir.
 
-## Directive Hooks {#directive-hooks}
+## Yönerge Kancaları {#directive-hooks}
 
-A directive definition object can provide several hook functions (all optional):
+Yönergeyi tanımlayan nesne, tümü isteğe bağlı olan çeşitli kanca fonksiyonları sağlayabilir:
 
 ```js
 const myDirective = {
-  // called before bound element's attributes
-  // or event listeners are applied
+  // yönergenin bağlandığı elemente nitelikler
+  // veya olay dinleyicileri uygulanmadan önce çağrılır
   created(el, binding, vnode) {
-    // see below for details on arguments
+    // argümanların ayrıntıları için aşağıya bakın
   },
-  // called right before the element is inserted into the DOM.
+  // element DOM'a eklenmeden hemen önce çağrılır.
   beforeMount(el, binding, vnode) {},
-  // called when the bound element's parent component
-  // and all its children are mounted.
+  // yönergenin bağlandığı elementin üst bileşeni
+  // ve bu bileşenin tüm alt bileşenleri mount edildiğinde çağrılır.
   mounted(el, binding, vnode) {},
-  // called before the parent component is updated
+  // üst bileşen güncellenmeden önce çağrılır
   beforeUpdate(el, binding, vnode, prevVnode) {},
-  // called after the parent component and
-  // all of its children have updated
+  // üst bileşen ve bu bileşenin tüm alt bileşenleri
+  // güncellendikten sonra çağrılır
   updated(el, binding, vnode, prevVnode) {},
-  // called before the parent component is unmounted
+  // üst bileşen unmount edilmeden önce çağrılır
   beforeUnmount(el, binding, vnode) {},
-  // called when the parent component is unmounted
+  // üst bileşen unmount edildiğinde çağrılır
   unmounted(el, binding, vnode) {}
 }
 ```
 
-### Hook Arguments {#hook-arguments}
+### Kanca Argümanları {#hook-arguments}
 
-Directive hooks are passed these arguments:
+Yönerge kancalarına şu argümanlar verilir:
 
-- `el`: the element the directive is bound to. This can be used to directly manipulate the DOM.
+- `el`: Yönergenin bağlandığı element. DOM'a doğrudan müdahale etmek için kullanabilirsiniz.
 
-- `binding`: an object containing the following properties.
+- `binding`: Aşağıdaki özellikleri içeren bir nesne.
 
-  - `value`: The value passed to the directive. For example in `v-my-directive="1 + 1"`, the value would be `2`.
-  - `oldValue`: The previous value, only available in `beforeUpdate` and `updated`. It is available whether or not the value has changed.
-  - `arg`: The argument passed to the directive, if any. For example in `v-my-directive:foo`, the arg would be `"foo"`.
-  - `modifiers`: An object containing modifiers, if any. For example in `v-my-directive.foo.bar`, the modifiers object would be `{ foo: true, bar: true }`.
-  - `instance`: The instance of the component where the directive is used.
-  - `dir`: the directive definition object.
+  - `value`: Yönergeye verilen değer. Örneğin `v-my-directive="1 + 1"` kullanımında değer `2` olur.
+  - `oldValue`: Önceki değer. Değer değişse de değişmese de bu özelliğe yalnızca `beforeUpdate` ve `updated` kancalarında erişebilirsiniz.
+  - `arg`: Varsa yönergeye verilen argüman. Örneğin `v-my-directive:foo` kullanımında argüman `"foo"` olur.
+  - `modifiers`: Varsa değiştiricileri (modifier) içeren bir nesne. Örneğin `v-my-directive.foo.bar` kullanımında değiştiricileri içeren nesne `{ foo: true, bar: true }` olur.
+  - `instance`: Yönergenin kullanıldığı bileşenin örneği (instance).
+  - `dir`: Yönergeyi tanımlayan nesne.
 
-- `vnode`: the underlying VNode representing the bound element.
-- `prevVnode`: the VNode representing the bound element from the previous render. Only available in the `beforeUpdate` and `updated` hooks.
+- `vnode`: Vue'nun, yönergenin bağlandığı elementi temsil etmek için kullandığı VNode.
+- `prevVnode`: Yönergenin bağlandığı elementi önceki render işleminde temsil eden VNode. Yalnızca `beforeUpdate` ve `updated` kancalarında kullanılabilir.
 
-As an example, consider the following directive usage:
+Örnek olarak yönergenin aşağıdaki kullanımını ele alın:
 
 ```vue-html
 <div v-example:foo.bar="baz">
 ```
 
-The `binding` argument would be an object in the shape of:
+`binding` argümanı şu yapıda bir nesne olur:
 
 ```js
 {
   arg: 'foo',
   modifiers: { bar: true },
-  value: /* value of `baz` */,
-  oldValue: /* value of `baz` from previous update */
+  value: /* `baz` değeri */,
+  oldValue: /* `baz` değerinin önceki güncellemedeki hâli */
 }
 ```
 
-Similar to built-in directives, custom directive arguments can be dynamic. For example:
+Yerleşik yönergelerde olduğu gibi özel yönergelerin argümanları da dinamik olabilir. Örneğin:
 
 ```vue-html
 <div v-example:[arg]="value"></div>
 ```
 
-Here the directive argument will be reactively updated based on `arg` property in our component state.
+Bu örnekte yönergenin argümanı, bileşenin durumundaki (state) `arg` özelliğine göre tepkisel olarak güncellenir.
 
-:::tip Note
-Apart from `el`, you should treat these arguments as read-only and never modify them. If you need to share information across hooks, it is recommended to do so through element's [dataset](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset).
+:::tip Not
+`el` dışındaki argümanları salt okunur kabul etmeli ve hiçbir zaman değiştirmemelisiniz. Kancalar arasında bilgi paylaşmanız gerekirse elementin [dataset](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset) özelliğini kullanmanızı öneririz.
 :::
 
-## Function Shorthand {#function-shorthand}
+## Fonksiyonla Kısa Yazım {#function-shorthand}
 
-It's common for a custom directive to have the same behavior for `mounted` and `updated`, with no need for the other hooks. In such cases we can define the directive as a function:
+Çoğu zaman özel bir yönerge `mounted` ve `updated` kancalarında aynı işlemi yapar ve diğer kancalara ihtiyaç duymaz. Böyle durumlarda yönergeyi bir fonksiyon olarak tanımlayabiliriz:
 
 ```vue-html
 <div v-color="color"></div>
@@ -247,14 +247,14 @@ It's common for a custom directive to have the same behavior for `mounted` and `
 
 ```js
 app.directive('color', (el, binding) => {
-  // this will be called for both `mounted` and `updated`
+  // hem `mounted` hem de `updated` için çağrılır
   el.style.color = binding.value
 })
 ```
 
-## Object Literals {#object-literals}
+## Nesne Değişmezleri {#object-literals}
 
-If your directive needs multiple values, you can also pass in a JavaScript object literal. Remember, directives can take any valid JavaScript expression.
+Yönergeniz birden fazla değere ihtiyaç duyuyorsa bir JavaScript nesne değişmezi (object literal) de verebilirsiniz. Yönergelerin geçerli herhangi bir JavaScript ifadesi alabileceğini unutmayın.
 
 ```vue-html
 <div v-demo="{ color: 'white', text: 'hello!' }"></div>
@@ -267,24 +267,24 @@ app.directive('demo', (el, binding) => {
 })
 ```
 
-## Usage on Components {#usage-on-components}
+## Bileşenlerde Kullanım {#usage-on-components}
 
-:::warning Not recommended
-Using custom directives on components is not recommended. Unexpected behaviour may occur when a component has multiple root nodes.
+:::warning Önerilmez
+Bileşenlerde özel yönergelerin kullanılması önerilmez. Bir bileşenin birden fazla kök düğümü varsa beklenmedik davranışlar ortaya çıkabilir.
 :::
 
-When used on components, custom directives will always apply to a component's root node, similar to [Fallthrough Attributes](/guide/components/attrs).
+Bileşenlerde kullanılan özel yönergeler de aktarılan nitelikler (fallthrough attribute) gibi her zaman bileşenin kök düğümüne uygulanır. Bu nitelikler [Aktarılan Nitelikler](/guide/components/attrs) bölümünde ele alınır.
 
 ```vue-html
 <MyComponent v-demo="test" />
 ```
 
 ```vue-html
-<!-- template of MyComponent -->
+<!-- MyComponent bileşeninin şablonu -->
 
-<div> <!-- v-demo directive will be applied here -->
+<div> <!-- v-demo yönergesi buraya uygulanır -->
   <span>My component content</span>
 </div>
 ```
 
-Note that components can potentially have more than one root node. When applied to a multi-root component, a directive will be ignored and a warning will be thrown. Unlike attributes, directives can't be passed to a different element with `v-bind="$attrs"`.
+Bileşenlerin birden fazla kök düğümü olabileceğini unutmayın. Birden fazla kökü olan bir bileşene yönerge uygulandığında Vue, yönergeyi yok sayar ve bir uyarı verir. Niteliklerden farklı olarak yönergeleri `v-bind="$attrs"` ile başka bir elemente aktaramazsınız.

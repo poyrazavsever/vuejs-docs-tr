@@ -2,66 +2,66 @@
 outline: deep
 ---
 
-# Render Functions & JSX {#render-functions-jsx}
+# Render Fonksiyonları ve JSX {#render-functions-jsx}
 
-Vue recommends using templates to build applications in the vast majority of cases. However, there are situations where we need the full programmatic power of JavaScript. That's where we can use the **render function**.
+Vue, uygulama geliştirirken hemen her durumda şablon kullanmanızı önerir. Ancak bazı durumlarda JavaScript'in tüm programlama olanaklarından yararlanmanız gerekir. Böyle durumlarda **render fonksiyonu** (render function) kullanabilirsiniz.
 
-> If you are new to the concept of virtual DOM and render functions, make sure to read the [Rendering Mechanism](/guide/extras/rendering-mechanism) chapter first.
+> Sanal DOM ve render fonksiyonlarıyla yeni tanışıyorsanız önce [Render Mekanizması](/guide/extras/rendering-mechanism) bölümünü okuyun.
 
-## Basic Usage {#basic-usage}
+## Temel Kullanım {#basic-usage}
 
-### Creating Vnodes {#creating-vnodes}
+### Sanal Düğüm Oluşturma {#creating-vnodes}
 
-Vue provides an `h()` function for creating vnodes:
+Vue, sanal düğüm (vnode) oluşturmak için `h()` fonksiyonunu sunar:
 
 ```js
 import { h } from 'vue'
 
 const vnode = h(
-  'div', // type
-  { id: 'foo', class: 'bar' }, // props
+  'div', // tür
+  { id: 'foo', class: 'bar' }, // prop'lar
   [
-    /* children */
+    /* alt öğeler */
   ]
 )
 ```
 
-`h()` is short for **hyperscript** - which means "JavaScript that produces HTML (hypertext markup language)". This name is inherited from conventions shared by many virtual DOM implementations. A more descriptive name could be `createVNode()`, but a shorter name helps when you have to call this function many times in a render function.
+`h()`, **hyperscript** sözcüğünün kısaltmasıdır ve "HTML (hipermetin işaretleme dili) üreten JavaScript" anlamına gelir. Bu ad, pek çok sanal DOM uygulamasının benimsediği bir adlandırma geleneğinden gelir. `createVNode()` daha açıklayıcı bir ad olabilirdi, ancak bir render fonksiyonu içinde bu fonksiyonu defalarca çağırmanız gerektiğinde kısa bir ad işe yarar.
 
-The `h()` function is designed to be very flexible:
+`h()` fonksiyonu oldukça esnek bir kullanım sunacak şekilde tasarlanmıştır:
 
 ```js
-// all arguments except the type are optional
+// tür dışındaki tüm argümanlar isteğe bağlıdır
 h('div')
 h('div', { id: 'foo' })
 
-// both attributes and properties can be used in props
-// Vue automatically picks the right way to assign it
+// prop'larda hem nitelikler hem de özellikler kullanılabilir
+// Vue uygun atama biçimini otomatik olarak seçer
 h('div', { class: 'bar', innerHTML: 'hello' })
 
-// props modifiers such as `.prop` and `.attr` can be added
-// with `.` and `^` prefixes respectively
+// `.prop` ve `.attr` gibi prop değiştiricileri sırasıyla
+// `.` ve `^` önekleriyle eklenebilir
 h('div', { '.name': 'some-name', '^width': '100' })
 
-// class and style have the same object / array
-// value support that they have in templates
+// class ve style, şablonlarda olduğu gibi
+// nesne ve dizi değerlerini destekler
 h('div', { class: [foo, { bar }], style: { color: 'red' } })
 
-// event listeners should be passed as onXxx
+// olay dinleyicileri onXxx biçiminde verilmelidir
 h('div', { onClick: () => {} })
 
-// children can be a string
+// alt öğeler argümanı bir dize olabilir
 h('div', { id: 'foo' }, 'hello')
 
-// props can be omitted when there are no props
+// prop yoksa bu argüman atlanabilir
 h('div', 'hello')
 h('div', [h('span', 'hello')])
 
-// children array can contain mixed vnodes and strings
+// alt öğe dizisi hem sanal düğümler hem de dizeler içerebilir
 h('div', ['hello', h('span', 'hello')])
 ```
 
-The resulting vnode has the following shape:
+Oluşan sanal düğümün yapısı aşağıdaki gibidir:
 
 ```js
 const vnode = h('div', { id: 'foo' }, [])
@@ -72,15 +72,15 @@ vnode.children // []
 vnode.key // null
 ```
 
-:::warning Note
-The full `VNode` interface contains many other internal properties, but it is strongly recommended to avoid relying on any properties other than the ones listed here. This avoids unintended breakage in case the internal properties are changed.
+:::warning Not
+`VNode` arayüzünün tamamında başka birçok dahili özellik de bulunur, ancak yalnızca burada listelenen özelliklere dayanmanızı önemle öneririz. Böylece dahili özellikler değişirse kodunuz beklenmedik biçimde bozulmaz.
 :::
 
-### Declaring Render Functions {#declaring-render-functions}
+### Render Fonksiyonlarını Tanımlama {#declaring-render-functions}
 
 <div class="composition-api">
 
-When using templates with Composition API, the return value of the `setup()` hook is used to expose data to the template. When using render functions, however, we can directly return the render function instead:
+Composition API ile şablon kullanırken `setup()` kancasından döndürdüğünüz değerle verileri şablonun erişimine açarsınız. Render fonksiyonu kullanırken ise doğrudan render fonksiyonunu döndürebilirsiniz:
 
 ```js
 import { ref, h } from 'vue'
@@ -92,15 +92,15 @@ export default {
   setup(props) {
     const count = ref(1)
 
-    // return the render function
+    // render fonksiyonunu döndürün
     return () => h('div', props.msg + count.value)
   }
 }
 ```
 
-The render function is declared inside `setup()` so it naturally has access to the props and any reactive state declared in the same scope.
+Render fonksiyonu `setup()` içinde tanımlandığı için prop'lara ve aynı kapsamda tanımlanan tepkisel duruma (state) erişebilir.
 
-In addition to returning a single vnode, you can also return strings or arrays:
+Tek bir sanal düğümün yanı sıra dize veya dizi de döndürebilirsiniz:
 
 ```js
 export default {
@@ -115,7 +115,7 @@ import { h } from 'vue'
 
 export default {
   setup() {
-    // use an array to return multiple root nodes
+    // birden fazla kök düğüm döndürmek için dizi kullanın
     return () => [
       h('div'),
       h('div'),
@@ -126,13 +126,13 @@ export default {
 ```
 
 :::tip
-Make sure to return a function instead of directly returning values! The `setup()` function is called only once per component, while the returned render function will be called multiple times.
+Doğrudan değer döndürmek yerine bir fonksiyon döndürdüğünüzden emin olun! Vue, `setup()` fonksiyonunu her bileşen için yalnızca bir kez çağırır. Döndürülen render fonksiyonunu ise birden çok kez çağırır.
 :::
 
 </div>
 <div class="options-api">
 
-We can declare render functions using the `render` option:
+`render` seçeneğini kullanarak render fonksiyonu tanımlayabilirsiniz:
 
 ```js
 import { h } from 'vue'
@@ -149,9 +149,9 @@ export default {
 }
 ```
 
-The `render()` function has access to the component instance via `this`.
+`render()` fonksiyonu, bileşen örneğine (instance) `this` üzerinden erişebilir.
 
-In addition to returning a single vnode, you can also return strings or arrays:
+Tek bir sanal düğümün yanı sıra dize veya dizi de döndürebilirsiniz:
 
 ```js
 export default {
@@ -166,7 +166,7 @@ import { h } from 'vue'
 
 export default {
   render() {
-    // use an array to return multiple root nodes
+    // birden fazla kök düğüm döndürmek için dizi kullanın
     return [
       h('div'),
       h('div'),
@@ -178,7 +178,7 @@ export default {
 
 </div>
 
-If a render function component doesn't need any instance state, they can also be declared directly as a function for brevity:
+Render fonksiyonu kullanan bir bileşende her bileşen örneğine özgü bir durum tutmanız gerekmiyorsa kodu kısaltmak için bileşeni doğrudan bir fonksiyon olarak tanımlayabilirsiniz:
 
 ```js
 function Hello() {
@@ -186,24 +186,24 @@ function Hello() {
 }
 ```
 
-That's right, this is a valid Vue component! See [Functional Components](#functional-components) for more details on this syntax.
+Evet, bu geçerli bir Vue bileşenidir! Bu söz dizimi hakkında ayrıntılar için [Fonksiyonel Bileşenler](#functional-components) bölümüne bakın.
 
-### Vnodes Must Be Unique {#vnodes-must-be-unique}
+### Sanal Düğümler Benzersiz Olmalıdır {#vnodes-must-be-unique}
 
-All vnodes in the component tree must be unique. That means the following render function is invalid:
+Bileşen ağacındaki tüm sanal düğümlerin benzersiz olması gerekir. Bu yüzden aşağıdaki render fonksiyonu geçersizdir:
 
 ```js
 function render() {
   const p = h('p', 'hi')
   return h('div', [
-    // Yikes - duplicate vnodes!
+    // Dikkat, aynı sanal düğüm iki kez kullanılmış!
     p,
     p
   ])
 }
 ```
 
-If you really want to duplicate the same element/component many times, you can do so with a factory function. For example, the following render function is a perfectly valid way of rendering 20 identical paragraphs:
+Aynı elementi veya bileşeni birden çok kez oluşturmak istiyorsanız bir fabrika fonksiyonu kullanabilirsiniz. Örneğin aşağıdaki render fonksiyonuyla birbirinin aynısı 20 paragrafı render edebilirsiniz:
 
 ```js
 function render() {
@@ -216,7 +216,7 @@ function render() {
 }
 ```
 
-### Using Vnodes in `<template>` {#using-vnodes-in-template}
+### `<template>` İçinde Sanal Düğüm Kullanma {#using-vnodes-in-template}
 
 ```vue
 <script setup>
@@ -226,51 +226,51 @@ const vnode = h('button', ['Hello'])
 </script>
 
 <template>
-  <!-- Via <component /> -->
+  <!-- <component /> üzerinden -->
   <component :is="vnode">Hi</component>
 
-  <!-- Or directly as element -->
+  <!-- Veya doğrudan element olarak -->
   <vnode />
   <vnode>Hi</vnode>
 </template>
 ```
 
-A vnode object has been declared in `setup()`, you can use it like a normal component for rendering.
+`setup()` içinde tanımladığınız bir sanal düğüm nesnesini normal bir bileşen gibi render edebilirsiniz.
 
 :::warning
-A vnode represents an already created render output, not a component definition. Using a vnode in `<template>` does not create a new component instance, and the vnode will be rendered as-is.
+Sanal düğüm bir bileşen tanımı değildir. Önceden oluşturulmuş bir render çıktısını temsil eder. `<template>` içinde bir sanal düğüm kullandığınızda Vue, yeni bir bileşen örneği oluşturmadan düğümü olduğu gibi render eder.
 
-This pattern should be used with care and is not a replacement for normal components.
+Bu yaklaşımı dikkatli kullanmalı ve normal bileşenlerin yerini tutmadığını göz önünde bulundurmalısınız.
 :::
 
 ## JSX / TSX {#jsx-tsx}
 
-[JSX](https://react.dev/learn/writing-markup-with-jsx) is an XML-like extension to JavaScript that allows us to write code like this:
+[JSX](https://react.dev/learn/writing-markup-with-jsx), JavaScript için XML benzeri bir uzantıdır ve aşağıdaki gibi kod yazmanıza olanak tanır:
 
 ```jsx
 const vnode = <div>hello</div>
 ```
 
-Inside JSX expressions, use curly braces to embed dynamic values:
+JSX ifadelerinin içine dinamik değerler yerleştirmek için süslü parantez kullanın:
 
 ```jsx
 const vnode = <div id={dynamicId}>hello, {userName}</div>
 ```
 
-`create-vue` and Vue CLI both have options for scaffolding projects with pre-configured JSX support. If you are configuring JSX manually, please refer to the documentation of [`@vue/babel-plugin-jsx`](https://github.com/vuejs/jsx-next) for details.
+Hem `create-vue` hem de Vue CLI, JSX desteği önceden yapılandırılmış proje iskeletleri oluşturma seçeneği sunar. JSX'i elle yapılandırıyorsanız ayrıntılar için [`@vue/babel-plugin-jsx`](https://github.com/vuejs/jsx-next) dokümantasyonuna bakın.
 
-Although first introduced by React, JSX actually has no defined runtime semantics and can be compiled into various different outputs. If you have worked with JSX before, do note that **Vue JSX transform is different from React's JSX transform**, so you can't use React's JSX transform in Vue applications. Some notable differences from React JSX include:
+JSX'i ilk kez React kullanıma sundu. Ancak JSX'in çalışma zamanında nasıl davranacağı önceden tanımlanmamıştır ve JSX farklı çıktılara derlenebilir. Daha önce JSX ile çalıştıysanız **Vue'nun JSX dönüşümünün (JSX transform) React'inkinden farklı olduğunu** göz önünde bulundurun. Bu yüzden React'in JSX dönüşümünü Vue uygulamalarında kullanamazsınız. Vue ile React'in JSX kullanımı arasındaki başlıca farklardan bazıları aşağıdadır:
 
-- You can use HTML attributes such as `class` and `for` as props - no need to use `className` or `htmlFor`.
-- Passing children to components (i.e. slots) [works differently](#passing-slots).
+- `class` ve `for` gibi HTML niteliklerini prop olarak kullanabilirsiniz. `className` veya `htmlFor` kullanmanız gerekmez.
+- Bileşenlere alt öğe (yani slot) aktarma [farklı şekilde çalışır](#passing-slots).
 
-Vue's type definition also provides type inference for TSX usage. When using TSX, make sure to specify `"jsx": "preserve"` in `tsconfig.json` so that TypeScript leaves the JSX syntax intact for Vue JSX transform to process.
+Vue'nun tür tanımı, TSX kullanırken tür çıkarımı (type inference) da sağlar. TSX kullanırken `tsconfig.json` dosyasında `"jsx": "preserve"` ayarını belirttiğinizden emin olun. Böylece TypeScript, JSX söz dizimini olduğu gibi bırakır ve Vue'nun JSX dönüşümü bu söz dizimini işleyebilir.
 
-### JSX Type Inference {#jsx-type-inference}
+### JSX Tür Çıkarımı {#jsx-type-inference}
 
-Similar to the transform, Vue's JSX also needs different type definitions.
+Vue'da JSX için farklı bir dönüşümün yanı sıra farklı tür tanımları da gerekir.
 
-Starting in Vue 3.4, Vue no longer implicitly registers the global `JSX` namespace. To instruct TypeScript to use Vue's JSX type definitions, make sure to include the following in your `tsconfig.json`:
+Vue, 3.4 sürümünden itibaren global `JSX` ad alanını (namespace) örtük olarak kaydetmez. TypeScript'e Vue'nun JSX tür tanımlarını kullanmasını söylemek için aşağıdaki ayarları `tsconfig.json` dosyanıza eklediğinizden emin olun:
 
 ```json
 {
@@ -282,17 +282,17 @@ Starting in Vue 3.4, Vue no longer implicitly registers the global `JSX` namespa
 }
 ```
 
-You can also opt-in per file by adding a `/* @jsxImportSource vue */` comment at the top of the file.
+Bu seçeneği dosya bazında etkinleştirmek için dosyanın başına `/* @jsxImportSource vue */` yorumunu da ekleyebilirsiniz.
 
-If there is code that depends on the presence of the global `JSX` namespace,  you can retain the exact pre-3.4 global behavior by explicitly importing or referencing `vue/jsx` in your project, which registers the global `JSX` namespace.
+Kodunuz global `JSX` ad alanına bağlıysa projenizde `vue/jsx` modülünü açıkça içe aktarabilir veya bu modüle başvurabilirsiniz. Böylece global `JSX` ad alanı kaydedilir ve 3.4 öncesindeki global davranış aynen korunur.
 
-## Render Function Recipes {#render-function-recipes}
+## Render Fonksiyonu Örnekleri {#render-function-recipes}
 
-Below we will provide some common recipes for implementing template features as their equivalent render functions / JSX.
+Aşağıdaki örnekler, şablon özelliklerinin karşılıklarını render fonksiyonlarıyla ve JSX ile yazmanın yaygın yollarını gösterir.
 
 ### `v-if` {#v-if}
 
-Template:
+Şablon:
 
 ```vue-html
 <div>
@@ -301,7 +301,7 @@ Template:
 </div>
 ```
 
-Equivalent render function / JSX:
+Eşdeğer render fonksiyonu / JSX:
 
 <div class="composition-api">
 
@@ -328,7 +328,7 @@ h('div', [this.ok ? h('div', 'yes') : h('span', 'no')])
 
 ### `v-for` {#v-for}
 
-Template:
+Şablon:
 
 ```vue-html
 <ul>
@@ -338,14 +338,14 @@ Template:
 </ul>
 ```
 
-Equivalent render function / JSX:
+Eşdeğer render fonksiyonu / JSX:
 
 <div class="composition-api">
 
 ```js
 h(
   'ul',
-  // assuming `items` is a ref with array value
+  // `items` değerinin dizi içeren bir ref olduğunu varsayıyoruz
   items.value.map(({ id, text }) => {
     return h('li', { key: id }, text)
   })
@@ -384,7 +384,7 @@ h(
 
 ### `v-on` {#v-on}
 
-Props with names that start with `on` followed by an uppercase letter are treated as event listeners. For example, `onClick` is the equivalent of `@click` in templates.
+Vue, adı `on` ile başlayıp büyük harfle devam eden prop'ları olay dinleyicisi olarak ele alır. Örneğin `onClick`, şablonlardaki `@click` kullanımına karşılık gelir.
 
 ```js
 h(
@@ -408,22 +408,22 @@ h(
 </button>
 ```
 
-#### Event Modifiers {#event-modifiers}
+#### Olay Değiştiricileri {#event-modifiers}
 
-For the `.passive`, `.capture`, and `.once` event modifiers, they can be concatenated after the event name using camelCase.
+`.passive`, `.capture` ve `.once` olay değiştiricilerini (modifier) camelCase kullanarak olay adının sonuna ekleyebilirsiniz.
 
-For example:
+Aşağıdaki örnek bu kullanımı gösterir:
 
 ```js
 h('input', {
   onClickCapture() {
-    /* listener in capture mode */
+    /* yakalama kipindeki dinleyici */
   },
   onKeyupOnce() {
-    /* triggers only once */
+    /* yalnızca bir kez tetiklenir */
   },
   onMouseoverOnceCapture() {
-    /* once + capture */
+    /* bir kez + yakalama */
   }
 })
 ```
@@ -436,7 +436,7 @@ h('input', {
 />
 ```
 
-For other event and key modifiers, the [`withModifiers`](/api/render-function#withmodifiers) helper can be used:
+Diğer olay ve tuş değiştiricileri için [`withModifiers`](/api/render-function#withmodifiers) yardımcı fonksiyonunu kullanabilirsiniz:
 
 ```js
 import { withModifiers } from 'vue'
@@ -450,9 +450,9 @@ h('div', {
 <div onClick={withModifiers(() => {}, ['self'])} />
 ```
 
-### Components {#components}
+### Bileşenler {#components}
 
-To create a vnode for a component, the first argument passed to `h()` should be the component definition. This means when using render functions, it is unnecessary to register components - you can just use the imported components directly:
+Bir bileşenin sanal düğümünü oluşturmak için `h()` fonksiyonuna ilk argüman olarak bileşen tanımını vermelisiniz. Böylece render fonksiyonlarında bileşenleri kaydetmeniz gerekmez. İçe aktardığınız bileşenleri doğrudan kullanabilirsiniz:
 
 ```js
 import Foo from './Foo.vue'
@@ -474,9 +474,9 @@ function render() {
 }
 ```
 
-As we can see, `h` can work with components imported from any file format as long as it's a valid Vue component.
+Gördüğünüz gibi `h`, herhangi bir dosya biçiminden içe aktarılan geçerli Vue bileşenleriyle çalışabilir.
 
-Dynamic components are straightforward with render functions:
+Render fonksiyonlarında dinamik bileşenleri aşağıdaki gibi kullanabilirsiniz:
 
 ```js
 import Foo from './Foo.vue'
@@ -493,24 +493,24 @@ function render() {
 }
 ```
 
-If a component is registered by name and cannot be imported directly (for example, globally registered by a library), it can be programmatically resolved by using the [`resolveComponent()`](/api/render-function#resolvecomponent) helper.
+Bir bileşen adıyla kaydedilmişse ve doğrudan içe aktarılamıyorsa (örneğin bileşeni bir kütüphane global olarak kaydetmişse) [`resolveComponent()`](/api/render-function#resolvecomponent) yardımcı fonksiyonunu kullanarak bileşeni kod içinde çözümleyebilirsiniz.
 
-### Rendering Slots {#rendering-slots}
+### Slot'ları Render Etme {#rendering-slots}
 
 <div class="composition-api">
 
-In render functions, slots can be accessed from the `setup()` context. Each slot on the `slots` object is a **function that returns an array of vnodes**:
+Render fonksiyonlarında slot'lara `setup()` bağlamından erişebilirsiniz. `slots` nesnesindeki her slot, **sanal düğüm dizisi döndüren bir fonksiyondur**:
 
 ```js
 export default {
   props: ['message'],
   setup(props, { slots }) {
     return () => [
-      // default slot:
+      // varsayılan slot:
       // <div><slot /></div>
       h('div', slots.default()),
 
-      // named slot:
+      // isimli slot:
       // <div><slot name="footer" :text="message" /></div>
       h(
         'div',
@@ -523,20 +523,20 @@ export default {
 }
 ```
 
-JSX equivalent:
+JSX karşılığı:
 
 ```jsx
-// default
+// varsayılan
 <div>{slots.default()}</div>
 
-// named
+// isimli
 <div>{slots.footer({ text: props.message })}</div>
 ```
 
 </div>
 <div class="options-api">
 
-In render functions, slots can be accessed from [`this.$slots`](/api/component-instance#slots):
+Render fonksiyonlarında slot'lara [`this.$slots`](/api/component-instance#slots) üzerinden erişebilirsiniz:
 
 ```js
 export default {
@@ -558,7 +558,7 @@ export default {
 }
 ```
 
-JSX equivalent:
+JSX karşılığı:
 
 ```jsx
 // <div><slot /></div>
@@ -570,17 +570,17 @@ JSX equivalent:
 
 </div>
 
-### Passing Slots {#passing-slots}
+### Slot'ları Aktarma {#passing-slots}
 
-Passing children to components works a bit differently from passing children to elements. Instead of an array, we need to pass either a slot function, or an object of slot functions. Slot functions can return anything a normal render function can return - which will always be normalized to arrays of vnodes when accessed in the child component.
+Bileşenlere alt öğe aktarmak, elementlere alt öğe aktarmaktan biraz farklıdır. Dizi yerine bir slot fonksiyonu veya slot fonksiyonlarından oluşan bir nesne vermeniz gerekir. Slot fonksiyonları, normal bir render fonksiyonunun döndürebileceği her şeyi döndürebilir. Alt bileşen slot'lara eriştiğinde Vue, bu fonksiyonların dönüş değerlerini her zaman sanal düğüm dizilerine dönüştürür.
 
 ```js
-// single default slot
+// tek bir varsayılan slot
 h(MyComponent, () => 'hello')
 
-// named slots
-// notice the `null` is required to avoid
-// the slots object being treated as props
+// isimli slot'lar
+// slot nesnesinin prop olarak ele alınmasını önlemek için
+// `null` vermeniz gerektiğine dikkat edin
 h(MyComponent, null, {
   default: () => 'default slot',
   foo: () => h('div', 'foo'),
@@ -588,13 +588,13 @@ h(MyComponent, null, {
 })
 ```
 
-JSX equivalent:
+JSX karşılığı:
 
 ```jsx
-// default
+// varsayılan
 <MyComponent>{() => 'hello'}</MyComponent>
 
-// named
+// isimli
 <MyComponent>{{
   default: () => 'default slot',
   foo: () => <div>foo</div>,
@@ -602,14 +602,14 @@ JSX equivalent:
 }}</MyComponent>
 ```
 
-Passing slots as functions allows them to be invoked lazily by the child component. This leads to the slot's dependencies being tracked by the child instead of the parent, which results in more accurate and efficient updates.
+Slot'ları fonksiyon olarak verdiğinizde alt bileşen bunları gerektiğinde çağırabilir. Böylece slot'un bağımlılıklarını üst bileşen yerine alt bileşen takip eder. Bu da güncellemeleri daha doğru ve verimli kılar.
 
-### Scoped Slots {#scoped-slots}
+### Kapsamlı Slot'lar {#scoped-slots}
 
-To render a scoped slot in the parent component, a slot is passed to the child. Notice how the slot now has a parameter `text`. The slot will be called in the child component and the data from the child component will be passed up to the parent component.
+Üst bileşende kapsamlı bir slot'u (scoped slot) render etmek için alt bileşene bir slot verilir. Slot'un artık `text` parametresini aldığına dikkat edin. Alt bileşen slot'u çağırır ve kendi verisini üst bileşene aktarır.
 
 ```js
-// parent component
+// üst bileşen
 export default {
   setup() {
     return () => h(MyComp, null, {
@@ -619,10 +619,10 @@ export default {
 }
 ```
 
-Remember to pass `null` so the slots will not be treated as props.
+Slot'ların prop olarak ele alınmaması için `null` vermeyi unutmayın.
 
 ```js
-// child component
+// alt bileşen
 export default {
   setup(props, { slots }) {
     const text = ref('hi')
@@ -631,7 +631,7 @@ export default {
 }
 ```
 
-JSX equivalent:
+JSX karşılığı:
 
 ```jsx
 <MyComponent>{{
@@ -639,9 +639,9 @@ JSX equivalent:
 }}</MyComponent>
 ```
 
-### Built-in Components {#built-in-components}
+### Yerleşik Bileşenler {#built-in-components}
 
-[Built-in components](/api/built-in-components) such as `<KeepAlive>`, `<Transition>`, `<TransitionGroup>`, `<Teleport>` and `<Suspense>` must be imported for use in render functions:
+`<KeepAlive>`, `<Transition>`, `<TransitionGroup>`, `<Teleport>` ve `<Suspense>` gibi [yerleşik bileşenleri](/api/built-in-components) render fonksiyonlarında kullanabilmek için içe aktarmanız gerekir:
 
 <div class="composition-api">
 
@@ -672,7 +672,7 @@ export default {
 
 ### `v-model` {#v-model}
 
-The `v-model` directive is expanded to `modelValue` and `onUpdate:modelValue` props during template compilation—we will have to provide these props ourselves:
+Şablon derlenirken `v-model` yönergesi (directive), `modelValue` ve `onUpdate:modelValue` prop'larına dönüştürülür. Render fonksiyonunda bu prop'ları sizin vermeniz gerekir:
 
 <div class="composition-api">
 
@@ -708,14 +708,14 @@ export default {
 
 </div>
 
-### Custom Directives {#custom-directives}
+### Özel Yönergeler {#custom-directives}
 
-Custom directives can be applied to a vnode using [`withDirectives`](/api/render-function#withdirectives):
+[`withDirectives`](/api/render-function#withdirectives) ile bir sanal düğüme özel yönergeler uygulayabilirsiniz:
 
 ```js
 import { h, withDirectives } from 'vue'
 
-// a custom directive
+// özel bir yönerge
 const pin = {
   mounted() { /* ... */ },
   updated() { /* ... */ }
@@ -727,13 +727,13 @@ const vnode = withDirectives(h('div'), [
 ])
 ```
 
-If the directive is registered by name and cannot be imported directly, it can be resolved using the [`resolveDirective`](/api/render-function#resolvedirective) helper.
+Yönerge adıyla kaydedilmişse ve doğrudan içe aktarılamıyorsa [`resolveDirective`](/api/render-function#resolvedirective) yardımcı fonksiyonuyla yönergeyi çözümleyebilirsiniz.
 
-### Template Refs {#template-refs}
+### Şablon Ref'leri {#template-refs}
 
 <div class="composition-api">
 
-With the Composition API, when using [`useTemplateRef()`](/api/composition-api-helpers#usetemplateref) <sup class="vt-badge" data-text="3.5+" />  template refs are created by passing the string value as prop to the vnode:
+Composition API ile [`useTemplateRef()`](/api/composition-api-helpers#usetemplateref) <sup class="vt-badge" data-text="3.5+" /> kullanıyorsanız şablon ref'i (template ref) oluşturmak için dize değerini sanal düğüme prop olarak verin:
 
 ```js
 import { h, useTemplateRef } from 'vue'
@@ -749,9 +749,9 @@ export default {
 ```
 
 <details>
-<summary>Usage before 3.5</summary>
+<summary>3.5 öncesinde kullanım</summary>
 
-In versions before 3.5 where useTemplateRef() was not introduced, template refs are created by passing the ref() itself as a prop to the vnode:
+3.5 öncesi sürümlerde useTemplateRef() henüz yoktu. Bu sürümlerde şablon ref'i oluşturmak için ref() çağrısından dönen ref'i doğrudan sanal düğüme prop olarak verin:
 
 ```js
 import { h, ref } from 'vue'
@@ -769,7 +769,7 @@ export default {
 </div>
 <div class="options-api">
 
-With the Options API, template refs are created by passing the ref name as a string in the vnode props:
+Options API ile şablon ref'i oluşturmak için ref'in adını sanal düğümün prop'ları içinde dize olarak verin:
 
 ```js
 export default {
@@ -782,15 +782,15 @@ export default {
 
 </div>
 
-## Functional Components {#functional-components}
+## Fonksiyonel Bileşenler {#functional-components}
 
-Functional components are an alternative form of component that don't have any state of their own. They act like pure functions: props in, vnodes out. They are rendered without creating a component instance (i.e. no `this`), and without the usual component lifecycle hooks.
+Fonksiyonel bileşenler (functional component), kendine ait durumu olmayan alternatif bir bileşen türüdür. Saf fonksiyonlar (pure function) gibi çalışır, prop'ları alıp sanal düğümler döndürürler. Vue, bunları bileşen örneği oluşturmadan (dolayısıyla `this` olmadan) ve olağan bileşen yaşam döngüsü kancalarını (lifecycle hook) kullanmadan render eder.
 
-To create a functional component we use a plain function, rather than an options object. The function is effectively the `render` function for the component.
+Fonksiyonel bir bileşen oluşturmak için seçenek nesnesi yerine normal bir fonksiyon kullanırsınız. Bu fonksiyon, bileşenin `render` fonksiyonu görevini görür.
 
 <div class="composition-api">
 
-The signature of a functional component is the same as the `setup()` hook:
+Fonksiyonel bileşenin imzası (signature), `setup()` kancasının imzasıyla aynıdır:
 
 ```js
 function MyComponent(props, { slots, emit, attrs }) {
@@ -801,7 +801,7 @@ function MyComponent(props, { slots, emit, attrs }) {
 </div>
 <div class="options-api">
 
-As there is no `this` reference for a functional component, Vue will pass in the `props` as the first argument:
+Fonksiyonel bileşenin `this` referansı olmadığı için Vue, `props` nesnesini ilk argüman olarak verir:
 
 ```js
 function MyComponent(props, context) {
@@ -809,32 +809,32 @@ function MyComponent(props, context) {
 }
 ```
 
-The second argument, `context`, contains three properties: `attrs`, `emit`, and `slots`. These are equivalent to the instance properties [`$attrs`](/api/component-instance#attrs), [`$emit`](/api/component-instance#emit), and [`$slots`](/api/component-instance#slots) respectively.
+İkinci argüman olan `context`, `attrs`, `emit` ve `slots` adlı üç özellik içerir. Bunlar sırasıyla bileşen örneğinin [`$attrs`](/api/component-instance#attrs), [`$emit`](/api/component-instance#emit) ve [`$slots`](/api/component-instance#slots) özelliklerine karşılık gelir.
 
 </div>
 
-Most of the usual configuration options for components are not available for functional components. However, it is possible to define [`props`](/api/options-state#props) and [`emits`](/api/options-state#emits) by adding them as properties:
+Bileşenler için kullanılan olağan yapılandırma seçeneklerinin çoğu fonksiyonel bileşenlerde kullanılamaz. Ancak [`props`](/api/options-state#props) ve [`emits`](/api/options-state#emits) seçeneklerini fonksiyona özellik olarak ekleyerek tanımlayabilirsiniz:
 
 ```js
 MyComponent.props = ['value']
 MyComponent.emits = ['click']
 ```
 
-If the `props` option is not specified, then the `props` object passed to the function will contain all attributes, the same as `attrs`. The prop names will not be normalized to camelCase unless the `props` option is specified.
+`props` seçeneğini belirtmezseniz fonksiyona verilen `props` nesnesi, `attrs` gibi tüm nitelikleri içerir. Vue, prop adlarını yalnızca `props` seçeneğini belirttiğinizde camelCase biçimine dönüştürür.
 
-For functional components with explicit `props`, [attribute fallthrough](/guide/components/attrs) works much the same as with normal components. However, for functional components that don't explicitly specify their `props`, only the `class`, `style`, and `onXxx` event listeners will be inherited from the `attrs` by default. In either case, `inheritAttrs` can be set to `false` to disable attribute inheritance:
+`props` seçeneği açıkça belirtilen fonksiyonel bileşenlerde [aktarılan nitelikler](/guide/components/attrs), normal bileşenlerdekiyle büyük ölçüde aynı şekilde çalışır. Ancak `props` seçeneğini açıkça belirtmezseniz `attrs` içinden varsayılan olarak aktarılan nitelikler (fallthrough attribute) `class` ve `style` nitelikleri ile `onXxx` biçimindeki olay dinleyicileriyle sınırlıdır. Her iki durumda da niteliklerin devralınmasını kapatmak için `inheritAttrs` değerini `false` olarak ayarlayabilirsiniz:
 
 ```js
 MyComponent.inheritAttrs = false
 ```
 
-Functional components can be registered and consumed just like normal components. If you pass a function as the first argument to `h()`, it will be treated as a functional component.
+Fonksiyonel bileşenleri normal bileşenler gibi kaydedebilir ve kullanabilirsiniz. `h()` fonksiyonuna ilk argüman olarak bir fonksiyon verirseniz Vue, onu fonksiyonel bileşen olarak ele alır.
 
-### Typing Functional Components<sup class="vt-badge ts" /> {#typing-functional-components}
+### Fonksiyonel Bileşenlere Tür Verme<sup class="vt-badge ts" /> {#typing-functional-components}
 
-Functional Components can be typed based on whether they are named or anonymous. [Vue - Official extension](https://github.com/vuejs/language-tools) also supports type checking properly typed functional components when consuming them in SFC templates.
+Fonksiyonel bir bileşene isimli veya anonim olmasına göre farklı şekillerde tür verebilirsiniz. [Vue - Official eklentisi](https://github.com/vuejs/language-tools), türlerini doğru tanımladığınız fonksiyonel bileşenleri Tek Dosyalı Bileşen (SFC) şablonlarında kullanırken tür denetimini de destekler.
 
-**Named Functional Component**
+**İsimli Fonksiyonel Bileşen**
 
 ```tsx
 import type { SetupContext } from 'vue'
@@ -869,7 +869,7 @@ FComponent.emits = {
 }
 ```
 
-**Anonymous Functional Component**
+**Anonim Fonksiyonel Bileşen**
 
 ```tsx
 import type { FunctionalComponent } from 'vue'
