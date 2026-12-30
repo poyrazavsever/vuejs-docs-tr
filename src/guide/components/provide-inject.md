@@ -127,7 +127,7 @@ Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar aras�
 
 Sağlanan değer bir ref ise olduğu gibi inject edilir ve otomatik olarak **açılmaz**. Böylece değeri inject eden bileşen, değeri sağlayan bileşenle arasındaki tepkisellik (reactivity) bağını korur.
 
-[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqFUUFugzAQ/MrKFxqJwj0iSFUPPfUHvhi8SbYY2zKGC+ItHPuQpv+qDBTaRE1PlndnZndme/ZkbdK1yPYsa0pH1kODvrU511Rb4zz04PAYg3WmI4kwwNGZGqKuxWjFPJ9JyaWRpNMvmQFcp2kQWPkoSUm6jAT08U4aXpzQcmJM0KJ1QoqKQOJlpM+RKkWVQofg0VYEHTosSJFLuC6NbjzU2DTihHAIYx6iGt1ZFCLacb2MDLUJEsXf4B3XWTrbzcOOmcfaKuEx5xogI21bD91jbSSqA2cLi7O5PbtN8yCyElnMVt9/h7m5XdPaSktk9zb7wb+d/1vp3kVJv2Hpr255G+gM2/L7JzY7PQCvi4A3cAorQRl22kPfr9rDMDFSe2Vi+AIsmen3)
+[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqFUctugzAQ/JWVLzQShXtEkKoe8gM9+mLwptlgFssYLohv4dgPafJfFY+SNlHTk+Xdmdmd2U68WBu1DYqtSOrckfVQo29sKplKWzkPHTg8hGBd1ZJG6OHgqhKCtsFgxbweyeilEcXTL5oBkuN4FFj5qMloOg8E9PlBDHunWE+MCZo1TmlVEGg8D3QZqDBUGHQIHm1B0KLDjAy5SHJece2hxLpW7wi7ccxTUKI7qkwFG8nLyLE2QYLwG7yRnMSz3XTcMfFYWqM8ppIBEmLbeGify0qj2UmxsKSY27PbOB1FVqIIxer77zCvbte0rqUlskeb/eDfz/+t9OiixCfM/c0t7wOdYdf8/onNTg/AW+UahowMXgZkHAXVaQtdt0r3/USI7Y2H/gttiOp/)
 
 `<script setup>` kullanmıyorsanız aynı kural burada da geçerlidir. `inject()` fonksiyonunu yalnızca `setup()` içinde senkron olarak çağırmalısınız:
 
@@ -173,7 +173,7 @@ export default {
 
 Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar arasından en yakın olanın sağladığı değeri kullanır.
 
-[Eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNkcFqwzAMhl9F+OINSnM3JjB62GlPMO/gJWrrEsvGccrA+N2H4zZdtsJ6MvL/i/+TlNiL99vzhEwwOXbB+NgqMta7EGF3NEMP++As8G0zV8XKFSnCr9nS415PQ4SkCKBz1jtCiqOAdOnOm6L44M6mx6fnagQIGKdA1wrA4jjqAwrgFsNRf2pelVyerCgrks3Cp0hGtH7QEdtikDWraYtrUdiGLcz3xnsNmvr1jLevxwetoLfOx4h/hP/FXmOs2O/hGDphFwW888sa+ce/+b6t3G+1A6KDQ0mFrsQKSOl6E8jzEWTjf3Hmb4vAxn4=)
+[Eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNkUFqwzAQRa8yaKMUQrwXwlC66AW6i7pQ7EmjYI2ELIeC0Vlymt6ryEqcug00KzGaP/w380f27P3mNCATTPZNMD7Wioz1LkR4OZiuhX1wFvimmqos5YoU4eckaXGvhy7CqAigcdY7Qoq9gPEynda544M7mRZXT0UIEDAOga4VgMW+1x8ogFsMB73TvHRSfpKipEhWM58iGdH6Tkess0AWr6rOqrnD1mxmvrfea9DULne8fT2+aAG9TT5G/MP8L/YSY8F+D8fQEZsoYMsvZ+Tv//r7unC/uTAQ7EyHX2ckzEHoo4BxvEYCacpAVv4XZvoG8CjHBg==)
 
 ### Inject Edilen Özelliklere Takma Ad Verme \* {#injection-aliasing}
 
@@ -315,7 +315,7 @@ export default {
 }
 ```
 
-[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNUctqwzAQ/JVFFyeQ2nfjGEoPPfULqh5UaxOrWA/kdSgI/3uR5ThxG6hPYjWzs7OzgT07l18GZCWr+sYrRzU3SjvrCV5a1Uk4eashy4upitRsIQRorHYDoYRx5iWcG/yeGBJPYugIAjcwka1BQ30JYVYfDxGRgsRun1gAHmnw5loBaOx7ccYSMo2+FZ8iS8gYnyTgvL0oiRs0ro53uz0ca6BW9fkM7u9luRm5qYolE24qQu06QVhHQqWMGwguT9pK7I6czSKcJTitV9RRZGlkB7bE+CjxVy+MXMd++8o3Z5v2uHVuW+hu+F/baxsr74/sKPOFDZXwns2xZB//znd18v2WOoAsnONUaOLYEkK4XhHG6UZV4X75HH8Avtz2tQ==)
+[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNUUFugzAQ/MrKF0BK4Y4IUtVDPtBb3YMTb4ojvLaMQZUs3tLX9F8VmJCkjdScrPXMzs7OBvZsbT70yEpWdQenrK85KW2N8/DSqFbC0RkNSV7M1URNVkKAg9G29yhhXHgR54SfM0PiUfSth8AJZrIhJN+VEBb1cTMhUniRZpEF4ND3js4VgMauEx9YQqLRNWIvkoiM0xMFrDODkviAxtlxmmawrcE3qssXMLuW5TRyqoo1E06VR21b4bGeCJUi23sYnrSR2G45W0Q4i3Bcr6gnkbWRbdga473Ed06QvI398pU/nG3c49L52EJXw//avrVx4/2eHUUnPPgS3pIlluT93/m2jr5fjesJ9qrF7y8knE4nTiWEcD4ijPOJqsL+sjn+APMN9z0=)
 
 `computed()` fonksiyonu genellikle Composition API bileşenlerinde kullanılır. Options API'de de bazı kullanım senaryolarını tamamlamak için kullanılabilir. Kullanımı hakkında daha fazla bilgi için API Tercihi'ni Composition API olarak ayarlayıp [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ve [Hesaplanan Özellikler](/guide/essentials/computed) sayfalarını okuyabilirsiniz.
 
