@@ -1,27 +1,117 @@
-# Vue.js Türkçe Dokümantasyon Katkı Rehberi
+# Katkı rehberi
 
-Vue.js Türkçe çeviri projesine hoş geldiniz! Bu proje, Vue.js resmi dokümantasyonunu Türkçeye kazandırmayı ve güncel tutmayı amaçlar. Katkıda bulunmadan önce lütfen bu rehberi dikkatlice okuyun.
+Yardımınız için teşekkürler! 🎉 Bu rehber sizi klonlamadan PR'a kadar götürür.
 
-## 🚀 Başlarken
+- [Nasıl yardım edebilirsiniz?](#nasıl-yardım-edebilirsiniz)
+- [Kurulum](#kurulum)
+- [İlk PR'ınız](#ilk-prınız)
+- [Çeviri kuralları](#çeviri-kuralları)
+- [Commit mesajları](#commit-mesajları)
+- [Sonra ne olur?](#sonra-ne-olur)
+- [Bakımcılar için](#bakımcılar-için)
 
-1. **İletişim Kurun:** Bir sayfa üzerinde çalışmaya başlamadan önce [Discussions](https://github.com/poyrazavsever/vuejs-docs-tr/discussions) sekmesinde niyetinizi belirtin veya mevcut bir [Issue](https://github.com/poyrazavsever/vuejs-docs-tr/issues) üzerinden görevi üstlenin.
-2. **Projeyi Çatallayın (Fork):** Ana depoyu fork'layın ve bilgisayarınıza klonlayın. Ardından terminalde proje dizinine girerek `pnpm install` ile bağımlılıkları kurun. Çevirilerinizi yaparken `pnpm run dev` ile projeyi yerelde çalıştırarak anlık önizleme yapabilirsiniz.
-3. **Görevi Üstlenin:** Project Board veya Issue'lar üzerinden boşta olan bir sayfayı seçin ve ilgili Issue altına "I'm working on this" yazın.
+## Nasıl yardım edebilirsiniz?
 
-## ✍️ Yazım Kuralları (Önemli!)
+- 🌐 **Bir sayfa çevirin.** Boştaki sayfalar [`status: ready`](https://github.com/poyrazavsever/vuejs-docs-tr/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22status%3A+ready%22) etiketli issue'lardadır.
+- 🐛 **Bir çeviri hatası düzeltin** veya [bildirin](https://github.com/poyrazavsever/vuejs-docs-tr/issues/new/choose).
+- 👀 **Açık PR'ları okuyun.** İkinci bir göz çeviriyi her zaman iyileştirir.
+- 💬 **Soru sorun** veya terim önerin: [Discussions](https://github.com/poyrazavsever/vuejs-docs-tr/discussions).
 
-Yazarken bir "teknik yazar" gibi düşünün ve empati kurun:
+## Kurulum
 
-- **Bilişsel Yükü Azaltın:** "Sadece", "Kolayca", "Basitçe" gibi kelimeleri kullanmaktan kaçının. Bu kelimeler, o adımda zorlanan okuyucunun kendini kötü hissetmesine neden olur.
-- **Terim Tutarlılığı:** Mutlaka `GLOSSARY.md` dosyasındaki terim karşılıklarını kullanın. (Örn: Component -> Bileşen).
-- **ID'leri Koruyun:** Başlıklardaki `{#anchor-id}` yapılarını asla değiştirmeyin. Bu bağlantılar sitenin iç link yapısını sağlar.
-- **Kod Blokları:** Kodun kendisini değiştirmeyin, ancak kod içindeki açıklama satırlarını (comments) Türkçeye çevirin.
+[Node.js](https://nodejs.org) 22 veya üzeri ve [pnpm](https://pnpm.io) gerekir.
 
-## 🛠 Teknik Süreç
+```sh
+git clone https://github.com/<kullanici-adiniz>/vuejs-docs-tr.git
+cd vuejs-docs-tr
+git remote add upstream https://github.com/vuejs/docs.git
+git fetch upstream main
+pnpm install
+pnpm dev
+```
 
-- Her sayfa çevirisi için ayrı bir **Branch** (dal) açın.
-- Çevirinizi bitirdiğinizde **Pull Request (PR)** oluşturun.
-- PR'ınız en az bir başka çevirmen tarafından gözden geçirilip onaylanmalıdır.
-- Tarihçenin temiz kalması için "Squash and Merge" yöntemini kullanıyoruz.
+`upstream`, çevirinizi İngilizce aslıyla karşılaştıran komutlar için gereklidir.
 
-Teşekkürler! Birlikte Vue topluluğunu büyütelim. 🚀
+| Komut                 | Ne yapar?                                                   |
+| --------------------- | ----------------------------------------------------------- |
+| `pnpm ceviri:durum`   | Hangi sayfanın ne kadar çevrildiğini gösterir               |
+| `pnpm ceviri:kontrol` | Bozulan anchor'ları, linkleri ve kod bloklarını bulur       |
+| `pnpm build`          | Siteyi derler, kırık iç linklerde hata verir                |
+
+## İlk PR'ınız
+
+1. 🙋 **Sayfayı üstlenin.** Issue'nun altına "Bunu ben alıyorum" yazın, size atayalım. Böylece iki kişi aynı sayfayı çevirmez.
+2. 🍴 **Fork'layın** ve değişikliğe uygun adla bir dal açın: `ceviri/computed` veya `fix/props-kirik-link`.
+3. ✍️ **Tek sayfa çevirin.** İki sayfa iki PR demektir, ikisi de daha çabuk birleşir.
+4. 🧪 **Kontrol edin:** `pnpm ceviri:kontrol` ve `pnpm build`.
+5. 🚀 **PR açın** ve şablonu doldurun. `Closes #123` yazarsanız issue kendiliğinden kapanır.
+
+Yapay zekâ yardımıyla yapılan çeviriler kabul edilir. Yazarı sizsiniz: her satırı İngilizce aslıyla karşılaştırarak okuyun ve sorulara cevap vermeye hazır olun.
+
+## Çeviri kuralları
+
+- **Anlamı çevirin, kelimeyi değil.** Cümle Türkçe düşünülmüş gibi okunmalı.
+- **Terimler [`GLOSSARY.md`](../GLOSSARY.md) dosyasından gelir.** Listede olmayan bir terim için aynı PR'da sözlüğe ekleme önerebilirsiniz.
+- **"Sadece", "kolayca", "basitçe" yazmayın.** O adımda zorlanan okuyucuyu kötü hissettirir.
+- **Anchor'ları koruyun.** `## Hesaplanan Özellikler {#computed-properties}` içindeki `{#...}` ve başlık sonundaki `\*` işaretleri aynen kalır.
+- **Link yollarını koruyun.** Yalnızca görünen metni çevirin.
+- **Kodu değiştirmeyin.** Yalnızca içindeki yorum satırlarını çevirin.
+
+Görseller ve ayrıntılar için [`translation/TR-CEVIRI-KURALLARI-VE-ISLEYIS.md`](../translation/TR-CEVIRI-KURALLARI-VE-ISLEYIS.md) dosyasına bakın.
+
+## Commit mesajları
+
+PR'lar tek bir commit olarak birleştirilir (squash) ve **PR'ın başlığı commit mesajı olur**. Dalınızdaki commit'ler istediğiniz gibi olabilir, yalnızca başlık önemlidir:
+
+```
+🌐 ceviri(essentials): computed sayfasını çevir
+🐛 fix(components): props sayfasındaki kırık linki düzelt
+📝 docs: kurulum adımlarını açıkla
+```
+
+Biçim `emoji tür(kapsam): ne değişti` şeklindedir. Bir kontrol başlığı okur ve eksik varsa söyler. Emojiyi yazmayabilirsiniz, birleştirirken biz ekleriz.
+
+| Emoji | Tür        | Ne için?                                        |
+| ----- | ---------- | ----------------------------------------------- |
+| 🌐    | `ceviri`   | Yeni çevrilen sayfa veya bölüm                  |
+| 🐛    | `fix`      | Çeviri hatası, kırık link, bozuk görünüm        |
+| ✨    | `feat`     | Siteye eklenen yeni bir özellik                 |
+| 📝    | `docs`     | README, katkı rehberi, sözlük                   |
+| 💄    | `style`    | Sitenin görünümü                                |
+| ♻️    | `refactor` | Aynı işi yapan daha düzenli kod                 |
+| ✅    | `test`     | Yalnızca testler                                |
+| 👷    | `ci`       | GitHub Actions ve otomasyon                     |
+| 🔨    | `chore`    | Geri kalan bakım işleri                         |
+
+İki kapsamın kendi emojisi vardır: 🔄 `chore(sync)` ve ⬆️ `chore(deps)`.
+
+- **Kapsam isteğe bağlıdır.** Sayfanın bölümünü küçük harfle ve Türkçe karakter kullanmadan yazın: `essentials`, `components`, `reusability`, `built-ins`, `scaling-up`, `best-practices`, `typescript`, `extras`, `api`, `tutorial`, `examples`, `style-guide`, `about`.
+- **Ne değiştiğini söyleyin** ve fiille bitirin: "çevir", "düzelt", "ekle". Sona nokta koymayın.
+
+## Sonra ne olur?
+
+- CI kontrolleri çalıştırır. Biri kalırsa kaydında ne yapacağınız yazar, istediğiniz kadar yeniden push'layabilirsiniz.
+- Bir bakımcı çeviriyi okur ve değişiklik isteyebilir. Yorumlar metinle ilgilidir, sizinle değil.
+- Birleşince site kendiliğinden güncellenir ve commit'te adınız yer alır.
+
+## Bakımcılar için
+
+### İngilizce dokümantasyonla eşitleme
+
+Her pazartesi bir iş, `vuejs/docs` ile aradaki farkı tek bir issue'da listeler. Eşitlemek için:
+
+```sh
+git fetch upstream main
+git switch -c chore/upstream-sync main
+git merge upstream/main
+```
+
+Çakışmalarda Türkçe metni koruyup İngilizcedeki değişikliği çevirin, sonra `pnpm ceviri:kontrol` ve `pnpm build` çalıştırın.
+
+> [!IMPORTANT]
+> Eşitleme PR'ları squash ile değil, **"Create a merge commit"** ile birleştirilir. Squash, `vuejs/docs` geçmişiyle olan bağı koparır: GitHub geride görünmeye devam eder ve bir sonraki eşitlemede aynı çakışmalar yeniden çıkar. Diğer bütün PR'lar squash ile birleştirilir.
+
+### Birleştirme
+
+- Fork'tan gelen PR'larda emojiyi ve etiketi elle ekleyin, orada otomasyonun yazma izni yoktur.
+- Çeviri birleştikten sonra `pnpm ceviri:durum --yaz` dosya listesindeki kutuları günceller.

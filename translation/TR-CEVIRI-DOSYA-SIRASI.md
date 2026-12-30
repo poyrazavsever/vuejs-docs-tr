@@ -12,27 +12,27 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 
 ### Gun 1 (6 dosya)
 
-- [ ] src/guide/essentials/application.md
+- [x] src/guide/essentials/application.md
 - [ ] src/guide/essentials/template-syntax.md
-- [ ] src/guide/essentials/reactivity-fundamentals.md
+- [x] src/guide/essentials/reactivity-fundamentals.md
 - [ ] src/guide/essentials/computed.md
-- [ ] src/guide/essentials/class-and-style.md
+- [x] src/guide/essentials/class-and-style.md
 - [ ] src/guide/essentials/conditional.md
 
 ### Gun 2 (7 dosya)
 
 - [ ] src/guide/essentials/list.md
-- [ ] src/guide/essentials/event-handling.md
+- [x] src/guide/essentials/event-handling.md
 - [ ] src/guide/essentials/forms.md
 - [ ] src/guide/essentials/watchers.md
-- [ ] src/guide/essentials/template-refs.md
+- [x] src/guide/essentials/template-refs.md
 - [ ] src/guide/essentials/component-basics.md
 - [ ] src/guide/essentials/lifecycle.md
 
 ### Gun 3 (8 dosya)
 
 - [ ] src/tutorial/index.md
-- [ ] src/tutorial/src/step-1/description.md
+- [x] src/tutorial/src/step-1/description.md
 - [ ] src/tutorial/src/step-2/description.md
 - [ ] src/tutorial/src/step-3/description.md
 - [ ] src/tutorial/src/step-4/description.md
@@ -76,12 +76,12 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 
 ### Faz 2: Guide Baslangic ve Components (10 dosya)
 
-- [ ] src/guide/introduction.md
-- [ ] src/guide/quick-start.md
-- [ ] src/guide/components/registration.md
-- [ ] src/guide/components/props.md
-- [ ] src/guide/components/events.md
-- [ ] src/guide/components/v-model.md
+- [x] src/guide/introduction.md
+- [x] src/guide/quick-start.md
+- [x] src/guide/components/registration.md
+- [x] src/guide/components/props.md
+- [x] src/guide/components/events.md
+- [x] src/guide/components/v-model.md
 - [ ] src/guide/components/attrs.md
 - [ ] src/guide/components/slots.md
 - [ ] src/guide/components/provide-inject.md
@@ -109,7 +109,7 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 - [ ] src/guide/best-practices/security.md
 - [ ] src/guide/best-practices/accessibility.md
 - [x] src/guide/best-practices/performance.md
-- [ ] src/guide/best-practices/production-deployment.md
+- [x] src/guide/best-practices/production-deployment.md
 - [ ] src/guide/typescript/overview.md
 - [ ] src/guide/typescript/composition-api.md
 - [ ] src/guide/typescript/options-api.md
@@ -128,7 +128,7 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 ### Faz 6: API Core (10 dosya)
 
 - [ ] src/api/index.md
-- [ ] src/api/general.md
+- [x] src/api/general.md
 - [ ] src/api/application.md
 - [ ] src/api/component-instance.md
 - [ ] src/api/utility-types.md
@@ -142,16 +142,16 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 
 - [ ] src/api/composition-api-setup.md
 - [ ] src/api/composition-api-lifecycle.md
-- [ ] src/api/composition-api-dependency-injection.md
+- [x] src/api/composition-api-dependency-injection.md
 - [ ] src/api/composition-api-helpers.md
 - [ ] src/api/options-state.md
 - [ ] src/api/options-lifecycle.md
 - [ ] src/api/options-rendering.md
-- [ ] src/api/options-composition.md
+- [x] src/api/options-composition.md
 - [ ] src/api/options-misc.md
 - [ ] src/api/reactivity-core.md
 - [ ] src/api/reactivity-advanced.md
-- [ ] src/api/reactivity-utilities.md
+- [x] src/api/reactivity-utilities.md
 - [ ] src/api/built-in-components.md
 - [ ] src/api/built-in-directives.md
 - [ ] src/api/built-in-special-attributes.md
@@ -174,9 +174,9 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 - [ ] src/partners/[partnerId].md
 - [ ] src/examples/index.md
 - [ ] src/glossary/index.md
-- [ ] src/sponsor/index.md
+- [x] src/sponsor/index.md
 - [ ] src/error-reference/index.md
-- [ ] src/translations/index.md
+- [x] src/translations/index.md
 
 ## Opsiyonel Son Faz
 

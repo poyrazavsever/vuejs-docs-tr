@@ -1,21 +1,26 @@
-## 📝 Çeviri Özeti
-Bu Pull Request, `<Sayfa Adı>` sayfasının Türkçeleştirilmesini içermektedir.
+<!--
+Başlık commit mesajı olur: tür(kapsam): ne değişti
+Örnek: ceviri(essentials): computed sayfasını çevir
+Türler: ceviri, fix, feat, docs, style, refactor, test, ci, chore. Emojiyi bize bırakabilirsiniz.
+-->
 
-- **İlgili Issue:** #
-- **Dosya Yolu:** `src/`
+## 📝 Ne değişti?
 
-## ✅ Kontrol Listesi
-Lütfen PR'ı göndermeden önce aşağıdaki maddelerin üzerinden geçin:
+<!-- Bir iki cümle. Çeviriyse hangi sayfa? -->
 
-- [ ] **Eksiksiz Çeviri:** Sayfadaki tüm içerik (başlıklar, paragraflar, liste öğeleri) çevrildi mi?
-- [ ] **Kod Blokları:** Kodun kendisi orijinal bırakıldı ancak içindeki yorum satırları (`// comments`) çevrildi mi?
-- [ ] **Anchor Linkler:** `{#id}` şeklindeki bağlantı kimlikleri orijinal haliyle korundu mu? (Önemli!)
-- [ ] **Glossary Uyumu:** `GLOSSARY.md` dosyasındaki terimler kullanıldı mı?
-- [ ] **Bilişsel Yük:** "Kolayca", "basitçe", "zaten" gibi okuyucuyu zorlayabilecek ifadelerden kaçınıldı mı?
-- [ ] **Yerel Test:** `pnpm run dev` komutuyla sayfa yerelde görüntülendi ve hatalı bir render (kırık link vb.) olmadığı onaylandı mı?
+## 🔗 İlgili issue
 
-## 📸 Ekran Görüntüsü (İsteğe Bağlı)
-*Eğer sayfa yapısında özel bir değişiklik veya karmaşık bir görsel varsa buraya ekran görüntüsü ekleyebilirsiniz.*
+<!-- Closes #123 yazarsanız issue birleştirmeyle birlikte kapanır. Yoksa "yok" yazın. -->
 
----
-*İşbirliğiniz için teşekkürler! Ekip üyelerimiz en kısa sürede inceleyecektir. 😊*
+Closes #
+
+## 🧪 Kontrol listesi
+
+- [ ] `GLOSSARY.md` içindeki terimleri kullandım
+- [ ] Anchor'lara (`{#id}`), linklere ve kodun kendisine dokunmadım, yalnızca yorum satırlarını çevirdim
+- [ ] `pnpm ceviri:kontrol` ve `pnpm build` hatasız geçiyor
+- [ ] Sayfayı `pnpm dev` ile açıp baştan sona okudum
+
+## 📸 Ekran görüntüsü
+
+<!-- Görünüm değiştiyse ekleyin, değişmediyse bu bölümü silin. -->

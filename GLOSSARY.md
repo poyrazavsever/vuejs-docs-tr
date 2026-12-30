@@ -14,7 +14,10 @@ Bu sözlük, Vue.js dokümantasyon çevirilerinde dil birliğini ve teknik tutar
 | **Event** | Olay | Kullanıcı etkileşimleri (tıklama, form gönderme vb.). |
 | **Composable** | Composable | Mantık paylaşımı sağlayan fonksiyonlar. |
 | **Provide / Inject** | Sağlamak / Enjekte Etmek | Veri iletim mekanizması. |
-| **Slot** | Yuva | Dışarıdan içerik kabul eden alanlar. |
+| **Slot** | Slot | Teknik terim olarak korunmuştur. |
+| **Watcher** | İzleyici (watcher) | `watch` ve `watchEffect` ile oluşturulur. |
+| **Mount** | Mount etmek | Bileşenin DOM'a yerleştirilmesi. |
+| **Render** | Render etmek | Teknik terim olarak korunmuştur. |
 | **Teleport** | Işınlama | İçeriği DOM hiyerarşisinde başka yere taşıma. |
 | **Single File Component** | Tek Dosyalı Bileşen | `.vue` uzantılı dosyaların genel adı. |
 | **Instance** | Örnek | Bir uygulama veya bileşen kopyası. |

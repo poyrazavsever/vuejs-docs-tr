@@ -1,0 +1,27 @@
+name: 🌐 Çeviri görevi
+description: Bir sayfanın çevirisini önerin veya üstlenin.
+title: "[CEVIRI]: src/"
+labels: ["translation", "status: ready"]
+body:
+  - type: input
+    id: dosya
+    attributes:
+      label: 📄 Dosya
+      description: Başlığa da aynı yolu yazın, pano otomasyonu başlığa bakar.
+      placeholder: src/guide/essentials/computed.md
+    validations:
+      required: true
+  - type: dropdown
+    id: ustlen
+    attributes:
+      label: 🙋 Çeviriyi kendiniz yapmak ister misiniz?
+      options:
+        - Evet, bana atayın
+        - Hayır, başkası alabilir
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: 🗒️ Notlar
+      description: Emin olmadığınız terimler veya görseller varsa yazın.

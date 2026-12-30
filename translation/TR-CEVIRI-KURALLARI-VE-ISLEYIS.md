@@ -49,27 +49,7 @@ Referans kaynaklar:
 
 ## 3) Terim Sozlugu Sistemi
 
-Ceviriye baslamadan once bir sozluk dosyasi olustur ve tum cevirilerde onu kullan.
-
-Onerilen baslangic terimleri:
-
-- component -> bilesen
-- root component -> kok bilesen
-- application instance -> uygulama ornegi
-- state -> durum
-- props -> props
-- slot -> slot
-- composable -> composable
-- directive -> direktif
-- watcher -> izleyici (watcher)
-- mount -> mount etmek
-- render -> render etmek
-- template -> sablon
-
-Kural:
-
-- Bir terim secildi mi degistirme.
-- Eger yeni terim secersen sozlugu hemen guncelle.
+Terimlerin tek kaynagi `GLOSSARY.md` dosyasidir. Bir terimi degistirmek veya eklemek icin once o dosyayi guncelle.
 
 ## 4) Gorsel ve Fotograf Ceviri Kurallari
 
@@ -125,23 +105,7 @@ Ornek Figma referansi bulunan sayfalar:
 
 ## 5) Commit ve PR Kurallari
 
-### 5.1 Commit Stratejisi
-
-- Kucuk ve odakli commit at.
-- Oneri formati:
-  - docs(tr): translate essentials application and template syntax
-  - docs(tr): translate tutorial steps 1-4
-  - docs(tr): update translated lifecycle diagram
-
-### 5.2 PR Stratejisi
-
-- Ilk PR hedefi: 35 dosya (Milestone 1).
-- PR aciklamasinda su 3 bolum olsun:
-  - Problem
-  - Proposed Solution
-  - Additional Information
-- Cevrilen dosya listesini acikca ekle.
-- Bilinen eksikleri yaz.
+Commit mesaji, dal ve PR kurallari `.github/CONTRIBUTING.md` dosyasindadir.
 
 ## 6) Gunluk Calisma Sistemi (Yogun)
 
