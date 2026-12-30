@@ -61,19 +61,19 @@ Görseller ve ayrıntılar için [`translation/TR-CEVIRI-KURALLARI-VE-ISLEYIS.md
 
 ## Commit mesajları
 
-PR'lar tek bir commit olarak birleştirilir (squash) ve **PR'ın başlığı commit mesajı olur**. Dalınızdaki commit'ler istediğiniz gibi olabilir, yalnızca başlık önemlidir:
+PR'lar tek bir commit olarak birleştirilir (squash) ve **PR'ın başlığı commit mesajı olur**. Dalınızdaki commit'ler istediğiniz gibi olabilir, yalnızca başlık önemlidir. **Başlık İngilizce yazılır**, PR açıklaması Türkçe olabilir:
 
 ```
-🌐 ceviri(essentials): computed sayfasını çevir
-🐛 fix(components): props sayfasındaki kırık linki düzelt
-📝 docs: kurulum adımlarını açıkla
+🌐 i18n(essentials): translate the computed page
+🐛 fix(components): repair a broken link on the props page
+📝 docs: explain the setup steps
 ```
 
-Biçim `emoji tür(kapsam): ne değişti` şeklindedir. Bir kontrol başlığı okur ve eksik varsa söyler. Emojiyi yazmayabilirsiniz, birleştirirken biz ekleriz.
+Biçim `emoji tür(kapsam): what changed` şeklindedir. Bir kontrol başlığı okur ve eksik varsa söyler. Emojiyi yazmayabilirsiniz, birleştirirken biz ekleriz.
 
 | Emoji | Tür        | Ne için?                                        |
 | ----- | ---------- | ----------------------------------------------- |
-| 🌐    | `ceviri`   | Yeni çevrilen sayfa veya bölüm                  |
+| 🌐    | `i18n`     | Yeni çevrilen sayfa veya bölüm                  |
 | 🐛    | `fix`      | Çeviri hatası, kırık link, bozuk görünüm        |
 | ✨    | `feat`     | Siteye eklenen yeni bir özellik                 |
 | 📝    | `docs`     | README, katkı rehberi, sözlük                   |
@@ -86,7 +86,8 @@ Biçim `emoji tür(kapsam): ne değişti` şeklindedir. Bir kontrol başlığı 
 İki kapsamın kendi emojisi vardır: 🔄 `chore(sync)` ve ⬆️ `chore(deps)`.
 
 - **Kapsam isteğe bağlıdır.** Sayfanın bölümünü küçük harfle ve Türkçe karakter kullanmadan yazın: `essentials`, `components`, `reusability`, `built-ins`, `scaling-up`, `best-practices`, `typescript`, `extras`, `api`, `tutorial`, `examples`, `style-guide`, `about`.
-- **Ne değiştiğini söyleyin** ve fiille bitirin: "çevir", "düzelt", "ekle". Sona nokta koymayın.
+- **Ne değiştiğini İngilizce söyleyin** ve fiille başlayın: "translate", "fix", "add". Sona nokta koymayın.
+- Eski commit'ler Türkçedir, onları değiştirmiyoruz.
 
 ## Sonra ne olur?
 

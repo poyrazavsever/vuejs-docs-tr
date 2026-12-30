@@ -5,7 +5,7 @@ import { appendFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 export const types = {
-  ceviri: { emoji: '🌐', label: 'translation' },
+  i18n: { emoji: '🌐', label: 'translation' },
   fix: { emoji: '🐛', label: 'bug' },
   feat: { emoji: '✨', label: 'enhancement' },
   docs: { emoji: '📝', label: 'documentation' },
@@ -31,12 +31,12 @@ export const managed = [
 ]
 
 const shape =
-  /^(?:(?:\p{Extended_Pictographic}\uFE0F?)+\s*)?([a-z]+)(?:\(([a-z0-9][a-z0-9 ,./-]*)\))?:\s+(.+)$/u
+  /^(?:(?:\p{Extended_Pictographic}\uFE0F?)+\s*)?([a-z][a-z0-9]*)(?:\(([a-z0-9][a-z0-9 ,./-]*)\))?:\s+(.+)$/u
 
 export function read(title) {
   const match = shape.exec(title.trim())
   if (!match)
-    return { error: 'Başlık `tür(kapsam): ne değişti` biçiminde değil.' }
+    return { error: 'Başlık `tür(kapsam): what changed` biçiminde değil.' }
   const [, type, scope, rest] = match
   if (!Object.hasOwn(types, type))
     return { error: `\`${type}\` geçerli türlerden biri değil.` }
@@ -58,13 +58,13 @@ function help(error, title) {
     error,
     '',
     `Şu an: \`${title.replaceAll('`', "'")}\``,
-    'Örnek: `ceviri(essentials): computed sayfasını çevir`',
+    'Örnek: `i18n(essentials): translate the computed page`',
     '',
     '| Emoji | Tür |',
     '| --- | --- |',
     ...Object.entries(types).map(([t, { emoji }]) => `| ${emoji} | \`${t}\` |`),
     '',
-    'Emojiyi yazmanız gerekmez. Başlığı düzenlediğinizde kontrol yeniden çalışır.',
+    'Başlık İngilizce yazılır. Emojiyi yazmanız gerekmez. Başlığı düzenlediğinizde kontrol yeniden çalışır.',
     ''
   ].join('\n')
 }
