@@ -13,7 +13,7 @@ export default {
   data() {
     return {
       question: '',
-      answer: 'Questions usually contain a question mark. ;-)',
+      answer: 'Sorular genellikle soru işareti içerir. ;-)',
       loading: false
     }
   },
@@ -33,7 +33,7 @@ export default {
         const res = await fetch('https://yesno.wtf/api')
         this.answer = (await res.json()).answer
       } catch (error) {
-        this.answer = 'Error! Could not reach the API. ' + error
+        this.answer = 'Hata! API yanıt vermedi. ' + error
       } finally {
         this.loading = false
       }
@@ -44,13 +44,13 @@ export default {
 
 ```vue-html
 <p>
-  Ask a yes/no question:
+  Evet/hayır sorusu sorun:
   <input v-model="question" :disabled="loading" />
 </p>
 <p>{{ answer }}</p>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9VE1v2zAM/SucLnaw1D70lqUbsiKH7rB1W4++aDYdq5ElTx9xgiD/fbT8lXZFAQO2+Mgn8pH0mW2aJjl4ZCu2trkRjfucKTw22jgosOReOjhnCqDgjseL/hvAoPNGjSeAvx6tE1qtIIqWo5Er26Ih088BteCt51KeINfKcaGAT5FQc7NP4NPNYiaQmhdC7VZQcmlxMF+61yUcWu7yajVmkabQVqjwgGZmzSuudmiX4CphofQqD+ZWSAnGqz5y9I4VtmOuS9CyGA9T3QCihGu3RKhc+gJtHH2JFld+EG5Mdug2QYZ4MSKhgBd11OgqXdipEm5PKoer0Jk2kA66wB044/EF1GtOSPRUCbUnryRJosnFnK4zpC5YR7205M9bLhyUSIrGUeVcY1dpekKrdNK6MuWNiKYKXt8V98FElDxbknGxGLCpZMi7VkGMxmjzv0pz1tvO4QPcay8LULoj5RToKoTN40MCEXyEQDJTl0KFmXpNOqsUxudN+TNFzzqdJp8ODutGcod0Alg34QWwsXsaVtIjVXqe9h5bC9V4B4ebWhco7zI24hmDVSEs/yOxIPOQEFnTnjzt2emS83nYFrhcevM6nRJhS+Ys9aoUu6Av7WqoNWO5rhsh0fxownplbBqhjJEmuv0WbN2UDNtDMRXm+zfsz/bY2TL2SH1Ec8CMTZjjhqaxh7e/v+ORvieQqvaSvN8Bf6HV0veSdG5fvSoo7Su/kO1D3f13SKInuz06VHYsahzzfl0yRj+s+3dKn9O9TW7HPrPLP624lFU=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9VE1zmzAQ/StbXYCpA4fcqJ1O2slM00ObNjnqosBiFMsSlVb+GI9/i485+zfE/l8dwIDbZHKStG939d7TwoZdV1W88MhSNnaZlRVdcY2ryliCHAvhFcGGa4BckAijdg9gkbzV3Qngj0dH0ugUgmDUBYV2S7QpBPfGeiUsTFGjUnKmEJyxHuRxJyySBPnyjFbaGD5dREO9MiKXeppCIZTDU3hbL9vmsBSUlWlHIkl6FlCihRwPO3nckTzspM4RHj0URs+cXBsNL89CHfbH3WFv2+quNNS4/HXaj8CovDtEg1hZwHlaLHWmfI4uDD4H0VkeAJXSxVOk68aJMOqQ7Sstc6TS5K5XI9xaZ3BWOrRtmp68gQmQ9fgP1NoOEwgeSqlnUk/jOA76FLs+Z5gZ7QgsOpiAWApJUCBlZRiURJVLk2SNTpt4SUUiKhlE/2nr7wrbYosufnJGh1F0wnrJkNXPBSFaa+xrlwbW3wSJD3B9dwtroQ97ggXaOeYyhgA+QlM+NC2kFkqtX7Ub/GmG503jud5yPU76sed6TDivlCC8qhPG1VWbfrNASkqxPuxtM7jON4tOW3gsdeUJFhdzk6OacNYNE2eQ5tKJR4X5hLMTJ84gafsnVXfPZnP6WmC7bcPjpOfCRoxcZnQhp425LGWNXM4yM6+kQvuzqq9znPXzw5lQyiy/N7F6REZdPCsxm70Rf3KrOsbZnUWHdoGc9RgJO0Vq4Zv7H7iiM3Bucq/wXfA3OqN8a0md9sXrXKE9y2vY3s7r/47U0wd3syLUrhPVzXj7rXC28Pj1HekD3cv4sntqtv0Lo8qcVQ==)
 
 `watch` seçeneğinde anahtar olarak parçaları noktalarla ayrılmış bir yol da kullanabilirsiniz:
 
@@ -76,7 +76,7 @@ Composition API'de, tepkisel durumun bir kısmı her değiştiğinde bir callbac
 import { ref, watch } from 'vue'
 
 const question = ref('')
-const answer = ref('Questions usually contain a question mark. ;-)')
+const answer = ref('Sorular genellikle soru işareti içerir. ;-)')
 const loading = ref(false)
 
 // watch doğrudan bir ref üzerinde çalışır
@@ -88,7 +88,7 @@ watch(question, async (newQuestion, oldQuestion) => {
       const res = await fetch('https://yesno.wtf/api')
       answer.value = (await res.json()).answer
     } catch (error) {
-      answer.value = 'Error! Could not reach the API. ' + error
+      answer.value = 'Hata! API yanıt vermedi. ' + error
     } finally {
       loading.value = false
     }
@@ -98,14 +98,14 @@ watch(question, async (newQuestion, oldQuestion) => {
 
 <template>
   <p>
-    Ask a yes/no question:
+    Evet/hayır sorusu sorun:
     <input v-model="question" :disabled="loading" />
   </p>
   <p>{{ answer }}</p>
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9U8Fy0zAQ/ZVFF9tDah96C2mZ0umhHKBAj7oIe52oUSQjyXEyGf87KytyoDC9JPa+p+e3b1cndtd15b5HtmQrV1vZeXDo++6Wa7nrjPVwAovtAgbh6w2M0Fqzg4xOZFxzXRvtPPzq0XlpNNwEbp5lRUKEdgPaVP925jnoXS+UOgKxvJAaxEVjJ+y2hA9XxUVFGdFIvT7LtEI5JIzrqjrbGozdOmikxdqTKqmIQOV6gvOkvQDhjrqGXOOQvCzAqCa9FHBzCyeuAWT7F6uUulZ9gy7PPmZFETmQjJV7oXoke972GJHY+Axkzxupt4FalhRcYHh7TDIQcqA+LTriikFIDy0G59nG+84tq+qITpty8G0lOhmSiedefSaPZ0mnfHFG50VRRkbkj1BPceVorbFzF/+6fQj4O7g3vWpAm6Ao6JzfINw9PZaQwXuYNJJuK/U0z1nxdTLT0M7s8Ec/I3WxquLS0brRi8ddp4RHegNYhR0M/Du3pXFSAJU285osI7aSuus97K92pkF1w1nCOYNlI534qbCh8tkOVasoXkV1+sjplLZ0HGN5Vc1G2IJ5R8Np5XpKlK7J1CJntdl1UqH92k0bzdkyNc8ZRWGGz1MtbMQi1esN1tv/1F/cIdQ4e6LJod0jZzPmhV2jj/DDjy94oOcZpK57Rew3wO/ojOpjJIH2qdcN2f6DN7l9nC47RfTsHg4etUtNpZUeJz5ndPPv32j9Yve6vE6DZuNvu1R2Tg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9Uz1v2zAQ/StXLpJQRxqyubaLtAjQdGjTJiMXRjrZTGhSPZJyXEO/JWNm793s/K9CoumkQZGJ0Hvv7t59aMPOmiZvPbIxm9iSZOPAovPNjGu5bAw52ABhPYKVcOUCOqjJLCFpPSZcc10abR388midNBqmvTZNkiwyQtsVUsSvDHklCOaoUSl5pxCsIQ/y6UEQOgly94gkKYcPJ9lzEmVEJfX8kKUWymLWFy+Kg6vK7B/IV0LDjaReBLs/v5GkrhB2j0Ltt08P+y1xPcjTaHcEwq51CanG1Y8jZlQVPzKYzmDDNYCs/1HlUpfKV2jT5GOSZUED0WjeCuURpuDIY2DCHI5Ecr2Q+q6X5nkSFI7WMQ1A6JvQwhTESkgHNfbOk4VzjR0XxRqtNvnK1YVoZD+pEPeqTBpiCW1+a41OsywPiqDvoBzGlyKRoey5/Gu3X4QT7+Ds8gLWQu+3DlqkJVYyhwTewxAdM9ZSC6VetPJ6JsP6Dur+6bjuMq4nRbi+Wb/YicNlo4TDWa+YNLOgP2/RFQux3m9puBvrh0ePAz2RuvEO2pOlqVBNOYt75gzGlbTiRmE15ezgiDMoQv6iiXU2m3ixXRfgSXH0wkbM2dLoWs6HcbIxG7rkrDTLRiqk701fznI2jv1zJpQyq68D1p/DKOLlAsu7/+C39r7HOLsktEgtcnbknKA5ukCfX33De/eCXJrKK3yT/InWKB9G0ss+eV0ppBe6we3F8ONLPb+25/cOtY1NxXvuRqHv1uPnN1p/tnuan8Zds+4vQGWCXA==)
 
 ### İzleme Kaynağı Türleri {#watch-source-types}
 
@@ -117,20 +117,20 @@ const y = ref(0)
 
 // tek bir ref
 watch(x, (newX) => {
-  console.log(`x is ${newX}`)
+  console.log(`x: ${newX}`)
 })
 
 // getter
 watch(
   () => x.value + y.value,
   (sum) => {
-    console.log(`sum of x + y is: ${sum}`)
+    console.log(`x + y toplamı: ${sum}`)
   }
 )
 
 // birden çok kaynak içeren dizi
 watch([x, () => y.value], ([newX, newY]) => {
-  console.log(`x is ${newX} and y is ${newY}`)
+  console.log(`x: ${newX}, y: ${newY}`)
 })
 ```
 
@@ -141,7 +141,7 @@ const obj = reactive({ count: 0 })
 
 // Bu örnek çalışmaz çünkü watch() fonksiyonuna bir sayı veriyoruz
 watch(obj.count, (count) => {
-  console.log(`Count is: ${count}`)
+  console.log(`Sayaç: ${count}`)
 })
 ```
 
@@ -152,7 +152,7 @@ Bunun yerine bir getter kullanın:
 watch(
   () => obj.count,
   (count) => {
-    console.log(`Count is: ${count}`)
+    console.log(`Sayaç: ${count}`)
   }
 )
 ```

@@ -22,8 +22,8 @@ function update() {
 </script>
 
 <template>
-  <div>Parent bound v-model is: {{ model }}</div>
-  <button @click="update">Increment</button>
+  <div>Üst bileşenin bağladığı v-model: {{ model }}</div>
+  <button @click="update">Artır</button>
 </template>
 ```
 
@@ -50,7 +50,7 @@ const model = defineModel()
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFUtFKwzAU/ZWYl06YLbK30Q10DFSYigq+5KW0t11mmoQknZPSf/cm3eqEsT0l555zuefmpKV3WsfbBuiUpjY3XDtiwTV6ziSvtTKOLNZcFKQ0qiZRnATkG6JB0BIDJen2kp5iMlfSOlLbisw8P4oeQAhFPpURxVV0zWSa9PNwEgIHtRaZA0SEpOvbeduG5q5LE0Sh2jvZ3tSqADFjFHlGSYJkmhz10zF1FseXvIo3VklcrfX9jOaq1lyAedGOoz1GpyQwnsvQ3fdTqDnTwPhQz9eQf52ob+zO1xh9NWDBbIHRgXOZqcD19PL9GXZ4H0h03whUnyHfwCrReI+97L6RBdo+0gW3j+H9uaw+7HLnQNrDUt6oV3ZBzyhmsjiz+p/dSTwJfUx2+IpD1ic+xz5enwQGXEDJJaw8Gl2I1upMzlc/hEvdOBR6SNKAjqP1J6P/o6XdL11L5h4=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqFUs1qGzEQfpXJXOyC68X4ZtYLbRpCAklDmqMu6u54V6k0EpLWcVj2WfIMvffW5L2Kdh3XhZCexHw/0jd86vCTc/NtS7jCPJReuQiBYusKwco46yOcNkpXsPHWwGSeDVMyTA6CDjxtoN9LRkpwaTlEMKGGdeKnkyvyjfwu4cvvX/woTyYfBOfZ+GSRDHkk47SMVAgGyJtF0XWDv+/zrFmM6Bhm+9HYivRaoAm1QMiKdNeRH2cYQ2l5o+r5fbCMK+ySX2BpjVOa/FcXleUgcAUDkziptX24HLDoW5q94mVD5Y838PuwS5jAG0+B/JYEHrgofU1xpM++XdMuHpHGVq2md8lbCla3KeMo+9xypckf6Ya0F0MFiuu7cLaLxOF1qRQ0KfvZuPe2pdN3Vv8bdzlfDj7BPc7wUPcb/2PfcGoC1lDRRjFdpWn6n2qDk1ycK69enkBqyc8/TZ4NIOSKXRuPC06nwH8Lxv4PgIfrVA==)
 
 ### Arka Planda {#under-the-hood}
 
@@ -175,7 +175,7 @@ Artık `v-model` bu bileşenle sorunsuz çalışır:
 <CustomInput v-model="searchText" />
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFkctqwzAQRX9lEAEn4Np744aWrvoD3URdiHiSGvRCHpmC8b93JDfGKYGCkJjXvTrSJF69r8aIohHtcA69p6O0vfEuELzFgZx5tz4SXIIzUFT1JpfGCmmlxe/c3uFFRU0wSQtwdqxh0dLQwHSnNJep3ilS+8PSCxCQYrC3CMDgMKgrNlB8odaOXVJ2TgdvvNp6vSwHhMZrRcgRQLs1G5+M61A/S/ErKQXUR5immwXMWW1VEKX4g3j3Mo9QfXCeKU9FtvpQmp/lM0Oi6RP/qYieebHZNvyL0acLLODNmGYSxCogxVJ6yW1c2iWz/QOnEnY48kdUpMIVGSllD8t8zVZb+PkHqPG4iw==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqFkM1qwzAQhF9lEQElkNp34ZiGnvoCvVQ9qPEmNVg/SCtTMHr3Irkxdgn0JKSZndlPEzs7V40RmWBNuPjeUStNr531BC8xkNWvxkWCq7caeFWv3vIYl0Ya/C72Dq8qDgSTNAAXq501aCgImDZJ6Zj1TpHaH2YvgEeK3txvABpDUDcUwDX6L/Wp+KykfCRpkjRNvawrTUOo3aAI22xo1nXjk7YdDifJfkMlg7qFabqXQCppSwI7sj+Qm795BOu8dUHAOy9Vb2qIyD8KJuqeihJdpwjF2vAvRp8XmMHFmGcyxBIg2Sw9F9tJsl0u2z9oOsIORzRUkfI3pKpkHeb5ut3Cpx8oJ7lH)
 
 Bu bileşende `v-model`'i uygulamanın bir başka yolu, hem getter'ı hem de setter'ı olan yazılabilir bir `computed` özelliği kullanmaktır. `get` metodu `modelValue` özelliğini döndürmeli, `set` metodu ise ilgili olayı emit etmelidir:
 
@@ -421,7 +421,7 @@ const [model, modifiers] = defineModel({
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9UsFu2zAM/RVClzhY5mzoLUgHdEUPG9Bt2LLTtIPh0Ik6WRIkKksa5N9LybFrFG1OkvgeyccnHsWNc+UuoliIZai9cgQBKbpP0qjWWU9wBI8NnKDxtoUJUycDdH+4tXwzaOgMl/NRLNVlMoA0tTWBoD2scE9wnSoWk8lUmuW8a8rt+EHYOl0R8gtgtVUBlHGRoK6cokqrRwxAW4RGea6mkQg9HGwEboZ+kbKWY027961doy6f86+l6ERIAXNus5wPPcVMvNB+yZOaiZFw/cKYftI/ufEM+FCNQh/+8tRrbJTB+4QUxySWqxa7SkecQn4DqAaKIWekeyAAe0fRG8h5Zb2t/A0VH6Yl2d/Oob+tAhZTeHfGg1Y1Fh/Z6ZR66o5xhRTh8OnyXyy7f6CDSw5S59/Z3WRpOl91lAL70ahN+RCsYT/zFFIk95RG/92RYr+kWPTzSVFpbf9/zTHyEWd9vN5i/e+V+EPYp5gUPzwG9DuUYsCo8htkrQm++/Ut6x5AVh01sy+APzFYHZPGjvY5mjXLHvGy2i95K5TZrMLdntCEfqgkNDuc+VLwkqQNe2v0Z7lX5VX/M+L0BFEuPdc=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9Uktu2zAQvcqAG8uoK7fIzpANJEYWLZC2aNNV2AUrjWwmFEmQQ9Uf+Cw9g/fe2QcrKNmqEAReEXpvhu9DbdmttWkdkE1Y5nMnLYFHCnbGtayscQRbcFjCDkpnKhjUAQcd9bCem8oajZrOdDruYWk7DMB1brQnqNaPuCKYxhuTwWDIdTZuRWdcc50RVlYJwllcugsglNAjWItNcdqf/p72+rTfgFQvsBSulPD7eFgfD3Q8uElcyPp26veVKVClubCShJIbnHLW6nMG41mU7uTYiL2yfa2O3FQ2EBavOrmEfGqER1CZQpYSnf8FUyiwlBofIpNso1mPlNRCBRxC8w0gS0i6nZ7vbgDAIQWnodlL86Vwt5R8GKZkflqLbi48JkN4d+a9kjkmH4ft8q49+jdEZMf17vozZFLbQEBrGxuktr9zu7HSeL7ZKPnc6FIu0mdvNJuwJgVnsT2p0H21JI32nE0u+TgTSpk/nxuMXMDRBc+XmL+8gT/7VcQ4++bQo6uRs44j4RZILX3/40vjuyMrUwSFV8nv6I0K0WM7dhd0odD15hq3n5q/QurFo79fEWp/CRWNNg2P2tx1wPmV6P/t3qQ3l5dhu3/GlUAr)
 
 <details>
 <summary>3.4 Öncesi Kullanım</summary>
@@ -449,7 +449,7 @@ function emitValue(e) {
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9Us1Og0AQfpUJF5ZYqV4JNTaNxyYmVi/igdCh3QR2N7tDIza8u7NLpdU0nmB+v5/ZY7Q0Jj10GGVR7iorDYFD6sxDoWRrtCU4gsUaBqitbiHm1ngqrfuV5j+Fik7ldH6R83u5GaBQlVaOoO03+Emw8BtFHCeFyucjKMNxQNiapiTkCGCzlw6kMh1BVRpJZSO/0AEe0Pa0l2oHve6AYdBmvj+/ZHO4bfUWm/Q8uSiiEb6IYM4A+XxCi2bRH9ZX3BgVGKuNYwFbrKXCZx+Jo0cPcG9l02EGL2SZ3mxKr/VW1hKty9hMniy7hjIQCSweQByHBIZCDWzGDwi20ps0Yjxx4MR73Jktc83OOPFHGKk7VZHUKkyFgsAEAqcG2Qif4WWYUml3yOp8wldlDSLISX+TvPDstAemLeGbVvvSLkncJSnpV2PQrkqHLOfmVHeNrFDcMz3w0iBQE1cUzMYBbuS2f55CPj4D6o0/I41HzMKsP+u0kLOPoZWzkx1X7j18A8s0DEY=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9UrFu2zAQ/ZWDFlGoS6erIAlNg44BAqTtUnZgpVNMVCIJ6iREFvQtGTt7z2b3vwpShuoWRhcSvHfv3rs7TtGttXzoMUqjrCudsgQdUm8LoVVrjSOYwGENM9TOtBAPPcYrdD/emdYajZrOMN9exPiSDCB0aXRH0I6f8Jkg9xVZHCdCZ9tFtBBa6IywtY0kLDzpQw+ykXoDo9xXp8Pp5XTQp8Medujg1wuOCr4fX8fj6w/YSVcjHH/ioJxyqSdnl9aGt62psOGltIpko/aYi2jxIiLYFt7GKh1ton9auDKapR3rjO0ghwprpfHBv9jk1YPcF9n0mMIjOaWfNmv43lSqVui6FCbPlH1DKbAE8gLYNCcwCz0nfhyLCLaKVo2PraKOfY17W0nC9I9O/C1Q6l6XpIwOrAAwTCB4apBg8BHIATlJ94TEQ8CjqgYW2uF/m7yY2bkOrFXCzcuddLfEbhJO5rO16O5khyyBN2e8a1SJ7F3iubM/vDV2pYPNQkiEnv/7LzKlbU9Ao/VrpGWJaeD6ta4FRQTvQ2ouonUcV/Y9/wYd2BV1)
 
 </details>
 </div>
@@ -514,7 +514,7 @@ export default {
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFks1qg0AQgF9lkIKGpqa9iikNOefUtJfaw6KTZEHdZR1DbPDdO7saf0qgIq47//PNXL2N1uG5Ri/y4io1UtNrUspCK0Owa7aK/0osCQ5GFeCHq4nMuvlJCZCUeHEOGR5EnRNcrTS92VURXGex2qXVZ4JEsOhsAQxSbcrbDaBo9nihCHyXAaC1B3/4jVdDoXwhLHQuCPkGsD/JCmSpa4JUaEkilz9YAZ7RNHSS5REaVQPXgCay9vG0rPNToTLMw9FznXhdHYkHK04Qr4Zs3tL7g2JG8B4QbZS2LLqGXK5PkdcYwTsZrs1R6RU7lcmDRDPaM7AuWARMbf0KwbVdTNk4dyyk5f3l15r5YjRm8b+dQYF0UtkY1jo4fYDDLAByZBxWCmvAkIQ5IvdoBTcLeYCAiVbhvNwJvEk4GIK5M0xPwmwoeF6EpD60RrMVFXJXj72+ymWKwUvfXt+gfVzGB1tzcKfDZec+o/LfxsTdtlCj7bSpm3Xk4tjpD8FZ+uZMWTowu7MW7S+CWR77)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVUj1v2zAQ/SsHooAkVJHbVZCNJpkz9WMpO7DSKSIqkQR1MiIb+i0ZO3vPZvd/FaQiWQ68ZKJ09967x3fcs1tjkm2HLGVZm1tpaMOVbIy2BA/9vW6MVqgISqsbCJLVouZoAVcAXOGTJxRYiq4m2LtqPuHaFPYXWkPs+oUgEUYjFsAidVZNfwBN/w2fKIUgGCuDOwauBq6y1WyUq4ywMbUg3DjAXQeiFiqGXuyK0+H0fDqo02EHFVr494y9hN/Hl/748gcqYUuE41/cSitt6sjZ0uP2ptEF1kkujCRRyx2uORtNcQarjbMxj2Yxe5PLRZzX0jFWGxfMeDs/64eoO0zhK1mpHuNF40EXspRoz3iYxFIII1hvINwP0TIoT8dGuvB/Bp0pBGF6nhL88oAGqdLFWdYRfD/E6DyqRoKtq8IaMCFhH5ESX5gQsoSQKtkml3YX4S3kYBbzZ5JXwt5S+ClKSH83Bu29aDGM4ONrv61ljuHnaOIP04ef+MF5Dq/cMB7p0XueTyaV6QioN27bNO469Tpu+7M4Z/DFQ9eczZldeRbDfw1MKCo=)
 
 </div>
 

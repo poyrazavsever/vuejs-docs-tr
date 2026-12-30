@@ -426,7 +426,7 @@ Bileşenin emit ettiği özel olayları tanımlar.
         if (payload.email && payload.password) {
           return true
         } else {
-          console.warn(`Invalid submit event payload!`)
+          console.warn(`Geçersiz submit olayı verisi!`)
           return false
         }
       }

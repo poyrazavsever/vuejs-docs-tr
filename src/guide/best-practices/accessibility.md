@@ -16,7 +16,7 @@ Bu bağlantıyı genellikle `App.vue` dosyasının en üstüne eklersiniz. Böyl
 <span ref="backToTop" tabindex="-1" />
 <ul class="skip-links">
   <li>
-    <a href="#main" ref="skipLink" class="skip-link">Skip to main content</a>
+    <a href="#main" ref="skipLink" class="skip-link">Ana içeriğe geç</a>
   </li>
 </ul>
 ```
@@ -100,17 +100,17 @@ Kullanıcılar başlıklar aracılığıyla uygulama içinde gezinebilir. Uygula
 
 ```vue-html
 <main role="main" aria-labelledby="main-title">
-  <h1 id="main-title">Main title</h1>
+  <h1 id="main-title">Ana başlık</h1>
   <section aria-labelledby="section-title-1">
-    <h2 id="section-title-1"> Section Title </h2>
-    <h3>Section Subtitle</h3>
+    <h2 id="section-title-1"> Bölüm Başlığı </h2>
+    <h3>Bölüm Alt Başlığı</h3>
     <!-- İçerik -->
   </section>
   <section aria-labelledby="section-title-2">
-    <h2 id="section-title-2"> Section Title </h2>
-    <h3>Section Subtitle</h3>
+    <h2 id="section-title-2"> Bölüm Başlığı </h2>
+    <h3>Bölüm Alt Başlığı</h3>
     <!-- İçerik -->
-    <h3>Section Subtitle</h3>
+    <h3>Bölüm Alt Başlığı</h3>
     <!-- İçerik -->
   </section>
 </main>
@@ -150,7 +150,7 @@ Etiketler genellikle form alanlarının üstüne veya soluna yerleştirilir:
       v-model="item.value"
     />
   </div>
-  <button type="submit">Submit</button>
+  <button type="submit">Gönder</button>
 </form>
 ```
 
@@ -223,7 +223,7 @@ Erişilebilir adın nasıl değiştiğini görmek için bu elementi Chrome DevTo
       aria-labelledby="billing name"
     />
   </div>
-  <button type="submit">Submit</button>
+  <button type="submit">Gönder</button>
 </form>
 ```
 
@@ -281,7 +281,7 @@ const nameId = useId()
     />
     <p id="nameDescription">Please provide first and last name.</p>
   </div>
-  <button type="submit">Submit</button>
+  <button type="submit">Gönder</button>
 </form>
 ```
 
@@ -314,7 +314,7 @@ Yer tutucularla ilgili sorunlardan biri, varsayılan olarak [renk kontrastı öl
       :placeholder="item.placeholder"
     />
   </div>
-  <button type="submit">Submit</button>
+  <button type="submit">Gönder</button>
 </form>
 ```
 
@@ -347,15 +347,15 @@ Ek talimatlar verebilir ve [`aria-labelledby`](https://developer.mozilla.org/en-
 
 ```vue-html
 <fieldset>
-  <legend>Using aria-labelledby</legend>
-  <label id="date-label" for="date">Current Date: </label>
+  <legend>aria-labelledby kullanımı</legend>
+  <label id="date-label" for="date">Bugünün Tarihi: </label>
   <input
     type="date"
     name="date"
     id="date"
     aria-labelledby="date-label date-instructions"
   />
-  <p id="date-instructions">MM/DD/YYYY</p>
+  <p id="date-instructions">AA/GG/YYYY</p>
 </fieldset>
 ```
 
@@ -363,10 +363,10 @@ Talimatları giriş alanına [`aria-describedby`](https://developer.mozilla.org/
 
 ```vue-html
 <fieldset>
-  <legend>Using aria-describedby</legend>
-  <label id="dob" for="dob">Date of Birth: </label>
+  <legend>aria-describedby kullanımı</legend>
+  <label id="dob" for="dob">Doğum Tarihi: </label>
   <input type="date" name="dob" id="dob" aria-describedby="dob-instructions" />
-  <p id="dob-instructions">MM/DD/YYYY</p>
+  <p id="dob-instructions">AA/GG/YYYY</p>
 </fieldset>
 ```
 
@@ -378,9 +378,9 @@ Giriş alanının erişilebilir bir adı olsa bile etiketi görsel olarak gizlem
 
 ```vue-html
 <form role="search">
-  <label for="search" class="hidden-visually">Search: </label>
+  <label for="search" class="hidden-visually">Arama: </label>
   <input type="text" name="search" id="search" v-model="search" />
-  <button type="submit">Search</button>
+  <button type="submit">Arama</button>
 </form>
 ```
 
@@ -407,8 +407,8 @@ CSS ile elementleri görsel olarak gizleyip yardımcı teknolojiler için erişi
 `aria-hidden="true"` eklemek elementi yardımcı teknolojilerden gizler, ancak element diğer kullanıcılar için görünür kalır. Bu niteliği odaklanılabilen elementlerde kullanmayın. Kullanımını dekoratif, tekrarlanan veya ekran dışındaki içerikle sınırlayın.
 
 ```vue-html
-<p>This is not hidden from screen readers.</p>
-<p aria-hidden="true">This is hidden from screen readers.</p>
+<p>Bu metin ekran okuyuculardan gizlenmez.</p>
+<p aria-hidden="true">Bu metin ekran okuyuculardan gizlenir.</p>
 ```
 
 ### Düğmeler {#buttons}
@@ -419,8 +419,8 @@ Düğme oluşturmak için bir giriş elementi de kullanabilirsiniz:
 ```vue-html
 <form action="/dataCollectionLocation" method="post" autocomplete="on">
   <!-- Düğmeler -->
-  <button type="button">Cancel</button>
-  <button type="submit">Submit</button>
+  <button type="button">İptal</button>
+  <button type="submit">Gönder</button>
 
   <!-- Giriş elementleriyle oluşturulan düğmeler -->
   <input type="button" value="Cancel" />
@@ -438,7 +438,7 @@ Düğme oluşturmak için bir giriş elementi de kullanabilirsiniz:
 
   ```vue-html
   <form role="search">
-    <label for="search" class="hidden-visually">Search: </label>
+    <label for="search" class="hidden-visually">Arama: </label>
     <input type="text" name="search" id="search" v-model="search" />
     <input
       type="image"
@@ -453,11 +453,11 @@ Düğme oluşturmak için bir giriş elementi de kullanabilirsiniz:
 
 ```vue-html
 <form role="search">
-  <label for="searchIcon" class="hidden-visually">Search: </label>
+  <label for="searchIcon" class="hidden-visually">Arama: </label>
   <input type="text" name="searchIcon" id="searchIcon" v-model="searchIcon" />
   <button type="submit">
     <i class="fas fa-search" aria-hidden="true"></i>
-    <span class="hidden-visually">Search</span>
+    <span class="hidden-visually">Arama</span>
   </button>
 </form>
 ```

@@ -33,7 +33,7 @@ export default {
 }
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpFUNFqhDAQ/JXBpzsoHu2j3B2U/oYPpnGtoetGkrW2iP/eRFsPApthd2Zndilex7H8mqioimu0wY16r4W+Rx8ULXVmYsVSC9AaNafz/gcC6RTkHwHWT6IVnne85rI+1ZLr5YJmyG1qG7gIA3Yd2R/LhN77T8y9sz1mwuyYkXazcQI2SiHz/7iP3VlQexeb5KKjEKEe2lPyMIxeSBROohqxVO4E6yV6ppL9xykTy83tOQvd7tnzoZtDwhrBO2GYNFloYWLyxrzPPOi44WWLWUt618txvASUhhRCKSHgbZt2scKy7HfCujGOqWL9BVfOgyI=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpFkL1uwjAQgF/llAkkFNSOESD1GbpmyBFfwcK5RGcHlUZ5lozMWTKx2bxXZdLCdD75u+9+uuSjadJzS0mWbGwpunG7nOm7qcWBoi9sjYMuZwCFDhfL+Q0g5Frh/wygrFt2GbzNeR9Dv8o5xvUaiip+kypWoPCIYGsWBPTXMJ4MXrDEMISxCuMP7LXABe8DVqD8xAd/s/4GJ+QSbRhVGCU6/3yveWITd9S2WMFeG7oPxOAnYQqDZg0HP1lHoiWd8bJmWxtKTX1YxLL0Mf8yara7uMXTeibRoKLmPjgt2tBeGy2gaEZe1bCF98feOfc5b9bPa+a8cVQ1Bh3tIvCJF/TXDLpuPhv0D/7JJP0vP+GVtQ==)
 
 Vue bu özellikleri bileşen örneğine yalnızca örnek ilk kez oluşturulurken ekler. Bu nedenle hepsinin `data` fonksiyonunun döndürdüğü nesnede yer aldığından emin olmalısınız. Asıl değeri henüz hazır olmayan özellikler için gerektiğinde `null`, `undefined` veya başka bir yer tutucu değer kullanın.
 

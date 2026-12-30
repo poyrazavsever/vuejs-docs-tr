@@ -13,7 +13,7 @@ Her Vue bileşen örneği (instance) oluşturulurken bir dizi başlatma adımın
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  console.log(`the component is now mounted.`)
+  console.log(`bileşen artık mount edildi.`)
 })
 </script>
 ```
@@ -24,7 +24,7 @@ onMounted(() => {
 ```js
 export default {
   mounted() {
-    console.log(`the component is now mounted.`)
+    console.log(`bileşen artık mount edildi.`)
   }
 }
 ```

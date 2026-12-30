@@ -10,6 +10,7 @@ Bir sayfaya dokunmadan önce oku:
 Komutlar:
 
 - `node .github/scripts/ceviri.mjs kontrol <dosya>`: bozulan yapı, kod, terim
+- `node .github/scripts/ceviri.mjs kod <dosya>`: kodda ekrana yazılan metinleri `translation/kod-metinleri.json` tablosuyla çevirir
 - `node .github/scripts/ceviri.mjs kalan <dosya>`: İngilizce kalan satırlar
 - `node .github/scripts/ceviri.mjs asil <dosya>`: sayfanın eşitlendiğimiz İngilizce aslı
 - `pnpm build`: site derlemesi

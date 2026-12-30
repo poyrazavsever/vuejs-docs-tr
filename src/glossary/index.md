@@ -36,7 +36,7 @@ Vue bileşeni bir nesnedir. Tüm özellikleri isteğe bağlıdır, ancak bileşe
 ```js
 const HelloWorldComponent = {
   render() {
-    return 'Hello world!'
+    return 'Merhaba dünya!'
   }
 }
 ```

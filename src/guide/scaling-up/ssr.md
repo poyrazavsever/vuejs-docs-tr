@@ -109,7 +109,7 @@ server.get('/', (req, res) => {
     <!DOCTYPE html>
     <html>
       <head>
-        <title>Vue SSR Example</title>
+        <title>Vue SSR Örneği</title>
       </head>
       <body>
         <div id="app">${html}</div>
@@ -278,14 +278,14 @@ Pinia gibi Durum Yönetimi kütüphaneleri bu göz önünde bulundurularak tasar
 1. Şablondaki elementler HTML kurallarına aykırı biçimde iç içe yerleştirilmiştir ve tarayıcı, HTML'i ayrıştırırken bu yapıyı "düzeltmiştir". Örneğin yaygın bir tuzak, [`<div>`'in `<p>` içine yerleştirilememesidir](https://stackoverflow.com/questions/8397852/why-cant-the-p-tag-contain-a-div-tag-inside-it):
 
    ```html
-   <p><div>hi</div></p>
+   <p><div>selam</div></p>
    ```
 
    Bunu sunucuda render ettiğimiz HTML'de üretirsek, tarayıcı `<div>` ile karşılaştığında ilk `<p>`'yi sonlandırır ve şöyle bir DOM yapısına ayrıştırır:
 
    ```html
    <p></p>
-   <div>hi</div>
+   <div>selam</div>
    <p></p>
    ```
 

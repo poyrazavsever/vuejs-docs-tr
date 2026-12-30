@@ -4,7 +4,7 @@ const count = ref(0)
 </script>
 
 <template>
-  <p>Current component: A</p>
-  <span style="margin-right: 20px">Count: {{ count }}</span>
+  <p>Geçerli bileşen: A</p>
+  <span style="margin-right: 20px">Sayaç: {{ count }}</span>
   <button @click="count++">+</button>
 </template>

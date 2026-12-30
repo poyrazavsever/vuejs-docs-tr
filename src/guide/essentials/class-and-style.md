@@ -202,7 +202,7 @@ Tek kök elementi olan bir bileşende `class` niteliğini kullandığınızda bu
 
 ```vue-html
 <!-- alt bileşen şablonu -->
-<p class="foo bar">Hi!</p>
+<p class="foo bar">Selam!</p>
 ```
 
 Ardından bileşeni kullanırken bazı sınıflar ekleyelim:
@@ -215,7 +215,7 @@ Ardından bileşeni kullanırken bazı sınıflar ekleyelim:
 HTML çıktısı şu şekilde olur:
 
 ```vue-html
-<p class="foo bar baz boo">Hi!</p>
+<p class="foo bar baz boo">Selam!</p>
 ```
 
 Aynı durum sınıf bağlamaları için de geçerlidir:
@@ -227,15 +227,15 @@ Aynı durum sınıf bağlamaları için de geçerlidir:
 `isActive` doğru değerli olduğunda HTML çıktısı şu şekilde olur:
 
 ```vue-html
-<p class="foo bar active">Hi!</p>
+<p class="foo bar active">Selam!</p>
 ```
 
 Bileşeninizin birden fazla kök elementi varsa bu sınıfı hangi elementin alacağını belirtmeniz gerekir. Bunu `$attrs` bileşen özelliğini kullanarak yapabilirsiniz:
 
 ```vue-html
 <!-- MyComponent şablonu $attrs kullanıyor -->
-<p :class="$attrs.class">Hi!</p>
-<span>This is a child component</span>
+<p :class="$attrs.class">Selam!</p>
+<span>Bu bir alt bileşen</span>
 ```
 
 ```vue-html
@@ -245,8 +245,8 @@ Bileşeninizin birden fazla kök elementi varsa bu sınıfı hangi elementin ala
 Bu, şu çıktıyı üretir:
 
 ```html
-<p class="baz">Hi!</p>
-<span>This is a child component</span>
+<p class="baz">Selam!</p>
+<span>Bu bir alt bileşen</span>
 ```
 
 Bileşenlerde nitelik kalıtımı hakkında daha fazla bilgiyi [Aktarılan Nitelikler](/guide/components/attrs) (fallthrough attribute) bölümünde bulabilirsiniz.
@@ -328,13 +328,13 @@ Nesneyle stil bağlama da genellikle nesne döndüren hesaplanan özelliklerle b
 Şablon:
 
 ```vue-html
-<h1 style="color: red" :style="'font-size: 1em'">hello</h1>
+<h1 style="color: red" :style="'font-size: 1em'">merhaba</h1>
 ```
 
 Şu çıktıyı verir:
 
 ```vue-html
-<h1 style="color: red; font-size: 1em;">hello</h1>
+<h1 style="color: red; font-size: 1em;">merhaba</h1>
 ```
 
 ### Dizilere Bağlama {#binding-to-arrays-1}

@@ -11,7 +11,7 @@ Bir alt bileşen prop almanın yanı sıra üst bileşene olay da emit edebilir:
 const emit = defineEmits(['response'])
 
 // Olayı bir argümanla emit edin
-emit('response', 'hello from child')
+emit('response', 'alt bileşenden merhaba')
 </script>
 ```
 
@@ -25,7 +25,7 @@ export default {
   emits: ['response'],
   setup(props, { emit }) {
     // Olayı bir argümanla emit edin
-    emit('response', 'hello from child')
+    emit('response', 'alt bileşenden merhaba')
   }
 }
 ```
@@ -42,7 +42,7 @@ export default {
   emits: ['response'],
   created() {
     // Olayı bir argümanla emit edin
-    this.$emit('response', 'hello from child')
+    this.$emit('response', 'alt bileşenden merhaba')
   }
 }
 ```

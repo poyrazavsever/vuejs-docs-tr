@@ -78,15 +78,15 @@ Bu doğrulamalardan herhangi biri başarısız olursa, sorunun `increment` fonks
 import { increment } from './helpers'
 
 describe('increment', () => {
-  test('increments the current number by 1', () => {
+  test('geçerli sayıyı 1 artırır', () => {
     expect(increment(0, 10)).toBe(1)
   })
 
-  test('does not increment the current number over the max', () => {
+  test('geçerli sayıyı üst sınırın üzerine çıkarmaz', () => {
     expect(increment(10, 10)).toBe(10)
   })
 
-  test('has a default max of 10', () => {
+  test('varsayılan üst sınırı 10 olur', () => {
     expect(increment(10)).toBe(10)
   })
 })
@@ -344,7 +344,7 @@ Ardından projenizde `*.test.js` ile biten bir dosya oluşturun. Tüm test dosya
 import { render } from '@testing-library/vue'
 import MyComponent from './MyComponent.vue'
 
-test('it should work', () => {
+test('çalışmalı', () => {
   const { getByText } = render(MyComponent, {
     props: {
       /* ... */

@@ -63,7 +63,7 @@ createApp({
 ```vue-html
 <div id="app">
   <button @click="count++">
-    Count is: {{ count }}
+    Sayaç: {{ count }}
   </button>
 </div>
 ```
@@ -77,7 +77,7 @@ const count = ref(0)
 
 <div class="demo">
   <button @click="count++">
-    Count is: {{ count }}
+    Sayaç: {{ count }}
   </button>
 </div>
 
@@ -128,7 +128,7 @@ export default {
 </script>
 
 <template>
-  <button @click="count++">Count is: {{ count }}</button>
+  <button @click="count++">Sayaç: {{ count }}</button>
 </template>
 
 <style scoped>
@@ -148,7 +148,7 @@ const count = ref(0)
 </script>
 
 <template>
-  <button @click="count++">Count is: {{ count }}</button>
+  <button @click="count++">Sayaç: {{ count }}</button>
 </template>
 
 <style scoped>
@@ -193,17 +193,17 @@ export default {
   // farklı aşamalarında çağrılır.
   // Bu fonksiyon, bileşen mount edildiğinde çağrılır.
   mounted() {
-    console.log(`The initial count is ${this.count}.`)
+    console.log(`Sayacın başlangıç değeri: ${this.count}.`)
   }
 }
 </script>
 
 <template>
-  <button @click="increment">Count is: {{ count }}</button>
+  <button @click="increment">Sayaç: {{ count }}</button>
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNptkMFqxCAQhl9lkB522ZL0HNKlpa/Qo4e1ZpLIGhUdl5bgu9es2eSyIMio833zO7NP56pbRNawNkivHJ25wV9nPUGHvYiaYOYGoK7Bo5CkbgiBBOFy2AkSh2N5APmeojePCkDaaKiBt1KnZUuv3Ky0PppMsyYAjYJgigu0oEGYDsirYUAP0WULhqVrQhptF5qHQhnpcUJD+wyQaSpUd/Xp9NysVY/yT2qE0dprIS/vsds5Mg9mNVbaDofL94jZpUgJXUKBCvAy76ZUXY53CTd5tfX2k7kgnJzOCXIF0P5EImvgQ2olr++cbRE4O3+t6JxvXj0ptXVpye1tvbFY+ge/NJZt)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptkLFug0AMhl/FQh0SpYLOiKL2GbrekMvhkBOHDx2+qAjxLIyZWTplg7xXBTTJ0smy9fv7f7sNPqsqPHsM4iCpldMVp4Lwu7KOIcOj9IahFQQQRcBYFbpGA5l3vpyHmWS52a4CAIfsHd07AGU9cQxva9/NpXsV9EdbIB4ynHp961k7JDgj5OOVFBqDJRp0GhhZFwYbJDhaKmrdWDLSzZAS+WSzOr47alIOSyR+RgLgk67DJclu93+QRt56WUI2/lA+XuvxCoUkJY1007DYzMuYPaHKUm0Nhsbmm/2XbKSaBoKDvPVGUj4N42W5Cp2O4aV9BujC/XbxFtQJSqLHvwUljGVlJGM6C5KDZ7YEH8poVbyL4HGZCNLZcLzE0Lbrg6HrkmhdSGfqgxR0v8j4re0=)
 
 ### Composition API {#composition-api}
 
@@ -225,16 +225,16 @@ function increment() {
 
 // yaşam döngüsü kancaları
 onMounted(() => {
-  console.log(`The initial count is ${count.value}.`)
+  console.log(`Sayacın başlangıç değeri: ${count.value}.`)
 })
 </script>
 
 <template>
-  <button @click="increment">Count is: {{ count }}</button>
+  <button @click="increment">Sayaç: {{ count }}</button>
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpNkMFqwzAQRH9lMYU4pNg9Bye09NxbjzrEVda2iLwS0spQjP69a+yYHnRYad7MaOfiw/tqSliciybqYDxDRE7+qsiM3gWGGQJ2r+DoyyVivEOGLrgRDkIdFCmqa1G0ms2EELllVKQdRQa9AHBZ+PLtuEm7RCKVd+ChZRjTQqwctHQHDqbvMUDyd7mKip4AGNIBRyQujzArgtW/mlqb8HRSlLcEazrUv9oiDM49xGGvXgp5uT5his5iZV1f3r4HFHvDprVbaxPhZf4XkKub/CDLaep1T7IhGRhHb6WoTADNT2KWpu/aGv24qGKvrIrr5+Z7hnneQnJu6hURvKl3ryL/ARrVkuI=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpNkLFug0AQRH9lhSIZ5AhSWxg5H5Aq7RU+Hws6ceyhYw8JIb6F0rWbVO7A/xVhO1b6mXkzMwSfTRN3HoNdkLbK6YahRfZNJkjXjXUMAzgs3sHSl/XEmMMIhbM1bDqPG0GCkgQYm0q3aCD3zteClKWWQa0G2K/+8CN6Su8KDzkuk75NrB0SdAjlfCWFxmCNBp0GRtaVwR4JCktVq3tLRjpBhSfF2hJoUg5rJA4jGATBAxd30njcbgWNT2Avb5OsIZ9/qJyv7XyFSpKSRrrlIug1Kwwj2Gd/SdRag7GxZXj8lr1Uy4XgJG+TkVQul/l8749O7+Bt+Mcd42MkaIwEpcnjzWxtkTLWjZGM2ZqenjyzJTgoo1W1F8FriQiylTafdzAMz/vGMU0ehmxNfSUF4y/766pi)
 
 ### Hangisini Seçmeliyim? {#which-to-choose}
 

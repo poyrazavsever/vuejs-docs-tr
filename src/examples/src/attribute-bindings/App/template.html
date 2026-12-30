@@ -1,6 +1,6 @@
 <p>
   <span :title="message">
-    Hover your mouse over me for a few seconds to see my dynamically bound title!
+    Dinamik olarak bağlanan başlığımı görmek için farenizi birkaç saniye üzerimde tutun!
   </span>
 </p>
 
@@ -9,10 +9,10 @@ class bağlamaları düz dizelerin yanı sıra
 nesneleri ve dizileri de özel olarak destekler
 -->
 <p :class="{ red: isRed }" @click="toggleRed">
-  This should be red... but click me to toggle it.
+  Bu kırmızı olmalı... ama değiştirmek için bana tıklayın.
 </p>
 
 <!-- style bağlamaları da nesneleri ve dizileri destekler -->
 <p :style="{ color }" @click="toggleColor">
-  This should be green, and should toggle between green and blue on click.
+  Bu yeşil olmalı ve tıkladıkça yeşil ile mavi arasında değişmeli.
 </p>

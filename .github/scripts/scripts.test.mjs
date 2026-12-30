@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { kaynakDuzelt, karsilastir, oran, uyarilar } from './ceviri.mjs'
+import { deflateSync } from 'node:zlib'
+import { kaynakDuzelt, karsilastir, kodCevir, oran, sayfaKoduCevir, uyarilar } from './ceviri.mjs'
 import { read } from './pr-title.mjs'
 
 const title = (text) => read(text).title
@@ -49,6 +50,23 @@ test('kodda yorum dışındaki değişikliği bulur', () => {
   const kod = '```js\n// note\nconst a = 1\n```\n'
   assert.deepEqual(karsilastir(kod, kod.replace('note', 'not')), [])
   assert.equal(karsilastir(kod, kod.replace('const a', 'const b')).length, 1)
+})
+test('ekrana yazılan metni çevirir, koda dokunmaz', () => {
+  assert.equal(kodCevir('<button @click="save">Save</button>'), '<button @click="save">Kaydet</button>')
+  assert.equal(kodCevir("const Save = 'Save'"), "const Save = 'Save'")
+  assert.equal(kodCevir("ref('Hello World!')"), "ref('Merhaba Dünya!')")
+  const f = 'src/guide/best-practices/accessibility.md'
+  assert.equal(kodCevir('<b>Name:</b>', f), '<b>Name:</b>')
+  assert.equal(kodCevir(kodCevir('<b>Name:</b>')), '<b>Ad:</b>')
+})
+test('sayfada yalnızca kodu ve Playground bağlantısını çevirir', () => {
+  const play = (kod) =>
+    `[a](https://play.vuejs.org/#${deflateSync(JSON.stringify({ 'App.vue': kod }), { level: 9 }).toString('base64')})\n`
+  const asil = 'Hello World!\n\n```html\n<p>Hello World!</p>\n```\n\n' + play('<p>Hello World!</p>')
+  const tr = sayfaKoduCevir(asil)
+  assert.equal(tr, 'Hello World!\n\n```html\n<p>Merhaba Dünya!</p>\n```\n\n' + play('<p>Merhaba Dünya!</p>'))
+  assert.deepEqual(karsilastir(asil, tr), [])
+  assert.equal(karsilastir(asil, asil).length, 2)
 })
 test('terimin ilk geçişte bir kez açıklanmasını ister', () => {
   const liste = [['lifecycle', 'yaşam döngüsü']]

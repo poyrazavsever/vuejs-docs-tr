@@ -144,11 +144,11 @@ data() {
     todos: [
       {
         id: 1,
-        text: 'Learn to use v-for'
+        text: 'v-for kullanmayı öğren'
       },
       {
         id: 2,
-        text: 'Learn to use key'
+        text: 'key kullanmayı öğren'
       }
     ]
   }
@@ -163,11 +163,11 @@ data() {
 const todos = ref([
   {
     id: 1,
-    text: 'Learn to use v-for'
+    text: 'v-for kullanmayı öğren'
   },
   {
     id: 2,
-    text: 'Learn to use key'
+    text: 'key kullanmayı öğren'
   }
 ])
 ```

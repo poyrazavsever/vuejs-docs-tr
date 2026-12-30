@@ -2,7 +2,7 @@ import { ref } from 'vue'
 
 export default {
   setup() {
-    const message = ref('Hello World!')
+    const message = ref('Merhaba Dünya!')
 
     function reverseMessage() {
       // Bir ref'in değerine .value özelliği
@@ -11,7 +11,7 @@ export default {
     }
 
     function notify() {
-      alert('navigation was prevented.')
+      alert('sayfa geçişi engellendi.')
     }
 
     return {

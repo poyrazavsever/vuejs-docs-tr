@@ -161,7 +161,7 @@ Bileşenin içinde slot'ları her zamanki gibi `<slot/>` elementiyle render edeb
 
   ```vue-html
   <my-element>
-    <div slot="named">hello</div>
+    <div slot="named">merhaba</div>
   </my-element>
   ```
 
@@ -445,7 +445,7 @@ onMounted(() => {
   <some-element
     ref="el"
     :foo="456"
-    :blah="'hello'"
+    :blah="'merhaba'"
     @apple-fell="
       (event) => {
         // Burada `event`'in türü `AppleFellEvent` olarak çıkarılır

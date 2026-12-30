@@ -12,7 +12,7 @@ Bir `<style>` etiketinde `scoped` niteliği varsa içindeki CSS yalnızca geçer
 </style>
 
 <template>
-  <div class="example">hi</div>
+  <div class="example">selam</div>
 </template>
 ```
 
@@ -26,7 +26,7 @@ Vue, PostCSS kullanarak bu kodu şu hâle getirir:
 </style>
 
 <template>
-  <div class="example" data-v-f3f3eg9>hi</div>
+  <div class="example" data-v-f3f3eg9>selam</div>
 </template>
 ```
 
@@ -108,7 +108,7 @@ Derleyici, `<style module>` etiketini [CSS Modülleri](https://github.com/css-mo
 
 ```vue
 <template>
-  <p :class="$style.red">This should be red</p>
+  <p :class="$style.red">Bu kırmızı olmalı</p>
 </template>
 
 <style module>
@@ -128,7 +128,7 @@ Derleyici, `<style module>` etiketini [CSS Modülleri](https://github.com/css-mo
 
 ```vue
 <template>
-  <p :class="classes.red">red</p>
+  <p :class="classes.red">kırmızı</p>
 </template>
 
 <style module="classes">
@@ -163,7 +163,7 @@ const classes = useCssModule()
 </script>
 
 <template>
-  <p :class="classes.red">red</p>
+  <p :class="classes.red">kırmızı</p>
 </template>
 
 <style module>
@@ -179,7 +179,7 @@ Tek Dosyalı Bileşenlerde (SFC) `<style>` etiketleri içinde `v-bind` CSS fonks
 
 ```vue
 <template>
-  <div class="text">hello</div>
+  <div class="text">merhaba</div>
 </template>
 
 <script>
@@ -210,7 +210,7 @@ const theme = ref({
 </script>
 
 <template>
-  <p>hello</p>
+  <p>merhaba</p>
 </template>
 
 <style scoped>

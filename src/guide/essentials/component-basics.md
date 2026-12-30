@@ -30,7 +30,7 @@ export default {
 </script>
 
 <template>
-  <button @click="count++">You clicked me {{ count }} times.</button>
+  <button @click="count++">Bana {{ count }} kez tıkladınız.</button>
 </template>
 ```
 
@@ -45,7 +45,7 @@ const count = ref(0)
 </script>
 
 <template>
-  <button @click="count++">You clicked me {{ count }} times.</button>
+  <button @click="count++">Bana {{ count }} kez tıkladınız.</button>
 </template>
 ```
 
@@ -64,7 +64,7 @@ export default {
   },
   template: `
     <button @click="count++">
-      You clicked me {{ count }} times.
+      Bana {{ count }} kez tıkladınız.
     </button>`
 }
 ```
@@ -82,7 +82,7 @@ export default {
   },
   template: `
     <button @click="count++">
-      You clicked me {{ count }} times.
+      Bana {{ count }} kez tıkladınız.
     </button>`
   // DOM içi bir şablonu da hedefleyebilir:
   // template: '#my-template-element'
@@ -117,7 +117,7 @@ export default {
 </script>
 
 <template>
-  <h1>Here is a child component!</h1>
+  <h1>İşte bir alt bileşen!</h1>
   <ButtonCounter />
 </template>
 ```
@@ -134,7 +134,7 @@ import ButtonCounter from './ButtonCounter.vue'
 </script>
 
 <template>
-  <h1>Here is a child component!</h1>
+  <h1>İşte bir alt bileşen!</h1>
   <ButtonCounter />
 </template>
 ```
@@ -148,7 +148,7 @@ Bir bileşeni global olarak da kaydedebilirsiniz. Böylece uygulamadaki tüm bil
 Bileşenleri istediğiniz kadar yeniden kullanabilirsiniz:
 
 ```vue-html
-<h1>Here are many child components!</h1>
+<h1>İşte birçok alt bileşen!</h1>
 <ButtonCounter />
 <ButtonCounter />
 <ButtonCounter />
@@ -156,12 +156,12 @@ Bileşenleri istediğiniz kadar yeniden kullanabilirsiniz:
 
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqVUE1LxDAQ/StjLqusNHotcfHj4l8QcontLBtsJiGdiFL6301SdrEqyEJyeG9m3ps3k3gIoXlPKFqhxi7awDtN1gUfGR4Ts6cnn4gxwj56B5tGrtgyutEEoAk/6lCPe5MGhqmwnc9KhMRjuxCwFi3UrCk/JU/uGTC6MBjGglgdbnfPGBFM/s7QJ3QHO/TfxC+UzD21d72zPItU8uQrrsWvnKsT/ZW2N2wur45BI3KKdETlFlmphZsF58j/RgdQr3UJuO8G273daVFFtlstahngxSeoNezBIUzTYgPzDGwdjk1VkYvMj4jzF0nwsyQ=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVkE1OwzAQha8yeFNQUUy3kYn4uYY3TjJVozjjyB0j1Mhn6ZItOQPpvVASWinAApbvaebNfK8Tj22bvAQUqVD7wlctZ5qqpnWe4SkwO3p2gRg9bL1rYJXIhTuurjQBaMLXaanErQmWoRvdwjWtIyTep7MBy9DRipqiJiUv1zUpxqa1hnFUrHabbHg/HRkhr/zHm6vBWIa8sng6Il0pudvMg8uH5b9MJS9Hxa34Abno5zfU0rC5vjlTeuTg6azGIgJxCnezjn/gBlD59AQ8FLYq6nstppD1Wovsq0pDBrpuDocYocYD8NDX1pRDT0N/SKYcOQd9g4yfGSK3gg==)
 
 </div>
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqVj91KAzEQhV/lmJsqlY3eSlr8ufEVhNys6ZQGNz8kE0GWfXez2SJUsdCLuZiZM9+ZM4qnGLvPQuJBqGySjYxMXOJWe+tiSIznwhz8SyieKWGfgsOqkyfTGbDSXsmFUG9rw+Ti0DPNHavD/faVEqGv5Xr/BXOwww4mVBNPnvOVklXTtKeO8qKhkj++4lb8+fL/mCMS7TEdAy6BtDfBZ65fVgA2s+L67uZMUEC9N0s8msGaj40W7Xa91qKtgbdQ0Ha0gyOM45E+TWDrKHeNIhfMr0DTN4U0me8=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVj01OwzAQRq8yeFNQUUy3yI1Kew1vHDNVrThjy5l00Shn6ZItOQPpvVCSCqkgkFjO3/vmteIlxuzYoHgWqrbJRYYauYm5JlfFkBi2DXOgXWiIMcE+hQoWmbzpjoCFJiVnQq5Jk2KsojeMY8XqsMqH98uZEQqXPt5CCcYzFM7j5Yx0p+RhNS/exsl/NZX8ChWP4seLvzu2kHAP3dVuttFkA9UMdgTAety4f3r4wxJAFVMkbKx3tlxrMd0ul1pMY4CtIQNte2V2HZR4Ah760pvXoaehP2UTR86gb0rdJ0iQnk0=)
 
 </div>
 
@@ -242,9 +242,9 @@ Bir bileşenin istediğiniz kadar prop'u olabilir. Varsayılan olarak her prop'a
 Bir prop'u kaydettikten sonra aşağıdaki gibi özel bir nitelik üzerinden ona veri aktarabilirsiniz:
 
 ```vue-html
-<BlogPost title="My journey with Vue" />
-<BlogPost title="Blogging with Vue" />
-<BlogPost title="Why Vue is so fun" />
+<BlogPost title="Vue ile yolculuğum" />
+<BlogPost title="Vue ile blog yazmak" />
+<BlogPost title="Vue neden bu kadar eğlenceli" />
 ```
 
 Ancak tipik bir uygulamada blog yazılarını muhtemelen üst bileşendeki bir dizide tutarsınız:
@@ -257,9 +257,9 @@ export default {
   data() {
     return {
       posts: [
-        { id: 1, title: 'My journey with Vue' },
-        { id: 2, title: 'Blogging with Vue' },
-        { id: 3, title: 'Why Vue is so fun' }
+        { id: 1, title: 'Vue ile yolculuğum' },
+        { id: 2, title: 'Vue ile blog yazmak' },
+        { id: 3, title: 'Vue neden bu kadar eğlenceli' }
       ]
     }
   }
@@ -271,9 +271,9 @@ export default {
 
 ```js
 const posts = ref([
-  { id: 1, title: 'My journey with Vue' },
-  { id: 2, title: 'Blogging with Vue' },
-  { id: 3, title: 'Why Vue is so fun' }
+  { id: 1, title: 'Vue ile yolculuğum' },
+  { id: 2, title: 'Vue ile blog yazmak' },
+  { id: 3, title: 'Vue neden bu kadar eğlenceli' }
 ])
 ```
 
@@ -291,12 +291,12 @@ Ardından `v-for` kullanarak her yazı için bir bileşen render etmek isteriz:
 
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9UU1rhDAU/CtDLrawVfpxklRo74We2kPtQdaoaTUJ8bmtiP+9ia6uC2VBgjOZeXnz3sCejAkPnWAx4+3eSkNJqmRjtCU817p81S2hsLpBEEYL4Q1BqoBUid9Jmosi62rC4Nm9dn4lFLXxTGAt5dG482eeUXZ1vdxbQZ1VCwKM0zr3x4KBATKPcbsDSapFjOClx5d2JtHjR1KFN9fTsfbWcXdy+CZKqcqL+vuT/r3qvQqyRatRdMrpF/nn/DNhd7iPR+v8HCDRmDoj4RHxbfyUDjeFto8p8yEh1Rw2ZV4JxN+iP96FMvest8RTTws/gdmQ8HUr7ikere+yHduu62y//y3NWG38xIOpeODyXcoE8OohGYZ5VhhHHjl83sD4B3XgyGI=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9kU1OwzAQha/ylI1BKq2ArqIQCU7Aig3uwk2mrRXHthy7okQ5Sy/TgyEnTdRCxcbye+NvPD9t8mrtfB8oSZOsKZy0Puda1tY4jzdltu+m8dg4U4PNF6MRAcY1wDV99U9L2oigPNroFqa2RpP2TToYmFJF1c3iWQov7u7HuCMfnB4VYE0T6c9RAy1kmeJxBi+9ohTsIxCkIhyMKoIKp2Oo2Tn3JfH0l1grs8VBfNeiukU8XxOaStJYB1SiFA50OirSBSnJ0I3oarj0uuO64zpbTNPkOvNUWyU8ReWzy2Fwv3/YGPfCk9gypB5a50l8CaQVHc6xuSyjG5G0r2/0ezEAeTbtKI81TP8ms+RyeVfbvrVC64yN82d9crb6vycg2y3zth3mhq7LFrvlrwK6H0Nrzy8=)
 
 </div>
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9kU9PhDAUxL/KpBfWBCH+OZEuid5N9qSHrQezFKhC27RlDSF8d1tYQBP1+N78OpN5HciD1sm54yQj1J6M0A6Wu07nTIpWK+MwwPASI0qjWkQejVbpsVHVQVl30ZJ0WQRHjwFMnpT0gPZLi32w2h2DMEAUGW5iOOEaniF66vGuOiN5j0/hajx7B4zxxt5ubIiphKz+IO828qXugw5hYRXKTnqSydcrJmk61/VF/eB4q5s3x8Pk6FJjauDO16Uye0ZCBwg5d2EkkED2wfuLlogibMOTbMpf9tMwP8jpeiMfRdM1l8Tk+/F++Y6Cl0Lyg1Ha7o7R5Bn9WwSg9X0+DPMxMI409fPP1PELlVmwdQ==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9UUtuwjAUvMooG1OJBrVlFZlI7QlYdYO7CMkLWDi25dhINMpZuAwHq5wALW3F8s3M+8y8Lnm1Nt0HSrKEt6WT1qMlH2wutGyscR4dHNXoUTvTgO0DsSv1psxmaVp/5tLZBUhHGSB0aXTrYU3rWyziqMkqEh1kleFpCi+9ogzsPRCkIhyMKoMKp2NoGPrpt/b5r3atzAaH4rMpdrfal1utpoo01gG7oioc6HRUpEtSkqEX+uNBaD4bzedCC809NVYVnmLl+cXU4MfvH2vjFiKJjiD16EwkUQlkOzqcuVRWEY0t2XDLBR+KsSHn18TyeMN1bzJNfkb5z3MqqqWmpTO2nazYMJPdNQLw7TzvujEY9D2fbee/tvZftJm3Qg==)
 
 </div>
 
@@ -355,7 +355,7 @@ Bunu şablonda tüm blog yazılarının metin boyutunu ayarlamak için kullanabi
 <template>
   <div class="blog-post">
     <h4>{{ title }}</h4>
-    <button>Enlarge text</button>
+    <button>Metni büyüt</button>
   </div>
 </template>
 ```
@@ -376,7 +376,7 @@ Ardından alt bileşen, yerleşik [**`$emit`** metodunu](/api/component-instance
 <template>
   <div class="blog-post">
     <h4>{{ title }}</h4>
-    <button @click="$emit('enlarge-text')">Enlarge text</button>
+    <button @click="$emit('enlarge-text')">Metni büyüt</button>
   </div>
 </template>
 ```
@@ -385,12 +385,12 @@ Ardından alt bileşen, yerleşik [**`$emit`** metodunu](/api/component-instance
 
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNUsFOg0AQ/ZUJMaGNbbHqidCmmujNxMRED9IDhYWuhV0CQy0S/t1ZYIEmaiRkw8y8N/vmMZVxl6aLY8EM23ByP+Mprl3Bk1RmCPexjJ5ljhBmMgFzYemEIpiuAHAFOzXQgIVeESNUKutL4gsmMLfbBPStVFTP1Bl46E2mup4xLDKhI4CUsMR+1zFABTywYTkD5BgzG8ynEj4kkVgJnxz38Eqaut5jxvXAUCIiLqI/8TcD/m1fKhTwHHIJYSEIr+HbnqikPkqBL/yLSMs23eDooNexel8pQJaksYeMIgAn4EewcyxjtnKNCsK+zbgpXILJEnW30bCIN7ZTPcd5KDNqoWjARWufa+iyfWBlV13wYJRvJtWVJhiKGyZiL4vYHNkJO8wgaQVXi6UGr51+Ndq5LBqMvhyrH9eYGePtOVu3n3YozWSqFsBsVJmt3SzhzVaYY2nm9l82+7GX5zTGjlTM1SyNmy5SeX+7rqr2r0NdOxbFXWVXIEoBGz/m/oHIF0rB5Pz6KTV6aBOgEo7Vsn51ov4GgAAf2A==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNUsFq3DAQ/ZVBBJSQ3XW33ZOxTZJDb4VCoZcqB609uxErS0IeL3GMvyU/klvyYUX22vGSFOqDYebNG817vJbdOrc61shillS5V44yYVTprCe403b/01YEO29L4KtobAQCFwZAGHzsRwvcyVoTtKGb29JZg4aqeGjAtCpU3SL8C0ny8mrEPVLtzVgBOFsF9p+xBmhBFTGsF0CKNMbAf9cISiM0Vue1rt+e65Kfds8ZXz8yttruoZFPpTx8xvh2zjBYoIFtDQdZSA/49qzR5KgVh26k3i/mh3+3hn6pJ4xhPbT7uU6YTpgkmlwWJiEsnZaEWRhICnWEuKJGYypYC7tpzXwpXAPHoFSwbNiezM0N33G5sz4VLNBAmcFMwUY4PmBzQleqmPV71SPSF+/gDRot/R6XhI90mnk/KYUvq/U4nCVTUAZdUaGOWZA+yWULNs/SWfg+S5Tz1oU48P4qPtiNpeozwuen8fv/sjnXsqpSwUIUlkFL76YggORhk7XtkADouiR62IzItiayBm5yrfJDKthFuODy/PkrwbIfSEbB9vWleX2hJBpo/7Si+wsbTChs)
 
 </div>
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp1Uk1PwkAQ/SuTxqQYgYp6ahaiJngzITHRA/UAZQor7W7TnaK16X93th8UEuHEvPdm5s3bls5Tmo4POTq+I0yYyZTAIOXpLFAySXVGUEKGEVQQZToBl6XukXqO9XahDbXc2OsAO5FlAIEKtWJByqCBqR01WFqiBLnxYTIEkhSjD+5rAV86zxQW8C1pB+88Aaphr73rtXbNVqrtBeV9r/zYFZYHacBoiHLFykB9Xgfq1NmLVvQmf7E1OGFaeE0anAMXhEkarwhtRWIjD+AbKmKcBk4JUdvtn8+6ARcTu87hLuCf6NJpSoDDKNIZj7BtIFUTUuB0tL/HomXHcnOC18d1TF305COqeJVtcUT4Q62mtzSF2/GkE8/E8b1qh8Ljw/if8I7nOkPn9En/+Ug2GEmFi0ynZrB0azOujbfB54kki5+aqumL8bING28Yr4xh+2vePrI39CnuHmZl2TwwVJXwuG6ZdU6kFTyGsQz33HyFvH5wvvyaB80bACwgvKbrYgLVH979DQc=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1Uttq3DAQ/ZVBFLxLd+1umycjm7TQvhUChb5EefDa441YWTLWyNQx/pb8SN6SDyvyZS+0eZw5Z0bnnFHPvtZ12DpkMeM2b2RNYJFcnQotq9o0BD00WMIAZWMqCFqHwQn6pszhzliasTBaGuFEAxA6N9oS1MaShcSvWt17oAdZxLDbAElSGEPw2yFIhdAZlTvl3p5dFcCwOXM//8vdK3OALnuqsuM198s1V2OBGvYOjlmRNYBvzwp1jkoGMAj9sBb6UucPo+mXfMJZ7m4tNI+mbFLP5IRVrTJCXxEvZAuxpU5hIlgP5TwdX+/6CAF6Q4KlXiYAX7KaSoB2W5omEcyPgdRTZIItcHzEbkZDWVz0R6MLMhZn8Ba1ypoDbgn/0Mw5S0rgU7hbyCk/XW9UyKNCtqm3frLLNuzywP/5MgWWUuNdY2q7ug9GMYGPd+p/ryT5/qWoEX43XoAx3lxl1iaC+XtvvYdzio83ad9Px4Zh4NHjzYLsHZHRcJsrmR8TwT5gJWl1/fhasPQnkpawf33pXl+IR9PYuxEMfwH9LxWb)
 
 </div>
 
@@ -456,7 +456,7 @@ HTML elementlerine olduğu gibi bileşenlere de içerik aktarabilmek çoğu zama
 
 ```vue-html
 <AlertBox>
-  Something bad happened.
+  Kötü bir şey oldu.
 </AlertBox>
 ```
 
@@ -471,7 +471,7 @@ Bunu Vue'nun özel `<slot>` elementiyle sağlayabiliriz:
 ```vue{4} [AlertBox.vue]
 <template>
   <div class="alert-box">
-    <strong>This is an Error for Demo Purposes</strong>
+    <strong>Bu, Tanıtım Amaçlı Bir Hatadır</strong>
     <slot />
   </div>
 </template>
@@ -487,12 +487,12 @@ Yukarıda gördüğünüz gibi içeriğin görünmesini istediğimiz yerde `<slo
 
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVUcFOwzAM/RUTDruwFhCaUCmThsQXcO0lbbKtIo0jx52Kpv07TreWouTynl+en52z2oWQnXqrClXGhtrA28q3XUBi2DlL/IED7Ak7WGX5RKQHq8oDVN4Oo9TYve4dwzmxDcp7bz3HAs5/LpfKyy3zuY0Atl1wmm1CXE5SQeLNX9hZPrb+ALU2cNQhWG9NNkrnLKIt89lGPahlyDTVogVAadoTNE7H+F4pnZTrGodKjUUpRyb0h+0nEdKdRL3CW7GmfNY5ZLiiMhfP/ynG0SL/OAuxwWCNMNncbVqSQyrgfrPZvCVcIxkrxFMYIKJrDZA1i8qatGl72ehLGEY6aGNkNwU8P96YWjffB8Lem/Xkvn9NR6qy+fRd14FSgopvmtQmzTT9Toq9VZdfIpa5jQ==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpVUUFOwzAQ/MpiDr3QBBCqUGoiFYkTX/Alid3IwvFaa6dKVfUt/IITt4p/IbtJCPJpZ8czO7sntnMuO/SKFYz7hrQLpbC6c0gBdkZReMUB9oQdrLJ8AuKHlbAAwqohUaXaV70JcIpog51Dq2zwBZz+VM7CnoXl+WwjLA+qc6YKKlaBT9QyaYf3y1e4fEOtCX4+1RHQyD5LxHzB5Pkswu7YcsSYaWEAwKU+QGMq718EqyJzXeMgWGoCcB8IbVu+ESHd8Hwsx2ZN+cwzGOBa8Vzqw/8pUjAfjkaBb9ApWQqbzW7TigxSAbebzWYb6xpJKirgwQ3g0WgJpOSis6ZK6t4X8OSGBLtKSm3bAh7vR6Sumo+WsLdyPanvn+Pbpr3HY10DxQlEGDnRJmaabhPHLtn5Fwolun0=)
 
 </div>
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVUEtOwzAQvcpgFt3QBBCqUAiRisQJ2GbjxG4a4Xis8aQKqnp37PyUyqv3mZn3fBVH55JLr0Umcl9T6xi85t4VpW07h8RwNJr4Cwc4EXawS9KFiGO70ubpNBcmAmDdOSNZR8T5Yg0IoOQf7DSfW9tAJRWcpXPaapWM1nVt8ObpukY8ie29GHNzAiBX7QVqI73/LIWMzn2FQylGMcieCW1TfBMhPYSoE5zFitLVZ5BhQnkadt6nGKt5/jMafI1Oq8Ak6zW4xrEaDVIGj4fD4SPiCknpQLy4ATyaVgFptVH2JFXb+wze3DDSTioV/iaD1+eZqWT92xD2Vu2X7af3+IJ6G7/UToVigpJnTzwTO42eWDnELsTtH/wUqH4=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpVkEFOwzAQRa8ymEU3NAaEKpSaSEVixRW8SWK3sup6rPGkSlX1LNyCFbuKeyGnaRXk1Z95M3++j2IVY7HvrCiFSi25yJAsd7HSwe0iEsPKW+J37GFNuINZIa+FPDbTQcnLXKWDDortLvqabVasrmilA4Dmz/M3n3+gcQS/X/YA6E1XDKCckErelogHMXXLR04MAJRxe2h9ndKbFnUm5w32WgxNAJWYMGyqDyKkOyVHOTYbkjfOI8NFKWnc/v8VQ7DEB28htRitqXQobm5wzGMteqQS7heLxTLrBslYKuEp9pDQOwNkzaQzp9q4LpXwEvuhHGtjXNiU8Pw4Vpq63W4Iu2Dm1+3r1/yWOpyGDw2XQPkCzSOTbXKmgcmRD95W4vQHBdCpbg==)
 
 </div>
 
@@ -570,7 +570,7 @@ const BlogPost = {
 
 ```vue-html
 <!-- HTML'de kebab-case -->
-<blog-post post-title="hello!" @update-post="onUpdatePost"></blog-post>
+<blog-post post-title="merhaba!" @update-post="onUpdatePost"></blog-post>
 ```
 
 ### Kendiliğinden Kapanan Etiketler {#self-closing-tags}
@@ -593,14 +593,14 @@ Ancak DOM içi şablonlarda kapanış etiketlerini her zaman açıkça yazmamız
 
 ```vue-html
 <my-component /> <!-- etiketi burada kapatmak istiyoruz... -->
-<span>hello</span>
+<span>merhaba</span>
 ```
 
 şu şekilde ayrıştırılır:
 
 ```vue-html
 <my-component>
-  <span>hello</span>
+  <span>merhaba</span>
 </my-component> <!-- ancak tarayıcı etiketi burada kapatır. -->
 ```
 

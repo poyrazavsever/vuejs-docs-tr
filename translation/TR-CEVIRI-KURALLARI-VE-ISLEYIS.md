@@ -27,7 +27,7 @@ Sayfaları çeviren herkes, insan ya da yapay zekâ, bu kurallara uyar. İki kur
 
 1. **Anchor'lar ve başlık işaretleri:** `## Hesaplanan Özellikler \*\* {#computed-properties}` içindeki `\*\*` ve `{#...}` aynen kalır. Başlık seviyesi değişmez.
 2. **Link yolları.** Yalnızca görünen metin çevrilir.
-3. **Kod.** Yalnızca yorum satırları çevrilir. Değişken adları, metinler, girintiler, `// ...` işaretleri, `{2-4}` gibi satır vurguları ve blok etiketleri aynen kalır.
+3. **Kod.** Yalnızca yorum satırları ve ekrana yazılan metinler çevrilir. Metinleri elle değil, [`kod-metinleri.json`](./kod-metinleri.json) tablosuna ekleyip `node .github/scripts/ceviri.mjs kod <dosya>` ile çevirin. Böylece aynı metin her yerde aynı kalır, kontrol de kodun değişmediğini doğrular. Kelime kodda bir değer olarak kullanılıyorsa (`'Bir'` gibi) değer de tabloda olmalı. Değişken adları, girintiler, `// ...` işaretleri, `{2-4}` gibi satır vurguları ve blok etiketleri aynen kalır.
 4. **Yapı.** `:::` kutuları, `<div class="composition-api">` gibi sarmalayıcılar, boş satırlar, liste ve tablo düzeni, HTML yorumları, `<script>` ve `<style>` blokları korunur. Kutu başlığı varsa çevrilir (`::: tip Not`), yoksa eklenmez.
 5. **Frontmatter anahtarları.** Yalnızca `title` ve `description` gibi görünen değerler çevrilir.
 
@@ -36,7 +36,9 @@ Sayfaları çeviren herkes, insan ya da yapay zekâ, bu kurallara uyar. İki kur
 - **API sayfaları:** kalıp etiketler hep aynıdır: Type → Tür, Details → Ayrıntılar, Example → Örnek, Usage → Kullanım, See also → Ayrıca bakınız, Arguments → Argümanlar, Expects → Beklenen değer, Shorthand → Kısa yazım, Default → Varsayılan. TypeScript tanımları koddur, yalnızca yorumları çevrilir.
 - **İki nokta:** İngilizce cümle kod veya listeden önce iki nokta ile bitiyorsa Türkçesi de iki nokta ile biter.
 - **Sürüm notları:** "Only available / supported in 3.4+" her yerde "Yalnızca 3.4+ sürümlerinde kullanılabilir / desteklenir" olur.
-- **Tutorial:** yalnızca `description.md` çevrilir. "Try it" gibi yönlendirmeler ekrandaki düğme adlarıyla uyumlu olmalı.
+- **Tutorial ve örnekler:** `description` dosyaları, yorumlar ve ekrana yazılan metinler çevrilir.
+- **Görseller:** diyagramların içindeki yazılar Türkçedir. Ekran görüntüleri İngilizce kalır, bu yüzden `accessibility.md` içinde görüntüyle eşleşen etiketler tabloda `haric` tutulur.
+- **Yönlendirmeler:** "Try it" gibi ifadeler ekrandaki düğme adlarıyla uyumlu olmalı.
 - **Style guide:** kural adları ve "Bad / Good" → "Kötü / İyi".
 - **Sayfa adları:** sayfa başlığı ve o sayfaya verilen linkler, `.vitepress/config.ts` menüsündeki Türkçe adı kullanır. Link cümlenin içindeyse cümleye uyacak biçimde çekimlenir.
 - **Görseller:** görsel dosyası değiştirilmez, `alt` metni çevrilir. İçinde metin olan diyagramlar ayrı bir iştir.

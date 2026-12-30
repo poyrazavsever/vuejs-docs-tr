@@ -15,7 +15,7 @@ Her `*.vue` dosyası üç tür üst düzey dil bloğundan oluşur: `<template>`,
 export default {
   data() {
     return {
-      msg: 'Hello world!'
+      msg: 'Merhaba dünya!'
     }
   }
 }
@@ -28,7 +28,7 @@ export default {
 </style>
 
 <custom1>
-  This could be e.g. documentation for the component.
+  Burada örneğin bileşenin dokümantasyonu yer alabilir.
 </custom1>
 ```
 

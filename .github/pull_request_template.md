@@ -17,7 +17,7 @@ Closes #
 ## 🧪 Kontrol listesi
 
 - [ ] `GLOSSARY.md` içindeki terimleri kullandım
-- [ ] Anchor'lara (`{#id}`), linklere ve kodun kendisine dokunmadım, yalnızca yorum satırlarını çevirdim
+- [ ] Anchor'lara (`{#id}`), linklere ve kodun kendisine dokunmadım, yalnızca yorumları ve ekrana yazılan metinleri çevirdim
 - [ ] `pnpm ceviri:kontrol` ve `pnpm build` hatasız geçiyor
 - [ ] Sayfayı `pnpm dev` ile açıp baştan sona okudum
 

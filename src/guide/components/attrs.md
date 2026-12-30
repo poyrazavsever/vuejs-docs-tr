@@ -14,7 +14,7 @@ Bir bileşen tek bir kök element render ettiğinde Vue, aktarılan nitelikleri 
 
 ```vue-html
 <!-- <MyButton> bileşeninin şablonu -->
-<button>Click Me</button>
+<button>Bana Tıkla</button>
 ```
 
 Üst bileşen de bu bileşeni şöyle kullansın:
@@ -26,7 +26,7 @@ Bir bileşen tek bir kök element render ettiğinde Vue, aktarılan nitelikleri 
 Bu durumda Vue'nun render ettiği DOM şöyle olur:
 
 ```html
-<button class="large">Click Me</button>
+<button class="large">Bana Tıkla</button>
 ```
 
 Bu örnekte `<MyButton>`, `class` niteliğini kabul ettiği prop'lar arasında bildirmez. Bu nedenle Vue, `class` niteliğini aktarılan nitelik olarak ele alır ve otomatik olarak `<MyButton>` bileşeninin kök elementine ekler.
@@ -37,13 +37,13 @@ Alt bileşenin kök elementinde `class` veya `style` nitelikleri zaten varsa Vue
 
 ```vue-html
 <!-- <MyButton> bileşeninin şablonu -->
-<button class="btn">Click Me</button>
+<button class="btn">Bana Tıkla</button>
 ```
 
 Bu değişiklikle Vue'nun render ettiği DOM şöyle olur:
 
 ```html
-<button class="btn large">Click Me</button>
+<button class="btn large">Bana Tıkla</button>
 ```
 
 ### `v-on` Dinleyicilerinin Kalıtımı {#v-on-listener-inheritance}
@@ -97,7 +97,7 @@ Nitelik kalıtımını (attribute inheritance) devre dışı bırakmak, genellik
 Şablon ifadelerinde aktarılan niteliklere doğrudan `$attrs` üzerinden erişebilirsiniz:
 
 ```vue-html
-<span>Fallthrough attributes: {{ $attrs }}</span>
+<span>Aktarılan nitelikler: {{ $attrs }}</span>
 ```
 
 `$attrs` nesnesi, bileşenin `props` veya `emits` seçeneklerinde bildirmediği tüm nitelikleri içerir (`class`, `style`, `v-on` dinleyicileri vb.).
@@ -112,7 +112,7 @@ Birkaç not:
 
 ```vue-html
 <div class="btn-wrapper">
-  <button class="btn">Click Me</button>
+  <button class="btn">Bana Tıkla</button>
 </div>
 ```
 
@@ -120,7 +120,7 @@ Aktarılan tüm nitelikleri (`class` niteliği ve `v-on` dinleyicileri gibi) dı
 
 ```vue-html{2}
 <div class="btn-wrapper">
-  <button class="btn" v-bind="$attrs">Click Me</button>
+  <button class="btn" v-bind="$attrs">Bana Tıkla</button>
 </div>
 ```
 

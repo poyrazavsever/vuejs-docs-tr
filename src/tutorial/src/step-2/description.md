@@ -28,9 +28,9 @@ counter.count++
 ```js
 import { ref } from 'vue'
 
-const message = ref('Hello World!')
+const message = ref('Merhaba Dünya!')
 
-console.log(message.value) // "Hello World!"
+console.log(message.value) // "Merhaba Dünya!"
 message.value = 'Changed'
 ```
 
@@ -49,7 +49,7 @@ Bileşenin `<script setup>` bloğunda tanımladığımız tepkisel durumu doğru
 ```js{2,5}
 setup() {
   const counter = reactive({ count: 0 })
-  const message = ref('Hello World!')
+  const message = ref('Merhaba Dünya!')
   return {
     counter,
     message
@@ -63,7 +63,7 @@ Döndürülen nesnenin özelliklerini şablonda kullanabiliriz. Aşağıdaki ör
 
 ```vue-html
 <h1>{{ message }}</h1>
-<p>Count is: {{ counter.count }}</p>
+<p>Sayaç: {{ counter.count }}</p>
 ```
 
 Şablonlarda `message` ref'ine erişirken `.value` kullanmamız gerekmediğine dikkat edin. Vue, daha kısa bir yazım için ref'i otomatik olarak açar.
@@ -82,7 +82,7 @@ Tepkisel durumu bileşenin `data` seçeneğiyle tanımlayabiliriz. Bu seçenek, 
 export default {
   data() {
     return {
-      message: 'Hello World!'
+      message: 'Merhaba Dünya!'
     }
   }
 }
@@ -95,7 +95,7 @@ export default {
 createApp({
   data() {
     return {
-      message: 'Hello World!'
+      message: 'Merhaba Dünya!'
     }
   }
 })

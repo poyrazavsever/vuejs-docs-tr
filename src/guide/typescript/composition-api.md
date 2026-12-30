@@ -80,7 +80,7 @@ interface Props {
   labels?: string[]
 }
 
-const { msg = 'hello', labels = ['one', 'two'] } = defineProps<Props>()
+const { msg = 'merhaba', labels = ['one', 'two'] } = defineProps<Props>()
 ```
 
 3.4 ve önceki sürümlerde tepkisel prop'larda yapı bozumu (destructure) varsayılan olarak etkin değildir. Bir diğer seçenek `withDefaults` derleyici makrosunu kullanmaktır:
@@ -92,7 +92,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  msg: 'hello',
+  msg: 'merhaba',
   labels: () => ['one', 'two']
 })
 ```
@@ -230,7 +230,7 @@ defineSlots<{
 </script>
 
 <template>
-  <slot msg="hello" />
+  <slot msg="merhaba" />
 </template>
 ```
 
@@ -559,6 +559,6 @@ Bileşen içinde kullanım
 
 ```vue [App.vue]
 <template>
-  <p v-highlight="'blue'">This sentence is important!</p>
+  <p v-highlight="'blue'">Bu cümle önemli!</p>
 </template>
 ```

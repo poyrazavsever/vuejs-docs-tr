@@ -10,7 +10,7 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 
 ## Vue'yu Çevrimiçi Deneyin {#try-vue-online}
 
-- Vue'yu hızlıca tanımak için doğrudan [Playground](https://play.vuejs.org/#eNo9jcEKwjAMhl/lt5fpQYfXUQfefAMvvRQbddC1pUuHUPrudg4HIcmXjyRZXEM4zYlEJ+T0iEPgXjn6BB8Zhp46WUZWDjCa9f6w9kAkTtH9CRinV4fmRtZ63H20Ztesqiylphqy3R5UYBqD1UyVAPk+9zkvV1CKbCv9poMLiTEfR2/IXpSoXomqZLtti/IFwVtA9A==) üzerinden deneyebilirsiniz.
+- Vue'yu hızlıca tanımak için doğrudan [Playground](https://play.vuejs.org/#eNo9Tb0KwjAQfpUzS3XQ0rXEgODqG2SJ9mwLzTUkl6KEvJmbLyah2Om+/0vi4txpiShaIcPDj46VJny52TN0+DRxYkiaADrDZn9YMYBHjp7+DMCGvoXqhn4wdwPX74feZletbi4na8qaZL390CQZrZsMoyoBOTQqpTIEOct6aFZ1JBcZlqOdO5zOWtjQa6HK0tYW+QfXdkKz) üzerinden deneyebilirsiniz.
 
 - Herhangi bir derleme adımı (build step) olmadan düz bir HTML kurulumunu tercih ederseniz, başlangıç noktası olarak bu [JSFiddle](https://jsfiddle.net/yyx990803/2ke1ab0z/)'ı kullanabilirsiniz.
 
@@ -178,7 +178,7 @@ Yukarıdaki bağlantı, tüm üst düzey API'lerin global `Vue` nesnesinin özel
   createApp({
     data() {
       return {
-        message: 'Hello Vue!'
+        message: 'Merhaba Vue!'
       }
     }
   }).mount('#app')
@@ -201,7 +201,7 @@ Yukarıdaki bağlantı, tüm üst düzey API'lerin global `Vue` nesnesinin özel
 
   createApp({
     setup() {
-      const message = ref('Hello vue!')
+      const message = ref('Merhaba vue!')
       return {
         message
       }
@@ -233,7 +233,7 @@ Dokümantasyonun geri kalanında ağırlıklı olarak [ES modülleri](https://de
   createApp({
     data() {
       return {
-        message: 'Hello Vue!'
+        message: 'Merhaba Vue!'
       }
     }
   }).mount('#app')
@@ -252,7 +252,7 @@ Dokümantasyonun geri kalanında ağırlıklı olarak [ES modülleri](https://de
 
   createApp({
     setup() {
-      const message = ref('Hello Vue!')
+      const message = ref('Merhaba Vue!')
       return {
         message
       }
@@ -305,7 +305,7 @@ import { createApp } from 'vue'
   createApp({
     data() {
       return {
-        message: 'Hello Vue!'
+        message: 'Merhaba Vue!'
       }
     }
   }).mount('#app')
@@ -334,7 +334,7 @@ import { createApp } from 'vue'
 
   createApp({
     setup() {
-      const message = ref('Hello Vue!')
+      const message = ref('Merhaba Vue!')
       return {
         message
       }
@@ -381,7 +381,7 @@ export default {
   data() {
     return { count: 0 }
   },
-  template: `<div>Count is: {{ count }}</div>`
+  template: `<div>Sayaç: {{ count }}</div>`
 }
 ```
 
@@ -395,7 +395,7 @@ export default {
     const count = ref(0)
     return { count }
   },
-  template: `<div>Count is: {{ count }}</div>`
+  template: `<div>Sayaç: {{ count }}</div>`
 }
 ```
 

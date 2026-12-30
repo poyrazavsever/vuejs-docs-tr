@@ -42,18 +42,18 @@ data() {
 </div>
 
 ```vue-html
-<button @click="count++">Add 1</button>
-<p>Count is: {{ count }}</p>
+<button @click="count++">1 Ekle</button>
+<p>Sayaç: {{ count }}</p>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jssKgzAURH/lko0tgrbbEqX+Q5fZaLxiqHmQ3LgJ+fdqFZcD58xMYp1z1RqRvRgP0itHEJCia4VR2llPkMDjBBkmbzUUG1oII4y0JhBIGw2hh2Znbo+7MLw+WjZ/C4TaLT3hnogPkcgaeMtFyW8j2GmXpWBtN47w5PWBHLhrPzPCKfWDXRHmPsCAaOBfgSOkdH3IGUhpDBWv9/e8vsZZ/gFFhFJN)
+[Playground'da Deneyin](https://play.vuejs.org/#eNo9jkEKwjAURK/yyUal0OhW0qILDyFkU9NfKGmTkP4UNOQsnqF7d/ZgUipdDryZN5FdncvHgOzMxKB86wgGpOBKadreWU8QwWMDCRpve9iNAXfSSKOsGQiUDYbQQ7Ew++NBGsHXlXKBBGHvuopwSSQegcgauKiuVbqQ7N/OMsnKE9x0h4KvzMq78h505eeprnQL9fczv3t8IsS4iVMCjS+gedJdZep5ygVfvgu+qVn6AWGcVZY=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jcEKgzAQRH9lyKlF0PYqqdR/6DGXaLYo1RjiRgrivzepIizLzu7sm1XUzuVLIFEKObe+d1wpS183eYahtw4DY1UWMJr15ZpmxYAnDt7uF0BxOwXL5Evc0kbxlmyxxZLFyY2CaXSDZkqKZROYJ4tnO/Tt56HEgckyJaraGNxlsVt2u6teHeF40s20EDo9oyGy+CPIYF1xULBt4H6kOZeFiwBZnOFi+wH0B1hk)
+[Playground'da Deneyin](https://play.vuejs.org/#eNo9jkFqwzAQRa/y0aolEKfboJp20UMEZqNaEzBSxkIdlbZGZ+kZvO+uPlgQDtnN/P/m/5nNa0r7z8LmaOzHkMekPQl/pSkrPJ9diYqZBPBO3cNjm0mBzFqybA5AOkxFlPMRh6aQ1oZVkkpiu3suiVW+pOiU26b2vahOgpchjkN4JnOL2e3I9E94C5FttzEbn/pTCS6vi3dhhP//W38v/M2YZ9xOUSsC/0DXJUQnfl32tkt9e+NebeoVBABbrQ==)
 
 </div>
 
@@ -69,7 +69,7 @@ Ancak birçok olay işleyicisinin mantığı daha karmaşıktır ve satır içi 
 const name = ref('Vue.js')
 
 function greet(event) {
-  alert(`Hello ${name.value}!`)
+  alert(`Merhaba ${name.value}!`)
   // `event`, native DOM olayıdır
   if (event) {
     alert(event.target.tagName)
@@ -89,7 +89,7 @@ data() {
 methods: {
   greet(event) {
     // metotların içindeki `this`, o anda etkin olan örneği işaret eder
-    alert(`Hello ${this.name}!`)
+    alert(`Merhaba ${this.name}!`)
     // `event`, native DOM olayıdır
     if (event) {
       alert(event.target.tagName)
@@ -102,17 +102,17 @@ methods: {
 
 ```vue-html
 <!-- `greet`, yukarıda tanımlanan metodun adıdır -->
-<button @click="greet">Greet</button>
+<button @click="greet">Selamla</button>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVj0FLxDAQhf/KMwjtXtq7dBcFQS/qzVMOrWFao2kSkkkvpf/dJIuCEBgm771vZnbx4H23JRJ3YogqaM+IxMlfpNWrd4GxI9CMA3NwK5psbaSVVjkbGXZaCediaJv3RN1XbE5FnZNVrJ3FEoi4pY0sn7BLC0yGArfjMxnjcLsXQrdNJtFxM+Ys0PcYa2CEjuBPylNYb4THtxdUobj0jH/YX3D963gKC5WyvGZ+xR7S5jf01yPzeblhWr2ZmErHw0dizivfK6PV91mKursUl6dSh/4qZ+vQ/+XE8QODonDi)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpVj8FKxEAMhl8lDkJbkPYu3aLgdfUgeJpDszWtozOZYZopSOlD7Tvsg8l0UfAUknz5+LOqxxDqJZG6V+08RBMEZpIUOs3GBR8FVog0wgZj9A6KJVGhWfPgeRZgdASHDJTFW6L6cy6qvB0TD2I8wxSJpKSFWCpYNQOgpShlf6T4gSeE2zU76gVtou2mrzLSNNDvJ/0dMIpZCJ5ejuAtfl/O75dzzJAZ4Z/317zPasE4US7TMzrarZvmTXPbXL/scsxWyAWLQrmT9pREPMPDYM3wddBqD69V90oWncW2uQJdtvxdqu0HuFVziA==)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNplUE1LxDAQ/StjEbYL0t5LXRQEvag3Tz00prNtNE1CMilC6X83SUkRhJDJfLz3Jm8tHo2pFo9FU7SOW2Ho0in8MdoSDHhlXhKsnQIYGLHyvL8BLJK3KmcAis3YwOnDY/XlTnt1i2G7i/eMNOnBNRkwWkQqcUFFByVAXUNPk3A9COXEgBkGRgtFDkgDTQjcWxuAwDiJBeMsMcUxszCJlsr+BaXUcLtGwiqut930579KST1IBd5Aqlgie3p/hdTIk+IK//bMGqleEbMjxjC+BZVDIv0+m9CpcNr6MDgkhLORjDBm1H56Iq3ggUvBv++7IhnUFZfnGNt6b4fRtj5wxfYL9p+Sjw==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNplkLFqw0AMhl9FNYUkEOw9uKGFrmmHQqcbrMSKo+Ysm7NsWoKfJWNnL3mBuO9VLsFuoMvpJKTv//kPwVNZhk1NwSKIq43jUpdG6LMsnEJKW6ytwsEIQIqK09n1D+BIaydDByCY0wIm7zWFH9XkOm19aef+zUl3RVothoPMEemUGhKd/UGiyC8WatH1nQCfv1lS2jMkuuMqmQPpngXWbOnnSALnkxPqjywM2flUKTl2AwstOZ0mK3I7XCPcHzwi9Dbbu2R2o5hcXCRzEFRuCJ5fV1BY/Oq7tO9GHG/hn91B5DIPFV1GvmQvmNOo0N5mYaQ1EkdjzkZipby0qOQ7jde1aiHwuLG82T+Y4JKTCZZvZDG3GEfXhaWnjJdB+wvIOJt2)
 
 </div>
 
@@ -159,18 +159,18 @@ methods: {
 </div>
 
 ```vue-html
-<button @click="say('hello')">Say hello</button>
-<button @click="say('bye')">Say bye</button>
+<button @click="say('merhaba')">Merhaba de</button>
+<button @click="say('hoşça kal')">Hoşça kal de</button>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9jTEOwjAMRa8SeSld6I5CBWdg9ZJGBiJSN2ocpKjq3UmpFDGx+Vn//b/ANYTjOxGcQEc7uyAqkqTQI98TW3ETq2jyYaQYzYNatSArZTzNUn/IK7Ludr2IBYTG4I3QRqKHJFJ6LtY7+zojbIXNk7yfmhahv5msvqS7PfnHGjJVp9w/hu7qKKwfEd1NSg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9jrEOgkAQRH9lcw3SSG9Oop2Nf7DNgqsQjuXC7ZkYwrdY+iHG/zJIgrGxm5nMm8xg9t6vr5HNxthQ9rVXCKzR5yjnKKXWnUCg26rlEOjCKQwoAOS41yVDGVFsNuM5CopVbr0j5cmpLaJqJ7ArXV02WzTTYNJyX1FBSYomP84aTmyzufwHrLrX/fkgaMh94MPX/w7YbLlhxjchrlX2)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNptjUEKwjAQRa8yZFO7sfsSi57B7WzGdjTBtA3NVC2ldzehEFwIw8D7vM9f1cX742tmVSsd2sl6aXDgjx8ngY7vNDuBFQeAnsWMXagToQAEWg49h0APLncDAIUcT5LzlKJsqRBfPF3ljQjCvXcknEj0bRYZBzi3zrbPE6o0UBhblKiaKy1grK52J/oA//23IcmNBD8dXeVBtX0BF0pXsg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptjUEKwjAQRa8yZFO7sfsSi17AjdvZxHbUYjINzbQoJXeXsVAQ3M3/vD9vMacY9/NEpjY2tWMfpUGmVxxGgY5ubvICCzJAIHkMXao1oQAk994FSsndqVwJABTnaZSt1xYl6yAjZ2RbbQ5kKxSid0KaxF4nkYHh2Pq+fR7QqKBI5F0oSjTNRS/oyFYr2Ojz/yOm7+JMv7itNqHJHyEvV2o=)
 
 </div>
 
@@ -181,12 +181,12 @@ Bazen satır içi işleyicide özgün DOM olayına da erişmemiz gerekir. Olayı
 ```vue-html
 <!-- özel $event değişkenini kullanarak -->
 <button @click="warn('Form cannot be submitted yet.', $event)">
-  Submit
+  Gönder
 </button>
 
 <!-- satır içi ok fonksiyonu kullanarak -->
 <button @click="(event) => warn('Form cannot be submitted yet.', event)">
-  Submit
+  Gönder
 </button>
 ```
 
@@ -328,7 +328,7 @@ Macintosh klavyelerinde meta, command tuşudur (⌘). Windows klavyelerinde meta
 <input @keyup.alt.enter="clear" />
 
 <!-- Ctrl + Tıklama -->
-<div @click.ctrl="doSomething">Do something</div>
+<div @click.ctrl="doSomething">Bir şey yap</div>
 ```
 
 ::: tip

@@ -119,7 +119,7 @@ Erişilebilirlik (accessibility) nitelikleri veya form elementleri için uygulam
 
   <template>
     <form>
-      <label :for="id">Name:</label>
+      <label :for="id">Ad:</label>
       <input :id="id" type="text" />
     </form>
   </template>

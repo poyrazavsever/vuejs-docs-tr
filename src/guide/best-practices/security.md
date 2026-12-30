@@ -48,7 +48,7 @@ Vue benzer şekilde dinamik nitelik bağlamalarının değerlerini de otomatik o
 
 ```vue-html
 <h1 :title="userProvidedString">
-  hello
+  merhaba
 </h1>
 ```
 

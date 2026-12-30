@@ -28,7 +28,7 @@ Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide()`](
 <script setup>
 import { provide } from 'vue'
 
-provide(/* anahtar */ 'message', /* değer */ 'hello!')
+provide(/* anahtar */ 'message', /* değer */ 'merhaba!')
 </script>
 ```
 
@@ -39,7 +39,7 @@ import { provide } from 'vue'
 
 export default {
   setup() {
-    provide(/* anahtar */ 'message', /* değer */ 'hello!')
+    provide(/* anahtar */ 'message', /* değer */ 'merhaba!')
   }
 }
 ```
@@ -66,7 +66,7 @@ Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide`](/a
 ```js
 export default {
   provide: {
-    message: 'hello!'
+    message: 'merhaba!'
   }
 }
 ```
@@ -79,7 +79,7 @@ Her bileşen örneğine (instance) özgü bir durum sağlamamız gerekiyorsa `pr
 export default {
   data() {
     return {
-      message: 'hello!'
+      message: 'merhaba!'
     }
   },
   provide() {
@@ -104,7 +104,7 @@ import { createApp } from 'vue'
 
 const app = createApp({})
 
-app.provide(/* anahtar */ 'message', /* değer */ 'hello!')
+app.provide(/* anahtar */ 'message', /* değer */ 'merhaba!')
 ```
 
 Uygulama düzeyinde sağlanan değerlere uygulamada render edilen tüm bileşenler erişebilir. Bu, özellikle [plugin](/guide/reusability/plugins) yazarken işe yarar çünkü plugin'ler genellikle bileşenler üzerinden değer sağlayamaz.
@@ -127,7 +127,7 @@ Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar aras�
 
 Sağlanan değer bir ref ise olduğu gibi inject edilir ve otomatik olarak **açılmaz**. Böylece değeri inject eden bileşen, değeri sağlayan bileşenle arasındaki tepkisellik (reactivity) bağını korur.
 
-[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqFUUFugzAQ/MrKF1IpxfeIVKp66Kk/8MWFDXYFtmUbpArx967BhURRU9/WOzO7MzuxV+fKcUB2YlWovXYRAsbBvQije2d9hAk8Xo7gvB11gzDDxdseCuIUG+ZN6a7JjZIvVRIlgDCcw+d3pmvTglz1okJ499I0C3qB1dJQT9YRooVaSdNiACWdQ5OICj2WwtTWhAg9hiBbhHNSOxQKu84WT8LkNQ9FBhTHXyg1K75aJHNUROxdJyNSBVBp44YI43NvG+zOgmWWYGt7dcipqPhGZEe2ef07wN3lltD+lWN6tNkV/37+rdKjK2rzhRTt7f3u41xhe37/xJZGAL2PLECXa9NKdD/a6QTTtGnP88LgiXJtYv4BaLHhvg==)
+[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqFUUFugzAQ/MrKFxqJwj0iSFUPPfUHvhi8SbYY2zKGC+ItHPuQpv+qDBTaRE1PlndnZndme/ZkbdK1yPYsa0pH1kODvrU511Rb4zz04PAYg3WmI4kwwNGZGqKuxWjFPJ9JyaWRpNMvmQFcp2kQWPkoSUm6jAT08U4aXpzQcmJM0KJ1QoqKQOJlpM+RKkWVQofg0VYEHTosSJFLuC6NbjzU2DTihHAIYx6iGt1ZFCLacb2MDLUJEsXf4B3XWTrbzcOOmcfaKuEx5xogI21bD91jbSSqA2cLi7O5PbtN8yCyElnMVt9/h7m5XdPaSktk9zb7wb+d/1vp3kVJv2Hpr255G+gM2/L7JzY7PQCvi4A3cAorQRl22kPfr9rDMDFSe2Vi+AIsmen3)
 
 `<script setup>` kullanmıyorsanız aynı kural burada da geçerlidir. `inject()` fonksiyonunu yalnızca `setup()` içinde senkron olarak çağırmalısınız:
 
@@ -173,7 +173,7 @@ export default {
 
 Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar arasından en yakın olanın sağladığı değeri kullanır.
 
-[Eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNkcFqwzAQRH9l0EUthOhuRKH00FO/oO7B2JtERZaEvA4F43+vZCdOTAIJCImRdpi32kG8h7A99iQKobs6msBvpTNt8JHxcTC2wS76FnKrJpVLZelKR39TSUO7qreMoXRA7ZPPkeOuwHByj5v8EqI/moZeXudCIBL30Z0V0FLXVXsqIA9krU8R+XbMR9rS0mqhS4KpDbZiSgrQc5JKQqvlRWzEQnyvuc9YuWbd4eXq+TZn0IvzOeKr8FvsNcaK/R6Ocb9Uc4FvefpE+fMwP0wH8DU7wB77nIo6x6a2hvNEME5D0CpbrjnHf+8excI=)
+[Eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNkcFqwzAMhl9F+OINSnM3JjB62GlPMO/gJWrrEsvGccrA+N2H4zZdtsJ6MvL/i/+TlNiL99vzhEwwOXbB+NgqMta7EGF3NEMP++As8G0zV8XKFSnCr9nS415PQ4SkCKBz1jtCiqOAdOnOm6L44M6mx6fnagQIGKdA1wrA4jjqAwrgFsNRf2pelVyerCgrks3Cp0hGtH7QEdtikDWraYtrUdiGLcz3xnsNmvr1jLevxwetoLfOx4h/hP/FXmOs2O/hGDphFwW888sa+ce/+b6t3G+1A6KDQ0mFrsQKSOl6E8jzEWTjf3Hmb4vAxn4=)
 
 ### Inject Edilen Özelliklere Takma Ad Verme \* {#injection-aliasing}
 
@@ -205,8 +205,8 @@ Inject edilen bir özelliğin, sağlayıcı bileşen olmadan da çalışmasını
 
 ```js
 // "message" anahtarına karşılık gelen veri sağlanmadıysa
-// `value`, "default value" olur
-const value = inject('message', 'default value')
+// `value`, "varsayılan değer" olur
+const value = inject('message', 'varsayılan değer')
 ```
 
 Bazı durumlarda varsayılan değeri oluşturmak için bir fonksiyon çağırmak veya bir sınıfın yeni bir örneğini oluşturmak gerekebilir. İsteğe bağlı değer kullanılmadığında gereksiz hesaplamalardan veya yan etkilerden (side effect) kaçınmak için varsayılan değeri bir fabrika fonksiyonuyla (factory function) oluşturabiliriz:
@@ -228,7 +228,7 @@ export default {
   inject: {
     message: {
       from: 'message', // Yerel anahtar enjeksiyon anahtarıyla aynıysa bu özellik isteğe bağlıdır
-      default: 'default value'
+      default: 'varsayılan değer'
     },
     user: {
       // İlkel olmayan bir değeri oluşturmak maliyetliyse veya değer her bileşen
@@ -254,10 +254,10 @@ Bazen veriyi inject eden bileşenin bu veriyi güncellemesi gerekebilir. Böyle 
 <script setup>
 import { provide, ref } from 'vue'
 
-const location = ref('North Pole')
+const location = ref('Kuzey Kutbu')
 
 function updateLocation() {
-  location.value = 'South Pole'
+  location.value = 'Güney Kutbu'
 }
 
 provide('location', {
@@ -303,7 +303,7 @@ import { computed } from 'vue'
 export default {
   data() {
     return {
-      message: 'hello!'
+      message: 'merhaba!'
     }
   },
   provide() {
@@ -315,7 +315,7 @@ export default {
 }
 ```
 
-[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNUctqwzAQ/JVFFyeQxnfjBEoPPfULqh6EtYlV9EKWTcH43ytZtmPTQA0CsdqZ2dlRT16tPXctkoKUTeWE9VeqhbLGeXirheRwc0ZBds7HKkKzBdBDZZRtPXIYJlzqU40/I4LjjbUyIKmGEWw0at8UgZrUh1PscObZ4ZhQAA596/RcAShsGnbHArIapTRBP74O8Up060wnOO5QmP0eAvZyBV+L5jw1j2tZqsMp8yWRUHhUVjKPoQIohQ460L0ow1FeKJlEKEnttFweijJfiORElhCf5f3umObb0B9PU/I7kk17PJj7FloN/2t7a2Pj/Zkdob+x8gV8ZlMs2de/8+14AXwkBngD9zgVqjg2rNXPvwjD+EdlHilrn8MvtvD1+Q==)
+[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNUctqwzAQ/JVFFyeQ2nfjGEoPPfULqh5UaxOrWA/kdSgI/3uR5ThxG6hPYjWzs7OzgT07l18GZCWr+sYrRzU3SjvrCV5a1Uk4eashy4upitRsIQRorHYDoYRx5iWcG/yeGBJPYugIAjcwka1BQ30JYVYfDxGRgsRun1gAHmnw5loBaOx7ccYSMo2+FZ8iS8gYnyTgvL0oiRs0ro53uz0ca6BW9fkM7u9luRm5qYolE24qQu06QVhHQqWMGwguT9pK7I6czSKcJTitV9RRZGlkB7bE+CjxVy+MXMd++8o3Z5v2uHVuW+hu+F/baxsr74/sKPOFDZXwns2xZB//znd18v2WOoAsnONUaOLYEkK4XhHG6UZV4X75HH8Avtz2tQ==)
 
 `computed()` fonksiyonu genellikle Composition API bileşenlerinde kullanılır. Options API'de de bazı kullanım senaryolarını tamamlamak için kullanılabilir. Kullanımı hakkında daha fazla bilgi için API Tercihi'ni Composition API olarak ayarlayıp [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ve [Hesaplanan Özellikler](/guide/essentials/computed) sayfalarını okuyabilirsiniz.
 

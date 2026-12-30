@@ -36,12 +36,12 @@ function increment() {
 
 // yaşam döngüsü kancaları
 onMounted(() => {
-  console.log(`The initial count is ${count.value}.`)
+  console.log(`Sayacın başlangıç değeri: ${count.value}.`)
 })
 </script>
 
 <template>
-  <button @click="increment">Count is: {{ count }}</button>
+  <button @click="increment">Sayaç: {{ count }}</button>
 </template>
 ```
 

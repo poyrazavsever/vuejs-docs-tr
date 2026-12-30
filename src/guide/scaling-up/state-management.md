@@ -98,7 +98,7 @@ export const store = reactive({
 import { store } from './store.js'
 </script>
 
-<template>From A: {{ store.count }}</template>
+<template>A bileşeninden: {{ store.count }}</template>
 ```
 
 ```vue [ComponentB.vue]
@@ -106,7 +106,7 @@ import { store } from './store.js'
 import { store } from './store.js'
 </script>
 
-<template>From B: {{ store.count }}</template>
+<template>B bileşeninden: {{ store.count }}</template>
 ```
 
 </div>
@@ -125,7 +125,7 @@ export default {
 }
 </script>
 
-<template>From A: {{ store.count }}</template>
+<template>A bileşeninden: {{ store.count }}</template>
 ```
 
 ```vue [ComponentB.vue]
@@ -141,7 +141,7 @@ export default {
 }
 </script>
 
-<template>From B: {{ store.count }}</template>
+<template>B bileşeninden: {{ store.count }}</template>
 ```
 
 </div>
@@ -153,7 +153,7 @@ Ancak bu aynı zamanda `store`'u içe aktaran herhangi bir bileşenin onu istedi
 ```vue-html{2}
 <template>
   <button @click="store.count++">
-    From B: {{ store.count }}
+    B bileşeninden: {{ store.count }}
   </button>
 </template>
 ```
@@ -174,19 +174,19 @@ export const store = reactive({
 ```vue-html{2}
 <template>
   <button @click="store.increment()">
-    From B: {{ store.count }}
+    B bileşeninden: {{ store.count }}
   </button>
 </template>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNrNkk1uwyAQha8yYpNEiUzXllPVrtRTeJNSqtLGgGBsVbK4ewdwnT9FWWSTFczwmPc+xMhqa4uhl6xklRdOWQQvsbfPrVadNQ7h1dCqpcYaPp3pYFHwQyteXVxKm0tpM0krnm3IgAqUnd3vUFIFUB1Z8bNOkzoVny+wDTuNcZ1gBI/GSQhzqlQX3/5Gng81pA1t33tEo+FF7JX42bYsT1BaONlRguWqZZMU4C261CWMk3EhTK8RQphm8Twse/BscoUsvdqDkTX3kP3nI6aZwcmdQDUcMPJPabX8TQphtCf0RLqd1csxuqQAJTxtYnEUGtIpAH4pn1Ou17FDScOKhT+QNAVM)
+[Playground'da Deneyin](https://play.vuejs.org/#eNrNkkFqwzAQRa8yaJOEBKtr45jauYY2iTKlau2RkMamYHSWnqb3KrZcJ20I3XTRnebzZ/77oEFUzmV9hyIXRdDeOIaA3LlSkWmd9QwH2zpLSFzBk7ctrDJ5kcbV1a21vrXWs7WQKaZUpKhgbF1zZCwVARRXUfKHUk9KIZcFsRPfMe43GCCw9QhxoZrm7CX8wnM2/fQAKE4dsyV41I3Rr3sl0gVD2mOLxOuNErMVoIKTafDjHcnQGSmHYSbItO2IIcb5qExXU5hMaXcq1v+rYv13Fb9ARS6WMh6Pmk1/6ZP+jiJ8mxzaUuC58n5xr4cxZQLI4WE3Dlf0MCQkfjYhUW63oxIVxY2InzJjDeY=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNrdU8FqhDAU/JVHLruyi+lZ3FIt9Cu82JilaTWR5CkF8d8bE5O1u1so9FYQzAyTvJnRTKTo+3QcOMlIbpgWPT5WUnS90gjPyr4ll1jAWasOdim9UMum3a20vJWWqxSgkvzTyRt+rocWYVpYFoQm8wRsJh+viHLBcyXtk9No2ALkXd/WyC0CyDfW6RVTOiancQM5ku+x7nUxgUGlOcwxn8Ppu7HJ7udqaqz3SYikOQ5aBgT+OA9slt9kasToFnb5OiAqCU+sFezjVBHvRUimeWdT7JOKrFKAl8VvYatdI6RMDRJhdlPtWdQf5mdQP+SHdtyX/IftlH9pJyS1vcQ2NK8ZivFSiL8BsQmmpMG1s1NU79frYA1k8OD+/I3pUA6+CeNdHg6hmoTMX9pPSnk=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNrdU0tugzAQvcrImyRKBF0jggq5hjfETFS3MEZmiCohn6Wn6b0qMCZpkkpddNXlPL2Z95FmEHnbRuceRSLSTlndciZJN62xDAfTtIaQOIeTNQ2sovgCjUure2pxTy1mKoAkfJ/oFZ7KvmYYRlQFYpd4AK6UdzdAMc5OkpOUxothSSlj09YlYzYS0ivr8Q1STEgaLwtiJ77HetTFAB0bi+CWfNMcvXarUf5Rrqrkcr0JkSxybylM4M/5wf0uU6XPmV9Ijz2zIXhWtVZveym8F03KYoPE640UWRDK4ahr/PxA0lQhJTDMWSJlemJwbj4a+6teLPZqP9RU/L+air+rKUQWiVhqsVgq1udLM/4nlkqUoY7n8vYLez0/SE+cwNP0C1fuQ0v8ojvvcrsNHW2E+wK5UVMT)
 
 </div>
 

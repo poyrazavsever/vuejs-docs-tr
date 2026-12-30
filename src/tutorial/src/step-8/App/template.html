@@ -1,6 +1,6 @@
 <form @submit.prevent="addTodo">
-  <input v-model="newTodo" required placeholder="new todo">
-  <button>Add Todo</button>
+  <input v-model="newTodo" required placeholder="yeni görev">
+  <button>Görev Ekle</button>
 </form>
 <ul>
   <li v-for="todo in todos" :key="todo.id">
@@ -10,5 +10,5 @@
   </li>
 </ul>
 <button @click="hideCompleted = !hideCompleted">
-  {{ hideCompleted ? 'Show all' : 'Hide completed' }}
+  {{ hideCompleted ? 'Tümünü göster' : 'Tamamlananları gizle' }}
 </button>

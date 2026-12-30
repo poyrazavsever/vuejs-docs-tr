@@ -573,7 +573,7 @@ JavaScript'te birden fazla özelliği olan nesneleri birden fazla satıra bölme
 <h3>Kötü</h3>
 
 ```vue-html
-<img src="https://vuejs.org/images/logo.png" alt="Vue Logo">
+<img src="https://vuejs.org/images/logo.png" alt="Vue Logosu">
 ```
 
 ```vue-html
@@ -588,7 +588,7 @@ JavaScript'te birden fazla özelliği olan nesneleri birden fazla satıra bölme
 ```vue-html
 <img
   src="https://vuejs.org/images/logo.png"
-  alt="Vue Logo"
+  alt="Vue Logosu"
 >
 ```
 
@@ -810,11 +810,11 @@ HTML'de boşluk içermeyen nitelik değerlerinin tırnak içinde olması gerekme
 
 ```vue-html
 <template v-slot:header>
-  <h1>Here might be a page title</h1>
+  <h1>Burada bir sayfa başlığı olabilir</h1>
 </template>
 
 <template #footer>
-  <p>Here's some contact info</p>
+  <p>Burada iletişim bilgileri var</p>
 </template>
 ```
 
@@ -853,21 +853,21 @@ HTML'de boşluk içermeyen nitelik değerlerinin tırnak içinde olması gerekme
 
 ```vue-html
 <template v-slot:header>
-  <h1>Here might be a page title</h1>
+  <h1>Burada bir sayfa başlığı olabilir</h1>
 </template>
 
 <template v-slot:footer>
-  <p>Here's some contact info</p>
+  <p>Burada iletişim bilgileri var</p>
 </template>
 ```
 
 ```vue-html
 <template #header>
-  <h1>Here might be a page title</h1>
+  <h1>Burada bir sayfa başlığı olabilir</h1>
 </template>
 
 <template #footer>
-  <p>Here's some contact info</p>
+  <p>Burada iletişim bilgileri var</p>
 </template>
 ```
 

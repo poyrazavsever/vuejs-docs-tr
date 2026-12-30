@@ -12,7 +12,7 @@ Aşağıdaki HTML yapısını ele alalım.
 
 ```vue-html
 <div class="outer">
-  <h3>Vue Teleport Example</h3>
+  <h3>Vue Teleport Örneği</h3>
   <div>
     <MyModal />
   </div>
@@ -31,11 +31,11 @@ const open = ref(false)
 </script>
 
 <template>
-  <button @click="open = true">Open Modal</button>
+  <button @click="open = true">Modalı Aç</button>
 
   <div v-if="open" class="modal">
-    <p>Hello from the modal!</p>
-    <button @click="open = false">Close</button>
+    <p>Modaldan merhaba!</p>
+    <button @click="open = false">Kapat</button>
   </div>
 </template>
 
@@ -66,11 +66,11 @@ export default {
 </script>
 
 <template>
-  <button @click="open = true">Open Modal</button>
+  <button @click="open = true">Modalı Aç</button>
 
   <div v-if="open" class="modal">
-    <p>Hello from the modal!</p>
-    <button @click="open = false">Close</button>
+    <p>Modaldan merhaba!</p>
+    <button @click="open = false">Kapat</button>
   </div>
 </template>
 
@@ -99,12 +99,12 @@ Bu bileşeni baştaki HTML yapısı içinde kullandığımızda şu sorunlarla k
 `<Teleport>`, iç içe DOM yapısının dışına çıkmamızı sağlayarak bu sorunları aşmanın sade bir yolunu sunar. `<MyModal>` bileşenini `<Teleport>` kullanacak şekilde değiştirelim:
 
 ```vue-html{3,8}
-<button @click="open = true">Open Modal</button>
+<button @click="open = true">Modalı Aç</button>
 
 <Teleport to="body">
   <div v-if="open" class="modal">
-    <p>Hello from the modal!</p>
-    <button @click="open = false">Close</button>
+    <p>Modaldan merhaba!</p>
+    <button @click="open = false">Kapat</button>
   </div>
 </Teleport>
 ```
@@ -119,12 +119,12 @@ const open = ref(false)
 </script>
 
 <div class="demo">
-  <button @click="open = true">Open Modal</button>
+  <button @click="open = true">Modalı Aç</button>
   <ClientOnly>
     <Teleport to="body">
       <div v-if="open" class="demo modal-demo">
-        <p style="margin-bottom:20px">Hello from the modal!</p>
-        <button @click="open = false">Close</button>
+        <p style="margin-bottom:20px">Modaldan merhaba!</p>
+        <button @click="open = false">Kapat</button>
       </div>
     </Teleport>
   </ClientOnly>

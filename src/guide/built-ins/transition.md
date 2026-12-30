@@ -30,9 +30,9 @@ Bu iki bileşenin yanı sıra Vue'da CSS sınıflarını ekleyip kaldırma veya 
 En temel kullanımı aşağıdaki örnekte görebilirsiniz:
 
 ```vue-html
-<button @click="show = !show">Toggle</button>
+<button @click="show = !show">Değiştir</button>
 <Transition>
-  <p v-if="show">hello</p>
+  <p v-if="show">merhaba</p>
 </Transition>
 ```
 
@@ -53,12 +53,12 @@ En temel kullanımı aşağıdaki örnekte görebilirsiniz:
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVkEFuwyAQRa8yZZNWqu1sunFJ1N4hSzYUjRNUDAjGVJHluxcCipIV/OG/pxEr+/a+TwuykfGogvYEEWnxR2H17F0gWCHgBBtMwc2wy9WdsMIqZ2OuXtwfHErhlcKCb8LyoVoynwPh7I0kzAmA/yxEzsKXMlr9HgRr9Es5BTue3PlskA+1VpFTkDZq0i3niYfU6anRmbqgMY4PZeH8OjwBfHhYIMdIV1OuferQEoZOKtIJ328TgzJhm8BabHR3jeC8VJqusO8/IqCM+CnsVqR3V/mfRxO5amnkCPuK5B+6rcG2fydshks=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpVkE1qwzAQRq8y1SYt1FY23biKSaFH6FIbRYyJqD0S0lglGJ8ll2nvVVSZkK7mh+89hlnEWwhtnlF0QiUbXWBIyHPoNbkp+MiwQMQBVhiin2CXZ9xp0mQ9JYZ09l9wKIFHjjM+aVKyWvoSUoxTGA1jrwlAnWZmT3C0o7OfBy02+qFULfp3/L66nyu7qGSNVuwjGkqO3TYDqAC5ccNm0KKfMJ7NySgZKiH/IUrenaFJJb6MpW1zg8QYG2PZZXz+24xoMm4bWIqNb64OfDDW8QX27UsCNAlfNa1FenOVL92b2FfLRnawr4iS9Qyx/gKkQInN)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVkMFuAiEQhl9lyqlNuouXXrZo2nfwuBeKs0qKQGBAjfHdZZfVrAmB+f/M/2WGK/v1vs0JWcdEVEF72vQWz94Fgh0OMhmCa28BdpLk+0etAQJSCvahAOLBnTqgkLA6t/EpVzmCP7lFEB69kYRFAYi/ROQs/Cij1f+6ZyMG1vA2vj3bbN1+b1Dw2lYj2yBt1KRnXRwPudHDnC6pAxrjBPe1n78EBF8MUGSkixnLNjdoCUMjFemMn5NjUGacnboqPVkdOC+Vpgus2q8IKCN+T+suWENwxyWJXKXMyQ5WNVJ+aBqD3e6VSYoi)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpVkDFuwzAMRa/CamqB2s7SxVGMFugRMmphHBoRKkuCRCsNAp8ll2nvVdhyAnci+cH/8Mmr+PC+TAOJWsjYBu25UZa+vQsMR+pwMAxXZQGOyPj8knuAQDwEe58A4smda+AwUFbGqYzKjsrK6sFVVjL13iBTMy3Iw8DsLLy3RrdfOyUmDOzgaapKNJ/0c9O/N9ZBVnk12/YBbdSslxlAekiF7haCEk1P4YQHlJXPjuqfRVarGMrKyBcztWUqyDKFAlvWiV5nxRAmWpR8MD9YNTiPreYLbMq3CISRtvPRK1YXXL8mscuUxVnDZnv/0xxDjH8pNo2k)
 
 </div>
 
@@ -130,7 +130,7 @@ Aşağıdaki daha gelişmiş örnek, birden fazla özelliğe geçiş uygular ve 
 
 ```vue-html
 <Transition name="slide-fade">
-  <p v-if="show">hello</p>
+  <p v-if="show">merhaba</p>
 </Transition>
 ```
 
@@ -158,12 +158,12 @@ Aşağıdaki daha gelişmiş örnek, birden fazla özelliğe geçiş uygular ve 
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFkc9uwjAMxl/F6wXQKIVNk1AX0HbZC4zDDr2E4EK0NIkStxtDvPviFQ0OSFzyx/m+n+34kL16P+lazMpMRBW0J4hIrV9WVjfeBYIDBKzhCHVwDQySdFDZyipnY5Lu3BcsWDCk0OKosqLoKcmfLoSNN5KQbyTWLZGz8KKMVp+LKju573ivsuXKbbcG4d3oDcI9vMkNiqL3JD+AWAVpoyadGFY2yATW5nVSJj9rkspDl+v6hE/hHRrjRMEdpdfiDEkBUVxWaEWkveHj5AzO0RKGXCrSHcKBIfSPKEEaA9PJYwSUEXPX0nNlj8y6RBiUHd5AzCOodq1VvsYfjWE4G6fgEy/zMcxG17B9ZTyX8bV85C5y1S40ZX/kdj+GD1P/zVQA56XStC9h2idJI/z7huz4CxoVvE4=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqFkb9OwzAQxl/lyNJWNH8KQqqCG8HEwMAAA4MXx72oFo5t2ZdAqPosjDwI4r2QSUU7VGLxnaXvft/n8za5dS7rO0zKhAXplSMISJ2ruFGts55gCx4b2EHjbQuTvsMJN9xIawJB2NhXWEXBlHyHM25YPlKqKGKErdOCMN6I1R2RNXAjtZIvK57sp89i5Ul1L4ZWwDk8Wt0KuMOvT/X9oYyCh8EIYvk4XnEDwJ68MEGRsgaMaDHCtFpj2og18uRXA8Ac9Klq9k48qVr0G1ELlruRkh8wVYx+HNewQIOObXZAp2gIfSokqR5hGyH0hyhBaA1FdhkARcDUdnTNzS6yjhEaRY//IJYBZFcrmdb4rtBPF3Mosqt4LOewmJ3CjsniJ81P+ZE98mqsb8uxjc99nl4U7i1SAawTUtFQQjGasHxcQ7L7AWzVwoQ=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFkc1uwjAMgF/F6wk0SmHTJNQFtF32AuOwQy+hdSFamkSJ08EQ776EbMAkJKTIf7I/O/Y+ezVm3HvMyoy52gpDi0rh1mhL0GDLvSTYVwqg4cQHw2QDWCRv1Z8H4Db6qwSyHlPkEFUQ4bHixA0OYWckJ4wesZUn0gpeainqz3mVRQzM4S7qKlss9XotEd6laBDu4Y03yIpUE+oB2NJy5QSJwFC8w0iIuXkbMkN9moUZ6HPR/uJDeINSalaYxCjOkBBgxeWEijnayWiOz+AcFaHNeU2ix7QCOiFK4FLCZPzoALnDXHt6Pq7hP0Ii7/EGYuag9itR5yv8FmgH01EIPkUxG8F0eA2bJmut7kbX+pG+6NVq28WTBTN+92PwMDHbSAXQhteCdiVMUpNwwuMassMP8kfAJQ==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqFkU1OwzAQha8yZNWK5qcgpCp1I1ixYMECFiy8maYT1cKxLWcSWqqehSUHQdwLuaE/SJXYeGYs+XtvnjfRnXNJ11KUR6IpvXJcSEMrZz3DgipsNcNGGoAFMg6GfQ/giVtv9hNAs7RvObBvqb/ZhrKVZiuNSA9caQRT7TQyhYnFvGW2Bm5LrcrXmYwCBmZwEaqMigdc1wiX8GR1jXBPX5/q+0MZBY9rgyzS/nkRtMSzR9MoVtaAwZoCTKsFxRUuSEZFb0s46GJV/SrJqKjJL3GOInU9JT1iimD91K4RDa91aJMjOibD5GMsWXXU58EHRA6oNWTJdQOEDcW25ekuk78ITdjRP4hJA2U7V2U8p3dFfjAeQZbchGMygvHwHLZ3Vnlbj87psT3Rqqyv874N674MrjK3ClQA67BUvM4hm+7/cxdDtP0BdwHGWw==)
 
 </div>
 
@@ -176,7 +176,7 @@ Aşağıdaki örnekte olduğu gibi çoğu CSS animasyonunu `*-enter-active` ve `
 ```vue-html
 <Transition name="bounce">
   <p v-if="show" style="text-align: center;">
-    Hello here is some bouncy text!
+    Merhaba, işte zıplayan bir metin!
   </p>
 </Transition>
 ```
@@ -205,12 +205,12 @@ Aşağıdaki örnekte olduğu gibi çoğu CSS animasyonunu `*-enter-active` ve `
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNksGOgjAQhl9lJNmoBwRNvCAa97YP4JFLbQZsLG3TDqzG+O47BaOezCYkpfB9/0wHbsm3c4u+w6RIyiC9cgQBqXO7yqjWWU9wA4813KH2toUpo9PKVEZaExg92V/YRmBGvsN5ZcpsTGGfN4St04Iw7qg8dkTWwF5qJc/bKnnYk7hWye5gm0ZjmY0YKwDlwQsTFCnWjGiRpaPtjETG43smHPSpqh9pVQKBrjpyrfCNMilZV8Aqd5cNEF4oFVo1pgCJhtBvnjEAP6i1hRN6BBUg2BZhKHUdvMmjWhYHE9dXY/ygzN4PasqhB75djM2mQ7FUSFI9wi0GCJ6uiHYxVsFUGcgX67CpzP0lahQ9/k/kj9CjDzgG7M94rT1PLLxhQ0D+Na4AFI9QW98WEKTQOMvnLAOwDrD+wC0Xq/Ubusw/sU+QL/45hskk9z8Bddbn)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNkkFOwzAQRa8yWEKlEmnSSt2kaQQSW3YsvXGiSWsRjy17EihVzsIZuEO5F3JSQVcVG4+sef/PH8tH8ejcou9Q5KIItdeOISB3rpSkjbOe4QgeGxig8dbArO9wJklSbSkwhL19g20E7th3OJdUpJNLGaGC0bhWMcYbF1XHbAke6lbXr1spzuqbWKUon/D0qb8/WfsindBSEkDx4hUFzdoSkDK4laKyHdUoxdgHKBz0iW7OjlJA4EMbOaP8TlPC1uWwytz7BhjfOVGt3lEONRKj3/zaADyj36tK3UOMgfBx+nKtOiiCSnswyJpuzhNTN2VL/8KVcfnLhakYc5SSFlPgZByYqJp1j3CMBoq0UVGdw5nRBNliHTaShj9hi6rH/wnBY48+4GTw8IqHxiuD4QIbDbLbqQJwXKGx3uQQatXiXTbfxM4Qj/UVbrlYrS/QZXaN/QWH8ZOMLyOGH2/y3GA=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNUs2OwiAQfpWxySZ66I8mXioa97YP4LEXrNNKpEBg2tUY330pqOvJmBBgyPczP1yTb2OyocekTJirrTC0qRSejbYEB2x4LwmulQI4cOLTWbwDWKTeqkcE4I76twSyPcaX23j4zS+WP3V9QNgZyQnHiNi+J9IKtrUU9WldJaMMrGEynlWy2em2lcjyCPMUALazXDlBwtMU79CT9rpXNXp4tGYGhlQ0d7UqAUcXOeI6bluhUtKmhEVhzisgPFPKpWhVCTUqQrt6ygD8oJQajmgRhAOnO4RgdQm8yd0tNzGv/D8x/8Dy10IVCzn4axaTTYNZymsSA8YuciU6PrLL6IKpUFBkS7cKXXwQJfIBPyP6IQ1oHUaB7QkvjfUdcy+wIFB8PeZIYwmNtl0JruYSp8XMk+/TXL7BzbPF8gU6L95hn8D4OUJnktsfM1vavg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNksFuwjAMhl/FRJoE0goFiUspFZN23W3HXExnIKJ1o9TtYIhn4Rn2Duy9pjTAOKGdHEeff/92clAv1g7bhlSi0jp3xkqmmXa2cgIftMKmEDhoBvhAwf4gnAEcSeP4mgHUm+ozAXENhZujD0fNR83p6KarORUqbYFCPpN02YhUDIu8MPl2rpWXgTn0fNQqe6XzyfycxLh0FNDM66bvDrk2YioGxpLmWi2rhnPSKgvtUwttZFYXRa2gln3huRLd2nAklU1gEtvdDIR2EmFh1pxATizkZjcZgDdyG1ziM3gbBF/nb1vgHhmWxkFJYrh36Tiywdvoz1zmh78fmNPOR6Z5GAxHXcMIczEthW0imxJ9dQIXxjDEw2k967Z5LSwIW/pfIThqydUUBBZb2q8cllTfYZ1A/HR9T/EjrCpXJlDnWFA/HswuDwowfcCNh5PpHTqOH7E3MHySbjPq+AvAkOA3)
 
 </div>
 
@@ -234,18 +234,18 @@ Belirttiğiniz sınıf adları, standart sınıf adlarının yerini alır. Bu, �
   enter-active-class="animate__animated animate__tada"
   leave-active-class="animate__animated animate__bounceOutRight"
 >
-  <p v-if="show">hello</p>
+  <p v-if="show">merhaba</p>
 </Transition>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNUctuwjAQ/BXXF9oDsZB6ogbRL6hUcbSEjLMhpn7JXtNWiH/vhqS0R3zxPmbWM+szf02pOVXgSy6LyTYhK4A1rVWwPsWM7MwydOzCuhw9mxF0poIKJoZC0D5+stUAeMRc4UkFKcYpxKcEwSenEYYM5b4ixsA2xlnzsVJ8Yj8Mt+LrbTwcHEgxwojCmNxmHYpFG2kaoxO0B2KaWjD6uXG6FCiKj00ICHmuDdoTjD2CavJBCna7KWjZrYK61b9cB5pI93P3sQYDbxXf7aHHccpVMolO7DS33WSQjPXgXJRi2Cl1xZ8nKkjxf0dBFvx2Q7iZtq94j5jKUgjThmNpjIu17ZzO0JjohT7qL+HsvohJWWNKEc/NolncKt6Goar4y/V7rg/wyw9zrLOy)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVUcFOwzAM/ZWQy+CwRpM4jawaEnckxDHSlKYuzUicKHEKaNq37Gfgv1DXMrhyiv383nNsH/h9jNVQgK+5zCbZSCwDlVgrtD6GROzAEnTsyLoUPFsMBRYKFZqAmVjuwxvbjIRrSgVuFEoxudQjSRL46DTBmJFsClFAtjXOmteN4rP6anwVrx/g82S/TmSTFBO1VsiYfE4asyUbcEwZQ+1ho7gpmYJfGqdzhqz4VAQkSEttyA4w1TaKa7ReE+x2c9CyC0K61T9aB3qAf2ibUNDAY6En+9LT5FJPVjKyYWm7eUjFaw+p142WIk5Did+p6nFrfzeFMtOHG8PtfAPFe6KY10KYFve5Mi6UtnM6QWWCF3qv34WzTRbz3yqTs7itVtXqgniLI6r43flI5wb8+A2nqrc0)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNUcFuwjAM/RUvp+1Ao0k7sYDYF0yaOFZCJjU0LE2ixGFMiH9f2gDbcVKU2M9+tl98Fm8hNMdMYi5U0tEEXraOTsFHho52mC3DuXUAHTI+PlUbIBLn6G4eQOr91xw4ZqrIZXzKVY6S97rFYRqCRabRY7XNzN7BSlujPxetGMvAAh7GtxXLtd/vLSlZ0woFQK0jumTY+FJt7ORwoMLUObEfZtpiSpRaUYPkmOIMNZsj1VhJRWeGMsFmczU6uCOMHd64lrCQ/s/d+uw0vWf+MPuea5Vp5DJ0gOPM7K4Ci7CerPVKhipJ/moqgJJ//8ipxN92NFdmmLbSip45pLmUunOH1Gjrc7ezGKnRfpB4wJO0ZpvkdbJGpyRfmufm+Y4Mxo1oK16n9UwNxOUHwaK3iQ==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVUcFOwzAM/ZWQExzWaBKnkVZD4o6EOEaa3NSjGWkSJU4Zmvot+xn4L9RlG1w5+fk5fs6zD/wxhGrMyFdcJh1NoEY53AcfiXW4hWyJHZRjrAOC27uCGYtIObpLxljq/ceKUcxYmGkOk3KTclJcdZWThEOwQDhnJNtM5B1ba2v0e634LMNqdjNHxZsn/Dqa7yOZKEV52sy68jWCS4aMd2WagwFrxXVO5IeFtpASJsVLER1hXIAmM2Kp1YqDMwMQbjZn0LErQ9DBpdcijPiP3tZnp/E504t566moNEVKBjYuzPZsUvFmwNhDC1KEYkr8umrmrf3dlJOJPu0M12Y43UbxniiklRC6c7tUaetzt7UQsdJ+ELCDvbCmTeL8t0qnJO6rZbW8MoNxM6v4w+lIpwF8+gEMubsL)
 
 </div>
 
@@ -267,7 +267,7 @@ Geçiş sınıfları yalnızca `<Transition>` bileşeninin doğrudan altındaki 
 <Transition name="nested">
   <div v-if="show" class="outer">
     <div class="inner">
-      Hello
+      Merhaba
     </div>
   </div>
 </Transition>
@@ -308,7 +308,7 @@ Böyle durumlarda `<Transition>` bileşeninin `duration` prop'uyla geçiş süre
 
 <NestedTransitions />
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqVVd9v0zAQ/leO8LAfrE3HNKSFbgKmSYMHQNAHkPLiOtfEm2NHttN2mvq/c7bTNi1jgFop9t13d9995ziPyfumGc5bTLJkbLkRjQOLrm2uciXqRhsHj2BwBiuYGV3DAUEPcpUrrpUlaKUXcOkBh860eJSrcRqzUDxtHNaNZA5pBzCets5pBe+4FPz+Mk+66Bf+mSdXE12WEsdphMWQiWHKCicoLCtaw/yKIs/PR3kCitVIG4XWYUEJfATFFGIO84GYdRUIyCWzlra6dWg2wA66dgqlts7c+d8tSqk34JTQ6xqb9TjdUiTDOO21TFvrHqRfDkPpExiGKvBITjdl/L40ulVFBi8R8a3P17CiEKrM4GzULIOlFmpQoSgrl8HpKFpX3kFZu2y0BNhJxznvwaJCA1TEYcC4E3MkKp1VIptjZ43E3KajDJiUMBqeWUBmcUBUqJGYOT2GAiV7gJAA9Iy4GyoBKLH2z+N0W3q/CMC2yCCkyajM63Mbc+9z9mfvZD+b071MM23qLC69+j8PvX5HQUDdMC6cL7BOTtQXCJwpas/qHhWIBdYtWGgtDWNttWTmThu701pf1W6+v1Hd8Xbz+k+VQxmv8i7Fv1HZn+g/iv2nRkjzbd6npf/Rkz49DifQ3dLZBBYOJzC4rqgCwsUbmLYlCAUVU4XsCd1NrCeRHcYXb1IJC/RX2hEYCwJTvHYVMZoavbBI09FmU+LiFSzIh0AIXy1mqZiFKaKCmVhiEVJ7GftHZTganUZ56EYLL3FykjhL195MlMM7qxXdmEGDPOG6boRE86UJVPMki+p4H01WLz4Fm78hSdBo5xXy+yfsd3bpbXny1SA1M8c82fgcMyW66L75/hmXtN44a120ktDPOL+h1bL1HCPsA42DaPdwge3HcO/TOCb2ZumQJtA15Yl65Crg84S+BdfPtL6lezY8C3GkZ7L6Bc1zNR0=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNVU2P2zYQ/StT9rDJ1pacLrZAVNlom+SQAv1Am0ML8MKVxvLEFCmQlLLehX+Lj3v2pSffpP1fBUXL9hqbIDAM0zNvZt57Q9n37OeqipoaWcJSmxmqHFh0dTXjispKGwf3YHAOa5gbXcJFU+MFV1xlWlkHdqE/wdQDXjhT40uu0jh0mXlQ6rCspHA44wogvamd0wp+yiRlyyln++pv/Cdns7fYbehx48ikcYCGsg9GKEuOtIIkr43wpyln19cTzkCJEqecKbQOc876CoA0pwaaMc33UziDTAprp5zp2qE5APfQIUlKHZPc+ddvaBbiRhzgcU7NMOVwTuMjyZk34UQ4V6l1K+mPUT98BFE/B+654u5GZMvC6FrlCXyLiD/6fpXIc1JFAleT6raPlKTGC6Ri4RJ4NQnRtU9wNXQD//VJuyzLTmDBozEqh2YsMkcNjmCIShQN7qOBmDsoSkBICZPoygIKi2NSY1270Dm+hHZnHaDEEpUjBe1Dt11228dNt1XdFgrMaOnIwGV85HA+DeA4bZyjFKsEJtH31zYMOSfvr+LovJvTJ53m2pRJOPo1/PvCG/myd1JXIiPnBwzN40ug9sG/ESy2D5SRRCPxGN2rk2gQcoTCgx43UK+KWoqVuCFJhu6eSDy1eb/w0WcMeLLAr7b9nBwpKMjQ44YUPe/6M5TOV/2V5n9OkNMnfZ9fxT8nq4gv+6vp3iyMLhFe/3CRiyUdle1XNfhNsBBO2G7rs15u2BW0D+1/d+2ujMJj+Za6DRpwwohVt826rRQmF9BgX666rYK83d2hzKnbEAzDX38Xym27M+2ulGhI9bs2uCzxrm/u3Ty9QdFk8iq4lMbhIWcj5mym1ZyK6KPViiWst4KzTJeVv1d/VN5oy1kSTPI5IaX+9Gsf87+joyGeLTBbPhP/aG99jLM/DVo0DXJ2yDlhCnQh/e7v3/HWnSRLndcSv5j8C62WtecYYL/UKpf+V3H0hO37/t+BVPHBvrt1qOwgyhP1yPUo6G5qfPMF6Ue6V9FVX8fVmq3/B/5gXKc=)
 
 Gerekirse bir nesne kullanarak giriş ve çıkış süreleri için ayrı değerler de belirtebilirsiniz:
 
@@ -456,12 +456,12 @@ Aşağıdaki örnekte animasyonlar için [GSAP kütüphanesi](https://gsap.com/)
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNVMtu2zAQ/JUti8I2YD3i1GigKmnaorcCveTQArpQFCWzlkiCpBwHhv+9Sz1qKYckJ3FnlzvD2YVO5KvW4aHlJCGpZUZoB5a7Vt9lUjRaGQcnMLyEM5RGNbDA0sX/VGWpHnB/xEQmmZIWe+zUI9z6m0tnWr7ymbKVzAklQclvvFSG/5COmyWvV3DKJHTdQiRHZN0jAJbRmv9OIA432/UE+jODlKZMuKcErnx8RrazP8woR7I1FEryKaVTU8aiNdRfwWZTQtQwi1HAGF/YB4BTyxNY8JpaJ1go5K/WLTfhdg1Xq8V4SX5Xja65w0ovaCJ8Jvsnpwc+l525F2XH4ac3Cj8mcB3HbxE9qnvFMRzJ0K3APuhIjPefmTTyvWBAGvWbiDuIgeNYRh3HCCDNW+fQmHtWC7a/zciwaO/8NyN3D6qqap5GfVnXAC89GCqt8Bp77vu827+A+53AJrOFzMhQdMnO8dqPpMO74Yx4wqxFtKS1HbBOMdIX4gAMffVp71+Qq2NG4BCIcngBKk8jLOvfGF30IpBGEwcwtO6p9sdwbNXPIadsXxnVyiKB9x83+c3N9WePN9RUQgZO6QQ2sT524KMo3M5Pf4h3XFQ7NwFyZQpuAkML0doEtvEHhPvRDPRkTfq/QNDgRvy1SuIvpFOSDQmbkWTckf7hHsjIzjltkyhqpd5XIVNN5HNfGlW09eAcMp3J+R+pEn7L)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNVMtu2zAQ/JUti8I2YEuy06ABI6vp61aglx5agBdaWttsKJIgV26CwN+Sn2n/q6AejdUATU4iZ8id4exCd+ydc8mhQcZZHkqvHEFAalwhjKqd9QR34HELR9h6W8Pk0ODkL7UL0vV4XE6EEaa0JhCEvf0J63hzSr7BWWS2jSlJWQPWvMet9fjJEPop6hncCQNttSQgTVHPOwQglFLjNw5Zsjqfn0DfR5B1slR0y2EZ98eZMMe4GEkOYnOorMFTSbKnilXjZbzCYTkfe1j+Y2D5SL0HUAbkMEEtA6kyUeZLQ9NVcj6H5WwyXDIfbO00EvLW0Inxke3PKA84ti3ov7az5M0zjd9wOMuy55ge3D2RWJas+moVankbgUctyp4OIE+7SSxiFjlh7bQkLOKJfNMQWQNXpVbl9VqwftBexK9gxUf8da9+35PyedodbYsA5F+9NEFFn53+1aadwQXGuVgLNhpKwfpDD+wY17EtLd42aMB5GcJasK3UoceKjsgrdYBSy5aOGS429kYwOCzUtn+FYEWeVurQvTN98FvERE5SECYPdKvjMhlKdb3YyPJ6521jKg4vX682FxdnlxGvpd8psyDrOKwyd9OCP1VF+zgB/X6ParenE2BjfYV+4WWlmsDhPHt1ObSnl2dz1v0JFrV0yY9gDeOsdSJ6IgjGhznpHh4BwfZELvA0bYy73iWlrdPIva1t1eg+uaMwR3b8A0AXgZE=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNVFFvmzAQ/is3pimNlABNF61iaddt2tukvfRhk/xiwIAXsJF9pKmq/PedDTSwh7ZSFLjvzvd9/nz4KfjatuGhE0ES7GxmZIu3TMmm1QahtLyFwugGFu51wRQAU+Lok7koeFcjPDk058gvlv07gBHYGTVGALbSDwmg6USPnNzjtHL/jcBK5zZxxQwZavVNFNqIHwqF8RUAWs2jn4IffCfqQz+mik5lKLWi3GT1hagHRU58aAUSshpV2YzX4ncCcbjZDp099GcG6ZZnEh8TuPR8S0/oTJhQjmQryLUSU0rUU8a8M9wtoWZTQtIwi0nAGJ/ZB0BwKxJYiJpblFko1a8OLzbhdgWXy8WzP99109YCqdIJmgifyfYuzmUzfFF2HH56o/BjAldx/BbRo7pXHKMjGbrl1IcciWn9fyaNfC8YsIueR5wCFFTGUVAEsEs7pOmDu6yW2f6GBW5o4QbeuScLbu91WdZiF/VlvgEtujdcWek09tx3qZ+/tXAzQU1mA8mCoeicneO1OxKP9yM+4ElmLaEFr+2AecVEn8sDZOSrSzv/1qk+sgAOa1kMOyDlu4jK+j1GZ70E7KKJAxRafKzdazi26s8h5dm+NLpTeQLvP27S6+urz/7T5aaUao26TWATt0cPPsgcK3f6Q1wJWVY4AVJtcmHWhueyo89+G38guD+agT5YBf39s25oIv5arehu8krYkLAs8BeG86DfuANYUCG2NomiTrX7Msx0E7ncl0bnXT04566M4PQPykWaWw==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNVMtu2zAQ/JUti8I2IEuy06ABI7vp61aglx5agBdaWttsKFIgV46DwN+Sn2n/q6AeidQATS4iObvcGQ5XvGMfqio+1Mg4y3zuVEVrYVRZWUew87KCrbMlTMJ0IgyAMHhsggVuZa0J7gJaSJLTWTsHcEi1M/0KwO/tDQdyNbbIKQynKHxLpL0tPA/JggRZ8xG31uEXQ+iiNt2a8eorykNT6STMSRhhtrXJSVkDo91T1J2iID72SFPUUa/K51LjDw5pvDyPBtDPEWQrmSu65bBo+GYNYTBhQNmTRVBYg0NKskPGonYybOGwiMYaFv8IWDxh7wCUHjlMUEtPKo+V+VbTdBmfR7CYTR78+WTLSiMhbwQNhI9kNy6OZQv6r+w0fvdC4UcOZ2n6EtG9umccS+NlV61ALW8D8OSK0ucNyJKHFhcmIywrLQnXISPb1ETWwFWuVX69Eiw0LazgVRgFW3/G3/fqzz0plyVtalMEIPvupPEq6Gz5rzZND84x9MVKsFFTCtYlPUbHuA7X0uBtm3c4z71fCbaV2nfYug1khTpArmUTDh7ON/YoGBzmatudQrB1lhTq0J4zedS7Do4MXBAm83SrwzTuS7V3sZH59c7Z2hQcXr9dbi4uzi6b31e6nTJzshWHZVodG/BGFbQPHdCt96h2exoAG+sKdHMnC1V7Dufpm8v+ejp6FrH2DZqXsop/eWsYZ40S0QW8YLzvk/bgARBsT1R5niS1qa53cW7LJMTel7aodedceDbY6S/Pip0h)
 
 </div>
 
@@ -497,7 +497,7 @@ Artık `MyTransition` bileşenini içe aktarabilir ve yerleşik bileşen gibi ku
 
 ```vue-html
 <MyTransition>
-  <div v-if="show">Hello</div>
+  <div v-if="show">Merhaba</div>
 </MyTransition>
 ```
 
@@ -517,15 +517,15 @@ Bir elementi `v-if` veya `v-show` ile gösterip gizlemenin yanı sıra `v-if`, `
 
 ```vue-html
 <Transition>
-  <button v-if="docState === 'saved'">Edit</button>
-  <button v-else-if="docState === 'edited'">Save</button>
-  <button v-else-if="docState === 'editing'">Cancel</button>
+  <button v-if="docState === 'saved'">Düzenle</button>
+  <button v-else-if="docState === 'edited'">Kaydet</button>
+  <button v-else-if="docState === 'editing'">İptal</button>
 </Transition>
 ```
 
 <BetweenElements />
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqdk8tu2zAQRX9loI0SoLLcFN2ostEi6BekmwLa0NTYJkKRBDkSYhj+9wxJO3ZegBGu+Lhz7syQ3Bd/nJtNIxZN0QbplSMISKNbdkYNznqCPXhcwwHW3g5QsrTsTGekNYGgt/KBBCEsouimDGLCvrztTFtnGGN4QTg4zbK4ojY4YSDQTuOiKwbhN8pUXm221MDd3D11xfJeK/kIZEHupEagrbfjZssxzAgNs5nALIC2VxNILUJg1IpMxWmRUAY9U6IZ2/3zwgRFyhowYoieQaseq9ElDaTRrkYiVkyVWrPiXNdiAcequuIkPo3fMub5Sg4l9oqSevmXZ22dwR8YoQ74kdsL4Go7ZTbR74HT/KJfJlxleGrG8l4YifqNYVuf251vqOYr4llbXz4C06b75+ns1a3BPsb0KrBy14Aymnerlbby8Vc8cTajG35uzFITpu0t5ufzHQdeH6LBsezEO0eJVbB6pBiVVLPTU6jQEPpKyMj8dnmgkQs+HmQcvVTIQK1hPrv7GQAFt9eO9Bk6fZ8Ub52Qiri8eUo+4dbWD02exh79v/nBP+H2PStnwz/jelJ1geKvk/peHJ4BoRZYow==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqdk8Fu2zAMhl+F8CUtMCdZh10c2diA3nbcLgN0YWwmFSJTgkQbzYI8T6/LfbfkwQbbSZp0HdBNJ8v8+f0iRW2Sz96P24aSLFGxDMYLRJLGF5pN7V0Q2ECgBWxhEVwNo7ahkWbNpeMoULnyq6AQ5J3oZhSxpWp0q1lNBljRaZVQ7S0KdTtR0SNDlLWlXCc1hqXhNJjlg2RwN/WPOinum9DUFgNgwHjYcYWwpP1TTSsw+yfDIIfdyuL6sONMTTpeoRlAVaaF0mKMuU7mwmnpWNAwBZ301lrUt4AcjRjHwFh3J4jWVJQ2vtdAv9S8EXEMbWoWuU6eq8xzONaok5P4tD6V1pSrKzmMqDLSq4v7/a8fxJbUZIC/YkY20muOZ8ibLQ0vO88vuK5I/tNxYLzJ8tSS4vDTC9oXhmry3PThniaVaYtuSC4Hg1U/E4Xm8dXdwabLqUz0FtcZGLaGKZ1bV65mXcS7AZ1BIItiWup/P9AwUu+pnmnedgbHsjfXWTiPzjZCJ9X4NBApsVBIseyY7y4DlrClY2DAybnCDNBamI7vPkYgjJS6Rv6G7p9Un+88lkbWGUxnZ9zChTobPrsefb/5MPWPt3+yhtOI+wdSeoFSk6HvyfY3A1Nldw==)
 
 ## Geçiş Modları {#transition-modes}
 
@@ -559,12 +559,12 @@ Ancak kimi durumlarda bu yaklaşım uygulanamaz veya istenen davranışı vermez
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqtksFugzAMhl/F4tJNKtDLLoxWKnuDacdcUnC3SCGJiMmEqr77EkgLbXfYYZyI8/v77dinZG9M5npMiqS0dScMgUXqzY4p0RrdEZzAfnEp9fc7HuEMx063sPIZq6viTbdmHy+yfDwF5K2guhFUUcBUnkNvcelBGrjTooHaC7VCRXBAoT6hQTRyAH2w2DlsmKq1sgS8JuEwUCfxdgF7Gqt5ZqrMp+58X/5A2BrJCcOJSskPKP0v+K8UyvQENBjcsqTjjdAsAZe2ukHpI3dm/q5wXPZBPFqxZAf7gCrzGfufDlVwqB4cPjqurCChFSjeBvGRN+iTA9afdE+pUD43FjG/bSHsb667Mr9qJot89vCBMl8+oiotDTL8ZsE39UnYpRN0fQlK5A5jEE6BSVdiAdrwWtAAm+zFAnKLr0ydA3pJDDt0x/PrMrJifgGbKdFPfCwpWU+TuWz5omzfVCNcfJJ5geL8pqtFn5E07u7fSHFOj6TzDyUDNEM=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqtkkFOwzAQRa8y8gaQaMKGTXAjNdwAsfTGJFMxwhlb8SSoVD0Lp+FeyE1IQ0Fiw872fL//ZzR7tQkhG3pUhdKx7igIRJQ+lIapDb4T2EN8ts751wfcwgG2nW/hYujxYlbc+zZspkKWH2/ZD0H1TVBNAsN5Dk/k8OMdGRrsiB22GIkR6M0hH8/Q0A6XMV565ywbrj1HAVsLDZiwnpEF1gvp5THOlWGdj+2VyVQLtsFZwXQT7ewTutIwAIAmDr2A7AKujepsQ94oGFatb9CtjTozMwqKwbo+iY9WRpWwSSidn7D/6VAlh+qHw2NnOZKQZ2DbJvHWNmgUJOzaKN/LitiorxD1PK6C4m+upc5nzWiRnzzKNNDlEFlH2bl0zJLvClmwW43Q669Hh3bA6RH2iSkzsQAfbE2yg5vsNgLaiHeGDwm9JKYlOuOJH1nT/wJuxo86HyOpazXvZFrzRWwA3dAwjWQD1bSINLY7lhZ9TqTqL1L1N+nwCbW5NoQ=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqtks9ugzAMxl/F4tJNamGXXVhWqewVduSSgStFCkkUDFpV9d0XJyn9t8MOkxBg5/Pvi+Mci51z5TxhURdi7LxytG2NGpz1BB92cDvYezvAqqxixNLVjaC5ETRZ0Br8jpIe93LSBMfWAHRBYQ0aGms4Jvw6Q05rFvSS5NNzEgN4pMmbcwQgO1Izsj5CalhFRLDj1RN/wis8olpaCQHh4LQk5IiEll+owy+XCGXcREAHh+9t4WWvbFvAvBlsjzpk7gx5TeqJtdG4LbawY5KoLtR/NGjYoHkw+PTSjIqUNWDkwOK97DHUMjVEdqKNMqE272E5dajV+JvpVlSLJllUF4+QENX1ERox0kHzb8m+m1CEfpOgYYgpqVHOmJNpgLQQa7BOdooO8FK+joByxLc4tlsiX6s7HtnEyvU1vKTCMO+4pWKdBnO+0FfbDk31as5HsvR+Hl9auuozk+J1/hspz+mRdPoBYtonzg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqtkktugzAQhq8y8iatREI23RAHKeQKXXrjwkSyZMYWDKhRxFl6mt6rMgbyaKVsugJ7fn//vC7i4P2m71BkQrZlYzznikztXcNwdLU/wKlxNaw26XgK0tWdoLgTFJNAEX6OkgpPurMMF0UApau9IyRuM7hEfDJBhiQIKs365TWKARrkrqH5BKBLNj0eZ0gGqxGxivEhfAZFgyKZLqUokoy1t5oxnFha/YE2j0+kId8x8NnjXolGV8YpAf26dhXavRIPhiGmbRe0o7ESORwCSaZX6j8aFMGg+GXw3mhqDRtHQLoO4pOuUAkI1L0SruO1ISXmHJauQ2bav0xzmS6aaJFePfLQztsWkmz5bMPvJviukRibdYQm86VF3eN0GQfICzED53Vp+AzbzVsLqFvcjWO7J4a1euCxi6zpfQbb3TzvMSWRiGVLw0LfpA0gK9NPLTlAYSx+fyGZWG4M3dQ5kYpnpOI5afgBkdIooA==)
 
 </div>
 

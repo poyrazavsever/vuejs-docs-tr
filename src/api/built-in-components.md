@@ -98,7 +98,7 @@ h(Transition, {
 
   ```vue-html
   <Transition>
-    <div v-if="ok">toggled content</div>
+    <div v-if="ok">gösterilip gizlenen içerik</div>
   </Transition>
   ```
 
@@ -122,7 +122,7 @@ h(Transition, {
 
   ```vue-html
   <Transition @after-enter="onTransitionComplete">
-    <div v-show="ok">toggled content</div>
+    <div v-show="ok">gösterilip gizlenen içerik</div>
   </Transition>
   ```
 

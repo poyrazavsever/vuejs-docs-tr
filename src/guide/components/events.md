@@ -32,7 +32,7 @@ Bir bileşen, yerleşik `$emit` metoduyla özel olayları doğrudan şablon ifad
 
 ```vue-html
 <!-- MyComponent -->
-<button @click="$emit('someEvent')">Click Me</button>
+<button @click="$emit('someEvent')">Bana Tıkla</button>
 ```
 
 <div class="options-api">
@@ -75,7 +75,7 @@ Bazen bir olayla birlikte belirli bir değer emit etmek faydalıdır. Örneğin 
 
 ```vue-html
 <button @click="$emit('increaseBy', 1)">
-  Increase by 1
+  1 Artır
 </button>
 ```
 
@@ -248,7 +248,7 @@ const emit = defineEmits({
     if (email && password) {
       return true
     } else {
-      console.warn('Invalid submit event payload!')
+      console.warn('Geçersiz submit olayı verisi!')
       return false
     }
   }
@@ -274,7 +274,7 @@ export default {
       if (email && password) {
         return true
       } else {
-        console.warn('Invalid submit event payload!')
+        console.warn('Geçersiz submit olayı verisi!')
         return false
       }
     }

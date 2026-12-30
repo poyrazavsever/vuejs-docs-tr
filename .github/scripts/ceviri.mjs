@@ -4,9 +4,11 @@
 //   node .github/scripts/ceviri.mjs kontrol [dosya]  bozulan yapıyı ve kodu bulur, terim uyarısı verir
 //   node .github/scripts/ceviri.mjs kalan <dosya>    İngilizce kalan satırlar
 //   node .github/scripts/ceviri.mjs asil <dosya>     sayfanın İngilizce aslı
+//   node .github/scripts/ceviri.mjs kod <dosya>      kodda ekrana yazılan metinleri translation/kod-metinleri.json'a göre çevirir
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { deflateSync, inflateSync } from 'node:zlib'
 
 const LISTE = 'translation/TR-CEVIRI-DOSYA-SIRASI.md'
 
@@ -53,7 +55,78 @@ export function ayir(text) {
 const hepsi = (metin, re, al) => [...metin.join('\n').matchAll(re)].map(al)
 const eksik = (a, b) => a.filter((x) => !b.includes(x))
 
-/** Yorumlar çevrilebilir, kodun geri kalanı aynı kalmalı. */
+const { metinler: METINLER, haric: HARIC } = JSON.parse(
+  readFileSync(new URL('../../translation/kod-metinleri.json', import.meta.url), 'utf8')
+)
+const kacir = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+/** İçinde kod işareti olan anahtarlar aynen, tek kelimeler yalnızca etiketler arasında, diğerleri tam ifade olarak aranır. */
+const desen = (x) =>
+  /[<>'"`={}]|^\s|\s$/.test(x.replace(/(?<=\p{L})'(?=\p{L})/gu, ''))
+    ? kacir(x)
+    : x.includes(' ')
+      ? `(?<![\\p{L}\\p{N}_$])${kacir(x)}(?![\\p{L}\\p{N}_$])`
+      : `(?<=^\\s*|(?<![=-])>\\s*)${kacir(x)}(?=\\s*(?:<|\\{\\{|$))`
+const ANAHTARLAR = Object.keys(METINLER)
+  .sort((a, b) => b.length - a.length)
+  .map((x) => [x, new RegExp(desen(x), 'gu')])
+
+/** Kodda ekrana yazılan metinleri translation/kod-metinleri.json tablosuna göre çevirir. */
+export const kodCevir = (kod, dosya) =>
+  kod
+    .split('\n')
+    .map((satir) => {
+      // Çevrilen parça bir daha aranmasın diye yer tutucuyla saklanır
+      const biten = []
+      for (const [x, re] of ANAHTARLAR)
+        if (!HARIC[dosya]?.includes(x))
+          satir = satir.replace(re, () => `\uE000${biten.push(METINLER[x]) - 1}\uE001`)
+      return satir.replace(/\uE000(\d+)\uE001/g, (_, i) => biten[i])
+    })
+    .join('\n')
+
+const PLAY = /(https:\/\/play\.vuejs\.org\/#(?:__[A-Z]+__)*)(eN[\w+/=-]+)/g
+const oku = (veri) => JSON.parse(inflateSync(Buffer.from(veri, 'base64')).toString())
+/** Playground bağlantılarının taşıdığı kodu çevirir. */
+const playCevir = (satir, dosya) =>
+  satir.replace(PLAY, (hepsi, bas, veri) => {
+    const eski = oku(veri)
+    const yeni = Object.fromEntries(
+      Object.entries(eski).map(([ad, kod]) => [
+        ad,
+        ad.endsWith('.json') ? kod : kodCevir(kod, dosya)
+      ])
+    )
+    if (JSON.stringify(yeni) === JSON.stringify(eski)) return hepsi
+    return bas + deflateSync(JSON.stringify(yeni), { level: 9 }).toString('base64')
+  })
+/** Sıkıştırma farkı sorun sayılmasın diye bağlantının içindeki kodu açar. */
+const playAc = (link) =>
+  link.replace(PLAY, (_, bas, veri) => bas + JSON.stringify(oku(veri)))
+
+/** Bir Markdown sayfasında yalnızca kod bloklarını, canlı örnekleri ve Playground bağlantılarını çevirir. */
+export function sayfaKoduCevir(text, dosya) {
+  let cit = null
+  let demo = null
+  return text
+    .split('\n')
+    .map((satir) => {
+      const c = /^\s*(`{3,}|~{3,})(.*)$/.exec(satir)
+      if (cit) {
+        if (c && c[1].startsWith(cit) && !c[2].trim()) cit = null
+        else return kodCevir(satir, dosya)
+      } else if (demo) {
+        if (demo.test(satir)) demo = null
+        else return kodCevir(satir, dosya)
+      } else if (c) cit = c[1]
+      else if (satir.includes('play.vuejs.org')) return playCevir(satir, dosya)
+      else if (/^<script/.test(satir)) demo = /^<\/script>/
+      else if (/^<div class="demo/.test(satir) && !/<\/div>\s*$/.test(satir)) demo = /^<\/div>/
+      return satir
+    })
+    .join('\n')
+}
+
+/** Yorumlar ve tablodaki metinler çevrilebilir, kodun geri kalanı aynı kalmalı. */
 const yorumsuz = (satirlar) =>
   satirlar
     .join('\n')
@@ -64,7 +137,7 @@ const yorumsuz = (satirlar) =>
     .trim()
 
 /** Çeviride korunması gereken yapıyı karşılaştırır, sorunları döndürür. */
-export function karsilastir(en, tr) {
+export function karsilastir(en, tr, dosya) {
   const a = ayir(en)
   const b = ayir(tr)
   const sorunlar = []
@@ -74,10 +147,11 @@ export function karsilastir(en, tr) {
 
   else
     a.kodlar.forEach((kod, i) => {
-      if (yorumsuz(kod) !== yorumsuz(b.kodlar[i]))
+      const beklenen = kod.map((x) => kodCevir(x, dosya))
+      if (yorumsuz(beklenen) !== yorumsuz(b.kodlar[i]))
         sorunlar.push(
-          `${i + 1}. kod bloğunda yorum dışında değişiklik var: ${(
-            b.kodlar[i].find((x) => x.trim() && !kod.includes(x)) ?? ''
+          `${i + 1}. kod bloğunda yorumlar ve kod-metinleri.json dışında değişiklik var: ${(
+            b.kodlar[i].find((x) => x.trim() && !beklenen.includes(x)) ?? ''
           ).trim()}`
         )
     })
@@ -86,7 +160,8 @@ export function karsilastir(en, tr) {
     hepsi(m, /^(#+) .*?((?:\s?\\\*)*)\s*\{(#[^}]+)\}/gm, (x) =>
       `${x[1]} ${x[2].replaceAll(' ', '')}{${x[3]}}`
     )
-  const link = (m) => hepsi(m, /\]\(([^)\s]+)/g, (x) => x[1])
+  const link = (m) => hepsi(m, /\]\(([^)\s]+)/g, (x) => playAc(x[1]))
+  a.metin = a.metin.map((x) => playCevir(x, dosya))
   for (const x of eksik(baslik(a.metin), baslik(b.metin)))
     sorunlar.push(`başlık seviyesi, \\* işareti veya anchor değişmiş: ${x}`)
   for (const x of new Set(eksik(link(a.metin), link(b.metin))))
@@ -100,7 +175,6 @@ export function karsilastir(en, tr) {
   return sorunlar
 }
 
-const kacir = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** Sözlükteki ilk tablo: [ingilizce, türkçe] */
 function terimler() {
@@ -244,7 +318,7 @@ function kontrol(dosyalar) {
     if (dosyalar.length)
       for (const uyari of uyarilar(en, tr, liste)) console.log(`uyarı: ${uyari}`)
     if (ISTISNALAR[f]) continue
-    for (const sorun of karsilastir(en, tr)) {
+    for (const sorun of karsilastir(en, tr, f)) {
       hata++
       console.log(
         process.env.GITHUB_ACTIONS
@@ -262,6 +336,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const dosyalar = kalani.map((x) => x.replaceAll('\\', '/'))
   if (komut === 'durum') durum(kalani.includes('--yaz'))
   else if (komut === 'kontrol') kontrol(dosyalar)
+  else if (komut === 'kod' && dosyalar.length)
+    for (const f of dosyalar) {
+      const eski = readFileSync(f, 'utf8')
+      const son = eski.includes('\r\n') ? '\r\n' : '\n'
+      const yeni = (f.endsWith('.md') ? sayfaKoduCevir : kodCevir)(lf(eski), f)
+      if (yeni !== lf(eski)) {
+        writeFileSync(f, yeni.replaceAll('\n', son))
+        console.log(f)
+      }
+    }
   else if (komut === 'kalan' && dosyalar.length)
     for (const { en, tr } of sayfalar(dosyalar)) {
       const kaynak = new Set(cumleler(en))
@@ -271,7 +355,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     for (const { en } of sayfalar(dosyalar)) process.stdout.write(en)
   else {
     console.error(
-      'Kullanım: ceviri.mjs durum [--yaz] | kontrol [dosya] | kalan <dosya> | asil <dosya>'
+      'Kullanım: ceviri.mjs durum [--yaz] | kontrol [dosya] | kod <dosya> | kalan <dosya> | asil <dosya>'
     )
     process.exitCode = 2
   }
