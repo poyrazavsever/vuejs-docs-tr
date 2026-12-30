@@ -196,7 +196,7 @@ Ayrıca istemci dosyalarını tarayıcıda yükleyebilmek için şunları da yap
 
 1. `server.js` içine `server.use(express.static('.'))` ekleyerek istemci dosyalarını sunun.
 2. HTML iskeletine `<script type="module" src="/client.js"></script>` ekleyerek istemci giriş dosyasını yükleyin.
-3. Tarayıcıda `import * from 'vue'` gibi kullanımları destekleyebilmek için HTML iskeletine bir [Import Map](https://github.com/WICG/import-maps) ekleyin.
+3. Tarayıcıda `import * from 'vue'` gibi kullanımları destekleyebilmek için HTML iskeletine bir [Import Map](https://html.spec.whatwg.org/multipage/webappapis.html#import-maps) ekleyin.
 
 [Tamamlanmış örneği StackBlitz üzerinde deneyin](https://stackblitz.com/fork/vue-ssr-example?file=index.js). Düğme artık etkileşimli!
 
@@ -214,21 +214,7 @@ Ayrıca istemci dosyalarını tarayıcıda yükleyebilmek için şunları da yap
 
 - Yönlendirme (routing), veri çekme ve durum yönetimi (state management) store'larını evrensel bir şekilde yönetmek.
 
-Tam bir uygulama oldukça karmaşık olabilir ve seçtiğiniz derleme araç zincirine bağlıdır. Bu nedenle karmaşıklığı sizin için soyutlayan, daha üst seviye ve belirli tercihler sunan bir çözümle ilerlemenizi şiddetle öneririz. Aşağıda Vue ekosisteminde önerilen birkaç SSR çözümünü tanıtacağız.
-
-### Nuxt {#nuxt}
-
-[Nuxt](https://nuxt.com/), evrensel Vue uygulamaları yazmak için akıcı bir geliştirme deneyimi sunan, Vue ekosisteminin üzerine inşa edilmiş daha üst seviye bir framework'tür. Dahası, onu bir statik site üreticisi olarak da kullanabilirsiniz! Denemenizi şiddetle öneririz.
-
-### Quasar {#quasar}
-
-[Quasar](https://quasar.dev), tek bir kod tabanı kullanarak SPA, SSR, PWA, mobil uygulama, masaüstü uygulaması ve tarayıcı eklentisi gibi birçok hedefe yönelik çalışmanıza olanak tanıyan, Vue tabanlı eksiksiz bir çözümdür. Yalnızca derleme kurulumunu değil, aynı zamanda Material Design ile uyumlu eksiksiz bir UI bileşen koleksiyonunu da sunar.
-
-### Vite SSR {#vite-ssr}
-
-Vite, [Vue sunucu tarafı render desteğini](https://vite.dev/guide/ssr.html) yerleşik olarak sunar ancak bilinçli şekilde alt seviyedir. Doğrudan Vite ile ilerlemek istiyorsanız, birçok zorlu ayrıntıyı sizin için soyutlayan topluluk eklentisi [vite-plugin-ssr](https://vite-plugin-ssr.com/)'ye göz atın.
-
-Manuel kurulum kullanılan bir Vue + Vite SSR örnek projesini [burada](https://github.com/vitejs/vite-plugin-vue/tree/main/playground/ssr-vue) da bulabilir ve üzerine inşa edebileceğiniz bir temel olarak kullanabilirsiniz. Bunun yalnızca SSR / derleme araçlarında deneyimliyseniz ve üst seviye mimari üzerinde tam kontrol sahibi olmak istiyorsanız önerildiğini unutmayın.
+Tam bir uygulama oldukça karmaşık olabilir ve seçtiğiniz derleme araç zincirine bağlıdır. Bu nedenle SSR'a ihtiyacınız varsa, genellikle yerleşik SSR desteğiyle gelen [Vue framework'lerini](/guide/quick-start#frameworks) kullanmanızı şiddetle öneririz.
 
 ## SSR Uyumlu Kod Yazmak {#writing-ssr-friendly-code}
 

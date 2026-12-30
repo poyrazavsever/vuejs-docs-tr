@@ -11,6 +11,7 @@ aside: false
 - [日本語 / Japanese](https://ja.vuejs.org/) [[kaynak](https://github.com/vuejs-translations/docs-ja)]
 - [Українська / Ukrainian](https://ua.vuejs.org/) [[kaynak](https://github.com/vuejs-translations/docs-uk)]
 - [Français / French](https://fr.vuejs.org) [[kaynak](https://github.com/vuejs-translations/docs-fr)]
+- [Deutsch / German](https://de.vuejs.org) [[kaynak](https://github.com/vuejs-translations/docs-de)]
 - [한국어 / Korean](https://ko.vuejs.org) [[kaynak](https://github.com/vuejs-translations/docs-ko)]
 - [Português / Portuguese](https://pt.vuejs.org) [[kaynak](https://github.com/vuejs-translations/docs-pt)]
 - [বাংলা / Bengali](https://bn.vuejs.org) [[kaynak](https://github.com/vuejs-translations/docs-bn)]
@@ -25,10 +26,9 @@ aside: false
 
 - [العربية / Arabic](https://ar.vuejs.org/) [[kaynak](https://github.com/vuejs-translations/docs-ar)]
 - [Español / Spanish](https://vue3-spanish-docs.netlify.app/) [[kaynak](https://github.com/icarusgk/vuejs-spanish-docs)]
-- [Deutsch / German](https://de.vuejs.org/) [[kaynak](https://github.com/vuejs-translations/docs-de)]
-- [Türkçe / Turkish](https://tr.vuejs.org/) [[kaynak](https://github.com/poyrazavsever/vuejs-docs-tr)]
+- [Türkçe / Turkish](https://vuejs-docs-tr.vercel.app/) [[kaynak](https://github.com/poyrazavsever/vuejs-docs-tr)]
 
-## Çeviri Başlatmak İçin {#starting-a-new-translation}
+## Çevirilere Katkıda Bulunma {#contributing-to-translations}
 
 Vue dokümantasyonu yakın zamanda kapsamlı bir revizyondan geçti. Bu nedenle diğer dillerdeki çevirilerin bir kısmı henüz eksik veya yapım aşamasında.
 

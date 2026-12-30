@@ -266,3 +266,13 @@ Verilen değerin salt okunur bir nesne olup olmadığını kontrol eder. Salt ok
   ```ts
   function isReadonly(value: unknown): boolean
   ```
+
+## isShallow() {#isshallow}
+
+Bir nesnenin [`shallowRef`](./reactivity-advanced#shallowref), [`shallowReactive()`](./reactivity-advanced#shallowreactive) veya [`shallowReadonly()`](./reactivity-advanced#shallowreadonly) tarafından oluşturulmuş bir proxy olup olmadığını kontrol eder.
+
+- **Tür**
+
+  ```ts
+  function isShallow(value: unknown): boolean
+  ```
