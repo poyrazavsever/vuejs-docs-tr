@@ -23,7 +23,7 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 :::tip Ön Koşullar
 
 - Komut satırı aşinalığı
-- `^20.19.0 || >=22.12.0` sürümünde [Node.js](https://nodejs.org/) yükleyin
+- `^22.18.0 || >=24.12.0` sürümünde [Node.js](https://nodejs.org/) yükleyin
   :::
 
 Bu bölümde, yerel makinenizde bir Vue [Tek Sayfalı Uygulama (Single Page Application)](/guide/extras/ways-of-using-vue#single-page-application-spa) taslağını nasıl oluşturacağınızı tanıtacağız. Oluşturulan proje, [Vite](https://vite.dev/) tabanlı bir derleme kurulumunu kullanacak ve Vue [Tek Dosyalı Bileşenler](/guide/scaling-up/sfc) (Single-File Components) kullanmamıza olanak tanıyacaktır.
@@ -55,6 +55,9 @@ $ yarn dlx create-vue@latest
 $ bun create vue@latest
 ```
 
+```sh [vite+]
+$ vp create vue@latest
+```
 :::
 
 Bu komut, resmi Vue proje iskeleti oluşturma aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükleyecek ve çalıştıracaktır. TypeScript ve test desteği gibi çeşitli isteğe bağlı özellikler için size birtakım sorular sunulacaktır:
@@ -101,6 +104,12 @@ $ bun install
 $ bun run dev
 ```
 
+```sh-vue [vite+]
+$ cd {{'<your-project-name>'}}
+$ vp install
+$ vp run dev
+```
+
 :::
 
 Artık ilk Vue projeniz çalışıyor olmalı! Oluşturulan projedeki örnek bileşenlerin, [Options API (Seçenekler API'si)](/guide/introduction#options-api) yerine [Composition API (Bileşim API'si)](/guide/introduction#composition-api) ve `<script setup>` kullanılarak yazıldığına dikkat edin. İşte bazı ek ipuçları:
@@ -128,6 +137,10 @@ $ yarn build
 
 ```sh [bun]
 $ bun run build
+```
+
+```sh [vite+]
+$ vp run build
 ```
 
 :::
@@ -395,6 +408,24 @@ Güvenlik nedenleriyle, ES modülleri yalnızca `http://` protokolü üzerinden 
 Yerel bir HTTP sunucusu başlatmak için öncelikle [Node.js](https://nodejs.org/en/)'in yüklü olduğundan emin olun, ardından HTML dosyanızla aynı dizinde komut satırından `npx serve` komutunu çalıştırın. Doğru MIME türlerine sahip statik dosyaları sunabilen başka herhangi bir HTTP sunucusu da kullanabilirsiniz.
 
 İçe aktarılan bileşenin (component) şablonunun (template) satır içi (inlined) bir JavaScript dizesi (string) olarak bulunduğunu fark etmiş olabilirsiniz. Eğer VS Code kullanıyorsanız, [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) eklentisini yükleyebilir ve bu dizeler için sözdizimi vurgulaması (syntax highlighting) almak üzere onların başına bir `/*html*/` yorumu ekleyebilirsiniz.
+
+## Framework'ler {#frameworks}
+
+[SSR](/guide/scaling-up/ssr) ve diğer özellikleri kutudan çıktığı haliyle destekleyen Vue framework'leri vardır:
+- [Nuxt](https://nuxt.com/)
+- [Vike](https://vike.dev/)
+- [Astro](https://astro.build/)
+- [Quasar](https://quasar.dev/)
+
+:::tip
+Genel öneri, yalnızca SSR'a ihtiyacınız varsa bir framework kullanmanızdır.
+
+SSR'a ihtiyacınız yoksa [Vite](https://vite.dev/) yeterlidir. Yukarıdaki [Bir Vue Uygulaması Oluşturma](#creating-a-vue-application) bölümü de Vite tabanlı bir proje kurar.
+:::
+
+:::info
+Vue framework'leri genellikle arka planda Vite kullanır. Bu nedenle SSR'a ihtiyacınız yoksa bir Vue framework'ü yerine doğrudan Vite kullanmak daha yalın bir kurulum sağlar. Öte yandan framework'ler, arayüz temaları gibi ek özellikler de sunar. Bu da Vite'ı tek başına kullanmak yerine bir Vue framework'ünü tercih etmek için bir neden olabilir.
+:::
 
 ## Sonraki Adımlar {#next-steps}
 

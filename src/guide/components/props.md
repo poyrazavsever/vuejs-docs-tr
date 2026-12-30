@@ -338,6 +338,30 @@ Aşağıdaki şablon:
 <BlogPost :id="post.id" :title="post.title" />
 ```
 
+### Bağlamalar Birleştirilirken Uygulanan Kurallar {#merge-behavior-when-combining-bindings}
+
+`v-bind` aynı bileşen üzerinde açıkça yazılmış bağlamalarla birlikte kullanıldığında, Vue bunları birleştirmek için dahili olarak `mergeProps()` fonksiyonunu çağırır. Birleştirme yöntemi anahtarın türüne göre değişir:
+
+- **Normal prop'lar** — son değer geçerli olur:
+
+```vue-html
+<!-- title === 'bar' -->
+<BlogPost title="foo" v-bind="{ title: 'bar' }" />
+```
+
+- **Olay dinleyicileri** — dinleyicileri bir `v-bind` nesnesiyle iletirken [`onEventName` anahtar biçimini kullanın](/guide/extras/render-function#v-on). Aynı olaya ait tüm işleyiciler çağrılır (bkz. [`v-on` Dinleyicilerinin Aktarılması](/guide/components/attrs#v-on-listener-inheritance)):
+
+```vue-html
+<!-- 1 ve 2 değerlerini loglar -->
+<BlogPost @click="console.log(1)" v-bind="{ onClick: () => console.log(2) }" />
+```
+
+- **`class` ve `style`** benzer bir yöntemle birleştirilir (bkz. [`class` ve `style` Birleştirme](/guide/components/attrs#class-and-style-merging)).
+
+:::tip
+Birleştirme kurallarının tamamı [`mergeProps()`](/api/render-function#mergeprops) API referansında açıklanmıştır.
+:::
+
 ## Tek Yönlü Veri Akışı {#one-way-data-flow}
 
 Tüm props’lar, alt özellik ile üst özellik arasında tek yönlü aşağı doğru bir bağ oluşturur: üst özellik güncellendiğinde bu değişiklik alt özelliğe yansır, ancak tersi mümkün değildir. Bu, alt bileşenlerin yanlışlıkla üst bileşenlerin durumunu değiştirmesini engeller ve uygulamanızdaki veri akışının anlaşılmasını zorlaştırabilecek durumların önüne geçer.
