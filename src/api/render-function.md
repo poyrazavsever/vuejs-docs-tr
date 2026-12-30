@@ -1,20 +1,20 @@
-# Render Function APIs {#render-function-apis}
+# Render Fonksiyonu {#render-function-apis}
 
 ## h() {#h}
 
-Creates virtual DOM nodes (vnodes).
+Sanal DOM düğümleri (vnode) oluşturur.
 
-- **Type**
+- **Tür**
 
   ```ts
-  // full signature
+  // tam imza
   function h(
     type: string | Component,
     props?: object | null,
     children?: Children | Slot | Slots
   ): VNode
 
-  // omitting props
+  // props verilmeden
   function h(type: string | Component, children?: Children | Slot): VNode
 
   type Children = string | number | boolean | VNode | null | Children[]
@@ -24,68 +24,68 @@ Creates virtual DOM nodes (vnodes).
   type Slots = { [name: string]: Slot }
   ```
 
-  > Types are simplified for readability.
+  > Türler, okunabilirlik için sadeleştirilmiştir.
 
-- **Details**
+- **Ayrıntılar**
 
-  The first argument can either be a string (for native elements) or a Vue component definition. The second argument is the props to be passed, and the third argument is the children.
+  İlk argüman olarak yerel elementler için bir dize (string), Vue bileşenleri içinse bileşen tanımını verebilirsiniz. İkinci argüman aktarılacak prop'lar, üçüncü argüman ise alt öğelerdir.
 
-  When creating a component vnode, the children must be passed as slot functions. A single slot function can be passed if the component expects only the default slot. Otherwise, the slots must be passed as an object of slot functions.
+  Bir bileşen için sanal düğüm oluştururken alt öğeleri slot fonksiyonları olarak aktarmanız gerekir. Bileşen yalnızca varsayılan slot'u bekliyorsa tek bir slot fonksiyonu aktarabilirsiniz. Aksi hâlde slot'ları, slot fonksiyonlarından oluşan bir nesne olarak aktarmanız gerekir.
 
-  For convenience, the props argument can be omitted when the children is not a slots object.
+  Alt öğeleri bir slot nesnesi olarak vermiyorsanız kullanım kolaylığı için props argümanını atlayabilirsiniz.
 
-- **Example**
+- **Örnek**
 
-  Creating native elements:
+  Yerel elementler oluşturma:
 
   ```js
   import { h } from 'vue'
 
-  // all arguments except the type are optional
+  // type dışındaki tüm argümanlar isteğe bağlıdır
   h('div')
   h('div', { id: 'foo' })
 
-  // both attributes and properties can be used in props
-  // Vue automatically picks the right way to assign it
+  // props içinde hem nitelikler hem de özellikler kullanılabilir
+  // Vue, atama için doğru yolu otomatik olarak seçer
   h('div', { class: 'bar', innerHTML: 'hello' })
 
-  // class and style have the same object / array
-  // value support like in templates
+  // class ve style, şablonlardaki gibi
+  // nesne / dizi değerlerini destekler
   h('div', { class: [foo, { bar }], style: { color: 'red' } })
 
-  // event listeners should be passed as onXxx
+  // olay dinleyicileri onXxx biçiminde aktarılmalıdır
   h('div', { onClick: () => {} })
 
-  // children can be a string
+  // alt öğeler argümanı bir dize olabilir
   h('div', { id: 'foo' }, 'hello')
 
-  // props can be omitted when there are no props
+  // prop yoksa props argümanı atlanabilir
   h('div', 'hello')
   h('div', [h('span', 'hello')])
 
-  // children array can contain mixed vnodes and strings
+  // alt öğe dizisi hem sanal düğümler hem de dizeler içerebilir
   h('div', ['hello', h('span', 'hello')])
   ```
 
-  Creating components:
+  Bileşen oluşturma:
 
   ```js
   import Foo from './Foo.vue'
 
-  // passing props
+  // prop aktarma
   h(Foo, {
-    // equivalent of some-prop="hello"
+    // some-prop="hello" eş değeri
     someProp: 'hello',
-    // equivalent of @update="() => {}"
+    // @update="() => {}" eş değeri
     onUpdate: () => {}
   })
 
-  // passing single default slot
+  // tek bir varsayılan slot aktarma
   h(Foo, () => 'default slot')
 
-  // passing named slots
-  // notice the `null` is required to avoid
-  // slots object being treated as props
+  // isimli slot'lar aktarma
+  // slot nesnesinin prop olarak değerlendirilmemesi için
+  // `null` vermeniz gerektiğine dikkat edin
   h(MyComponent, null, {
     default: () => 'default slot',
     foo: () => h('div', 'foo'),
@@ -93,29 +93,29 @@ Creates virtual DOM nodes (vnodes).
   })
   ```
 
-- **See also** [Guide - Render Functions - Creating VNodes](/guide/extras/render-function#creating-vnodes)
+- **Ayrıca bakınız** [Rehber - Render Fonksiyonları ve JSX - Sanal Düğüm Oluşturma](/guide/extras/render-function#creating-vnodes)
 
 ## mergeProps() {#mergeprops}
 
-Merge multiple props objects with special handling for certain props.
+Birden fazla prop nesnesini birleştirir. Bazı prop'lar için özel kurallar uygular.
 
-- **Type**
+- **Tür**
 
   ```ts
   function mergeProps(...args: object[]): object
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  `mergeProps()` supports merging multiple props objects with special handling for the following props:
+  `mergeProps()` ile birden fazla prop nesnesini birleştirebilirsiniz. Fonksiyon şu prop'lar için özel kurallar uygular:
 
   - `class`
   - `style`
-  - `onXxx` event listeners - multiple listeners with the same name will be merged into an array.
+  - `onXxx` olay dinleyicileri: aynı ada sahip birden fazla dinleyici bir dizide birleştirilir.
 
-  If you do not need the merge behavior and want simple overwrites, native object spread can be used instead.
+  Değerleri birleştirmek yerine doğrudan üzerlerine yazmak istiyorsanız JavaScript'in nesne yayma (object spread) söz dizimini kullanabilirsiniz.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { mergeProps } from 'vue'
@@ -141,23 +141,23 @@ Merge multiple props objects with special handling for certain props.
 
 ## cloneVNode() {#clonevnode}
 
-Clones a vnode.
+Bir sanal düğümü klonlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   function cloneVNode(vnode: VNode, extraProps?: object): VNode
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Returns a cloned vnode, optionally with extra props to merge with the original.
+  Sanal düğümün bir kopyasını döndürür. İsterseniz özgün düğümün prop'larıyla birleştirilecek ek prop'lar verebilirsiniz.
 
-  Vnodes should be considered immutable once created, and you should not mutate the props of an existing vnode. Instead, clone it with different / extra props.
+  Sanal düğümleri oluşturulduktan sonra değişmez (immutable) kabul etmelisiniz. Mevcut bir sanal düğümün prop'larını değiştirmemelisiniz. Bunun yerine düğümü farklı veya ek prop'larla klonlayın.
 
-  Vnodes have special internal properties, so cloning them is not as simple as an object spread. `cloneVNode()` handles most of the internal logic.
+  Sanal düğümlerin kendilerine özgü iç özellikleri vardır. Bu nedenle onları klonlamak, nesne yayma işlemi kadar basit değildir. `cloneVNode()` bu işlem için gereken adımların çoğunu sizin yerinize gerçekleştirir.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { h, cloneVNode } from 'vue'
@@ -168,9 +168,9 @@ Clones a vnode.
 
 ## isVNode() {#isvnode}
 
-Checks if a value is a vnode.
+Bir değerin sanal düğüm olup olmadığını denetler.
 
-- **Type**
+- **Tür**
 
   ```ts
   function isVNode(value: unknown): boolean
@@ -178,23 +178,23 @@ Checks if a value is a vnode.
 
 ## resolveComponent() {#resolvecomponent}
 
-For manually resolving a registered component by name.
+Kayıtlı bir bileşeni adına göre elle çözümlemenizi sağlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   function resolveComponent(name: string): Component | string
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  **Note: you do not need this if you can import the component directly.**
+  **Not: Bileşeni doğrudan içe aktarabiliyorsanız buna ihtiyacınız yoktur.**
 
-  `resolveComponent()` must be called inside<span class="composition-api"> either `setup()` or</span> the render function in order to resolve from the correct component context.
+  Bileşeni doğru bileşen bağlamında çözümlemek için `resolveComponent()` fonksiyonunu<span class="composition-api"> `setup()` veya</span> render fonksiyonunun (render function) içinde çağırmanız gerekir.
 
-  If the component is not found, a runtime warning will be emitted, and the name string is returned.
+  Bileşen bulunamazsa çalışma zamanında bir uyarı verilir ve fonksiyon bileşenin adını dize olarak döndürür.
 
-- **Example**
+- **Örnek**
 
   <div class="composition-api">
 
@@ -228,33 +228,33 @@ For manually resolving a registered component by name.
 
   </div>
 
-- **See also** [Guide - Render Functions - Components](/guide/extras/render-function#components)
+- **Ayrıca bakınız** [Rehber - Render Fonksiyonları ve JSX - Bileşenler](/guide/extras/render-function#components)
 
 ## resolveDirective() {#resolvedirective}
 
-For manually resolving a registered directive by name.
+Kayıtlı bir yönergeyi (directive) adına göre elle çözümlemenizi sağlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   function resolveDirective(name: string): Directive | undefined
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  **Note: you do not need this if you can import the directive directly.**
+  **Not: Yönergeyi doğrudan içe aktarabiliyorsanız buna ihtiyacınız yoktur.**
 
-  `resolveDirective()` must be called inside<span class="composition-api"> either `setup()` or</span> the render function in order to resolve from the correct component context.
+  Yönergeyi doğru bileşen bağlamında çözümlemek için `resolveDirective()` fonksiyonunu<span class="composition-api"> `setup()` veya</span> render fonksiyonunun içinde çağırmanız gerekir.
 
-  If the directive is not found, a runtime warning will be emitted, and the function returns `undefined`.
+  Yönerge bulunamazsa çalışma zamanında bir uyarı verilir ve fonksiyon `undefined` döndürür.
 
-- **See also** [Guide - Render Functions - Custom Directives](/guide/extras/render-function#custom-directives)
+- **Ayrıca bakınız** [Rehber - Render Fonksiyonları ve JSX - Özel Yönergeler](/guide/extras/render-function#custom-directives)
 
 ## withDirectives() {#withdirectives}
 
-For adding custom directives to vnodes.
+Sanal düğümlere özel yönergeler eklemenizi sağlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   function withDirectives(
@@ -271,16 +271,16 @@ For adding custom directives to vnodes.
   >
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Wraps an existing vnode with custom directives. The second argument is an array of custom directives. Each custom directive is also represented as an array in the form of `[Directive, value, argument, modifiers]`. Tailing elements of the array can be omitted if not needed.
+  Mevcut bir sanal düğümü özel yönergelerle sarmalar. İkinci argüman, özel yönergelerden oluşan bir dizidir. Her özel yönerge de `[Directive, value, argument, modifiers]` biçiminde bir diziyle temsil edilir. Dizinin sonundaki öğeler gerekmiyorsa atlanabilir.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { h, withDirectives } from 'vue'
 
-  // a custom directive
+  // özel bir yönerge
   const pin = {
     mounted() {
       /* ... */
@@ -296,29 +296,29 @@ For adding custom directives to vnodes.
   ])
   ```
 
-- **See also** [Guide - Render Functions - Custom Directives](/guide/extras/render-function#custom-directives)
+- **Ayrıca bakınız** [Rehber - Render Fonksiyonları ve JSX - Özel Yönergeler](/guide/extras/render-function#custom-directives)
 
 ## withModifiers() {#withmodifiers}
 
-For adding built-in [`v-on` modifiers](/guide/essentials/event-handling#event-modifiers) to an event handler function.
+Bir olay işleyicisi fonksiyonuna yerleşik [`v-on` değiştiricilerini](/guide/essentials/event-handling#event-modifiers) (modifier) eklemenizi sağlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   function withModifiers(fn: Function, modifiers: ModifierGuardsKeys[]): Function
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   import { h, withModifiers } from 'vue'
 
   const vnode = h('button', {
-    // equivalent of v-on:click.stop.prevent
+    // v-on:click.stop.prevent eş değeri
     onClick: withModifiers(() => {
       // ...
     }, ['stop', 'prevent'])
   })
   ```
 
-- **See also** [Guide - Render Functions - Event Modifiers](/guide/extras/render-function#event-modifiers)
+- **Ayrıca bakınız** [Rehber - Render Fonksiyonları ve JSX - Olay Değiştiricileri](/guide/extras/render-function#event-modifiers)

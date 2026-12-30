@@ -2,18 +2,18 @@
 pageClass: api
 ---
 
-# Built-in Components {#built-in-components}
+# Yerleşik Bileşenler {#built-in-components}
 
-:::info Registration and Usage
-Built-in components can be used directly in templates without needing to be registered. They are also tree-shakeable: they are only included in the build when they are used.
+:::info Kayıt ve Kullanım
+Yerleşik bileşenleri kaydetmeden doğrudan şablonlarda kullanabilirsiniz. Tree-shaking sayesinde derlemeye yalnızca kullandığınız yerleşik bileşenler dahil edilir.
 
-When using them in [render functions](/guide/extras/render-function), they need to be imported explicitly. For example:
+Bu bileşenleri [render fonksiyonlarında](/guide/extras/render-function) (render function) kullanmak için açıkça içe aktarmanız gerekir. Örneğin:
 
 ```js
 import { h, Transition } from 'vue'
 
 h(Transition, {
-  /* props */
+  /* prop'lar */
 })
 ```
 
@@ -21,50 +21,50 @@ h(Transition, {
 
 ## `<Transition>` {#transition}
 
-Provides animated transition effects to a **single** element or component.
+**Tek** bir elemente veya bileşene animasyonlu geçiş efektleri sağlar.
 
 - **Props**
 
   ```ts
   interface TransitionProps {
     /**
-     * Used to automatically generate transition CSS class names.
-     * e.g. `name: 'fade'` will auto expand to `.fade-enter`,
-     * `.fade-enter-active`, etc.
+     * Geçişlerde kullanılan CSS sınıflarının adlarını otomatik olarak üretir.
+     * Örneğin `name: 'fade'` ile `.fade-enter`, `.fade-enter-active`
+     * gibi sınıf adları otomatik olarak oluşturulur.
      */
     name?: string
     /**
-     * Whether to apply CSS transition classes.
-     * Default: true
+     * CSS geçiş sınıflarının uygulanıp uygulanmayacağı.
+     * Varsayılan: true
      */
     css?: boolean
     /**
-     * Specifies the type of transition events to wait for to
-     * determine transition end timing.
-     * Default behavior is auto detecting the type that has
-     * longer duration.
+     * Geçişin bitiş zamanını belirlemek için beklenecek
+     * geçiş olaylarının türünü belirtir.
+     * Varsayılan olarak Vue, hangi türün daha uzun sürdüğünü
+     * otomatik olarak algılar.
      */
     type?: 'transition' | 'animation'
     /**
-     * Specifies explicit durations of the transition.
-     * Default behavior is wait for the first `transitionend`
-     * or `animationend` event on the root transition element.
+     * Geçişin sürelerini açıkça belirtir.
+     * Varsayılan davranış, kök geçiş elementindeki ilk
+     * `transitionend` veya `animationend` olayını beklemektir.
      */
     duration?: number | { enter: number; leave: number }
     /**
-     * Controls the timing sequence of leaving/entering transitions.
-     * Default behavior is simultaneous.
+     * Çıkış ve giriş geçişlerinin hangi sırayla gerçekleşeceğini belirler.
+     * Varsayılan olarak iki geçiş aynı anda gerçekleşir.
      */
     mode?: 'in-out' | 'out-in' | 'default'
     /**
-     * Whether to apply transition on initial render.
-     * Default: false
+     * Geçişin ilk render'da uygulanıp uygulanmayacağı.
+     * Varsayılan: false
      */
     appear?: boolean
 
     /**
-     * Props for customizing transition classes.
-     * Use kebab-case in templates, e.g. enter-from-class="xxx"
+     * Geçiş sınıflarını özelleştirmek için kullanılan prop'lar.
+     * Şablonlarda kebab-case kullanın, ör. enter-from-class="xxx"
      */
     enterFromClass?: string
     enterActiveClass?: string
@@ -78,7 +78,7 @@ Provides animated transition effects to a **single** element or component.
   }
   ```
 
-- **Events**
+- **Olaylar**
 
   - `@before-enter`
   - `@before-leave`
@@ -89,12 +89,12 @@ Provides animated transition effects to a **single** element or component.
   - `@after-leave`
   - `@after-appear`
   - `@enter-cancelled`
-  - `@leave-cancelled` (`v-show` only)
+  - `@leave-cancelled` (yalnızca `v-show`)
   - `@appear-cancelled`
 
-- **Example**
+- **Örnek**
 
-  Simple element:
+  Basit element:
 
   ```vue-html
   <Transition>
@@ -102,7 +102,7 @@ Provides animated transition effects to a **single** element or component.
   </Transition>
   ```
 
-  Forcing a transition by changing the `key` attribute:
+  `key` niteliğini değiştirerek geçişi zorunlu kılma:
 
   ```vue-html
   <Transition>
@@ -110,7 +110,7 @@ Provides animated transition effects to a **single** element or component.
   </Transition>
   ```
 
-  Dynamic component, with transition mode + animate on appear:
+  Dinamik bileşende geçiş modunu ayarlama ve ilk gösterimde animasyonu etkinleştirme:
 
   ```vue-html
   <Transition name="fade" mode="out-in" appear>
@@ -118,7 +118,7 @@ Provides animated transition effects to a **single** element or component.
   </Transition>
   ```
 
-  Listening to transition events:
+  Geçiş olaylarını dinleme:
 
   ```vue-html
   <Transition @after-enter="onTransitionComplete">
@@ -126,43 +126,43 @@ Provides animated transition effects to a **single** element or component.
   </Transition>
   ```
 
-- **See also** [Guide - Transition](/guide/built-ins/transition)
+- **Ayrıca bakınız** [Rehber - Transition](/guide/built-ins/transition)
 
 ## `<TransitionGroup>` {#transitiongroup}
 
-Provides transition effects for **multiple** elements or components in a list.
+Bir listedeki **birden fazla** elemente veya bileşene geçiş efektleri sağlar.
 
 - **Props**
 
-  `<TransitionGroup>` accepts the same props as `<Transition>` except `mode`, plus two additional props:
+  `<TransitionGroup>`, `<Transition>` bileşeninin `mode` dışındaki tüm prop'larına ek olarak iki prop daha kabul eder:
 
   ```ts
   interface TransitionGroupProps extends Omit<TransitionProps, 'mode'> {
     /**
-     * If not defined, renders as a fragment.
+     * Belirtilmezse bileşen fragment olarak render edilir.
      */
     tag?: string
     /**
-     * For customizing the CSS class applied during move transitions.
-     * Use kebab-case in templates, e.g. move-class="xxx"
+     * Hareket geçişleri sırasında uygulanan CSS sınıfını özelleştirir.
+     * Şablonlarda kebab-case kullanın, ör. move-class="xxx"
      */
     moveClass?: string
   }
   ```
 
-- **Events**
+- **Olaylar**
 
-  `<TransitionGroup>` emits the same events as `<Transition>`.
+  `<TransitionGroup>`, `<Transition>` ile aynı olayları emit eder.
 
-- **Details**
+- **Ayrıntılar**
 
-  By default, `<TransitionGroup>` doesn't render a wrapper DOM element, but one can be defined via the `tag` prop.
+  `<TransitionGroup>` varsayılan olarak sarmalayıcı bir DOM elementi render etmez, ancak `tag` prop'uyla bir sarmalayıcı tanımlanabilir.
 
-  Note that every child in a `<transition-group>` must be [**uniquely keyed**](/guide/essentials/list#maintaining-state-with-key) for the animations to work properly.
+  Animasyonların düzgün çalışması için `<transition-group>` içindeki her alt öğeye [**benzersiz bir key verilmesi**](/guide/essentials/list#maintaining-state-with-key) gerektiğini unutmayın.
 
-  `<TransitionGroup>` supports moving transitions via CSS transform. When a child's position on screen has changed after an update, it will get applied a moving CSS class (auto generated from the `name` attribute or configured with the `move-class` prop). If the CSS `transform` property is "transition-able" when the moving class is applied, the element will be smoothly animated to its destination using the [FLIP technique](https://aerotwist.com/blog/flip-your-animations/).
+  `<TransitionGroup>`, CSS transform ile hareket geçişlerini (move transition) destekler. Bir güncellemeden sonra alt öğenin ekrandaki konumu değişmişse Vue bu öğeye hareket için bir CSS sınıfı uygular. Bu sınıfın adı `name` niteliğinden otomatik olarak üretilir veya `move-class` prop'uyla belirlenir. Hareket sınıfı uygulandığında CSS `transform` özelliği geçişe uygunsa element [FLIP tekniğiyle](https://aerotwist.com/blog/flip-your-animations/) akıcı bir animasyonla yeni konumuna taşınır.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
   <TransitionGroup tag="ul" name="slide">
@@ -172,28 +172,28 @@ Provides transition effects for **multiple** elements or components in a list.
   </TransitionGroup>
   ```
 
-- **See also** [Guide - TransitionGroup](/guide/built-ins/transition-group)
+- **Ayrıca bakınız** [Rehber - TransitionGroup](/guide/built-ins/transition-group)
 
 ## `<KeepAlive>` {#keepalive}
 
-Caches dynamically toggled components wrapped inside.
+Sarmaladığı bileşenler arasında dinamik olarak geçiş yapıldığında bu bileşenleri önbelleğe alır.
 
 - **Props**
 
   ```ts
   interface KeepAliveProps {
     /**
-     * If specified, only components with names matched by
-     * `include` will be cached.
+     * Belirtilirse yalnızca adları `include` ile eşleşen
+     * bileşenler önbelleğe alınır.
      */
     include?: MatchPattern
     /**
-     * Any component with a name matched by `exclude` will
-     * not be cached.
+     * Adı `exclude` ile eşleşen hiçbir bileşen
+     * önbelleğe alınmaz.
      */
     exclude?: MatchPattern
     /**
-     * The maximum number of component instances to cache.
+     * Önbelleğe alınacak en fazla bileşen örneği sayısı.
      */
     max?: number | string
   }
@@ -201,17 +201,17 @@ Caches dynamically toggled components wrapped inside.
   type MatchPattern = string | RegExp | (string | RegExp)[]
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  When wrapped around a dynamic component, `<KeepAlive>` caches the inactive component instances without destroying them.
+  `<KeepAlive>`, dinamik bir bileşeni sardığında etkin olmayan bileşen örneklerini (instance) yok etmeden önbelleğe alır.
 
-  There can only be one active component instance as the direct child of `<KeepAlive>` at any time.
+  `<KeepAlive>`'ın doğrudan alt öğesi olarak aynı anda yalnızca bir etkin bileşen örneği bulunabilir.
 
-  When a component is toggled inside `<KeepAlive>`, its `activated` and `deactivated` lifecycle hooks will be invoked accordingly, providing an alternative to `mounted` and `unmounted`, which are not called. This applies to the direct child of `<KeepAlive>` as well as to all of its descendants.
+  `<KeepAlive>` içindeki bir bileşen etkinleştirildiğinde `activated`, devre dışı bırakıldığında ise `deactivated` yaşam döngüsü kancası (lifecycle hook) çağrılır. Bu kancalar, bu durumlarda çağrılmayan `mounted` ve `unmounted` kancalarının yerini alır. Bu davranış hem `<KeepAlive>`'ın doğrudan alt bileşeni hem de onun altındaki tüm bileşenler için geçerlidir.
 
-- **Example**
+- **Örnek**
 
-  Basic usage:
+  Temel kullanım:
 
   ```vue-html
   <KeepAlive>
@@ -219,7 +219,7 @@ Caches dynamically toggled components wrapped inside.
   </KeepAlive>
   ```
 
-  When used with `v-if` / `v-else` branches, there must be only one component rendered at a time:
+  `v-if` / `v-else` dallarıyla kullanıldığında aynı anda yalnızca bir bileşenin render edilmesi gerekir:
 
   ```vue-html
   <KeepAlive>
@@ -228,7 +228,7 @@ Caches dynamically toggled components wrapped inside.
   </KeepAlive>
   ```
 
-  Used together with `<Transition>`:
+  `<Transition>` ile birlikte kullanım:
 
   ```vue-html
   <Transition>
@@ -238,26 +238,26 @@ Caches dynamically toggled components wrapped inside.
   </Transition>
   ```
 
-  Using `include` / `exclude`:
+  `include` / `exclude` kullanımı:
 
   ```vue-html
-  <!-- comma-delimited string -->
+  <!-- virgülle ayrılmış dize -->
   <KeepAlive include="a,b">
     <component :is="view"></component>
   </KeepAlive>
 
-  <!-- regex (use `v-bind`) -->
+  <!-- düzenli ifade (`v-bind` kullanın) -->
   <KeepAlive :include="/a|b/">
     <component :is="view"></component>
   </KeepAlive>
 
-  <!-- Array (use `v-bind`) -->
+  <!-- Dizi (`v-bind` kullanın) -->
   <KeepAlive :include="['a', 'b']">
     <component :is="view"></component>
   </KeepAlive>
   ```
 
-  Usage with `max`:
+  `max` ile kullanım:
 
   ```vue-html
   <KeepAlive :max="10">
@@ -265,39 +265,39 @@ Caches dynamically toggled components wrapped inside.
   </KeepAlive>
   ```
 
-- **See also** [Guide - KeepAlive](/guide/built-ins/keep-alive)
+- **Ayrıca bakınız** [Rehber - KeepAlive](/guide/built-ins/keep-alive)
 
 ## `<Teleport>` {#teleport}
 
-Renders its slot content to another part of the DOM.
+Slot içeriğini DOM'un başka bir bölümüne render eder.
 
 - **Props**
 
   ```ts
   interface TeleportProps {
     /**
-     * Required. Specify target container.
-     * Can either be a selector or an actual element.
+     * Zorunlu. Hedef kapsayıcıyı belirtir.
+     * Bir seçici veya gerçek bir element olabilir.
      */
     to: string | HTMLElement
     /**
-     * When `true`, the content will remain in its original
-     * location instead of moved into the target container.
-     * Can be changed dynamically.
+     * `true` olduğunda içerik, hedef kapsayıcıya taşınmak
+     * yerine ilk konumunda kalır.
+     * Dinamik olarak değiştirilebilir.
      */
     disabled?: boolean
     /**
-     * When `true`, the Teleport will defer until other
-     * parts of the application have been mounted before
-     * resolving its target. (3.5+)
+     * `true` olduğunda Teleport, hedefini çözümlemeden önce
+     * uygulamanın diğer bölümlerinin mount edilmesini
+     * bekler. (3.5+)
      */
     defer?: boolean
   }
   ```
 
-- **Example**
+- **Örnek**
 
-  Specifying target container:
+  Hedef kapsayıcıyı belirtme:
 
   ```vue-html
   <Teleport to="#some-id" />
@@ -305,7 +305,7 @@ Renders its slot content to another part of the DOM.
   <Teleport to="[data-teleport]" />
   ```
 
-  Conditionally disabling:
+  Koşullu olarak devre dışı bırakma:
 
   ```vue-html
   <Teleport to="#popup" :disabled="displayVideoInline">
@@ -313,20 +313,20 @@ Renders its slot content to another part of the DOM.
   </Teleport>
   ```
 
-  Defer target resolution <sup class="vt-badge" data-text="3.5+" />:
+  Hedef çözümlemesini erteleme <sup class="vt-badge" data-text="3.5+" />:
 
   ```vue-html
   <Teleport defer to="#late-div">...</Teleport>
 
-  <!-- somewhere later in the template -->
+  <!-- şablonun ilerleyen bir bölümünde -->
   <div id="late-div"></div>
   ```
 
-- **See also** [Guide - Teleport](/guide/built-ins/teleport)
+- **Ayrıca bakınız** [Rehber - Teleport](/guide/built-ins/teleport)
 
 ## `<Suspense>` <sup class="vt-badge experimental" /> {#suspense}
 
-Used for orchestrating nested async dependencies in a component tree.
+Bileşen ağacında iç içe geçmiş asenkron bağımlılıkları yönetmek için kullanılır.
 
 - **Props**
 
@@ -337,18 +337,18 @@ Used for orchestrating nested async dependencies in a component tree.
   }
   ```
 
-- **Events**
+- **Olaylar**
 
   - `@resolve`
   - `@pending`
   - `@fallback`
 
-- **Details**
+- **Ayrıntılar**
 
-  `<Suspense>` accepts two slots: the `#default` slot and the `#fallback` slot. It will display the content of the fallback slot while rendering the default slot in memory.
+  `<Suspense>` iki slot kabul eder: `#default` slot'u ve `#fallback` slot'u. Varsayılan slot'u bellekte render ederken yedek slot'un içeriğini gösterir.
 
-  If it encounters async dependencies ([Async Components](/guide/components/async) and components with [`async setup()`](/guide/built-ins/suspense#async-setup)) while rendering the default slot, it will wait until all of them are resolved before displaying the default slot.
+  Varsayılan slot'u render ederken asenkron bağımlılıklarla karşılaşırsa bu slot'u göstermeden önce tüm bağımlılıkların çözümlenmesini bekler. Bu bağımlılıklar [asenkron bileşenler](/guide/components/async) (async component) ve [`async setup()`](/guide/built-ins/suspense#async-setup) kullanan bileşenlerdir.
 
-  By setting the Suspense as `suspensible`, all the async dependency handling will be handled by the parent Suspense. See [implementation details](https://github.com/vuejs/core/pull/6736)
+  Suspense bileşeninde `suspensible` prop'unu etkinleştirdiğinizde tüm asenkron bağımlılıkları üst Suspense bileşeni yönetir. [Uygulama ayrıntılarına](https://github.com/vuejs/core/pull/6736) bakın.
 
-- **See also** [Guide - Suspense](/guide/built-ins/suspense)
+- **Ayrıca bakınız** [Rehber - Suspense](/guide/built-ins/suspense)

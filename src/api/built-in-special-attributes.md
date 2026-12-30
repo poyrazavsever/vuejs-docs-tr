@@ -1,18 +1,18 @@
-# Built-in Special Attributes {#built-in-special-attributes}
+# Özel Nitelikler {#built-in-special-attributes}
 
 ## key {#key}
 
-The `key` special attribute is primarily used as a hint for Vue's virtual DOM algorithm to identify vnodes when diffing the new list of nodes against the old list.
+Özel `key` niteliğinin temel işlevi, Vue'nun sanal DOM algoritmasına yeni düğüm listesini eskisiyle karşılaştırırken vnode'ları ayırt edebilmesi için ipucu vermektir.
 
-- **Expects:** `number | string | symbol`
+- **Beklenen değer:** `number | string | symbol`
 
-- **Details**
+- **Ayrıntılar**
 
-  Without keys, Vue uses an algorithm that minimizes element movement and tries to patch/reuse elements of the same type in-place as much as possible. With keys, it will reorder elements based on the order change of keys, and elements with keys that are no longer present will always be removed / destroyed.
+  Anahtar kullanılmadığında Vue, elementlerin olabildiğince az yer değiştirmesini sağlayan ve aynı türdeki elementleri mümkün olduğunca yerinde patch ederek yeniden kullanmaya çalışan bir algoritma kullanır. Anahtar kullanıldığında Vue, anahtarların sırası değiştikçe elementleri de buna göre yeniden sıralar. Anahtarı yeni listede bulunmayan elementleri her zaman kaldırır veya yok eder.
 
-  Children of the same common parent must have **unique keys**. Duplicate keys will cause render errors.
+  Aynı üst öğeye bağlı her alt öğenin **benzersiz bir anahtarı** olması gerekir. Yinelenen anahtarlar render hatalarına neden olur.
 
-  The most common use case is combined with `v-for`:
+  Bu nitelik en sık `v-for` ile birlikte kullanılır:
 
   ```vue-html
   <ul>
@@ -20,12 +20,12 @@ The `key` special attribute is primarily used as a hint for Vue's virtual DOM al
   </ul>
   ```
 
-  It can also be used to force replacement of an element/component instead of reusing it. This can be useful when you want to:
+  Bu nitelikle Vue'yu bir elementi veya bileşeni yeniden kullanmak yerine yenisiyle değiştirmeye de zorlayabilirsiniz. Bu, şunları yapmak istediğinizde yararlı olabilir:
 
-  - Properly trigger lifecycle hooks of a component
-  - Trigger transitions
+  - Bir bileşenin yaşam döngüsü kancalarını (lifecycle hook) düzgün biçimde tetiklemek
+  - Geçişleri tetiklemek
 
-  For example:
+  Örneğin:
 
   ```vue-html
   <transition>
@@ -33,28 +33,28 @@ The `key` special attribute is primarily used as a hint for Vue's virtual DOM al
   </transition>
   ```
 
-  When `text` changes, the `<span>` will always be replaced instead of patched, so a transition will be triggered.
+  `text` değiştiğinde `<span>` patch edilmek yerine her zaman yenisiyle değiştirilir, dolayısıyla bir geçiş tetiklenir.
 
-- **See also** [Guide - List Rendering - Maintaining State with `key`](/guide/essentials/list#maintaining-state-with-key)
+- **Ayrıca bakınız** [Rehber - Liste Render Etme - `key` ile Durumu Koruma](/guide/essentials/list#maintaining-state-with-key)
 
 ## ref {#ref}
 
-Denotes a [template ref](/guide/essentials/template-refs).
+Bir [şablon ref'ini](/guide/essentials/template-refs) (template ref) belirtir.
 
-- **Expects:** `string | Function`
+- **Beklenen değer:** `string | Function`
 
-- **Details**
+- **Ayrıntılar**
 
-  `ref` is used to register a reference to an element or a child component.
+  `ref`, bir elemente veya alt bileşene ait referansı kaydetmek için kullanılır.
 
-  In Options API, the reference will be registered under the component's `this.$refs` object:
+  Options API'de referans, bileşenin `this.$refs` nesnesine kaydedilir:
 
   ```vue-html
-  <!-- stored as this.$refs.p -->
+  <!-- this.$refs.p olarak saklanır -->
   <p ref="p">hello</p>
   ```
 
-  In Composition API, the reference will be stored in a ref with matching name:
+  Composition API'de referans, aynı adla oluşturulan bir ref'te saklanır:
 
   ```vue
   <script setup>
@@ -68,36 +68,36 @@ Denotes a [template ref](/guide/essentials/template-refs).
   </template>
   ```
 
-  If used on a plain DOM element, the reference will be that element; if used on a child component, the reference will be the child component instance.
+  `ref` sıradan bir DOM elementinde kullanılırsa referans o element olur. Alt bileşende kullanılırsa referans, alt bileşenin örneği (instance) olur.
 
-  Alternatively `ref` can accept a function value which provides full control over where to store the reference:
+  `ref` niteliğine değer olarak bir fonksiyon da verebilirsiniz. Böylece referansın nerede saklanacağını tamamen siz belirleyebilirsiniz:
 
   ```vue-html
   <ChildComponent :ref="(el) => child = el" />
   ```
 
-  An important note about the ref registration timing: because the refs themselves are created as a result of the render function, you must wait until the component is mounted before accessing them.
+  Ref'lerin ne zaman kaydedildiğine dikkat edin. Ref'ler render fonksiyonu (render function) çalıştığında oluşturulduğu için onlara erişmeden önce bileşenin mount edilmesini beklemeniz gerekir.
 
-  `this.$refs` is also non-reactive, therefore you should not attempt to use it in templates for data-binding.
+  Ayrıca `this.$refs` tepkisel değildir. Bu nedenle şablonlarda veri bağlamak için onu kullanmaya çalışmamalısınız.
 
-- **See also**
-  - [Guide - Template Refs](/guide/essentials/template-refs)
-  - [Guide - Typing Template Refs](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
-  - [Guide - Typing Component Template Refs](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - Şablon Ref'leri](/guide/essentials/template-refs)
+  - [Rehber - Şablon Ref'lerine Tür Verme](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
+  - [Rehber - Bileşen Şablon Ref'lerine Tür Verme](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
 
 ## is {#is}
 
-Used for binding [dynamic components](/guide/essentials/component-basics#dynamic-components).
+[Dinamik bileşenleri](/guide/essentials/component-basics#dynamic-components) bağlamak için kullanılır.
 
-- **Expects:** `string | Component`
+- **Beklenen değer:** `string | Component`
 
-- **Usage on native elements**
+- **Yerel elementlerde kullanım**
  
-  - Only supported in 3.1+
+  - Yalnızca 3.1+ sürümlerinde desteklenir
 
-  When the `is` attribute is used on a native HTML element, it will be interpreted as a [Customized built-in element](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example), which is a native web platform feature.
+  `is` niteliği yerel bir HTML elementinde kullanıldığında, web platformunun yerel bir özelliği olan [özelleştirilmiş yerleşik element](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example) olarak yorumlanır.
 
-  There is, however, a use case where you may need Vue to replace a native element with a Vue component, as explained in [in-DOM Template Parsing Caveats](/guide/essentials/component-basics#in-dom-template-parsing-caveats). You can prefix the value of the `is` attribute with `vue:` so that Vue will render the element as a Vue component instead:
+  Ancak [DOM İçi Şablonları Ayrıştırırken Dikkat Edilmesi Gereken Noktalar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) bölümünde açıklanan durumda Vue'nun yerel bir elementi bir Vue bileşeniyle değiştirmesi gerekebilir. `is` niteliğinin değerinin başına `vue:` ekleyerek Vue'nun elementi bir Vue bileşeni olarak render etmesini sağlayabilirsiniz:
 
   ```vue-html
   <table>
@@ -105,7 +105,7 @@ Used for binding [dynamic components](/guide/essentials/component-basics#dynamic
   </table>
   ```
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Built-in Special Element - `<component>`](/api/built-in-special-elements#component)
-  - [Dynamic Components](/guide/essentials/component-basics#dynamic-components)
+  - [Özel Elementler - `<component>`](/api/built-in-special-elements#component)
+  - [Dinamik Bileşenler](/guide/essentials/component-basics#dynamic-components)

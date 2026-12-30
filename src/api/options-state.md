@@ -1,10 +1,10 @@
-# Options: State {#options-state}
+# Seçenekler: Durum {#options-state}
 
 ## data {#data}
 
-A function that returns the initial reactive state for the component instance.
+Bileşen örneğinin (instance) başlangıçtaki tepkisel durumunu (state) döndüren fonksiyon.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -15,17 +15,17 @@ A function that returns the initial reactive state for the component instance.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The function is expected to return a plain JavaScript object, which will be made reactive by Vue. After the instance is created, the reactive data object can be accessed as `this.$data`. The component instance also proxies all the properties found on the data object, so `this.a` will be equivalent to `this.$data.a`.
+  Fonksiyonun düz bir JavaScript nesnesi (plain object) döndürmesi beklenir. Vue bu nesneyi tepkisel hâle getirir. Örnek oluşturulduktan sonra tepkisel veri nesnesine `this.$data` üzerinden erişilebilir. Bileşen örneği, veri nesnesindeki tüm özellikler için proxy görevi de görür. Bu nedenle `this.a`, `this.$data.a` ile eşdeğerdir.
 
-  All top-level data properties must be included in the returned data object. Adding new properties to `this.$data` is possible, but it is **not** recommended. If the desired value of a property is not yet available then an empty value such as `undefined` or `null` should be included as a placeholder to ensure that Vue knows that the property exists.
+  Döndürülen veri nesnesinde tüm üst düzey veri özelliklerinin yer alması gerekir. `this.$data` nesnesine yeni özellikler eklemek mümkündür ancak **önerilmez**. Bir özelliğin istenen değeri henüz hazır değilse Vue'nun bu özelliğin varlığını algılayabilmesi için yer tutucu (placeholder) olarak `undefined` veya `null` gibi boş bir değer eklenmelidir.
 
-  Properties that start with `_` or `$` will **not** be proxied on the component instance because they may conflict with Vue's internal properties and API methods. You will have to access them as `this.$data._property`.
+  Bileşen örneği, `_` veya `$` ile başlayan özellikler için proxy görevi **görmez**. Bu özellikler Vue'nun dahili özellikleri ve API metotlarıyla çakışabilir. Bunlara `this.$data._property` biçiminde erişmeniz gerekir.
 
-  It is **not** recommended to return objects with their own stateful behavior like browser API objects and prototype properties. The returned object should ideally be a plain object that only represents the state of the component.
+  Tarayıcı API'si nesneleri ve prototip özellikleri gibi kendi durumunu yöneten nesneler döndürmek **önerilmez**. Döndürülen nesne ideal olarak yalnızca bileşenin durumunu temsil eden düz bir nesne olmalıdır.
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
@@ -39,19 +39,19 @@ A function that returns the initial reactive state for the component instance.
   }
   ```
 
-  Note that if you use an arrow function with the `data` property, `this` won't be the component's instance, but you can still access the instance as the function's first argument:
+  `data` özelliğinde ok fonksiyonu kullanırsanız `this` bileşen örneğini işaret etmez. Yine de bileşen örneğine fonksiyonun ilk argümanı üzerinden erişebilirsiniz:
 
   ```js
   data: (vm) => ({ a: vm.myProp })
   ```
 
-- **See also** [Reactivity in Depth](/guide/extras/reactivity-in-depth)
+- **Ayrıca bakınız** [Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth)
 
 ## props {#props}
 
-Declare the props of a component.
+Bir bileşenin prop'larını tanımlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -74,30 +74,30 @@ Declare the props of a component.
   type PropType<T> = { new (): T } | { new (): T }[]
   ```
 
-  > Types are simplified for readability.
+  > Türler okunabilirlik için sadeleştirilmiştir.
 
-- **Details**
+- **Ayrıntılar**
 
-  In Vue, all component props need to be explicitly declared. Component props can be declared in two forms:
+  Vue'da tüm bileşen prop'larının açıkça tanımlanması gerekir. Bileşen prop'ları iki biçimde tanımlanabilir:
 
-  - Simple form using an array of strings
-  - Full form using an object where each property key is the name of the prop, and the value is the prop's type (a constructor function) or advanced options.
+  - Dizelerden (string) oluşan bir diziyle basit tanımlama
+  - Nesneyle tam tanımlama. Nesnedeki her özelliğin anahtarı prop'un adı, değeri ise prop'un türünü belirten bir yapıcı fonksiyon (constructor function) veya gelişmiş seçeneklerdir.
 
-  With object-based syntax, each prop can further define the following options:
+  Nesne tabanlı söz diziminde her prop için ayrıca şu seçenekler tanımlanabilir:
 
-  - **`type`**: Can be one of the following native constructors: `String`, `Number`, `Boolean`, `Array`, `Object`, `Date`, `Function`, `Symbol`, any custom constructor function or an array of those. In development mode, Vue will check if a prop's value matches the declared type, and will throw a warning if it doesn't. See [Prop Validation](/guide/components/props#prop-validation) for more details.
+  - **`type`**: `String`, `Number`, `Boolean`, `Array`, `Object`, `Date`, `Function`, `Symbol` yerleşik yapıcı fonksiyonlarından biri, herhangi bir özel yapıcı fonksiyon veya bunlardan oluşan bir dizi olabilir. Vue, geliştirme modunda prop değerinin tanımlanan türle eşleşip eşleşmediğini denetler ve eşleşmiyorsa uyarı verir. Daha fazla ayrıntı için [Prop Doğrulama](/guide/components/props#prop-validation) bölümüne bakın.
 
-    Also note that a prop with `Boolean` type affects its value casting behavior in both development and production. See [Boolean Casting](/guide/components/props#boolean-casting) for more details.
+    Ayrıca bir prop'un `Boolean` türünde olması, hem geliştirme hem de üretim ortamında prop değerinin nasıl dönüştürüleceğini etkiler. Daha fazla ayrıntı için [Boolean Dönüştürme](/guide/components/props#boolean-casting) bölümüne bakın.
 
-  - **`default`**: Specifies a default value for the prop when it is not passed by the parent or has `undefined` value. Object or array defaults must be returned using a factory function. The factory function also receives the raw props object as the argument.
+  - **`default`**: Üst bileşen prop'u iletmediğinde veya prop'un değeri `undefined` olduğunda kullanılacak varsayılan değeri belirtir. Varsayılan değer bir nesne veya diziyse bu değerin bir fabrika fonksiyonuyla döndürülmesi gerekir. Fabrika fonksiyonu, argüman olarak ham props nesnesini de alır.
 
-  - **`required`**: Defines if the prop is required. In a non-production environment, a console warning will be thrown if this value is truthy and the prop is not passed.
+  - **`required`**: Prop'un zorunlu olup olmadığını belirtir. Üretim dışındaki ortamlarda bu seçenek doğru değerliyse ve prop iletilmemişse konsolda uyarı gösterilir.
 
-  - **`validator`**: Custom validator function that takes the prop value and props object as arguments. In development mode, a console warning will be thrown if this function returns a falsy value (i.e. the validation fails).
+  - **`validator`**: Argüman olarak prop değerini ve props nesnesini alan özel doğrulama fonksiyonu. Geliştirme modunda bu fonksiyonun döndürdüğü sonuç yanlış değerliyse (yani doğrulama başarısız olursa) konsolda uyarı gösterilir.
 
-- **Example**
+- **Örnek**
 
-  Simple declaration:
+  Basit tanımlama:
 
   ```js
   export default {
@@ -105,14 +105,14 @@ Declare the props of a component.
   }
   ```
 
-  Object declaration with validations:
+  Doğrulamalar içeren nesne tanımı:
 
   ```js
   export default {
     props: {
-      // type check
+      // tür denetimi
       height: Number,
-      // type check plus other validations
+      // tür denetimi ve diğer doğrulamalar
       age: {
         type: Number,
         default: 0,
@@ -125,15 +125,15 @@ Declare the props of a component.
   }
   ```
 
-- **See also**
-  - [Guide - Props](/guide/components/props)
-  - [Guide - Typing Component Props](/guide/typescript/options-api#typing-component-props) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - Props](/guide/components/props)
+  - [Rehber - Bileşen Prop'larına Tür Verme](/guide/typescript/options-api#typing-component-props) <sup class="vt-badge ts" />
 
 ## computed {#computed}
 
-Declare computed properties to be exposed on the component instance.
+Bileşen örneği üzerinden erişilebilecek hesaplanan özellikleri (computed property) tanımlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -159,13 +159,13 @@ Declare computed properties to be exposed on the component instance.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The option accepts an object where the key is the name of the computed property, and the value is either a computed getter, or an object with `get` and `set` methods (for writable computed properties).
+  Bu seçenek bir nesne kabul eder. Nesnedeki anahtar hesaplanan özelliğin adıdır. Değer ise hesaplanan özelliğin getter'ı ya da yazılabilir hesaplanan özellikler için `get` ve `set` metotlarını içeren bir nesnedir.
 
-  All getters and setters have their `this` context automatically bound to the component instance.
+  Tüm getter ve setter'ların `this` bağlamı otomatik olarak bileşen örneğine bağlanır.
 
-  Note that if you use an arrow function with a computed property, `this` won't point to the component's instance, but you can still access the instance as the function's first argument:
+  Hesaplanan özellikte ok fonksiyonu kullanırsanız `this` bileşen örneğini işaret etmez. Yine de bileşen örneğine fonksiyonun ilk argümanı üzerinden erişebilirsiniz:
 
   ```js
   export default {
@@ -175,7 +175,7 @@ Declare computed properties to be exposed on the component instance.
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
@@ -183,11 +183,11 @@ Declare computed properties to be exposed on the component instance.
       return { a: 1 }
     },
     computed: {
-      // readonly
+      // salt okunur
       aDouble() {
         return this.a * 2
       },
-      // writable
+      // yazılabilir
       aPlus: {
         get() {
           return this.a + 1
@@ -208,15 +208,15 @@ Declare computed properties to be exposed on the component instance.
   }
   ```
 
-- **See also**
-  - [Guide - Computed Properties](/guide/essentials/computed)
-  - [Guide - Typing Computed Properties](/guide/typescript/options-api#typing-computed-properties) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - Hesaplanan Özellikler](/guide/essentials/computed)
+  - [Rehber - Hesaplanan Özelliklere Tür Verme](/guide/typescript/options-api#typing-computed-properties) <sup class="vt-badge ts" />
 
 ## methods {#methods}
 
-Declare methods to be mixed into the component instance.
+Bileşen örneğine eklenecek metotları tanımlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -226,13 +226,13 @@ Declare methods to be mixed into the component instance.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Declared methods can be directly accessed on the component instance, or used in template expressions. All methods have their `this` context automatically bound to the component instance, even when passed around.
+  Tanımladığınız metotlara doğrudan bileşen örneği üzerinden erişebilir veya bu metotları şablon ifadelerinde kullanabilirsiniz. Tüm metotların `this` bağlamı otomatik olarak bileşen örneğine bağlanır. Metodu başka bir yere aktardığınızda da bu bağ korunur.
 
-  Avoid using arrow functions when declaring methods, as they will not have access to the component instance via `this`.
+  Metot tanımlarken ok fonksiyonu kullanmaktan kaçının, çünkü ok fonksiyonları bileşen örneğine `this` üzerinden erişemez.
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
@@ -251,13 +251,13 @@ Declare methods to be mixed into the component instance.
   }
   ```
 
-- **See also** [Event Handling](/guide/essentials/event-handling)
+- **Ayrıca bakınız** [Olay İşleme](/guide/essentials/event-handling)
 
 ## watch {#watch}
 
-Declare watch callbacks to be invoked on data change.
+Veri değiştiğinde çağrılacak izleyici (watcher) callback'lerini tanımlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -276,32 +276,32 @@ Declare watch callbacks to be invoked on data change.
 
   type ObjectWatchOptionItem = {
     handler: WatchCallback | string
-    immediate?: boolean // default: false
-    deep?: boolean // default: false
-    flush?: 'pre' | 'post' | 'sync' // default: 'pre'
+    immediate?: boolean // varsayılan: false
+    deep?: boolean // varsayılan: false
+    flush?: 'pre' | 'post' | 'sync' // varsayılan: 'pre'
     onTrack?: (event: DebuggerEvent) => void
     onTrigger?: (event: DebuggerEvent) => void
   }
   ```
 
-  > Types are simplified for readability.
+  > Türler okunabilirlik için sadeleştirilmiştir.
 
-- **Details**
+- **Ayrıntılar**
 
-  The `watch` option expects an object where keys are the reactive component instance properties to watch (e.g. properties declared via `data` or `computed`) — and values are the corresponding callbacks. The callback receives the new value and the old value of the watched source.
+  `watch` seçeneği bir nesne bekler. Nesnenin anahtarları, bileşen örneğinin izlenecek tepkisel özellikleridir (örneğin `data` veya `computed` ile tanımlanan özellikler). Değerleri ise bunlara karşılık gelen callback'lerdir. Callback, izlenen kaynağın yeni ve eski değerini alır.
 
-  In addition to a root-level property, the key can also be a simple dot-delimited path, e.g. `a.b.c`. Note that this usage does **not** support complex expressions - only dot-delimited paths are supported. If you need to watch complex data sources, use the imperative [`$watch()`](/api/component-instance#watch) API instead.
+  Anahtar, kök düzeydeki bir özelliğin yanı sıra `a.b.c` gibi noktalarla ayrılmış basit bir yol da olabilir. Bu kullanım karmaşık ifadeleri **desteklemez**, yalnızca noktalarla ayrılmış yollar desteklenir. Karmaşık veri kaynaklarını izlemeniz gerekiyorsa bunun yerine buyurgan (imperative) [`$watch()`](/api/component-instance#watch) API'sini kullanın.
 
-  The value can also be a string of a method name (declared via `methods`), or an object that contains additional options. When using the object syntax, the callback should be declared under the `handler` field. Additional options include:
+  Değer, `methods` ile tanımlanan bir metodun adını içeren bir dize veya ek seçenekler içeren bir nesne de olabilir. Nesne söz dizimi kullanıldığında callback, `handler` alanında tanımlanmalıdır. Ek seçenekler şunlardır:
 
-  - **`immediate`**: trigger the callback immediately on watcher creation. Old value will be `undefined` on the first call.
-  - **`deep`**: force deep traversal of the source if it is an object or an array, so that the callback fires on deep mutations. See [Deep Watchers](/guide/essentials/watchers#deep-watchers).
-  - **`flush`**: adjust the callback's flush timing. See [Callback Flush Timing](/guide/essentials/watchers#callback-flush-timing) and [`watchEffect()`](/api/reactivity-core#watcheffect).
-  - **`onTrack / onTrigger`**: debug the watcher's dependencies. See [Watcher Debugging](/guide/extras/reactivity-in-depth#watcher-debugging).
+  - **`immediate`**: callback'i izleyici oluşturulur oluşturulmaz tetikler. İlk çağrıda eski değer `undefined` olur.
+  - **`deep`**: kaynak bir nesne veya diziyse Vue'nun kaynağı derinlemesine taramasını sağlar. Böylece iç içe yapılardaki değişiklikler de callback'i tetikler. Bkz. [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
+  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bkz. [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
+  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bkz. [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
 
-  Avoid using arrow functions when declaring watch callbacks as they will not have access to the component instance via `this`.
+  İzleyici callback'lerini tanımlarken ok fonksiyonu kullanmaktan kaçının, çünkü ok fonksiyonları bileşen örneğine `this` üzerinden erişemez.
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
@@ -317,31 +317,31 @@ Declare watch callbacks to be invoked on data change.
       }
     },
     watch: {
-      // watching top-level property
+      // üst düzey bir özelliği izleme
       a(val, oldVal) {
         console.log(`new: ${val}, old: ${oldVal}`)
       },
-      // string method name
+      // dize olarak metot adı
       b: 'someMethod',
-      // the callback will be called whenever any of the watched object properties change regardless of their nested depth
+      // izlenen nesnenin hangi düzeydeki özelliği değişirse değişsin callback çağrılır
       c: {
         handler(val, oldVal) {
           console.log('c changed')
         },
         deep: true
       },
-      // watching a single nested property:
+      // iç içe özelliklerden yalnızca birini izleme:
       'c.d': function (val, oldVal) {
-        // do something
+        // bir şeyler yap
       },
-      // the callback will be called immediately after the start of the observation
+      // callback, izleme başladıktan hemen sonra çağrılır
       e: {
         handler(val, oldVal) {
           console.log('e changed')
         },
         immediate: true
       },
-      // you can pass array of callbacks, they will be called one-by-one
+      // callback dizisi geçirebilirsiniz, callback'ler tek tek çağrılır
       f: [
         'handle1',
         function handle2(val, oldVal) {
@@ -369,13 +369,13 @@ Declare watch callbacks to be invoked on data change.
   }
   ```
 
-- **See also** [Watchers](/guide/essentials/watchers)
+- **Ayrıca bakınız** [İzleyiciler](/guide/essentials/watchers)
 
 ## emits {#emits}
 
-Declare the custom events emitted by the component.
+Bileşenin emit ettiği özel olayları tanımlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -389,20 +389,20 @@ Declare the custom events emitted by the component.
   type EmitValidator = (...args: unknown[]) => boolean
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Emitted events can be declared in two forms:
+  Emit edilen olaylar iki biçimde tanımlanabilir:
 
-  - Simple form using an array of strings
-  - Full form using an object where each property key is the name of the event, and the value is either `null` or a validator function.
+  - Dizelerden oluşan bir diziyle basit tanımlama
+  - Nesneyle tam tanımlama. Nesnedeki her özelliğin anahtarı olayın adı, değeri ise `null` veya bir doğrulama fonksiyonudur.
 
-  The validation function will receive the additional arguments passed to the component's `$emit` call. For example, if `this.$emit('foo', 1)` is called, the corresponding validator for `foo` will receive the argument `1`. The validator function should return a boolean to indicate whether the event arguments are valid.
+  Doğrulama fonksiyonu, bileşenin `$emit` çağrısına geçirilen ek argümanları alır. Örneğin `this.$emit('foo', 1)` çağrılırsa `foo` için tanımlanan doğrulama fonksiyonu `1` argümanını alır. Doğrulama fonksiyonu, olay argümanlarının geçerli olup olmadığını belirten bir boolean döndürmelidir.
 
-  Note that the `emits` option affects which event listeners are considered component event listeners, rather than native DOM event listeners. The listeners for declared events will be removed from the component's `$attrs` object, so they will not be passed through to the component's root element. See [Fallthrough Attributes](/guide/components/attrs) for more details.
+  `emits` seçeneği, hangi olay dinleyicilerinin yerleşik DOM olay dinleyicisi yerine bileşen olay dinleyicisi sayılacağını etkiler. Tanımlanan olayların dinleyicileri bileşenin `$attrs` nesnesinden çıkarılır, dolayısıyla bileşenin kök elementine aktarılmaz. Daha fazla ayrıntı için [Aktarılan Nitelikler](/guide/components/attrs) sayfasına bakın.
 
-- **Example**
+- **Örnek**
 
-  Array syntax:
+  Dizi söz dizimi:
 
   ```js
   export default {
@@ -413,15 +413,15 @@ Declare the custom events emitted by the component.
   }
   ```
 
-  Object syntax:
+  Nesne söz dizimi:
 
   ```js
   export default {
     emits: {
-      // no validation
+      // doğrulama yok
       click: null,
 
-      // with validation
+      // doğrulama var
       submit: (payload) => {
         if (payload.email && payload.password) {
           return true
@@ -434,15 +434,15 @@ Declare the custom events emitted by the component.
   }
   ```
 
-- **See also**
-  - [Guide - Fallthrough Attributes](/guide/components/attrs)
-  - [Guide - Typing Component Emits](/guide/typescript/options-api#typing-component-emits) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - Aktarılan Nitelikler](/guide/components/attrs)
+  - [Rehber - Bileşen Emit'lerine Tür Verme](/guide/typescript/options-api#typing-component-emits) <sup class="vt-badge ts" />
 
 ## expose {#expose}
 
-Declare exposed public properties when the component instance is accessed by a parent via template refs.
+Üst bileşen şablon ref'leri (template ref) üzerinden bileşen örneğine eriştiğinde hangi özelliklerin dışa açılacağını tanımlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -450,19 +450,19 @@ Declare exposed public properties when the component instance is accessed by a p
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  By default, a component instance exposes all instance properties to the parent when accessed via `$parent`, `$root`, or template refs. This can be undesirable, since a component most likely has internal state or methods that should be kept private to avoid tight coupling.
+  Bir bileşen örneğine `$parent`, `$root` veya şablon ref'leri üzerinden erişildiğinde örnek, varsayılan olarak tüm özelliklerini üst bileşene açar. Bu her zaman istenmeyebilir. Bileşenin büyük olasılıkla kendi içinde kullandığı bir durumu veya metotları vardır. Bileşenler arasında sıkı bağımlılık (tight coupling) oluşmasını önlemek için bunlar gizli tutulmalıdır.
 
-  The `expose` option expects a list of property name strings. When `expose` is used, only the properties explicitly listed will be exposed on the component's public instance.
+  `expose` seçeneği, özellik adlarını içeren bir dize listesi bekler. `expose` kullanıldığında bileşenin herkese açık örneğinde (public instance) yalnızca açıkça listelenen özellikler dışa açılır.
 
-  `expose` only affects user-defined properties - it does not filter out built-in component instance properties.
+  `expose` yalnızca kullanıcının tanımladığı özellikleri etkiler, bileşen örneğinin yerleşik özelliklerini filtrelemez.
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
-    // only `publicMethod` will be available on the public instance
+    // herkese açık örnekte yalnızca `publicMethod` kullanılabilir
     expose: ['publicMethod'],
     methods: {
       publicMethod() {

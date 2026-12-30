@@ -1,37 +1,37 @@
-# Glossary {#glossary}
+# Terimler Sözlüğü {#glossary}
 
-This glossary is intended to provide some guidance about the meanings of technical terms that are in common usage when talking about Vue. It is intended to be *descriptive* of how terms are commonly used, not a *prescriptive* specification of how they must be used. Some terms may have slightly different meanings or nuances depending on the surrounding context.
+Bu sözlük, Vue hakkında konuşurken yaygın olarak kullanılan teknik terimlerin anlamları konusunda yol göstermek için hazırlanmıştır. Terimlerin yaygın kullanımını *betimler*, nasıl kullanılmaları gerektiğine ilişkin kurallar *koymaz*. Bazı terimler, içinde geçtikleri bağlama göre biraz farklı anlamlar veya nüanslar taşıyabilir.
 
 [[TOC]]
 
-## async component {#async-component}
+## asenkron bileşen {#async-component}
 
-An *async component* is a wrapper around another component that allows for the wrapped component to be lazy loaded. This is typically used as a way to reduce the size of the built `.js` files, allowing them to be split into smaller chunks that are loaded only when required.
+*Asenkron bileşen (async component)*, başka bir bileşeni sarmalayarak o bileşen için tembel yüklemeyi mümkün kılar. Genellikle derlenen `.js` dosyalarının boyutunu küçültmek için kullanılır: dosyalar, yalnızca gerektiğinde yüklenen daha küçük parçalara bölünebilir.
 
-Vue Router has a similar feature for the [lazy loading of route components](https://router.vuejs.org/guide/advanced/lazy-loading.html), though this does not use Vue's async components feature.
+Vue Router'da [rota bileşenlerinin tembel yüklenmesi](https://router.vuejs.org/guide/advanced/lazy-loading.html) için benzer bir özellik vardır, ancak bu özellik Vue'nun asenkron bileşenlerini kullanmaz.
 
-For more details see:
-- [Guide - Async Components](/guide/components/async.html)
+Daha fazla ayrıntı için:
+- [Rehber - Asenkron Bileşenler](/guide/components/async.html)
 
-## compiler macro {#compiler-macro}
+## derleyici makrosu {#compiler-macro}
 
-A *compiler macro* is special code that is processed by a compiler and converted into something else. They are effectively a clever form of string replacement.
+*Derleyici makrosu*, bir derleyicinin işleyip başka bir şeye dönüştürdüğü özel koddur. Makrolar aslında bir metni başka bir metinle değiştirmenin akıllıca bir yoludur.
 
-Vue's [SFC](#single-file-component) compiler supports various macros, such as `defineProps()`, `defineEmits()` and `defineExpose()`. These macros are intentionally designed to look like normal JavaScript functions so that they can leverage the same parser and type inference tooling around JavaScript / TypeScript. However, they are not actual functions that are run in the browser. These are special strings that the compiler detects and replaces with the real JavaScript code that will actually be run.
+Vue'nun [Tek Dosyalı Bileşen](#single-file-component) (SFC) derleyicisi `defineProps()`, `defineEmits()` ve `defineExpose()` gibi çeşitli makroları destekler. Bu makrolar, JavaScript ve TypeScript için kullanılan ayrıştırıcıdan ve tür çıkarımı (type inference) araçlarından yararlanabilmek için bilinçli olarak normal JavaScript fonksiyonlarına benzetilmiştir. Ancak bunlar tarayıcıda çalıştırılan gerçek fonksiyonlar değildir. Derleyici bu özel dizeleri (string) tanır ve çalıştırılacak JavaScript koduyla değiştirir.
 
-Macros have limitations on their use that don't apply to normal JavaScript code. For example, you might think that `const dp = defineProps` would allow you to create an alias for `defineProps`, but it'll actually result in an error. There are also limitations on what values can be passed to `defineProps()`, as the 'arguments' have to be processed by the compiler and not at runtime.
+Makroların kullanımında normal JavaScript kodu için geçerli olmayan sınırlamalar vardır. Örneğin `const dp = defineProps` yazarak `defineProps` için bir takma ad oluşturabileceğinizi düşünebilirsiniz, ancak bu aslında hataya yol açar. `defineProps()` makrosuna hangi değerlerin aktarılabileceği konusunda da sınırlamalar vardır, çünkü "argümanların" çalışma zamanında değil, derleyici tarafından işlenmesi gerekir.
 
-For more details see:
-- [`<script setup>` - `defineProps()` & `defineEmits()`](/api/sfc-script-setup.html#defineprops-defineemits)
+Daha fazla ayrıntı için:
+- [`<script setup>` - `defineProps()` ve `defineEmits()`](/api/sfc-script-setup.html#defineprops-defineemits)
 - [`<script setup>` - `defineExpose()`](/api/sfc-script-setup.html#defineexpose)
 
-## component {#component}
+## bileşen {#component}
 
-The term *component* is not unique to Vue. It is common to many UI frameworks. It describes a chunk of the UI, such as a button or checkbox. Components can also be combined to form larger components.
+*Bileşen* terimi Vue'ya özgü değildir. Birçok kullanıcı arayüzü framework'ünde kullanılır. Düğme veya onay kutusu gibi bir arayüz parçasını tanımlar. Bileşenler bir araya getirilerek daha büyük bileşenler de oluşturulabilir.
 
-Components are the primary mechanism provided by Vue to split a UI into smaller pieces, both to improve maintainability and to allow for code reuse.
+Bileşenler, bir kullanıcı arayüzünü daha küçük parçalara bölmek için Vue'nun sunduğu temel mekanizmadır. Bu hem bakımı kolaylaştırır hem de kodun yeniden kullanılmasına olanak tanır.
 
-A Vue component is an object. All properties are optional, but either a template or render function is required for the component to render. For example, the following object would be a valid component:
+Vue bileşeni bir nesnedir. Tüm özellikleri isteğe bağlıdır, ancak bileşenin render edilebilmesi için ya bir şablon ya da bir render fonksiyonu (render function) gerekir. Örneğin aşağıdaki nesne geçerli bir bileşendir:
 
 ```js
 const HelloWorldComponent = {
@@ -41,382 +41,382 @@ const HelloWorldComponent = {
 }
 ```
 
-In practice, most Vue applications are written using [Single-File Components](#single-file-component) (`.vue` files). While these components may not appear to be objects at first glance, the SFC compiler will convert them into an object, which is used as the default export for the file. From an external perspective, a `.vue` file is just an ES module that exports a component object.
+Pratikte çoğu Vue uygulaması [Tek Dosyalı Bileşenler](#single-file-component) (`.vue` dosyaları) kullanılarak yazılır. Bu bileşenler ilk bakışta nesne gibi görünmeyebilir, ancak SFC derleyicisi onları bir nesneye dönüştürür ve bu nesne dosyanın varsayılan export'u olarak kullanılır. Dışarıdan bakıldığında `.vue` dosyası, bir bileşen nesnesini export eden bir ES modülünden ibarettir.
 
-The properties of a component object are usually referred to as *options*. This is where the [Options API](#options-api) gets its name.
+Bileşen nesnesinin özelliklerine genellikle *seçenek (option)* denir. [Options API](#options-api) adını buradan alır.
 
-The options for a component define how instances of that component should be created. Components are conceptually similar to classes, though Vue doesn't use actual JavaScript classes to define them.
+Bir bileşenin seçenekleri, o bileşenin örneklerinin (instance) nasıl oluşturulacağını tanımlar. Bileşenler kavramsal olarak sınıflara benzer, ancak Vue onları tanımlamak için gerçek JavaScript sınıfları kullanmaz.
 
-The term component can also be used more loosely to refer to component instances.
+Bileşen terimi, daha geniş anlamda bileşen örneklerini belirtmek için de kullanılabilir.
 
-For more details see:
-- [Guide - Component Basics](/guide/essentials/component-basics.html)
+Daha fazla ayrıntı için:
+- [Rehber - Bileşenlerin Temelleri](/guide/essentials/component-basics.html)
 
-The word 'component' also features in several other terms:
-- [async component](#async-component)
-- [dynamic component](#dynamic-component)
-- [functional component](#functional-component)
-- [Web Component](#web-component)
+"Bileşen" kelimesi başka terimlerde de geçer:
+- [asenkron bileşen](#async-component)
+- [dinamik bileşen](#dynamic-component)
+- [fonksiyonel bileşen](#functional-component)
+- [web bileşeni](#web-component)
 
 ## composable {#composable}
 
-The term *composable* describes a common usage pattern in Vue. It isn't a separate feature of Vue, it's just a way of using the framework's [Composition API](#composition-api).
+*Composable* terimi, Vue'da yaygın bir kullanım desenini tanımlar. Vue'nun ayrı bir özelliği değildir, framework'ün [Composition API](#composition-api)'sini kullanmanın bir yoludur.
 
-* A composable is a function.
-* Composables are used to encapsulate and reuse stateful logic.
-* The function name usually begins with `use`, so that other developers know it's a composable.
-* The function is typically expected to be called during the synchronous execution of a component's `setup()` function (or, equivalently, during the execution of a `<script setup>` block). This ties the invocation of the composable to the current component context, e.g. via calls to `provide()`, `inject()` or `onMounted()`.
-* Composables typically return a plain object, not a reactive object. This object usually contains refs and functions and is expected to be destructured within the calling code.
+* Composable bir fonksiyondur.
+* Composable'lar, durum (state) içeren mantığı kapsüllemek ve yeniden kullanmak için kullanılır.
+* Diğer geliştiriciler composable olduğunu anlasın diye fonksiyonun adı genellikle `use` ile başlar.
+* Fonksiyonun genellikle bir bileşenin `setup()` fonksiyonu senkron olarak çalışırken (veya buna eşdeğer olan `<script setup>` bloğu çalışırken) çağrılması beklenir. Böylece composable çağrısı, örneğin `provide()`, `inject()` veya `onMounted()` çağrıları aracılığıyla o anki bileşenin bağlamıyla ilişkilendirilir.
+* Composable'lar genellikle tepkisel bir nesne değil, düz bir nesne döndürür. Bu nesne genellikle ref'ler ve fonksiyonlar içerir. Composable'ı çağıran kodun nesneye yapı bozumu (destructure) uygulaması beklenir.
 
-As with many patterns, there can be some disagreement about whether specific code qualifies for the label. Not all JavaScript utility functions are composables. If a function doesn't use the Composition API then it probably isn't a composable. If it doesn't expect to be called during the synchronous execution of `setup()` then it probably isn't a composable. Composables are specifically used to encapsulate stateful logic, they are not just a naming convention for functions.
+Birçok desende olduğu gibi, belirli bir kodun composable sayılıp sayılmayacağı konusunda görüş ayrılıkları olabilir. Her JavaScript yardımcı fonksiyonu composable değildir. Bir fonksiyon Composition API kullanmıyorsa muhtemelen composable değildir. Fonksiyonun `setup()` senkron olarak çalışırken çağrılması beklenmiyorsa yine muhtemelen composable değildir. Composable'lar özellikle durum içeren mantığı kapsüllemek için kullanılır, fonksiyonlara yönelik bir adlandırma kuralından ibaret değildir.
 
-See [Guide - Composables](/guide/reusability/composables.html) for more details about writing composables.
+Composable yazmaya ilişkin daha fazla ayrıntı için [Rehber - Composable'lar](/guide/reusability/composables.html) sayfasına bakın.
 
 ## Composition API {#composition-api}
 
-The *Composition API* is a collection of functions used to write components and composables in Vue.
+*Composition API*, Vue'da bileşen ve composable yazmak için kullanılan fonksiyonların bütünüdür.
 
-The term is also used to describe one of the two main styles used to write components, the other being the [Options API](#options-api). Components written using the Composition API use either `<script setup>` or an explicit `setup()` function.
+Terim, bileşen yazarken kullanılan iki ana stilden birini belirtmek için de kullanılır. Diğer stil [Options API](#options-api)'dir. Composition API ile yazılan bileşenler ya `<script setup>` ya da açıkça tanımlanmış bir `setup()` fonksiyonu kullanır.
 
-See the [Composition API FAQ](/guide/extras/composition-api-faq) for more details.
+Daha fazla ayrıntı için [Composition API SSS](/guide/extras/composition-api-faq) sayfasına bakın.
 
 ## custom element {#custom-element}
 
-A *custom element* is a feature of the [Web Components](#web-component) standard, which is implemented in modern web browsers. It refers to the ability to use a custom HTML element in your HTML markup to include a Web Component at that point in the page.
+*Custom element*, modern web tarayıcılarının uyguladığı [Web Bileşenleri](#web-component) (Web Components) standardının bir özelliğidir. Bu özellik sayesinde HTML kodunuza özel bir HTML elementi yazarak sayfanın o noktasına bir web bileşeni ekleyebilirsiniz.
 
-Vue has built-in support for rendering custom elements and allows them to be used directly in Vue component templates.
+Vue, custom element'leri render etmek için yerleşik destek sunar ve bunların doğrudan Vue bileşen şablonlarında kullanılmasına izin verir.
 
-Custom elements should not be confused with the ability to include Vue components as tags within another Vue component's template. Custom elements are used to create Web Components, not Vue components.
+Custom element'ler, Vue bileşenlerini başka bir Vue bileşeninin şablonunda etiket olarak kullanabilmekle karıştırılmamalıdır. Custom element'ler Vue bileşenleri değil, web bileşenleri oluşturmak için kullanılır.
 
-For more details see:
-- [Guide - Vue and Web Components](/guide/extras/web-components.html)
+Daha fazla ayrıntı için:
+- [Rehber - Vue ve Web Bileşenleri](/guide/extras/web-components.html)
 
-## directive {#directive}
+## yönerge {#directive}
 
-The term *directive* refers to template attributes beginning with the `v-` prefix, or their equivalent shorthands.
+*Yönerge (directive)* terimi, `v-` ön ekiyle başlayan şablon niteliklerini veya bunların eşdeğer kısa yazımlarını ifade eder.
 
-Built-in directives include `v-if`, `v-for`, `v-bind`, `v-on` and `v-slot`.
+Yerleşik yönergeler arasında `v-if`, `v-for`, `v-bind`, `v-on` ve `v-slot` bulunur.
 
-Vue also supports creating custom directives, though they are typically only used as an 'escape hatch' for manipulating DOM nodes directly. Custom directives generally can't be used to recreate the functionality of the built-in directives.
+Vue özel yönergeler oluşturmayı da destekler. Ancak özel yönergelere genellikle yalnızca DOM düğümlerini doğrudan değiştirmek gerektiğinde bir çıkış yolu olarak başvurulur. Yerleşik yönergelerin işlevlerini özel yönergelerle yeniden oluşturmak genellikle mümkün değildir.
 
-For more details see:
-- [Guide - Template Syntax - Directives](/guide/essentials/template-syntax.html#directives)
-- [Guide - Custom Directives](/guide/reusability/custom-directives.html)
+Daha fazla ayrıntı için:
+- [Rehber - Şablon Söz Dizimi - Yönergeler](/guide/essentials/template-syntax.html#directives)
+- [Rehber - Özel Yönergeler](/guide/reusability/custom-directives.html)
 
-## dynamic component {#dynamic-component}
+## dinamik bileşen {#dynamic-component}
 
-The term *dynamic component* is used to describe cases where the choice of which child component to render needs to be made dynamically. Typically, this is achieved using `<component :is="type">`.
+*Dinamik bileşen* terimi, hangi alt bileşenin render edileceğinin dinamik olarak seçilmesi gereken durumları tanımlamak için kullanılır. Bu genellikle `<component :is="type">` ile yapılır.
 
-A dynamic component is not a special type of component. Any component can be used as a dynamic component. It is the choice of component that is dynamic, rather than the component itself.
+Dinamik bileşen, özel bir bileşen türü değildir. Her bileşen dinamik bileşen olarak kullanılabilir. Dinamik olan bileşenin kendisi değil, hangi bileşenin seçileceğidir.
 
-For more details see:
-- [Guide - Components Basics - Dynamic Components](/guide/essentials/component-basics.html#dynamic-components)
+Daha fazla ayrıntı için:
+- [Rehber - Bileşenlerin Temelleri - Dinamik Bileşenler](/guide/essentials/component-basics.html#dynamic-components)
 
-## effect {#effect}
+## etki {#effect}
 
-See [reactive effect](#reactive-effect) and [side effect](#side-effect).
+[Tepkisel etki](#reactive-effect) ve [yan etki](#side-effect) maddelerine bakın.
 
-## event {#event}
+## olay {#event}
 
-The use of events for communicating between different parts of a program is common to many different areas of programming. Within Vue, the term is commonly applied to both native HTML element events and Vue component events. The `v-on` directive is used in templates to listen for both types of event.
+Programlamanın birçok alanında, bir programın farklı bölümleri arasında iletişim kurmak için olaylar kullanılır. Vue'da bu terim hem yerel HTML elementi olayları hem de Vue bileşen olayları için kullanılır. Şablonlarda her iki olay türünü de dinlemek için `v-on` yönergesi kullanılır.
 
-For more details see:
-- [Guide - Event Handling](/guide/essentials/event-handling.html)
-- [Guide - Component Events](/guide/components/events.html)
+Daha fazla ayrıntı için:
+- [Rehber - Olay İşleme](/guide/essentials/event-handling.html)
+- [Rehber - Olaylar](/guide/components/events.html)
 
 ## fragment {#fragment}
 
-The term *fragment* refers to a special type of [VNode](#vnode) that is used as a parent for other VNodes, but which doesn't render any elements itself.
+*Fragment* terimi, diğer VNode'lara üst düğüm olan ancak kendisi herhangi bir element render etmeyen özel bir [VNode](#vnode) türünü ifade eder.
 
-The name comes from the similar concept of a [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment) in the native DOM API.
+Adı, yerel DOM API'sindeki benzer bir kavram olan [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment)'ten gelir.
 
-Fragments are used to support components with multiple root nodes. While such components might appear to have multiple roots, behind the scenes they use a fragment node as a single root, as a parent of the 'root' nodes.
+Fragment'ler, birden fazla kök düğümü olan bileşenleri desteklemek için kullanılır. Bu bileşenlerin birden fazla kökü varmış gibi görünse de arka planda tek bir kök düğüm bulunur. Bu fragment düğümü, "kök" düğümlerin üst düğümüdür.
 
-Fragments are also used by the template compiler as a way to wrap multiple dynamic nodes, e.g. those created via `v-for` or `v-if`. This allows for extra hints to be passed to the [VDOM](#virtual-dom) patching algorithm. Much of this is handled internally, but one place you may encounter this directly is using a `key` on a `<template>` tag with `v-for`. In that scenario, the `key` is added as a [prop](#prop) to the fragment VNode.
+Şablon derleyicisi de fragment'leri birden fazla dinamik düğümü, örneğin `v-for` veya `v-if` ile oluşturulanları sarmalamak için kullanır. Bu sayede [VDOM](#virtual-dom) patch algoritmasına ek ipuçları aktarılabilir. Bu işlemlerin çoğu arka planda gerçekleşir. Ancak `v-for` içeren bir `<template>` etiketinde `key` kullandığınızda bununla doğrudan karşılaşabilirsiniz. Bu senaryoda `key`, fragment VNode'una bir [prop](#prop) olarak eklenir.
 
-Fragment nodes are currently rendered to the DOM as empty text nodes, though that is an implementation detail. You may encounter those text nodes if you use `$el` or attempt to walk the DOM with built-in browser APIs.
+Fragment düğümleri şu anda DOM'a boş metin düğümleri olarak render edilir, ancak bu bir uygulama ayrıntısıdır. `$el` kullanırsanız veya DOM'u tarayıcının yerleşik API'leriyle dolaşmaya çalışırsanız bu metin düğümleriyle karşılaşabilirsiniz.
 
-## functional component {#functional-component}
+## fonksiyonel bileşen {#functional-component}
 
-A component definition is usually an object containing options. It may not appear that way if you're using `<script setup>`, but the component exported from the `.vue` file will still be an object.
+Bileşen tanımı genellikle seçenekler içeren bir nesnedir. `<script setup>` kullanıyorsanız öyle görünmeyebilir, ancak `.vue` dosyasından export edilen bileşen yine bir nesnedir.
 
-A *functional component* is an alternative form of component that is declared using a function instead. That function acts as the [render function](#render-function) for the component.
+*Fonksiyonel bileşen (functional component)*, nesne yerine fonksiyonla tanımlanan bir bileşendir. Bu fonksiyon, bileşenin [render fonksiyonu](#render-function) görevini görür.
 
-A functional component cannot have any state of its own. It also doesn't go through the usual component lifecycle, so lifecycle hooks can't be used. This makes them slightly lighter than normal, stateful components.
+Fonksiyonel bileşenin kendine ait bir durumu olamaz. Ayrıca olağan bileşen yaşam döngüsünden (lifecycle) geçmez, bu nedenle yaşam döngüsü kancaları (lifecycle hook) kullanılamaz. Bu yüzden fonksiyonel bileşenler durum içeren normal bileşenlerden biraz daha hafiftir.
 
-For more details see:
-- [Guide - Render Functions & JSX - Functional Components](/guide/extras/render-function.html#functional-components)
+Daha fazla ayrıntı için:
+- [Rehber - Render Fonksiyonları ve JSX - Fonksiyonel Bileşenler](/guide/extras/render-function.html#functional-components)
 
 ## hoisting {#hoisting}
 
-The term *hoisting* is used to describe running a section of code before it is reached, ahead of other code. The execution is 'pulled up' to an earlier point.
+*Hoisting* terimi, bir kod bölümünün sırası gelmeden, diğer kodlardan önce çalıştırılmasını tanımlamak için kullanılır. Kodun çalıştırılma zamanı "öne çekilir".
 
-JavaScript uses hoisting for some constructs, such as `var`, `import` and function declarations.
+JavaScript; `var`, `import` ve fonksiyon bildirimleri gibi bazı yapılarda hoisting kullanır.
 
-In a Vue context, the compiler applies *hoisting* to improve performance. When compiling a component, static values are moved out of the component's scope. These static values are described as 'hoisted' because they are created outside the component.
+Vue bağlamında derleyici, performansı artırmak için *hoisting* uygular. Bir bileşen derlenirken statik değerler bileşenin kapsamının dışına taşınır. Bu statik değerler bileşenin dışında oluşturulduğu için "hoist edilmiş" olarak tanımlanır.
 
-## cache static {#cache-static}
+## statik içeriği önbelleğe alma {#cache-static}
 
-The term *cache* is used to describe the temporary storage of frequently accessed data to improve performance.
+*Önbelleğe alma (cache)*, performansı artırmak için sık erişilen verileri geçici olarak saklama işlemidir.
 
-The Vue template compiler identifies those static VNodes, caches them during the initial render, and reuses the same VNodes for every subsequent re-render.
+Vue şablon derleyicisi statik VNode'ları belirler, ilk render sırasında önbelleğe alır ve sonraki her render işleminde aynı VNode'ları yeniden kullanır.
 
-For more details see:
-- [Guide - Rendering Mechanism - Cache Static](/guide/extras/rendering-mechanism.html#cache-static)
+Daha fazla ayrıntı için:
+- [Rehber - Render Mekanizması - Statik İçeriği Önbelleğe Alma](/guide/extras/rendering-mechanism.html#cache-static)
 
-## in-DOM template {#in-dom-template}
+## DOM içi şablon {#in-dom-template}
 
-There are various ways to specify a template for a component. In most cases the template is provided as a string.
+Bir bileşenin şablonunu belirtmenin çeşitli yolları vardır. Çoğu durumda şablon bir dize olarak sağlanır.
 
-The term *in-DOM template* refers to the scenario where the template is provided in the form of DOM nodes, instead of a string. Vue then converts the DOM nodes into a template string using `innerHTML`.
+*DOM içi şablon* terimi, şablonun dize yerine DOM düğümleri biçiminde sağlandığı senaryoyu ifade eder. Vue bu durumda DOM düğümlerini `innerHTML` kullanarak bir şablon dizesine dönüştürür.
 
-Typically, an in-DOM template starts off as HTML markup written directly in the HTML of the page. The browser then parses this into DOM nodes, which Vue then uses to read off the `innerHTML`.
+DOM içi şablon genellikle doğrudan sayfanın HTML koduna yazılır. Tarayıcı bu kodu ayrıştırarak DOM düğümlerini oluşturur. Ardından Vue bu düğümlerin `innerHTML` değerini okur.
 
-For more details see:
-- [Guide - Creating an Application - In-DOM Root Component Template](/guide/essentials/application.html#in-dom-root-component-template)
-- [Guide - Component Basics - in-DOM Template Parsing Caveats](/guide/essentials/component-basics.html#in-dom-template-parsing-caveats)
-- [Options: Rendering - template](/api/options-rendering.html#template)
+Daha fazla ayrıntı için:
+- [Rehber - Uygulama Oluşturma - DOM İçi Kök Bileşen Şablonu](/guide/essentials/application.html#in-dom-root-component-template)
+- [Rehber - Bileşenlerin Temelleri - DOM İçi Şablonları Ayrıştırırken Dikkat Edilmesi Gereken Noktalar](/guide/essentials/component-basics.html#in-dom-template-parsing-caveats)
+- [Seçenekler: Render Etme - template](/api/options-rendering.html#template)
 
 ## inject {#inject}
 
-See [provide / inject](#provide-inject).
+[provide / inject](#provide-inject) maddesine bakın.
 
-## lifecycle hooks {#lifecycle-hooks}
+## yaşam döngüsü kancaları {#lifecycle-hooks}
 
-A Vue component instance goes through a lifecycle. For example, it is created, mounted, updated, and unmounted.
+Vue bileşen örneği bir yaşam döngüsünden geçer. Örneğin oluşturulur, mount edilir, güncellenir ve unmount edilir.
 
-The *lifecycle hooks* are a way to listen for these lifecycle events.
+*Yaşam döngüsü kancaları*, bu yaşam döngüsü olaylarını dinlemenin bir yoludur.
 
-With the Options API, each hook is provided as a separate option, e.g. `mounted`. The Composition API uses functions instead, such as `onMounted()`.
+Options API'de her kanca `mounted` gibi ayrı bir seçenek olarak sunulur. Composition API ise `onMounted()` gibi fonksiyonlar kullanır.
 
-For more details see:
-- [Guide - Lifecycle Hooks](/guide/essentials/lifecycle.html)
+Daha fazla ayrıntı için:
+- [Rehber - Yaşam Döngüsü Kancaları](/guide/essentials/lifecycle.html)
 
-## macro {#macro}
+## makro {#macro}
 
-See [compiler macro](#compiler-macro).
+[Derleyici makrosu](#compiler-macro) maddesine bakın.
 
-## named slot {#named-slot}
+## isimli slot {#named-slot}
 
-A component can have multiple slots, differentiated by name. Slots other than the default slot are referred to as *named slots*.
+Bir bileşenin, adlarıyla birbirinden ayrılan birden fazla slot'u olabilir. Varsayılan slot dışındaki slot'lara *isimli slot* denir.
 
-For more details see:
-- [Guide - Slots - Named Slots](/guide/components/slots.html#named-slots)
+Daha fazla ayrıntı için:
+- [Rehber - Slot'lar - İsimli Slot'lar](/guide/components/slots.html#named-slots)
 
 ## Options API {#options-api}
 
-Vue components are defined using objects. The properties of these component objects are known as *options*.
+Vue bileşenleri nesneler kullanılarak tanımlanır. Bu bileşen nesnelerinin özelliklerine *seçenek* denir.
 
-Components can be written in two styles. One style uses the [Composition API](#composition-api) in conjunction with `setup` (either via a `setup()` option or `<script setup>`). The other style makes very little direct use of the Composition API, instead using various component options to achieve a similar result. The component options that are used in this way are referred to as the *Options API*.
+Bileşenler iki stilde yazılabilir. Stillerden biri [Composition API](#composition-api)'yi `setup` ile birlikte kullanır (`setup()` seçeneği veya `<script setup>` aracılığıyla). Diğer stil Composition API'yi doğrudan çok az kullanır, benzer bir sonuca ulaşmak için bunun yerine çeşitli bileşen seçeneklerinden yararlanır. Bu şekilde kullanılan bileşen seçeneklerine *Options API* denir.
 
-The Options API includes options such as `data()`, `computed`, `methods` and `created()`.
+Options API; `data()`, `computed`, `methods` ve `created()` gibi seçenekleri içerir.
 
-Some options, such as `props`, `emits` and `inheritAttrs`, can be used when authoring components with either API. As they are component options, they could be considered part of the Options API. However, as these options are also used in conjunction with `setup()`, it is usually more useful to think of them as shared between the two component styles.
+`props`, `emits` ve `inheritAttrs` gibi bazı seçenekler, her iki API ile bileşen yazarken de kullanılabilir. Bileşen seçeneği oldukları için Options API'nin parçası sayılabilirler. Ancak bu seçenekler `setup()` ile birlikte de kullanıldığından, onları iki bileşen stilinin ortak seçenekleri olarak düşünmek genellikle daha yararlıdır.
 
-The `setup()` function itself is a component option, so it *could* be described as part of the Options API. However, this is not how the term 'Options API' is normally used. Instead, the `setup()` function is considered to be part of Composition API.
+`setup()` fonksiyonunun kendisi de bir bileşen seçeneğidir, dolayısıyla Options API'nin parçası olarak *tanımlanabilir*. Ancak "Options API" terimi normalde bu şekilde kullanılmaz. Bunun yerine `setup()` fonksiyonu Composition API'nin parçası kabul edilir.
 
 ## plugin {#plugin}
 
-While the term *plugin* can be used in a wide variety of contexts, Vue has a specific concept of a plugin as a way to add functionality to an application.
+*Plugin* terimi çok çeşitli bağlamlarda kullanılabilir. Vue'da ise uygulamaya işlevsellik eklemek için kullanılan belirli bir mekanizmayı ifade eder.
 
-Plugins are added to an application by calling `app.use(plugin)`. The plugin itself is either a function or an object with an `install` function. That function will be passed the application instance and can then do whatever it needs to do.
+Plugin'ler bir uygulamaya `app.use(plugin)` çağrılarak eklenir. Plugin'in kendisi ya bir fonksiyon ya da `install` fonksiyonu olan bir nesnedir. Bu fonksiyona uygulama örneği aktarılır ve fonksiyon gereken her şeyi yapabilir.
 
-For more details see:
-- [Guide - Plugins](/guide/reusability/plugins.html)
+Daha fazla ayrıntı için:
+- [Rehber - Plugin'ler](/guide/reusability/plugins.html)
 
 ## prop {#prop}
 
-There are three common uses of the term *prop* in Vue:
+*Prop* teriminin Vue'da üç yaygın kullanımı vardır:
 
-* Component props
-* VNode props
-* Slot props
+* Bileşen prop'ları
+* VNode prop'ları
+* Slot prop'ları
 
-*Component props* are what most people think of as props. These are explicitly defined by a component using either `defineProps()` or the `props` option.
+Prop denince çoğu kişinin aklına *bileşen prop'ları* gelir. Bunlar, bir bileşenin `defineProps()` veya `props` seçeneğiyle açıkça tanımladığı prop'lardır.
 
-The term *VNode props* refers to the properties of the object passed as the second argument to `h()`. These can include component props, but they can also include component events, DOM events, DOM attributes and DOM properties. You'd usually only encounter VNode props if you're working with render functions to manipulate VNodes directly.
+*VNode prop'ları* terimi, `h()` fonksiyonuna ikinci argüman olarak aktarılan nesnenin özelliklerini ifade eder. Bunlar bileşen prop'larını içerebileceği gibi bileşen olaylarını, DOM olaylarını, DOM niteliklerini ve DOM özelliklerini de içerebilir. VNode prop'larıyla genellikle yalnızca render fonksiyonlarını kullanarak VNode'ları doğrudan değiştirirken karşılaşırsınız.
 
-*Slot props* are the properties passed to a scoped slot.
+*Slot prop'ları*, kapsamlı slot'a (scoped slot) aktarılan özelliklerdir.
 
-In all cases, props are properties that are passed in from elsewhere.
+Her durumda prop'lar, başka bir yerden aktarılan özelliklerdir.
 
-While the word props is derived from the word *properties*, the term props has a much more specific meaning in the context of Vue. You should avoid using it as an abbreviation of properties.
+"Props" kelimesi Türkçede "özellikler" anlamına gelen *properties* kelimesinden türemiş olsa da Vue bağlamında çok daha özel bir anlam taşır. Bu terimi "properties" kelimesinin kısaltması olarak kullanmaktan kaçınmalısınız.
 
-For more details see:
-- [Guide - Props](/guide/components/props.html)
-- [Guide - Render Functions & JSX](/guide/extras/render-function.html)
-- [Guide - Slots - Scoped Slots](/guide/components/slots.html#scoped-slots)
+Daha fazla ayrıntı için:
+- [Rehber - Props](/guide/components/props.html)
+- [Rehber - Render Fonksiyonları ve JSX](/guide/extras/render-function.html)
+- [Rehber - Slot'lar - Kapsamlı Slot'lar](/guide/components/slots.html#scoped-slots)
 
 ## provide / inject {#provide-inject}
 
-`provide` and `inject` are a form of inter-component communication.
+`provide` ve `inject`, bileşenler arası bir iletişim biçimidir.
 
-When a component *provides* a value, all descendants of that component can then choose to grab that value, using `inject`. Unlike with props, the providing component doesn't know precisely which component is receiving the value.
+Bir bileşen bir değer *sağladığında*, o bileşenin altındaki her bileşen isterse `inject` kullanarak bu değeri alabilir. Prop'lardan farklı olarak, değeri sağlayan bileşen onu tam olarak hangi bileşenin aldığını bilmez.
 
-`provide` and `inject` are sometimes used to avoid *prop drilling*. They can also be used as an implicit way for a component to communicate with its slot contents.
+`provide` ve `inject` bazen *prop drilling*'den kaçınmak için kullanılır. Bir bileşen bunları slot içeriğiyle örtük biçimde iletişim kurmak için de kullanabilir.
 
-`provide` can also be used at the application level, making a value available to all components within that application.
+`provide` uygulama düzeyinde de kullanılabilir. Bu durumda değer, o uygulamadaki tüm bileşenlerin erişimine açılır.
 
-For more details see:
-- [Guide - provide / inject](/guide/components/provide-inject.html)
+Daha fazla ayrıntı için:
+- [Rehber - Provide / Inject](/guide/components/provide-inject.html)
 
-## reactive effect {#reactive-effect}
+## tepkisel etki {#reactive-effect}
 
-A *reactive effect* is part of Vue's reactivity system. It refers to the process of tracking the dependencies of a function and re-running that function when the values of those dependencies change.
+*Tepkisel etki*, Vue'nun tepkisellik (reactivity) sisteminin bir parçasıdır. Bir fonksiyonun bağımlılıklarını takip etme ve bu bağımlılıkların değerleri değiştiğinde fonksiyonu yeniden çalıştırma sürecini ifade eder.
 
-`watchEffect()` is the most direct way to create an effect. Various other parts of Vue use effects internally. e.g. component rendering updates, `computed()` and `watch()`.
+`watchEffect()`, etki oluşturmanın en doğrudan yoludur. Vue başka yerlerde de arka planda etkilerden yararlanır. Örneğin bileşenleri yeniden render ederken ve `computed()` ile `watch()` fonksiyonlarında etkileri kullanır.
 
-Vue can only track reactive dependencies within a reactive effect. If a property's value is read outside a reactive effect it'll 'lose' reactivity, in the sense that Vue won't know what to do if that property subsequently changes.
+Vue, tepkisel bağımlılıkları yalnızca bir tepkisel etkinin içinde takip edebilir. Bir özelliğin değeri tepkisel etkinin dışında okunursa tepkiselliğini "kaybeder". Yani o özellik sonradan değişirse Vue ne yapacağını bilemez.
 
-The term is derived from 'side effect'. Calling the effect function is a side effect of the property value being changed.
+Terim "yan etki" (side effect) ifadesinden türemiştir. Etki fonksiyonunun çağrılması, özellik değerinin değişmesinin bir yan etkisidir.
 
-For more details see:
-- [Guide - Reactivity in Depth](/guide/extras/reactivity-in-depth.html)
+Daha fazla ayrıntı için:
+- [Rehber - Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth.html)
 
-## reactivity {#reactivity}
+## tepkisellik {#reactivity}
 
-In general, *reactivity* refers to the ability to automatically perform actions in response to data changes. For example, updating the DOM or making a network request when a data value changes.
+*Tepkisellik* genel anlamıyla veriler değiştiğinde otomatik olarak işlem yapabilmeyi ifade eder. Örneğin bir veri değeri değiştiğinde DOM güncellenebilir veya bir ağ isteği gönderilebilir.
 
-In a Vue context, reactivity is used to describe a collection of features. Those features combine to form a *reactivity system*, which is exposed via the [Reactivity API](#reactivity-api).
+Vue bağlamında tepkisellik, bir özellikler bütününü tanımlamak için kullanılır. Bu özellikler birleşerek [Tepkisellik API'si](#reactivity-api) aracılığıyla dışa açılan bir *tepkisellik sistemi* oluşturur.
 
-There are various different ways that a reactivity system could be implemented. For example, it could be done by static analysis of code to determine its dependencies. However, Vue doesn't employ that form of reactivity system.
+Tepkisellik sistemi çeşitli yollarla gerçekleştirilebilir. Örneğin, bağımlılıklarını belirlemek için kodun statik analizi yapılabilir. Ancak Vue bu tür bir tepkisellik sistemi kullanmaz.
 
-Instead, Vue's reactivity system tracks property access at runtime. It does this using both Proxy wrappers and [getter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description)/[setter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set#description) functions for properties.
+Bunun yerine Vue'nun tepkisellik sistemi, özelliklere erişimi çalışma zamanında takip eder. Bunu hem Proxy sarmalayıcıları hem de özellikler için [getter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description)/[setter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set#description) fonksiyonları kullanarak yapar.
 
-For more details see:
-- [Guide - Reactivity Fundamentals](/guide/essentials/reactivity-fundamentals.html)
-- [Guide - Reactivity in Depth](/guide/extras/reactivity-in-depth.html)
+Daha fazla ayrıntı için:
+- [Rehber - Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals.html)
+- [Rehber - Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth.html)
 
-## Reactivity API {#reactivity-api}
+## Tepkisellik API'si {#reactivity-api}
 
-The *Reactivity API* is a collection of core Vue functions related to [reactivity](#reactivity). These can be used independently of components. It includes functions such as `ref()`, `reactive()`, `computed()`, `watch()` and `watchEffect()`.
+*Tepkisellik API'si (Reactivity API)*, Vue'nun [tepkisellikle](#reactivity) ilgili temel fonksiyonlarından oluşur. Bu fonksiyonlar bileşenlerden bağımsız olarak kullanılabilir. Bu API `ref()`, `reactive()`, `computed()`, `watch()` ve `watchEffect()` gibi fonksiyonları içerir.
 
-The Reactivity API is a subset of the Composition API.
+Tepkisellik API'si, Composition API'nin bir alt kümesidir.
 
-For more details see:
-- [Reactivity API: Core](/api/reactivity-core.html)
-- [Reactivity API: Utilities](/api/reactivity-utilities.html)
-- [Reactivity API: Advanced](/api/reactivity-advanced.html)
+Daha fazla ayrıntı için:
+- [Tepkisellik: Çekirdek](/api/reactivity-core.html)
+- [Tepkisellik: Yardımcılar](/api/reactivity-utilities.html)
+- [Tepkisellik: İleri Düzey](/api/reactivity-advanced.html)
 
 ## ref {#ref}
 
-> This entry is about the use of `ref` for reactivity. For the `ref` attribute used in templates, see [template ref](#template-ref) instead.
+> Bu madde, `ref`'in tepkisellik için kullanımıyla ilgilidir. Şablonlarda kullanılan `ref` niteliği için [şablon ref'i](#template-ref) maddesine bakın.
 
-A `ref` is part of Vue's reactivity system. It is an object with a single reactive property, called `value`.
+`ref`, Vue'nun tepkisellik sisteminin bir parçasıdır. `value` adında tek bir tepkisel özelliği olan bir nesnedir.
 
-There are various different types of ref. For example, refs can be created using `ref()`, `shallowRef()`, `computed()`, and `customRef()`. The function `isRef()` can be used to check whether an object is a ref, and `isReadonly()` can be used to check whether the ref allows the direct reassignment of its value.
+Çeşitli ref türleri vardır. Örneğin ref'ler `ref()`, `shallowRef()`, `computed()` ve `customRef()` kullanılarak oluşturulabilir. Bir nesnenin ref olup olmadığını denetlemek için `isRef()`, ref'in değerini doğrudan yeniden atamanın mümkün olup olmadığını denetlemek için `isReadonly()` fonksiyonu kullanılabilir.
 
-For more details see:
-- [Guide - Reactivity Fundamentals](/guide/essentials/reactivity-fundamentals.html)
-- [Reactivity API: Core](/api/reactivity-core.html)
-- [Reactivity API: Utilities](/api/reactivity-utilities.html)
-- [Reactivity API: Advanced](/api/reactivity-advanced.html)
+Daha fazla ayrıntı için:
+- [Rehber - Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals.html)
+- [Tepkisellik: Çekirdek](/api/reactivity-core.html)
+- [Tepkisellik: Yardımcılar](/api/reactivity-utilities.html)
+- [Tepkisellik: İleri Düzey](/api/reactivity-advanced.html)
 
-## render function {#render-function}
+## render fonksiyonu {#render-function}
 
-A *render function* is the part of a component that generates the VNodes used during rendering. Templates are compiled down into render functions.
+*Render fonksiyonu*, bir bileşenin render sırasında kullanılan VNode'ları üreten bölümüdür. Şablonlar render fonksiyonlarına derlenir.
 
-For more details see:
-- [Guide - Render Functions & JSX](/guide/extras/render-function.html)
+Daha fazla ayrıntı için:
+- [Rehber - Render Fonksiyonları ve JSX](/guide/extras/render-function.html)
 
-## scheduler {#scheduler}
+## zamanlayıcı {#scheduler}
 
-The *scheduler* is the part of Vue's internals that controls the timing of when [reactive effects](#reactive-effect) are run.
+*Zamanlayıcı*, Vue'nun iç yapısında [tepkisel etkilerin](#reactive-effect) ne zaman çalıştırılacağını denetleyen bölümdür.
 
-When reactive state changes, Vue doesn't immediately trigger rendering updates. Instead, it batches them together using a queue. This ensures that a component only re-renders once, even if multiple changes are made to the underlying data.
+Tepkisel durum değiştiğinde Vue render güncellemelerini hemen tetiklemez. Güncellemeleri bir kuyruğa alıp topluca işler. Bu, temeldeki verilerde birden fazla değişiklik yapılsa bile bir bileşenin yalnızca bir kez yeniden render edilmesini sağlar.
 
-[Watchers](/guide/essentials/watchers.html) are also batched using the scheduler queue. Watchers with `flush: 'pre'` (the default) will run before component rendering, whereas those with `flush: 'post'` will run after component rendering.
+Vue, [izleyicileri](/guide/essentials/watchers.html) de zamanlayıcı kuyruğuna alıp topluca çalıştırır. `flush: 'pre'` (varsayılan) kullanan izleyiciler (watcher) bileşen render edilmeden önce, `flush: 'post'` kullananlar ise bileşen render edildikten sonra çalışır.
 
-Jobs in the scheduler are also used to perform various other internal tasks, such as triggering some [lifecycle hooks](#lifecycle-hooks) and updating [template refs](#template-ref).
+Zamanlayıcıdaki işler, bazı [yaşam döngüsü kancalarını](#lifecycle-hooks) tetiklemek ve [şablon ref'lerini](#template-ref) güncellemek gibi çeşitli başka dahili görevleri yerine getirmek için de kullanılır.
 
-## scoped slot {#scoped-slot}
+## kapsamlı slot {#scoped-slot}
 
-The term *scoped slot* is used to refer to a [slot](#slot) that receives [props](#prop).
+*Kapsamlı slot* terimi, [prop](#prop) alan bir [slot](#slot)'u ifade etmek için kullanılır.
 
-Historically, Vue made a much greater distinction between scoped and non-scoped slots. To some extent they could be regarded as two separate features, unified behind a common template syntax.
+Geçmişte Vue, kapsamlı slot'larla kapsamlı olmayan slot'lar arasında çok daha belirgin bir ayrım yapıyordu. Bir bakıma bunlar aynı şablon söz dizimini paylaşan iki ayrı özellik olarak görülebilirdi.
 
-In Vue 3, the slot APIs were simplified to make all slots behave like scoped slots. However, the use cases for scoped and non-scoped slots often differ, so the term still proves useful as a way to refer to slots with props.
+Vue 3'te slot API'leri, tüm slot'lar kapsamlı slot gibi davranacak şekilde sadeleştirildi. Ancak kapsamlı olan ve olmayan slot'ların kullanım senaryoları çoğu zaman farklıdır, bu nedenle terim prop'lu slot'ları belirtmek için hâlâ kullanışlıdır.
 
-The props passed to a slot can only be used within a specific region of the parent template, responsible for defining the slot's contents. This region of the template behaves as a variable scope for the props, hence the name 'scoped slot'.
+Bir slot'a aktarılan prop'lar, yalnızca üst bileşenin şablonunda slot içeriğinin tanımlandığı bölümde kullanılabilir. Şablonun bu bölgesi, prop'lar için bir değişken kapsamı gibi davranır. "Kapsamlı slot" adı buradan gelir.
 
-For more details see:
-- [Guide - Slots - Scoped Slots](/guide/components/slots.html#scoped-slots)
+Daha fazla ayrıntı için:
+- [Rehber - Slot'lar - Kapsamlı Slot'lar](/guide/components/slots.html#scoped-slots)
 
 ## SFC {#sfc}
 
-See [Single-File Component](#single-file-component).
+[Tek Dosyalı Bileşen](#single-file-component) maddesine bakın.
 
-## side effect {#side-effect}
+## yan etki {#side-effect}
 
-The term *side effect* is not specific to Vue. It is used to describe operations or functions that do something beyond their local scope.
+*Yan etki* terimi Vue'ya özgü değildir. Kendi yerel kapsamlarının dışında da etkisi olan işlemleri veya fonksiyonları tanımlamak için kullanılır.
 
-For example, in the context of setting a property like `user.name = null`, it is expected that this will change the value of `user.name`. If it also does something else, like triggering Vue's reactivity system, then this would be described as a side effect. This is the origin of the term [reactive effect](#reactive-effect) within Vue.
+Örneğin `user.name = null` gibi bir özellik ataması yapıldığında, `user.name` değerinin değişmesi beklenir. Bu işlem, Vue'nun tepkisellik sistemini tetiklemek gibi başka bir şey de yaparsa bu bir yan etki olarak tanımlanır. Vue'daki [tepkisel etki](#reactive-effect) teriminin kökeni budur.
 
-When a function is described as having side effects, it means that the function performs some sort of action that is observable outside the function, aside from just returning a value. This might mean that it updates a value in state, or triggers a network request.
+Bir fonksiyonun yan etkileri varsa fonksiyon, değer döndürmenin yanı sıra dışarıdan gözlemlenebilen bir işlem de yapıyor demektir. Örneğin durumdaki bir değeri güncelliyor veya bir ağ isteği tetikliyor olabilir.
 
-The term is often used when describing rendering or computed properties. It is considered best practice for rendering to have no side effects. Likewise, the getter function for a computed property should have no side effects.
+Terim genellikle render işlemi veya hesaplanan özellikler (computed property) anlatılırken kullanılır. Render işleminin yan etki oluşturmaması en iyi uygulamalardan biri kabul edilir. Benzer şekilde, hesaplanan özelliğin getter fonksiyonunun da yan etkisi olmamalıdır.
 
-## Single-File Component {#single-file-component}
+## Tek Dosyalı Bileşen {#single-file-component}
 
-The term *Single-File Component*, or SFC, refers to the `.vue` file format that is commonly used for Vue components.
+*Tek Dosyalı Bileşen* veya kısaca SFC terimi, Vue bileşenleri için yaygın olarak kullanılan `.vue` dosya biçimini ifade eder.
 
-See also:
-- [Guide - Single-File Components](/guide/scaling-up/sfc.html)
-- [SFC Syntax Specification](/api/sfc-spec.html)
+Ayrıca bakınız:
+- [Rehber - Tek Dosyalı Bileşenler](/guide/scaling-up/sfc.html)
+- [Söz Dizimi Belirtimi](/api/sfc-spec.html)
 
 ## slot {#slot}
 
-Slots are used to pass content to child components. Whereas props are used to pass data values, slots are used to pass richer content consisting of HTML elements and other Vue components.
+Slot'lar, alt bileşenlere içerik aktarmak için kullanılır. Prop'larla veri değerleri, slot'larla ise HTML elementlerinden ve diğer Vue bileşenlerinden oluşan daha zengin içerikler aktarılır.
 
-For more details see:
-- [Guide - Slots](/guide/components/slots.html)
+Daha fazla ayrıntı için:
+- [Rehber - Slot'lar](/guide/components/slots.html)
 
-## template ref {#template-ref}
+## şablon ref'i {#template-ref}
 
-The term *template ref* refers to using a `ref` attribute on a tag within a template. After the component renders, this attribute is used to populate a corresponding property with either the HTML element or the component instance that corresponds to the tag in the template.
+*Şablon ref'i (template ref)* terimi, şablondaki bir etikette `ref` niteliğinin kullanılmasını ifade eder. Bileşen render edildikten sonra Vue bu niteliği kullanarak ilgili özelliğe şablondaki etikete karşılık gelen HTML elementini veya bileşen örneğini atar.
 
-If you are using the Options API then the refs are exposed via properties of the `$refs` object.
+Options API kullanıyorsanız ref'ler `$refs` nesnesinin özellikleri aracılığıyla dışa açılır.
 
-With the Composition API, template refs populate a reactive [ref](#ref) with the same name.
+Composition API'de şablon ref'lerinin değerleri aynı adı taşıyan tepkisel [ref](#ref)'lere atanır.
 
-Template refs should not be confused with the reactive refs found in Vue's reactivity system.
+Şablon ref'leri, Vue'nun tepkisellik sistemindeki tepkisel ref'lerle karıştırılmamalıdır.
 
-For more details see:
-- [Guide - Template Refs](/guide/essentials/template-refs.html)
+Daha fazla ayrıntı için:
+- [Rehber - Şablon Ref'leri](/guide/essentials/template-refs.html)
 
 ## VDOM {#vdom}
 
-See [virtual DOM](#virtual-dom).
+[Sanal DOM](#virtual-dom) maddesine bakın.
 
-## virtual DOM {#virtual-dom}
+## sanal DOM {#virtual-dom}
 
-The term *virtual DOM* (VDOM) is not unique to Vue. It is a common approach used by several web frameworks for managing updates to the UI.
+*Sanal DOM* (VDOM) terimi Vue'ya özgü değildir. Sanal DOM, birçok web framework'ünün kullanıcı arayüzündeki güncellemeleri yönetmek için kullandığı yaygın bir yaklaşımdır.
 
-Browsers use a tree of nodes to represent the current state of the page. That tree, and the JavaScript APIs used to interact with it, are referred to as the *document object model*, or *DOM*.
+Tarayıcılar, sayfanın o anki durumunu temsil etmek için bir düğüm ağacı kullanır. Bu ağaca ve onunla etkileşim kurmak için kullanılan JavaScript API'lerine *belge nesne modeli (document object model)* veya *DOM* denir.
 
-Manipulating the DOM is a major performance bottleneck. The virtual DOM provides one strategy for managing that.
+DOM'u değiştirmek performansı ciddi ölçüde sınırlar. Sanal DOM, bu darboğazı yönetmenin yollarından biridir.
 
-Rather than creating DOM nodes directly, Vue components generate a description of what DOM nodes they would like. These descriptors are plain JavaScript objects, known as VNodes (virtual DOM nodes). Creating VNodes is relatively cheap.
+Vue bileşenleri DOM düğümlerini doğrudan oluşturmak yerine, oluşturulacak DOM düğümlerini tanımlayan nesneler üretir. Bu tanımlayıcılar, VNode (sanal DOM düğümü) olarak bilinen düz JavaScript nesneleridir. VNode oluşturmanın maliyeti görece düşüktür.
 
-Every time a component re-renders, the new tree of VNodes is compared to the previous tree of VNodes and any differences are then applied to the real DOM. If nothing has changed then the DOM doesn't need to be touched.
+Bir bileşen her yeniden render edildiğinde yeni VNode ağacı önceki VNode ağacıyla karşılaştırılır ve farklar gerçek DOM'a uygulanır. Hiçbir şey değişmediyse DOM'a dokunulması gerekmez.
 
-Vue uses a hybrid approach that we call [Compiler-Informed Virtual DOM](/guide/extras/rendering-mechanism.html#compiler-informed-virtual-dom). Vue's template compiler is able to apply performance optimizations based on static analysis of the template. Rather than performing a full comparison of a component's old and new VNode trees at runtime, Vue can use information extracted by the compiler to reduce the comparison to just the parts of the tree that can actually change.
+Vue, [Derleyici Bilgisine Dayalı Sanal DOM](/guide/extras/rendering-mechanism.html#compiler-informed-virtual-dom) adını verdiğimiz hibrit bir yaklaşım kullanır. Vue'nun şablon derleyicisi, şablonun statik analizine dayanarak performans optimizasyonları uygulayabilir. Vue, bir bileşenin eski ve yeni VNode ağaçlarını çalışma zamanında baştan sona karşılaştırmak yerine, derleyicinin çıkardığı bilgileri kullanarak karşılaştırmayı ağacın yalnızca gerçekten değişebilecek bölümlerine indirebilir.
 
-For more details see:
-- [Guide - Rendering Mechanism](/guide/extras/rendering-mechanism.html)
-- [Guide - Render Functions & JSX](/guide/extras/render-function.html)
+Daha fazla ayrıntı için:
+- [Rehber - Render Mekanizması](/guide/extras/rendering-mechanism.html)
+- [Rehber - Render Fonksiyonları ve JSX](/guide/extras/render-function.html)
 
 ## VNode {#vnode}
 
-A *VNode* is a *virtual DOM node*. They can be created using the [`h()`](/api/render-function.html#h) function.
+*VNode*, bir *sanal DOM düğümüdür*. VNode'lar [`h()`](/api/render-function.html#h) fonksiyonu kullanılarak oluşturulabilir.
 
-See [virtual DOM](#virtual-dom) for more information.
+Daha fazla bilgi için [sanal DOM](#virtual-dom) maddesine bakın.
 
-## Web Component {#web-component}
+## web bileşeni {#web-component}
 
-The *Web Components* standard is a collection of features implemented in modern web browsers.
+*Web Bileşenleri* standardı, modern web tarayıcılarının uyguladığı özelliklerin bütünüdür.
 
-Vue components are not Web Components, but `defineCustomElement()` can be used to create a [custom element](#custom-element) from a Vue component. Vue also supports the use of custom elements inside Vue components.
+Vue bileşenleri web bileşeni değildir, ancak bir Vue bileşeninden [custom element](#custom-element) oluşturmak için `defineCustomElement()` kullanılabilir. Vue, custom element'lerin Vue bileşenleri içinde kullanılmasını da destekler.
 
-For more details see:
-- [Guide - Vue and Web Components](/guide/extras/web-components.html)
+Daha fazla ayrıntı için:
+- [Rehber - Vue ve Web Bileşenleri](/guide/extras/web-components.html)

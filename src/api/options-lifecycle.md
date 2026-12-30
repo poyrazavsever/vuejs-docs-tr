@@ -1,14 +1,14 @@
-# Options: Lifecycle {#options-lifecycle}
+# Seçenekler: Yaşam Döngüsü {#options-lifecycle}
 
-:::info See also
-For shared usage of lifecycle hooks, see [Guide - Lifecycle Hooks](/guide/essentials/lifecycle)
+:::info Ayrıca bakınız
+Yaşam döngüsü kancalarının (lifecycle hook) ortak kullanımı için [Rehber - Yaşam Döngüsü Kancaları](/guide/essentials/lifecycle) sayfasına bakın.
 :::
 
 ## beforeCreate {#beforecreate}
 
-Called when the instance is initialized.
+Örnek (instance) başlatıldığında çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -16,19 +16,19 @@ Called when the instance is initialized.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Called immediately when the instance is initialized and props are resolved.
+  Örnek başlatılıp prop'lar çözümlendiğinde hemen çağrılır.
 
-  Then the props will be defined as reactive properties and the state such as `data()` or `computed` will be set up.
+  Ardından prop'lar tepkisel özellikler olarak tanımlanır ve `data()` veya `computed` gibi seçeneklerle bileşenin durumu (state) hazırlanır.
 
-  Note that the `setup()` hook of Composition API is called before any Options API hooks, even `beforeCreate()`.
+  Composition API'nin `setup()` kancası, `beforeCreate()` dahil tüm Options API kancalarından önce çağrılır.
 
 ## created {#created}
 
-Called after the instance has finished processing all state-related options.
+Örnek, durumla ilgili tüm seçenekleri işlemeyi tamamladıktan sonra çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -36,15 +36,15 @@ Called after the instance has finished processing all state-related options.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  When this hook is called, the following have been set up: reactive data, computed properties, methods, and watchers. However, the mounting phase has not been started, and the `$el` property will not be available yet.
+  Bu kanca çağrıldığında tepkisel veriler, hesaplanan özellikler (computed property), metotlar ve izleyiciler (watcher) hazırdır. Ancak mount aşaması henüz başlamamıştır ve `$el` özelliği kullanılamaz.
 
 ## beforeMount {#beforemount}
 
-Called right before the component is to be mounted.
+Bileşen mount edilmeden hemen önce çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -52,17 +52,17 @@ Called right before the component is to be mounted.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  When this hook is called, the component has finished setting up its reactive state, but no DOM nodes have been created yet. It is about to execute its DOM render effect for the first time.
+  Bu kanca çağrıldığında bileşenin tepkisel durumu hazırdır ancak henüz hiçbir DOM düğümü oluşturulmamıştır. Bileşen, DOM render etkisini ilk kez çalıştırmak üzeredir.
 
-  **This hook is not called during server-side rendering.**
+  **Bu kanca sunucu tarafında render etme (SSR) sırasında çağrılmaz.**
 
 ## mounted {#mounted}
 
-Called after the component has been mounted.
+Bileşen mount edildikten sonra çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -70,23 +70,23 @@ Called after the component has been mounted.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  A component is considered mounted after:
+  Bir bileşen şu koşullar sağlandığında mount edilmiş sayılır:
 
-  - All of its synchronous child components have been mounted (does not include async components or components inside `<Suspense>` trees).
+  - Tüm senkron alt bileşenleri mount edilmiştir. Asenkron bileşenler (async component) ve `<Suspense>` ağaçlarının içindeki bileşenler buna dahil değildir.
 
-  - Its own DOM tree has been created and inserted into the parent container. Note it only guarantees that the component's DOM tree is in-document if the application's root container is also in-document.
+  - Kendi DOM ağacı oluşturulmuş ve üst kapsayıcıya eklenmiştir. Bileşenin DOM ağacının belgede yer alması, yalnızca uygulamanın kök kapsayıcısı da belgedeyse garanti edilir.
 
-  This hook is typically used for performing side effects that need access to the component's rendered DOM, or for limiting DOM-related code to the client in a [server-rendered application](/guide/scaling-up/ssr).
+  Bu kanca genellikle bileşenin render edilmiş DOM'una erişmesi gereken yan etkileri (side effect) gerçekleştirmek veya [sunucu tarafında render edilen bir uygulamada](/guide/scaling-up/ssr) DOM ile ilgili kodu istemciyle sınırlamak için kullanılır.
 
-  **This hook is not called during server-side rendering.**
+  **Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
 ## beforeUpdate {#beforeupdate}
 
-Called right before the component is about to update its DOM tree due to a reactive state change.
+Bileşen, tepkisel bir durum değişikliği nedeniyle DOM ağacını güncellemeden hemen önce çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -94,17 +94,17 @@ Called right before the component is about to update its DOM tree due to a react
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  This hook can be used to access the DOM state before Vue updates the DOM. It is also safe to modify component state inside this hook.
+  Bu kanca, Vue DOM'u güncellemeden önce DOM'un durumuna erişmek için kullanılabilir. Bu kancanın içinde bileşen durumunu değiştirmek de güvenlidir.
 
-  **This hook is not called during server-side rendering.**
+  **Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
 ## updated {#updated}
 
-Called after the component has updated its DOM tree due to a reactive state change.
+Bileşen, tepkisel bir durum değişikliği nedeniyle DOM ağacını güncelledikten sonra çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -112,23 +112,23 @@ Called after the component has updated its DOM tree due to a reactive state chan
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  A parent component's updated hook is called after that of its child components.
+  Önce alt bileşenlerin, ardından üst bileşenin `updated` kancası çağrılır.
 
-  This hook is called after any DOM update of the component, which can be caused by different state changes. If you need to access the updated DOM after a specific state change, use [nextTick()](/api/general#nexttick) instead.
+  Bu kanca, bileşenin her DOM güncellemesinden sonra çağrılır. Bu güncellemelere farklı durum değişiklikleri yol açabilir. Belirli bir durum değişikliğinden sonra güncellenmiş DOM'a erişmeniz gerekiyorsa bunun yerine [nextTick()](/api/general#nexttick) kullanın.
 
-  **This hook is not called during server-side rendering.**
+  **Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
   :::warning
-  Do not mutate component state in the updated hook - this will likely lead to an infinite update loop!
+  `updated` kancasında bileşenin durumunu değiştirmeyin. Bu, büyük olasılıkla sonsuz bir güncelleme döngüsüne yol açar!
   :::
 
 ## beforeUnmount {#beforeunmount}
 
-Called right before a component instance is to be unmounted.
+Bileşen örneği unmount edilmeden hemen önce çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -136,17 +136,17 @@ Called right before a component instance is to be unmounted.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  When this hook is called, the component instance is still fully functional.
+  Bu kanca çağrıldığında bileşen örneği hâlâ tamamen işlevseldir.
 
-  **This hook is not called during server-side rendering.**
+  **Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
 ## unmounted {#unmounted}
 
-Called after the component has been unmounted.
+Bileşen unmount edildikten sonra çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -154,23 +154,23 @@ Called after the component has been unmounted.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  A component is considered unmounted after:
+  Bir bileşen şu koşullar sağlandığında unmount edilmiş sayılır:
 
-  - All of its child components have been unmounted.
+  - Tüm alt bileşenleri unmount edilmiştir.
 
-  - All of its associated reactive effects (render effect and computed / watchers created during `setup()`) have been stopped.
+  - Bileşenle ilişkili tüm tepkisel etkiler durdurulmuştur. Bunlar render etkisi ile `setup()` sırasında oluşturulan hesaplanan özellikler ve izleyicilerdir.
 
-  Use this hook to clean up manually created side effects such as timers, DOM event listeners or server connections.
+  Zamanlayıcılar, DOM olay dinleyicileri veya sunucu bağlantıları gibi elle oluşturulmuş yan etkileri temizlemek için bu kancayı kullanın.
 
-  **This hook is not called during server-side rendering.**
+  **Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
 ## errorCaptured {#errorcaptured}
 
-Called when an error propagating from a descendant component has been captured.
+Alt ağaçtaki bir bileşenden yayılan hata yakalandığında çağrılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -183,51 +183,51 @@ Called when an error propagating from a descendant component has been captured.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Errors can be captured from the following sources:
+  Şu kaynaklardan gelen hatalar yakalanabilir:
 
-  - Component renders
-  - Event handlers
-  - Lifecycle hooks
-  - `setup()` function
-  - Watchers
-  - Custom directive hooks
-  - Transition hooks
+  - Bileşen render işlemleri
+  - Olay işleyicileri
+  - Yaşam döngüsü kancaları
+  - `setup()` fonksiyonu
+  - İzleyiciler
+  - Özel yönerge kancaları
+  - Geçiş kancaları
 
-  The hook receives three arguments: the error, the component instance that triggered the error, and an information string specifying the error source type.
+  Kanca üç argüman alır: hata, hatayı tetikleyen bileşen örneği ve hata kaynağının türünü belirten bir dize (string).
 
   :::tip
-  In production, the 3rd argument (`info`) will be a shortened code instead of the full information string. You can find the code to string mapping in the [Production Error Code Reference](/error-reference/#runtime-errors).
+  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Hata Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
   :::
 
-  You can modify component state in `errorCaptured()` to display an error state to the user. However, it is important that the error state should not render the original content that caused the error; otherwise the component will be thrown into an infinite render loop.
+  Kullanıcıya bir hata durumu göstermek için `errorCaptured()` içinde bileşenin durumunu değiştirebilirsiniz. Ancak bileşen hata durumundayken hataya neden olan asıl içeriği yeniden render etmemelidir. Aksi hâlde bileşen sonsuz bir render döngüsüne girer.
 
-  The hook can return `false` to stop the error from propagating further. See error propagation details below.
+  Kanca, hatanın daha fazla yayılmasını durdurmak için `false` döndürebilir. Hata yayılımının ayrıntıları aşağıdadır.
 
-  **Error Propagation Rules**
+  **Hata Yayılım Kuralları**
 
-  - By default, all errors are still sent to the application-level [`app.config.errorHandler`](/api/application#app-config-errorhandler) if it is defined, so that these errors can still be reported to an analytics service in a single place.
+  - Uygulama düzeyinde [`app.config.errorHandler`](/api/application#app-config-errorhandler) tanımlıysa varsayılan olarak tüm hatalar bu işleyiciye de gönderilir. Böylece tüm hataları bir analiz hizmetine tek bir yerden bildirebilirsiniz.
 
-  - If multiple `errorCaptured` hooks exist on a component's inheritance chain or parent chain, all of them will be invoked on the same error, in the order of bottom to top. This is similar to the bubbling mechanism of native DOM events.
+  - Bileşenin kalıtım zincirinde veya üst bileşen zincirinde birden fazla `errorCaptured` kancası varsa hepsi aynı hata için aşağıdan yukarıya doğru sırayla çağrılır. Bu, yerel DOM olaylarındaki yukarı yayılma (bubbling) mekanizmasına benzer.
 
-  - If the `errorCaptured` hook itself throws an error, both this error and the original captured error are sent to `app.config.errorHandler`.
+  - `errorCaptured` kancasının kendisi hata fırlatırsa hem bu hata hem de yakalanan asıl hata `app.config.errorHandler` işleyicisine gönderilir.
 
-  - An `errorCaptured` hook can return `false` to prevent the error from propagating further. This is essentially saying "this error has been handled and should be ignored." It will prevent any additional `errorCaptured` hooks or `app.config.errorHandler` from being invoked for this error.
+  - `errorCaptured` kancası, hatanın daha fazla yayılmasını önlemek için `false` döndürebilir. Bu aslında "bu hata ele alındı ve yok sayılmalı" demektir. Bu hata için başka `errorCaptured` kancalarının veya `app.config.errorHandler` işleyicisinin çağrılmasını önler.
 
-  **Error Capturing Caveats**
+  **Hata Yakalarken Dikkat Edilmesi Gereken Noktalar**
   
-  - In components with async `setup()` function (with top-level `await`) Vue **will always** try to render component template, even if `setup()` threw error. This will likely cause more errors because during render component's template might try to access non-existing properties of failed `setup()` context. When capturing errors in such components, be ready to handle errors from both failed async `setup()` (they will always come first) and failed render process.
+  - Üst düzey `await` içeren asenkron bir `setup()` fonksiyonu kullanan bileşenlerde Vue, `setup()` hata fırlatsa bile bileşenin şablonunu **her zaman** render etmeye çalışır. `setup()` başarısız olduğunda şablon, render sırasında `setup()` bağlamında bulunmayan özelliklere erişmeye çalışabilir. Bu, büyük olasılıkla başka hatalara da yol açar. Bu tür bileşenlerde hata yakalarken hem asenkron `setup()` fonksiyonunda hem de render sırasında oluşan hataları ele almaya hazır olun. Her zaman önce `setup()` hataları gelir.
 
-  - <sup class="vt-badge" data-text="SSR only"></sup> Replacing errored child component in parent component deep inside `<Suspense>` will cause hydration mismatches in SSR. Instead, try to separate logic that can possibly throw from child `setup()` into separate function and execute it in the parent component's `setup()`, where you can safely `try/catch` the execution process and make replacement if needed before rendering the actual child component.
+  - <sup class="vt-badge" data-text="SSR only"></sup> `<Suspense>` ağacının derinliklerinde yer alan bir üst bileşende, hata veren alt bileşenin yerine başka bir bileşen kullanmak SSR sırasında hydration uyuşmazlıklarına yol açar. Bunun yerine, alt bileşenin `setup()` fonksiyonunda hata fırlatabilecek kodu ayrı bir fonksiyona taşımayı deneyin. Bu fonksiyonu üst bileşenin `setup()` fonksiyonunda çağırın. Böylece çağrıyı güvenle `try/catch` içine alabilir ve gerekirse asıl alt bileşeni render etmeden önce yerine başka bir bileşen koyabilirsiniz.
 
 ## renderTracked <sup class="vt-badge dev-only" /> {#rendertracked}
 
-Called when a reactive dependency has been tracked by the component's render effect.
+Bileşenin render etkisi tepkisel bir bağımlılığı takip ettiğinde çağrılır.
 
-**This hook is development-mode-only and not called during server-side rendering.**
+**Bu kanca yalnızca geliştirme modunda çalışır ve sunucu tarafında render etme sırasında çağrılmaz.**
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -242,15 +242,15 @@ Called when a reactive dependency has been tracked by the component's render eff
   }
   ```
 
-- **See also** [Reactivity in Depth](/guide/extras/reactivity-in-depth)
+- **Ayrıca bakınız** [Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth)
 
 ## renderTriggered <sup class="vt-badge dev-only" /> {#rendertriggered}
 
-Called when a reactive dependency triggers the component's render effect to be re-run.
+Tepkisel bir bağımlılık, bileşenin render etkisinin yeniden çalışmasını tetiklediğinde çağrılır.
 
-**This hook is development-mode-only and not called during server-side rendering.**
+**Bu kanca yalnızca geliştirme modunda çalışır ve sunucu tarafında render etme sırasında çağrılmaz.**
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -268,15 +268,15 @@ Called when a reactive dependency triggers the component's render effect to be r
   }
   ```
 
-- **See also** [Reactivity in Depth](/guide/extras/reactivity-in-depth)
+- **Ayrıca bakınız** [Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth)
 
 ## activated {#activated}
 
-Called after the component instance is inserted into the DOM as part of a tree cached by [`<KeepAlive>`](/api/built-in-components#keepalive).
+Bileşen örneği, [`<KeepAlive>`](/api/built-in-components#keepalive) ile önbelleğe alınmış bir ağacın parçası olarak DOM'a eklendikten sonra çağrılır.
 
-**This hook is not called during server-side rendering.**
+**Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -284,15 +284,15 @@ Called after the component instance is inserted into the DOM as part of a tree c
   }
   ```
 
-- **See also** [Guide - Lifecycle of Cached Instance](/guide/built-ins/keep-alive#lifecycle-of-cached-instance)
+- **Ayrıca bakınız** [Rehber - Önbelleğe Alınan Örneğin Yaşam Döngüsü](/guide/built-ins/keep-alive#lifecycle-of-cached-instance)
 
 ## deactivated {#deactivated}
 
-Called after the component instance is removed from the DOM as part of a tree cached by [`<KeepAlive>`](/api/built-in-components#keepalive).
+Bileşen örneği, [`<KeepAlive>`](/api/built-in-components#keepalive) ile önbelleğe alınmış bir ağacın parçası olarak DOM'dan çıkarıldıktan sonra çağrılır.
 
-**This hook is not called during server-side rendering.**
+**Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -300,13 +300,13 @@ Called after the component instance is removed from the DOM as part of a tree ca
   }
   ```
 
-- **See also** [Guide - Lifecycle of Cached Instance](/guide/built-ins/keep-alive#lifecycle-of-cached-instance)
+- **Ayrıca bakınız** [Rehber - Önbelleğe Alınan Örneğin Yaşam Döngüsü](/guide/built-ins/keep-alive#lifecycle-of-cached-instance)
 
 ## serverPrefetch <sup class="vt-badge" data-text="SSR only" /> {#serverprefetch}
 
-Async function to be resolved before the component instance is to be rendered on the server.
+Bileşen örneği sunucuda render edilmeden önce çözümlenecek asenkron fonksiyon.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -314,13 +314,13 @@ Async function to be resolved before the component instance is to be rendered on
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  If the hook returns a Promise, the server renderer will wait until the Promise is resolved before rendering the component.
+  Kanca bir Promise döndürürse sunucu render edicisi, bileşeni render etmeden önce Promise'in çözümlenmesini bekler.
 
-  This hook is only called during server-side rendering can be used to perform server-only data fetching.
+  Bu kanca yalnızca sunucu tarafında render etme sırasında çağrılır ve yalnızca sunucuda yapılacak veri çekme işlemleri için kullanılabilir.
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
@@ -330,19 +330,19 @@ Async function to be resolved before the component instance is to be rendered on
       }
     },
     async serverPrefetch() {
-      // component is rendered as part of the initial request
-      // pre-fetch data on server as it is faster than on the client
+      // bileşen ilk isteğin parçası olarak render edilir
+      // istemcide çekmekten daha hızlı olduğu için veriyi sunucuda önceden çek
       this.data = await fetchOnServer(/* ... */)
     },
     async mounted() {
       if (!this.data) {
-        // if data is null on mount, it means the component
-        // is dynamically rendered on the client. Perform a
-        // client-side fetch instead.
+        // mount sırasında data null ise bileşen
+        // istemcide dinamik olarak render edilmiş demektir.
+        // Bunun yerine veriyi istemci tarafında çek.
         this.data = await fetchOnClient(/* ... */)
       }
     }
   }
   ```
 
-- **See also** [Server-Side Rendering](/guide/scaling-up/ssr)
+- **Ayrıca bakınız** [Sunucu Tarafında Render Etme (SSR)](/guide/scaling-up/ssr)

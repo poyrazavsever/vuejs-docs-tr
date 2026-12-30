@@ -2,50 +2,50 @@
 outline: deep
 ---
 
-# Compile-Time Flags {#compile-time-flags}
+# Derleme Zamanı Bayrakları {#compile-time-flags}
 
 :::tip
-Compile-time flags only apply when using the `esm-bundler` build of Vue (i.e. `vue/dist/vue.esm-bundler.js`).
+Derleme zamanı bayrakları yalnızca Vue'nun `esm-bundler` derlemesini (yani `vue/dist/vue.esm-bundler.js` dosyasını) kullanırken geçerlidir.
 :::
 
-When using Vue with a build step, it is possible to configure a number of compile-time flags to enable / disable certain features. The benefit of using compile-time flags is that features disabled this way can be removed from the final bundle via tree-shaking.
+Vue'yu bir derleme adımıyla (build step) kullanırken belirli özellikleri etkinleştirmek veya devre dışı bırakmak için çeşitli derleme zamanı bayraklarını yapılandırabilirsiniz. Bu sayede devre dışı bıraktığınız özellikler tree-shaking ile nihai bundle'dan çıkarılabilir.
 
-Vue will work even if these flags are not explicitly configured. However, it is recommended to always configure them so that the relevant features can be properly removed when possible.
+Bu bayrakları açıkça yapılandırmasanız da Vue çalışır. Yine de ilgili özelliklerin mümkün olduğunda bundle'dan doğru şekilde çıkarılabilmesi için bayrakları her zaman yapılandırmanızı öneririz.
 
-See [Configuration Guides](#configuration-guides) on how to configure them depending on your build tool.
+Bayrakları kullandığınız derleme aracına (build tool) göre nasıl yapılandıracağınızı öğrenmek için [Yapılandırma Rehberleri](#configuration-guides) bölümüne bakın.
 
 ## `__VUE_OPTIONS_API__` {#VUE_OPTIONS_API}
 
-- **Default:** `true`
+- **Varsayılan:** `true`
 
-  Enable / disable Options API support. Disabling this will result in smaller bundles, but may affect compatibility with 3rd party libraries if they rely on Options API.
+  Options API desteğini etkinleştirir veya devre dışı bırakır. Bu desteği devre dışı bırakırsanız bundle boyutu küçülür ancak Options API'ye dayanan üçüncü taraf kütüphanelerle uyumluluk etkilenebilir.
 
 ## `__VUE_PROD_DEVTOOLS__` {#VUE_PROD_DEVTOOLS}
 
-- **Default:** `false`
+- **Varsayılan:** `false`
 
-  Enable / disable devtools support in production builds. This will result in more code included in the bundle, so it is recommended to only enable this for debugging purposes.
+  Üretim derlemelerinde (production build) devtools desteğini etkinleştirir veya devre dışı bırakır. Bu destek etkinleştirildiğinde bundle'a daha fazla kod eklenir. Bu nedenle devtools desteğini yalnızca hata ayıklama amacıyla etkinleştirmenizi öneririz.
 
 ## `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__` {#VUE_PROD_HYDRATION_MISMATCH_DETAILS}
 
-- **Default:** `false`
+- **Varsayılan:** `false`
 
-  Enable/disable detailed warnings for hydration mismatches in production builds. This will result in more code included in the bundle, so it is recommended to only enable this for debugging purposes.
+  Üretim derlemelerinde hydration uyuşmazlıklarına ilişkin ayrıntılı uyarıları etkinleştirir veya devre dışı bırakır. Bu uyarılar etkinleştirildiğinde bundle'a daha fazla kod eklenir. Bu nedenle ayrıntılı uyarıları yalnızca hata ayıklama amacıyla etkinleştirmenizi öneririz.
 
-- Only available in 3.4+
+- Yalnızca 3.4+ sürümlerinde kullanılabilir
 
-## Configuration Guides {#configuration-guides}
+## Yapılandırma Rehberleri {#configuration-guides}
 
 ### Vite {#vite}
 
-`@vitejs/plugin-vue` automatically provides default values for these flags. To change the default values, use Vite's [`define` config option](https://vite.dev/config/shared-options.html#define):
+`@vitejs/plugin-vue`, bu bayraklar için varsayılan değerleri otomatik olarak sağlar. Varsayılan değerleri değiştirmek için Vite'ın [`define` yapılandırma seçeneğini](https://vite.dev/config/shared-options.html#define) kullanın:
 
 ```js [vite.config.js]
 import { defineConfig } from 'vite'
 
 export default defineConfig({
   define: {
-    // enable hydration mismatch details in production build
+    // üretim derlemesinde hydration uyuşmazlığı ayrıntılarını etkinleştir
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true'
   }
 })
@@ -53,7 +53,7 @@ export default defineConfig({
 
 ### vue-cli {#vue-cli}
 
-`@vue/cli-service` automatically provides default values for some of these flags. To configure /change the values:
+`@vue/cli-service`, bu bayrakların bazıları için varsayılan değerleri otomatik olarak sağlar. Değerleri yapılandırmak veya değiştirmek için:
 
 ```js [vue.config.js]
 module.exports = {
@@ -72,7 +72,7 @@ module.exports = {
 
 ### webpack {#webpack}
 
-Flags should be defined using webpack's [DefinePlugin](https://webpack.js.org/plugins/define-plugin/):
+Bayrakları webpack'in [DefinePlugin](https://webpack.js.org/plugins/define-plugin/) plugin'ini kullanarak tanımlamalısınız:
 
 ```js [webpack.config.js]
 module.exports = {
@@ -89,7 +89,7 @@ module.exports = {
 
 ### Rollup {#rollup}
 
-Flags should be defined using [@rollup/plugin-replace](https://github.com/rollup/plugins/tree/master/packages/replace):
+Bayrakları [@rollup/plugin-replace](https://github.com/rollup/plugins/tree/master/packages/replace) kullanarak tanımlamalısınız:
 
 ```js [rollup.config.js]
 import replace from '@rollup/plugin-replace'
