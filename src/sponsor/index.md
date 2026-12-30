@@ -48,7 +48,7 @@ Bireysel bir kullanıcıysanız ve Vue kullanmanın sağladığı üretkenlikten
 - **Platin (aylık 2.000 ABD doları)**:
   - [vuejs.org](/) ana sayfasında belirgin logo yerleşimi.
   - Tüm içerik sayfalarının kenar çubuğunda belirgin logo yerleşimi.
-  - [`vuejs/core`](https://github.com/vuejs/core) ve [`vuejs/vue`](https://github.com/vuejs/core) README'lerinde belirgin logo yerleşimi.
+  - [`vuejs/core`](https://github.com/vuejs/core) ve [`vuejs/vue`](https://github.com/vuejs/vue) README'lerinde belirgin logo yerleşimi.
 - **Altın (aylık 500 ABD doları)**:
   - [vuejs.org](/) ana sayfasında büyük logo yerleşimi.
   - `vuejs/core` ve `vuejs/vue` README'lerinde büyük logo yerleşimi.

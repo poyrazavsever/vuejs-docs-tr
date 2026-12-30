@@ -47,6 +47,10 @@ $ yarn dlx create-vue@latest
 $ bun create vue@latest
 ```
 
+```sh [vite+]
+$ vp create vue@latest
+```
+
 :::
 
 Bu komut, Vue'nun resmi proje iskeleti aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükleyip çalıştırır.
@@ -186,4 +190,8 @@ webpack içinde Vue SFC desteği sağlayan resmi loader. Vue CLI kullanıyorsan�
 - [Codepen üzerinde Vue](https://codepen.io/pen/editor/vue)
 - [WebComponents.dev üzerinde Vue](https://webcomponents.dev/create/cevue)
 
-<!-- TODO ## Backend Framework Integrations -->
+## Backend Framework Entegrasyonları {#backend-framework-integrations}
+
+Vue'yu [Laravel](https://laravel.com/) ile kullanıyorsanız, framework varlıkların paketlenmesini ve modüllerin çalışırken yenilenmesini (HMR) üstlenen resmi bir [Vite eklentisiyle](https://laravel.com/docs/vite) birlikte gelir.
+
+Diğer backend'lerde bağlantıyı elle kurmak için Vite'ın [Backend Entegrasyonu kılavuzuna](https://vite.dev/guide/backend-integration.html) bakın.
