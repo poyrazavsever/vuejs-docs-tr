@@ -344,7 +344,24 @@
     "This input capitalizes the first letter you enter:": "Bu alan, yazdığınız ilk harfi büyütür:",
     "This input capitalizes everything you enter:": "Bu alan, yazdığınız her şeyi büyük harfe çevirir:",
     "E.g. Feed the cat": "Örn. Kediyi besle",
-    "Use Vue with Immer": "Vue ile Immer kullan"
+    "Use Vue with Immer": "Vue ile Immer kullan",
+    "// counter": "// sayaç",
+    "// It won't work!": "// Çalışmaz!",
+    "count: {{": "sayaç: {{",
+    "Message to grand child:": "Torun bileşene mesaj:",
+    "<!-- slot content -->": "<!-- slot içeriği -->",
+    "<!-- fallback content -->": "<!-- yedek içerik -->",
+    "<p>by {{": "<p>yazan: {{",
+    "}} likes</p>": "}} beğeni</p>",
+    "v-model argument example": "v-model argümanı örneği",
+    ">Error!<": ">Hata!<",
+    "Home component": "Home bileşeni",
+    "Posts component": "Posts bileşeni",
+    "Archive component": "Archive bileşeni",
+    ">toggle<": ">değiştir<",
+    ">increment<": ">artır<",
+    ">reset<": ">sıfırla<",
+    "Load post id:": "Yüklenecek gönderi id'si:"
   },
   "haric": {
     "src/guide/best-practices/accessibility.md": [
