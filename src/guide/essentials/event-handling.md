@@ -10,18 +10,17 @@
 
 ## Olayları Dinleme {#listening-to-events}
 
-`v-on` direktifini (genellikle `@` sembolüyle kısaltılır) DOM olaylarını dinlemek ve tetiklendiğinde JavaScript çalıştırmak için kullanabiliriz. Kullanımı `v-on:click="handler"` ya da kısaca `@click="handler"` şeklindedir.
-Handler değeri aşağıdakilerden biri olabilir:
+DOM olaylarını dinlemek ve tetiklendiklerinde JavaScript çalıştırmak için genellikle `@` sembolüyle kısalttığımız `v-on` yönergesini (directive) kullanabiliriz. Kullanımı `v-on:click="handler"` ya da kısa yazımıyla `@click="handler"` şeklindedir.
 
-Handler değeri aşağıdakilerden biri olabilir:
+İşleyici değeri aşağıdakilerden biri olabilir:
 
-1. **Inline handler’lar (işleyiciler):** Olay tetiklendiğinde çalıştırılan inline JavaScript (native `onclick` attribute’una benzer).
+1. **Satır içi işleyiciler:** Olay tetiklendiğinde çalıştırılacak satır içi JavaScript (yerel `onclick` niteliğine benzer).
 
-2. **Metot handler’ları (işleyiciler):** Component üzerinde tanımlı bir metoda işaret eden property adı veya path.
+2. **Metot işleyicileri:** Bileşende tanımlı bir metoda işaret eden özellik adı veya yolu.
 
-## Inline Handlers {#inline-handlers}
+## Satır İçi İşleyiciler {#inline-handlers}
 
-Inline handler’lar genellikle basit durumlarda kullanılır. Örneğin:
+Satır içi işleyiciler genellikle basit durumlarda kullanılır. Örneğin:
 
 <div class="composition-api">
 
@@ -43,24 +42,24 @@ data() {
 </div>
 
 ```vue-html
-<button @click="count++">1 Arttır</button>
-<p>Sayaç: {{ count }}</p>
+<button @click="count++">Add 1</button>
+<p>Count is: {{ count }}</p>
 ```
 
 <div class="composition-api">
 
-[Playground'da İncele](https://play.vuejs.org/#eNo9jssKgzAURH/lko0tgrbbEqX+Q5fZaLxiqHmQ3LgJ+fdqFZcD58xMYp1z1RqRvRgP0itHEJCia4VR2llPkMDjBBkmbzUUG1oII4y0JhBIGw2hh2Znbo+7MLw+WjZ/C4TaLT3hnogPkcgaeMtFyW8j2GmXpWBtN47w5PWBHLhrPzPCKfWDXRHmPsCAaOBfgSOkdH3IGUhpDBWv9/e8vsZZ/gFFhFJN)
+[Playground'da Deneyin](https://play.vuejs.org/#eNo9jssKgzAURH/lko0tgrbbEqX+Q5fZaLxiqHmQ3LgJ+fdqFZcD58xMYp1z1RqRvRgP0itHEJCia4VR2llPkMDjBBkmbzUUG1oII4y0JhBIGw2hh2Znbo+7MLw+WjZ/C4TaLT3hnogPkcgaeMtFyW8j2GmXpWBtN47w5PWBHLhrPzPCKfWDXRHmPsCAaOBfgSOkdH3IGUhpDBWv9/e8vsZZ/gFFhFJN)
 
 </div>
 <div class="options-api">
 
-[Playground'da İncele](https://play.vuejs.org/#eNo9jcEKgzAQRH9lyKlF0PYqqdR/6DGXaLYo1RjiRgrivzepIizLzu7sm1XUzuVLIFEKObe+d1wpS183eYahtw4DY1UWMJr15ZpmxYAnDt7uF0BxOwXL5Evc0kbxlmyxxZLFyY2CaXSDZkqKZROYJ4tnO/Tt56HEgckyJaraGNxlsVt2u6teHeF40s20EDo9oyGy+CPIYF1xULBt4H6kOZeFiwBZnOFi+wH0B1hk)
+[Playground'da Deneyin](https://play.vuejs.org/#eNo9jcEKgzAQRH9lyKlF0PYqqdR/6DGXaLYo1RjiRgrivzepIizLzu7sm1XUzuVLIFEKObe+d1wpS183eYahtw4DY1UWMJr15ZpmxYAnDt7uF0BxOwXL5Evc0kbxlmyxxZLFyY2CaXSDZkqKZROYJ4tnO/Tt56HEgckyJaraGNxlsVt2u6teHeF40s20EDo9oyGy+CPIYF1xULBt4H6kOZeFiwBZnOFi+wH0B1hk)
 
 </div>
 
-## Method Handlers {#method-handlers}
+## Metot İşleyicileri {#method-handlers}
 
-Ancak birçok olay handler’ının mantığı daha karmaşık olacaktır ve bu tür durumlar inline handler’lar ile genellikle uygun değildir. Bu nedenle `v-on`, çağırmak istediğiniz bir component metodunun adını veya yolunu da kabul eder.
+Ancak birçok olay işleyicisinin mantığı daha karmaşıktır ve satır içi işleyiciler buna genellikle uygun olmaz. Bu nedenle `v-on`, çağırmak istediğiniz bileşen metodunun adını veya yolunu da kabul eder.
 
 Örneğin:
 
@@ -70,8 +69,8 @@ Ancak birçok olay handler’ının mantığı daha karmaşık olacaktır ve bu 
 const name = ref('Vue.js')
 
 function greet(event) {
-  alert(`Merhaba ${name.value}!`)
-  // `event`, native DOM event nesnesidir
+  alert(`Hello ${name.value}!`)
+  // `event`, yerel DOM olayıdır
   if (event) {
     alert(event.target.tagName)
   }
@@ -89,9 +88,9 @@ data() {
 },
 methods: {
   greet(event) {
-    // metotlar içindeki `this`, mevcut aktif instance’ı işaret eder
-    alert(`Merhaba ${this.name}!`)
-    // `event`, native DOM event nesnesidir
+    // metotların içindeki `this`, o anda etkin olan örneği işaret eder
+    alert(`Hello ${this.name}!`)
+    // `event`, yerel DOM olayıdır
     if (event) {
       alert(event.target.tagName)
     }
@@ -103,40 +102,40 @@ methods: {
 
 ```vue-html
 <!-- `greet`, yukarıda tanımlanan metodun adıdır -->
-<button @click="greet">Selamla</button>
+<button @click="greet">Greet</button>
 ```
 
 <div class="composition-api">
 
-[Playground'da İncele](https://play.vuejs.org/#eNpVj0FLxDAQhf/KMwjtXtq7dBcFQS/qzVMOrWFao2kSkkkvpf/dJIuCEBgm771vZnbx4H23JRJ3YogqaM+IxMlfpNWrd4GxI9CMA3NwK5psbaSVVjkbGXZaCediaJv3RN1XbE5FnZNVrJ3FEoi4pY0sn7BLC0yGArfjMxnjcLsXQrdNJtFxM+Ys0PcYa2CEjuBPylNYb4THtxdUobj0jH/YX3D963gKC5WyvGZ+xR7S5jf01yPzeblhWr2ZmErHw0dizivfK6PV91mKursUl6dSh/4qZ+vQ/+XE8QODonDi)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpVj0FLxDAQhf/KMwjtXtq7dBcFQS/qzVMOrWFao2kSkkkvpf/dJIuCEBgm771vZnbx4H23JRJ3YogqaM+IxMlfpNWrd4GxI9CMA3NwK5psbaSVVjkbGXZaCediaJv3RN1XbE5FnZNVrJ3FEoi4pY0sn7BLC0yGArfjMxnjcLsXQrdNJtFxM+Ys0PcYa2CEjuBPylNYb4THtxdUobj0jH/YX3D963gKC5WyvGZ+xR7S5jf01yPzeblhWr2ZmErHw0dizivfK6PV91mKursUl6dSh/4qZ+vQ/+XE8QODonDi)
 
 </div>
 <div class="options-api">
 
-[Playground'da İncele](https://play.vuejs.org/#eNplUE1LxDAQ/StjEbYL0t5LXRQEvag3Tz00prNtNE1CMilC6X83SUkRhJDJfLz3Jm8tHo2pFo9FU7SOW2Ho0in8MdoSDHhlXhKsnQIYGLHyvL8BLJK3KmcAis3YwOnDY/XlTnt1i2G7i/eMNOnBNRkwWkQqcUFFByVAXUNPk3A9COXEgBkGRgtFDkgDTQjcWxuAwDiJBeMsMcUxszCJlsr+BaXUcLtGwiqut930579KST1IBd5Aqlgie3p/hdTIk+IK//bMGqleEbMjxjC+BZVDIv0+m9CpcNr6MDgkhLORjDBm1H56Iq3ggUvBv++7IhnUFZfnGNt6b4fRtj5wxfYL9p+Sjw==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNplUE1LxDAQ/StjEbYL0t5LXRQEvag3Tz00prNtNE1CMilC6X83SUkRhJDJfLz3Jm8tHo2pFo9FU7SOW2Ho0in8MdoSDHhlXhKsnQIYGLHyvL8BLJK3KmcAis3YwOnDY/XlTnt1i2G7i/eMNOnBNRkwWkQqcUFFByVAXUNPk3A9COXEgBkGRgtFDkgDTQjcWxuAwDiJBeMsMcUxszCJlsr+BaXUcLtGwiqut930579KST1IBd5Aqlgie3p/hdTIk+IK//bMGqleEbMjxjC+BZVDIv0+m9CpcNr6MDgkhLORjDBm1H56Iq3ggUvBv++7IhnUFZfnGNt6b4fRtj5wxfYL9p+Sjw==)
 
 </div>
 
-Bir metot handler’ı, kendisini tetikleyen native DOM Event nesnesini otomatik olarak alır — yukarıdaki örnekte, `event.target` aracılığıyla olayı tetikleyen elemente erişebiliyoruz.
+Metot işleyicisi, kendisini tetikleyen yerel DOM Event nesnesini otomatik olarak alır. Yukarıdaki örnekte olayı gönderen elemente `event.target` üzerinden erişebiliyoruz.
 
 <div class="composition-api">
 
-Ayrıca bakınız: [Event Handler’ların Tiplemesi](/guide/typescript/composition-api#typing-event-handlers) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Olay İşleyicilerinin Türlerini Belirtme](/guide/typescript/composition-api#typing-event-handlers) <sup class="vt-badge ts" />
 
 </div>
 <div class="options-api">
 
-Ayrıca bakınız: [Event Handler’ların Tiplemesi](/guide/typescript/options-api#typing-event-handlers) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Olay İşleyicilerinin Türlerini Belirtme](/guide/typescript/options-api#typing-event-handlers) <sup class="vt-badge ts" />
 
 </div>
 
-### Metot vs Inline Tespiti {#method-vs-inline-detection}
+### Metot ve Satır İçi İşleyici Ayrımı {#method-vs-inline-detection}
 
-Template compiler, `v-on` değerinin geçerli bir JavaScript tanımlayıcısı (identifier) veya özellik erişim yolu (property access path) olup olmadığını kontrol ederek metot handler’larını tespit eder. Örneğin `foo`, `foo.bar` ve `foo['bar']` metot handler olarak değerlendirilirken, `foo()` ve `count++` inline handler olarak değerlendirilir.
+Şablon derleyicisi, `v-on` değerinin geçerli bir JavaScript tanımlayıcısı veya özellik erişim yolu olup olmadığına bakarak metot işleyicilerini tespit eder. Örneğin `foo`, `foo.bar` ve `foo['bar']` metot işleyicisi, `foo()` ve `count++` ise satır içi işleyici olarak değerlendirilir.
 
-## Inline Handler’larda Metot Çağırma {#calling-methods-in-inline-handlers}
+## Satır İçi İşleyicilerde Metot Çağırma {#calling-methods-in-inline-handlers}
 
-Doğrudan bir metot adına bağlamak yerine, inline handler içinde metotları da çağırabiliriz. Bu, native event yerine metoda özel argümanlar geçmemize olanak sağlar:
+Doğrudan bir metot adına bağlamak yerine, satır içi işleyicide metot da çağırabiliriz. Böylece metoda yerel olay yerine kendi argümanlarımızı geçirebiliriz:
 
 <div class="composition-api">
 
@@ -160,34 +159,34 @@ methods: {
 </div>
 
 ```vue-html
-<button @click="say('hello')">Merhaba de</button>
-<button @click="say('bye')">Güle güle de</button>
+<button @click="say('hello')">Say hello</button>
+<button @click="say('bye')">Say bye</button>
 ```
 
 <div class="composition-api">
 
-[Playground'da İncele](https://play.vuejs.org/#eNp9jTEOwjAMRa8SeSld6I5CBWdg9ZJGBiJSN2ocpKjq3UmpFDGx+Vn//b/ANYTjOxGcQEc7uyAqkqTQI98TW3ETq2jyYaQYzYNatSArZTzNUn/IK7Ludr2IBYTG4I3QRqKHJFJ6LtY7+zojbIXNk7yfmhahv5msvqS7PfnHGjJVp9w/hu7qKKwfEd1NSg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9jTEOwjAMRa8SeSld6I5CBWdg9ZJGBiJSN2ocpKjq3UmpFDGx+Vn//b/ANYTjOxGcQEc7uyAqkqTQI98TW3ETq2jyYaQYzYNatSArZTzNUn/IK7Ludr2IBYTG4I3QRqKHJFJ6LtY7+zojbIXNk7yfmhahv5msvqS7PfnHGjJVp9w/hu7qKKwfEd1NSg==)
 
 </div>
 <div class="options-api">
 
-[Playground'da İncele](https://play.vuejs.org/#eNptjUEKwjAQRa8yZFO7sfsSi57B7WzGdjTBtA3NVC2ldzehEFwIw8D7vM9f1cX742tmVSsd2sl6aXDgjx8ngY7vNDuBFQeAnsWMXagToQAEWg49h0APLncDAIUcT5LzlKJsqRBfPF3ljQjCvXcknEj0bRYZBzi3zrbPE6o0UBhblKiaKy1grK52J/oA//23IcmNBD8dXeVBtX0BF0pXsg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptjUEKwjAQRa8yZFO7sfsSi57B7WzGdjTBtA3NVC2ldzehEFwIw8D7vM9f1cX742tmVSsd2sl6aXDgjx8ngY7vNDuBFQeAnsWMXagToQAEWg49h0APLncDAIUcT5LzlKJsqRBfPF3ljQjCvXcknEj0bRYZBzi3zrbPE6o0UBhblKiaKy1grK52J/oA//23IcmNBD8dXeVBtX0BF0pXsg==)
 
 </div>
 
-## Inline Handler’larda Event Argümanına Erişim {#accessing-event-argument-in-inline-handlers}
+## Satır İçi İşleyicilerde Olay Argümanına Erişim {#accessing-event-argument-in-inline-handlers}
 
-Bazen inline handler içinde orijinal DOM event’e de erişmemiz gerekir. Bunu, özel `$event` değişkenini kullanarak metoda geçirebilir veya inline arrow function kullanabiliriz:
+Bazen satır içi işleyicide özgün DOM olayına da erişmemiz gerekir. Olayı özel `$event` değişkeniyle bir metoda geçirebilir veya satır içi bir ok fonksiyonu kullanabilirsiniz:
 
 ```vue-html
-<!-- özel `$event` değişkeni kullanılarak -->
-<button @click="warn('Form henüz gönderilemez.', $event)">
-  Gönder
+<!-- özel $event değişkenini kullanarak -->
+<button @click="warn('Form cannot be submitted yet.', $event)">
+  Submit
 </button>
 
-<!-- inline arrow function kullanılarak -->
-<button @click="(event) => warn('Form henüz gönderilemez.', event)">
-  Gönder
+<!-- satır içi ok fonksiyonu kullanarak -->
+<button @click="(event) => warn('Form cannot be submitted yet.', event)">
+  Submit
 </button>
 ```
 
@@ -195,7 +194,7 @@ Bazen inline handler içinde orijinal DOM event’e de erişmemiz gerekir. Bunu,
 
 ```js
 function warn(message, event) {
-  // artık native event’e erişimimiz var
+  // artık yerel olaya erişebiliyoruz
   if (event) {
     event.preventDefault()
   }
@@ -209,7 +208,7 @@ function warn(message, event) {
 ```js
 methods: {
   warn(message, event) {
-    // artık native event nesnesine erişimimiz var
+    // artık yerel olaya erişebiliyoruz
     if (event) {
       event.preventDefault()
     }
@@ -222,9 +221,9 @@ methods: {
 
 ## Olay Değiştiricileri {#event-modifiers}
 
-Olay işleyicileri içinde `event.preventDefault()` veya `event.stopPropagation()` çağırmak oldukça yaygın bir ihtiyaçtır. Bunu metotlar içinde kolayca yapabilsek de, metotların DOM event detaylarıyla uğraşmak yerine yalnızca veri mantığına odaklanması daha iyi olur.
+Olay işleyicilerinde `event.preventDefault()` veya `event.stopPropagation()` çağırmak çok yaygın bir ihtiyaçtır. Bunu metotların içinde rahatça yapabilsek de metotların DOM olayı ayrıntılarıyla uğraşmak yerine yalnızca veri mantığıyla ilgilenmesi daha iyi olur.
 
-Bu sorunu çözmek için Vue, `v-on` için **event değiştiricileri** sağlar. Hatırlarsanız, değiştiriciler nokta ile belirtilen direktif ekleridir.
+Vue bu sorunu çözmek için `v-on` ile kullanılan **olay değiştiricileri** sağlar. Değiştiricilerin (modifier), yönergelerin sonuna nokta ile eklenen son ekler olduğunu hatırlayın.
 
 - `.stop`
 - `.prevent`
@@ -237,63 +236,63 @@ Bu sorunu çözmek için Vue, `v-on` için **event değiştiricileri** sağlar. 
 <!-- tıklama olayının yayılması durdurulur -->
 <a @click.stop="doThis"></a>
 
-<!-- form gönderme olayı artık sayfayı yeniden yüklemez -->
+<!-- submit olayı artık sayfayı yeniden yüklemez -->
 <form @submit.prevent="onSubmit"></form>
 
 <!-- değiştiriciler zincirlenebilir -->
 <a @click.stop.prevent="doThat"></a>
 
-<!-- sadece değiştirici -->
+<!-- yalnızca değiştirici -->
 <form @submit.prevent></form>
 
-<!-- işleyiciler yalnızca event.target elementin kendisi olduğunda tetiklenir -->
-<!-- yani bir alt elementten gelmez -->
+<!-- işleyiciyi yalnızca event.target elementin kendisiyse tetikler -->
+<!-- yani olay bir alt elementten geliyorsa tetiklemez -->
 <div @click.self="doThat">...</div>
 ```
 
 ::: tip
-Değiştiriciler kullanılırken sıralama önemlidir, çünkü ilgili kod aynı sırayla oluşturulur. Bu nedenle `@click.prevent.self` kullanımı, **click’in varsayılan davranışını hem elementin kendisi hem de alt elementleri için engeller**, `@click.self.prevent` ise yalnızca elementin kendisi için click’in varsayılan davranışını engeller.
+Değiştiricileri kullanırken sıra önemlidir, çünkü ilgili kod aynı sırayla üretilir. Bu nedenle `@click.prevent.self`, **elementin kendisinde ve alt elementlerinde tıklamanın varsayılan davranışını** engeller. `@click.self.prevent` ise yalnızca elementin kendisinde tıklamanın varsayılan davranışını engeller.
 :::
 
-`.capture`, `.once` ve `.passive` değiştiricileri, [native `addEventListener` metodunun seçeneklerini](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#options) yansıtır:
+`.capture`, `.once` ve `.passive` değiştiricileri, [yerel `addEventListener` metodunun seçeneklerine](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#options) karşılık gelir:
 
 ```vue-html
-<!-- olay dinleyicisi eklenirken capture modu kullanılır -->
-<!-- yani içteki bir elemana hedeflenen olay -->
-<!-- önce burada işlenir, sonra o elemana geçer -->
+<!-- olay dinleyicisini eklerken capture modunu kullanır -->
+<!-- yani içteki bir elementi hedefleyen olay, o element -->
+<!-- tarafından işlenmeden önce burada işlenir -->
 <div @click.capture="doThis">...</div>
 
-<!-- click olayı en fazla bir kez tetiklenir -->
+<!-- tıklama olayı en fazla bir kez tetiklenir -->
 <a @click.once="doThis"></a>
 
-<!-- scroll olayının varsayılan davranışı (kaydırma) hemen gerçekleşir -->
-<!-- onScroll tamamlanmasını beklemez -->
-<!-- içinde event.preventDefault() olsa bile -->
+<!-- scroll olayının varsayılan davranışı (kaydırma), -->
+<!-- `event.preventDefault()` içerme ihtimaline karşı `onScroll`'un -->
+<!-- tamamlanmasını beklemek yerine hemen gerçekleşir -->
 <div @scroll.passive="onScroll">...</div>
 ```
 
-`.passive` değiştiricisi genellikle mobil cihazlarda performansı artırmak için [touch event dinleyicileriyle birlikte](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#improving_scroll_performance_using_passive_listeners) kullanılır.
+`.passive` değiştiricisi genellikle [mobil cihazlarda performansı artırmak](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#improving_scroll_performance_using_passive_listeners) için dokunma olayı dinleyicileriyle kullanılır.
 
 ::: tip
-`.passive` ve `.prevent` birlikte kullanılmamalıdır, çünkü `.passive` zaten tarayıcıya olayın varsayılan davranışını engellemeyi düşünmediğinizi bildirir ve bunu yaparsanız büyük olasılıkla tarayıcıdan bir uyarı alırsınız.
+`.passive` ve `.prevent` değiştiricilerini birlikte kullanmayın. `.passive`, olayın varsayılan davranışını engelleme niyetinizin _olmadığını_ tarayıcıya zaten bildirir. İkisini birlikte kullanırsanız büyük olasılıkla tarayıcıdan bir uyarı alırsınız.
 :::
 
 ## Tuş Değiştiricileri {#key-modifiers}
 
-Klavye olaylarını dinlerken, genellikle belirli tuşları kontrol etmemiz gerekir. Vue, tuş olaylarını dinlerken `v-on` veya `@` için tuş değiştiricileri eklememize olanak tanır:
+Klavye olaylarını dinlerken genellikle belirli tuşları kontrol etmemiz gerekir. Vue, tuş olaylarını dinlerken `v-on` veya `@` için tuş değiştiricileri eklemeye izin verir:
 
 ```vue-html
-<!-- yalnızca `key` değeri `Enter` olduğunda `submit` çağrılır -->
+<!-- `submit`, yalnızca `key` değeri `Enter` olduğunda çağrılır -->
 <input @keyup.enter="submit" />
 ```
 
-[`KeyboardEvent.key`](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values) üzerinden sağlanan geçerli tuş adlarını kebab-case’e dönüştürerek doğrudan değiştirici olarak kullanabilirsiniz.
+[`KeyboardEvent.key`](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values) üzerinden sunulan geçerli tuş adlarını kebab-case biçimine dönüştürerek doğrudan değiştirici olarak kullanabilirsiniz.
 
 ```vue-html
 <input @keyup.page-down="onPageDown" />
 ```
 
-Yukarıdaki örnekte, handler yalnızca `$event.key` değeri `'PageDown'` olduğunda çağrılır.+
+Yukarıdaki örnekte işleyici yalnızca `$event.key` değeri `'PageDown'` olduğunda çağrılır.
 
 ### Tuş Takma Adları {#key-aliases}
 
@@ -301,7 +300,7 @@ Vue, en sık kullanılan tuşlar için takma adlar sağlar:
 
 - `.enter`
 - `.tab`
-- `.delete` ("Delete" ve "Backspace" tuşlarının her ikisini de kapsar)
+- `.delete` (hem "Delete" hem de "Backspace" tuşunu yakalar)
 - `.esc`
 - `.space`
 - `.up`
@@ -309,17 +308,17 @@ Vue, en sık kullanılan tuşlar için takma adlar sağlar:
 - `.left`
 - `.right`
 
-### Sistem Değiştirici Tuşlar {#system-modifier-keys}
+### Sistem Değiştirici Tuşları {#system-modifier-keys}
 
-Aşağıdaki değiştiricileri, mouse veya klavye olay dinleyicilerini yalnızca ilgili değiştirici tuş basılıyken tetiklemek için kullanabilirsiniz:
+Fare veya klavye olay dinleyicilerini yalnızca ilgili değiştirici tuş basılıyken tetiklemek için aşağıdaki değiştiricileri kullanabilirsiniz:
 
 - `.ctrl`
 - `.alt`
 - `.shift`
 - `.meta`
 
-::: tip Note
-Macintosh klavyelerde meta, command tuşudur (⌘). Windows klavyelerde meta, Windows tuşudur (⊞). Sun Microsystems klavyelerinde meta, dolu elmas (◆) ile gösterilir. MIT ve Lisp machine klavyeleri ile bunların devamı olan Knight keyboard ve space-cadet keyboard gibi bazı klavyelerde meta tuşu “META” olarak etiketlenir. Symbolics klavyelerinde ise meta “META” veya “Meta” olarak etiketlenir.
+::: tip Not
+Macintosh klavyelerinde meta, command tuşudur (⌘). Windows klavyelerinde meta, Windows tuşudur (⊞). Sun Microsystems klavyelerinde meta, içi dolu bir elmasla (◆) işaretlenir. Bazı klavyelerde, özellikle MIT ve Lisp makinesi klavyeleri ile Knight klavyesi ve space-cadet klavyesi gibi ardıllarında meta tuşunun üzerinde “META” yazar. Symbolics klavyelerinde ise “META” veya “Meta” yazar.
 :::
 
 Örneğin:
@@ -328,35 +327,35 @@ Macintosh klavyelerde meta, command tuşudur (⌘). Windows klavyelerde meta, Wi
 <!-- Alt + Enter -->
 <input @keyup.alt.enter="clear" />
 
-<!-- Ctrl + Click -->
-<div @click.ctrl="doSomething">Bir şey yap</div>
+<!-- Ctrl + Tıklama -->
+<div @click.ctrl="doSomething">Do something</div>
 ```
 
 ::: tip
-Modifier tuşlarının normal tuşlardan farklı olduğunu unutmayın ve `keyup` olaylarıyla kullanıldığında, olay tetiklendiği anda basılı olmaları gerekir. Başka bir deyişle, `keyup.ctrl` yalnızca Ctrl tuşuna basılı tutarken bir tuşu bıraktığınızda tetiklenir. Ctrl tuşunu tek başına bıraktığınızda tetiklenmez.
+Değiştirici tuşların normal tuşlardan farklı olduğunu unutmayın. `keyup` olaylarıyla kullanıldıklarında, olay emit edildiği anda basılı olmaları gerekir. Başka bir deyişle `keyup.ctrl`, yalnızca `ctrl` tuşunu basılı tutarken başka bir tuşu bıraktığınızda tetiklenir. Yalnızca `ctrl` tuşunu bırakırsanız tetiklenmez.
 :::
 
 ### `.exact` Değiştiricisi {#exact-modifier}
 
-`.exact` değiştiricisi, bir olayın tetiklenmesi için gereken sistem değiştiricilerinin tam kombinasyonunu kontrol etmenizi sağlar.
+`.exact` değiştiricisi, bir olayı tetiklemek için gereken sistem değiştiricilerinin tam kombinasyonunu belirlemenizi sağlar.
 
 ```vue-html
-<!-- Alt veya Shift basılı olsa bile tetiklenir -->
+<!-- Alt veya Shift tuşuna da basılı olsa bile tetiklenir -->
 <button @click.ctrl="onClick">A</button>
 
 <!-- yalnızca Ctrl basılıyken ve başka hiçbir tuş basılı değilken tetiklenir -->
 <button @click.ctrl.exact="onCtrlClick">A</button>
 
-<!-- yalnızca hiçbir sistem değiştirici tuş basılı değilken tetiklenir -->
+<!-- yalnızca hiçbir sistem değiştirici tuşu basılı değilken tetiklenir -->
 <button @click.exact="onClick">A</button>
 ```
 
-## Mouse Düğmesi Değiştiricileri {#mouse-button-modifiers}
+## Fare Düğmesi Değiştiricileri {#mouse-button-modifiers}
 
 - `.left`
 - `.right`
 - `.middle`
 
-Bu değiştiriciler, handler’ın yalnızca belirli bir mouse düğmesi tarafından tetiklenen olaylara tepki vermesini sağlar.
+Bu değiştiriciler, işleyiciyi belirli bir fare düğmesinin tetiklediği olaylarla sınırlar.
 
-Ancak `.left,` `.right` ve `.middle` değiştirici adları fiziksel mouse tuşlarını birebir ifade etmez; yaygın sağ el düzenine göre tanımlanan “ana”, “ikincil” ve “yardımcı” işaretçi olaylarını temsil eder. Bu nedenle solak bir düzende ana düğme fiziksel olarak sağ tarafta olsa bile .left değiştiricisini tetikler. Benzer şekilde trackpad gibi farklı giriş aygıtlarında tek parmak dokunuş .left, iki parmak dokunuş .right, üç parmak dokunuş ise .middle olarak yorumlanabilir. Genel olarak bu olaylar, kullanılan cihazdan bağımsız şekilde sol/sağ gibi fiziksel konumlara değil, işlevsel rollere dayanır.
+Ancak `.left`, `.right` ve `.middle` adlarının sağ elle kullanılan tipik fare düzenine dayandığını unutmayın. Bu adlar aslında fiziksel düğmeleri değil, sırasıyla "ana", "ikincil" ve "yardımcı" işaretleme aygıtı olay tetikleyicilerini temsil eder. Bu nedenle sol elle kullanılan bir fare düzeninde "ana" düğme fiziksel olarak sağdaki düğme olabilir ama yine de `.left` değiştiricili işleyiciyi tetikler. Bir dokunmatik yüzey de tek parmakla dokunuşta `.left`, iki parmakla dokunuşta `.right`, üç parmakla dokunuşta `.middle` işleyicisini tetikleyebilir. Benzer şekilde "fare" olayları üreten diğer cihazların ve olay kaynaklarının, "sol" ve "sağ" ile hiçbir ilgisi olmayan tetikleme biçimleri olabilir.

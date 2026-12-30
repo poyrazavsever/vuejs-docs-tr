@@ -1,6 +1,6 @@
 # Sınıf ve Stil Bağlamaları {#class-and-style-bindings}
 
-Veri bağlamada yaygın bir ihtiyaç, bir öğenin sınıf listesini ve satır içi stillerini yönetmektir. Hem `class` hem de `style` birer öznitelik olduğu için, tıpkı diğer özniteliklerde olduğu gibi bunlara da dinamik olarak string değeri atamak için `v-bind` kullanabiliriz. Ancak, bu değerleri string birleştirme kullanarak oluşturmaya çalışmak zahmetli ve hataya açık olabilir. Bu nedenle, Vue `class` ve `style` bağlamalarında `v-bind` kullanımında özel iyileştirmeler sağlar. Stringlere ek olarak, bu ifadeler nesne veya dizi olarak da değerlendirilebilir.
+Veri bağlamada yaygın bir ihtiyaç, bir elementin sınıf listesini ve satır içi stillerini yönetmektir. Hem `class` hem de `style` birer nitelik olduğu için, tıpkı diğer niteliklerde olduğu gibi bunlara da dinamik olarak string değeri atamak için `v-bind` kullanabiliriz. Ancak bu değerleri string birleştirerek oluşturmaya çalışmak zahmetli ve hataya açık olabilir. Bu nedenle Vue, `v-bind` yönergesi (directive) `class` ve `style` ile kullanıldığında özel iyileştirmeler sağlar. İfadeler string'lerin yanı sıra nesne veya dizi de döndürebilir.
 
 ## HTML Sınıflarını Bağlama {#binding-html-classes}
 
@@ -14,15 +14,15 @@ Veri bağlamada yaygın bir ihtiyaç, bir öğenin sınıf listesini ve satır i
 
 ### Nesnelere Bağlama {#binding-to-objects}
 
-Sınıfları dinamik olarak açıp kapatmak için `:class`'a (`v-bind:class` kısaltması) bir nesne aktarabiliriz:
+Sınıfları dinamik olarak açıp kapatmak için `:class`'a (`v-bind:class` için kısa yazım) bir nesne geçirebiliriz:
 
 ```vue-html
 <div :class="{ active: isActive }"></div>
 ```
 
-Yukarıdaki söz dizimi, `active` sınıfının varlığının `isActive` veri özelliğinin [doğruluk değerine](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) göre belirleneceği anlamına gelir.
+Yukarıdaki söz dizimi, `active` sınıfının bulunup bulunmayacağının, `isActive` veri özelliğinin [doğru değerli](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) (truthy) olup olmamasına göre belirleneceği anlamına gelir.
 
-Nesneye daha fazla alan ekleyerek birden fazla sınıfın açılıp kapanmasını sağlayabilirsiniz. Ayrıca `:class` yönergesi, düz `class` özniteliği ile bir arada bulunabilir. Aşağıdaki durum:
+Nesneye daha fazla alan ekleyerek birden fazla sınıfın açılıp kapanmasını sağlayabilirsiniz. Ayrıca `:class` yönergesi, düz `class` niteliğiyle bir arada bulunabilir. Durumumuz (state) şöyle olsun:
 
 <div class="composition-api">
 
@@ -46,7 +46,7 @@ data() {
 
 </div>
 
-Ve aşağıdaki şablon göz önüne alındığında:
+Şablonumuz da şöyle olsun:
 
 ```vue-html
 <div
@@ -55,13 +55,13 @@ Ve aşağıdaki şablon göz önüne alındığında:
 ></div>
 ```
 
-Şu çıktıyı üretecektir:
+Bu, şu çıktıyı üretir:
 
 ```vue-html
 <div class="static active"></div>
 ```
 
-`isActive` veya `hasError` değiştiğinde, sınıf listesi buna göre güncellenecektir. Örneğin, `hasError` `true` olursa sınıf listesi `"static active text-danger"` olacaktır.
+`isActive` veya `hasError` değiştiğinde sınıf listesi buna göre güncellenir. Örneğin `hasError` `true` olursa sınıf listesi `"static active text-danger"` olur.
 
 Bağlanan nesnenin satır içi olması gerekmez:
 
@@ -95,13 +95,13 @@ data() {
 <div :class="classObject"></div>
 ```
 
-Yukarıdaki örnek, şu çıktıyı üretecektir:
+Bu, şu çıktıyı üretir:
 
 ```vue-html
 <div class="active"></div>
 ```
 
-Ayrıca bir nesne döndüren [hesaplanmış özelliğe (computed property)](./computed) de bağlama yapabiliriz. Bu yaygın ve güçlü bir kalıptır:
+Ayrıca nesne döndüren bir [hesaplanan özelliğe](./computed) (computed property) de bağlama yapabiliriz. Bu yaygın ve güçlü bir kalıptır:
 
 <div class="composition-api">
 
@@ -144,7 +144,7 @@ computed: {
 
 ### Dizilere Bağlama {#binding-to-arrays}
 
-Bir sınıf listesi uygulamak için `:class` özniteliğini bir diziye bağlayabiliriz:
+Bir sınıf listesi uygulamak için `:class`'ı bir diziye bağlayabiliriz:
 
 <div class="composition-api">
 
@@ -172,7 +172,7 @@ data() {
 <div :class="[activeClass, errorClass]"></div>
 ```
 
-Yukarıdaki örnek, şu çıktıyı üretecektir:
+Bu, şu çıktıyı üretir:
 
 ```vue-html
 <div class="active text-danger"></div>
@@ -184,9 +184,9 @@ Listedeki bir sınıfı koşullu olarak açıp kapatmak isterseniz, bunu bir ü�
 <div :class="[isActive ? activeClass : '', errorClass]"></div>
 ```
 
-Bu `errorClass`'ı her zaman uygulayacak, ancak `activeClass` yalnızca `isActive` doğru değerli (truthy) olduğunda uygulanacaktır.
+Burada `errorClass` her zaman, `activeClass` ise yalnızca `isActive` doğru değerli olduğunda uygulanır.
 
-Ancak birden fazla koşullu sınıfınız olduğunda bu biraz karmaşık hale gelebilir. Bu nedenle, dizi söz dizimi içinde nesne söz dizimi kullanmak da mümkündür:
+Ancak birden fazla koşullu sınıfınız olduğunda bu yazım biraz uzayabilir. Bu nedenle dizi söz dizimi içinde nesne söz dizimi kullanmak da mümkündür:
 
 ```vue-html
 <div :class="[{ [activeClass]: isActive }, errorClass]"></div>
@@ -196,7 +196,7 @@ Ancak birden fazla koşullu sınıfınız olduğunda bu biraz karmaşık hale ge
 
 > Bu bölüm [Bileşenler](/guide/essentials/component-basics) hakkında bilgi sahibi olduğunuzu varsayar. Dilerseniz bu bölümü atlayıp daha sonra geri dönebilirsiniz.
 
-Bileşen tek bir kök öğeden oluşuyorsa, kullanılan `class` öznitelikleri bu kök öğeye aktarılır ve halihazırda var olan sınıflarla birleştirilir.
+Tek kök elementi olan bir bileşende `class` niteliğini kullandığınızda bu sınıflar bileşenin kök elementine eklenir ve elementte zaten bulunan sınıflarla birleştirilir.
 
 Örneğin, aşağıdaki şablona sahip `MyComponent` adında bir bileşenimiz olduğunu varsayalım:
 
@@ -212,7 +212,7 @@ Ardından bileşeni kullanırken bazı sınıflar ekleyelim:
 <MyComponent class="baz boo" />
 ```
 
-HTML çıktısı şu şekilde olacaktır:
+HTML çıktısı şu şekilde olur:
 
 ```vue-html
 <p class="foo bar baz boo">Hi!</p>
@@ -224,13 +224,13 @@ Aynı durum sınıf bağlamaları için de geçerlidir:
 <MyComponent :class="{ active: isActive }" />
 ```
 
-`isActive` doğru değerli (truthy) olduğunda HTML çıktısı şu şekilde olacaktır:
+`isActive` doğru değerli olduğunda HTML çıktısı şu şekilde olur:
 
 ```vue-html
 <p class="foo bar active">Hi!</p>
 ```
 
-Bileşeninizin birden fazla kök öğesi varsa, bu sınıfı hangi öğenin alacağını tanımlamanız gerekir. Bunu `$attrs` bileşen özelliğini kullanarak yapabilirsiniz:
+Bileşeninizin birden fazla kök elementi varsa bu sınıfı hangi elementin alacağını belirtmeniz gerekir. Bunu `$attrs` bileşen özelliğini kullanarak yapabilirsiniz:
 
 ```vue-html
 <!-- MyComponent şablonu $attrs kullanıyor -->
@@ -242,20 +242,20 @@ Bileşeninizin birden fazla kök öğesi varsa, bu sınıfı hangi öğenin alac
 <MyComponent class="baz" />
 ```
 
-Şu çıktıyı üretecektir:
+Bu, şu çıktıyı üretir:
 
 ```html
 <p class="baz">Hi!</p>
 <span>This is a child component</span>
 ```
 
-Bileşen öznitelik kalıtımı hakkında daha fazla bilgiyi [aktarılacak öznitelikler (fallthrough attributes)](/guide/components/attrs) bölümünde bulabilirsiniz.
+Bileşenlerde nitelik kalıtımı hakkında daha fazla bilgiyi [Aktarılan Nitelikler](/guide/components/attrs) (fallthrough attributes) bölümünde bulabilirsiniz.
 
 ## Satır İçi Stilleri Bağlama {#binding-inline-styles}
 
 ### Nesnelere Bağlama {#binding-to-objects-1}
 
-`:style` JavaScript nesne değerlerine bağlamayı destekler - bu, [HTML öğesinin `style` özelliğine](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) karşılık gelir:
+`:style`, JavaScript nesne değerlerine bağlamayı destekler. Bu, bir [HTML elementinin `style` özelliğine](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) karşılık gelir:
 
 <div class="composition-api">
 
@@ -283,7 +283,7 @@ data() {
 <div :style="{ color: activeColor, fontSize: fontSize + 'px' }"></div>
 ```
 
-camelCase anahtarların kullanılması önerilse de `:style` aynı zamanda (gerçek CSS'deki kullanım şekillerine karşılık gelen) kebab-case CSS özellik anahtarlarını da destekler - örneğin:
+camelCase anahtarlar önerilse de `:style`, gerçek CSS'teki kullanıma karşılık gelen kebab-case CSS özellik anahtarlarını da destekler. Örneğin:
 
 ```vue-html
 <div :style="{ 'font-size': fontSize + 'px' }"></div>
@@ -321,9 +321,9 @@ data() {
 <div :style="styleObject"></div>
 ```
 
-Yine, nesne stil bağlaması genellikle nesne döndüren hesaplanmış özellikler (computed properties) ile birlikte kullanılır.
+Nesneyle stil bağlama da genellikle nesne döndüren hesaplanan özelliklerle birlikte kullanılır.
 
-`:style` yönergeleri, tıpkı `:class` gibi, düz stil öznitelikleriyle birlikte kullanılabilir.
+`:style` yönergeleri de tıpkı `:class` gibi normal `style` nitelikleriyle bir arada bulunabilir.
 
 Şablon:
 
@@ -339,7 +339,7 @@ Yine, nesne stil bağlaması genellikle nesne döndüren hesaplanmış özellikl
 
 ### Dizilere Bağlama {#binding-to-arrays-1}
 
-`:style` özniteliğini birden fazla stil nesnesinden oluşan bir diziye bağlayabiliriz. Bu nesneler birleştirilecek ve aynı öğeye uygulanacaktır.
+`:style`'ı birden fazla stil nesnesinden oluşan bir diziye bağlayabiliriz. Bu nesneler birleştirilir ve aynı elemente uygulanır:
 
 ```vue-html
 <div :style="[baseStyles, overridingStyles]"></div>
@@ -347,7 +347,7 @@ Yine, nesne stil bağlaması genellikle nesne döndüren hesaplanmış özellikl
 
 ### Otomatik Ön Ek Ekleme {#auto-prefixing}
 
-`:style` içinde [tarayıcıya özgü ön ek](https://developer.mozilla.org/en-US/docs/Glossary/Vendor_Prefix) gerektiren bir CSS özelliği kullandığınızda, Vue uygun ön eki otomatik olarak ekler. Vue bunu, mevcut tarayıcıda hangi stil özelliklerinin desteklendiğini çalışma zamanında kontrol ederek yapar. Eğer tarayıcı belirli bir özelliği desteklemiyorsa, desteklenen bir tanesini bulmak için çeşitli ön ekli varyantlar test edilir.
+`:style` içinde [tarayıcıya özgü ön ek](https://developer.mozilla.org/en-US/docs/Glossary/Vendor_Prefix) gerektiren bir CSS özelliği kullandığınızda, Vue uygun ön eki otomatik olarak ekler. Vue bunu, mevcut tarayıcıda hangi stil özelliklerinin desteklendiğini çalışma zamanında kontrol ederek yapar. Tarayıcı belirli bir özelliği desteklemiyorsa Vue, desteklenen birini bulmak için çeşitli ön ekli varyantları dener.
 
 ### Çoklu Değerler {#multiple-values}
 
@@ -357,4 +357,4 @@ Bir stil özelliğine birden fazla (ön ekli) değerden oluşan bir dizi sağlay
 <div :style="{ display: ['-webkit-box', '-ms-flexbox', 'flex'] }"></div>
 ```
 
-Bu, dizideki değerlerden yalnızca tarayıcının desteklediği son değeri işleyecektir. Bu örnekte flexbox'ın ön eksiz sürümünü destekleyen tarayıcılar için `display: flex` çıktısını üretecektir.
+Bu, dizideki değerlerden yalnızca tarayıcının desteklediği sonuncusunu render eder. Bu örnekte, flexbox'ın ön eksiz sürümünü destekleyen tarayıcılar için `display: flex` render edilir.

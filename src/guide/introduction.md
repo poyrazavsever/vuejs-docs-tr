@@ -7,7 +7,7 @@ footer: false
 :::info Vue 3 dokümantasyonunu okuyorsunuz!
 
 - Vue 2 desteği **31 Aralık 2023** itibarıyla sona ermiştir. [Vue 2 EOL](https://v2.vuejs.org/eol/) hakkında daha fazla bilgi edinin.
-- Vue 2’den yükseltme mi yapıyorsunuz? [Geçiş Kılavuzu](https://v3-migration.vuejs.org/)'na göz atın.
+- Vue 2'den yükseltme mi yapıyorsunuz? [Geçiş Rehberi](https://v3-migration.vuejs.org/)'ne göz atın.
   :::
 
 <style src="@theme/styles/vue-mastery.css"></style>
@@ -25,7 +25,7 @@ footer: false
 
 ## Vue Nedir? {#what-is-vue}
 
-Vue (**/vjuː/** olarak okunur, **view** gibi), kullanıcı arayüzleri oluşturmak için kullanılan bir JavaScript framework'üdür. Standart HTML, CSS ve JavaScript üzerine inşa edilir ve her karmaşıklıkta kullanıcı arayüzlerini verimli bir şekilde geliştirmenize yardımcı olan bildirimsel (declarative), bileşen (component) tabanlı bir programlama modeli sunar.
+Vue (/vjuː/ olarak okunur, **view** gibi), kullanıcı arayüzleri oluşturmak için kullanılan bir JavaScript framework'üdür. Standart HTML, CSS ve JavaScript üzerine inşa edilir ve her karmaşıklıkta kullanıcı arayüzünü verimli bir şekilde geliştirmenize yardımcı olan bildirimsel (declarative), bileşen tabanlı bir programlama modeli sunar.
 
 İşte minimal bir örnek:
 
@@ -81,38 +81,38 @@ const count = ref(0)
   </button>
 </div>
 
-Yukarıdaki örnek Vue'nun iki temel özelliğini göstermektedir:
+Yukarıdaki örnek Vue'nun iki temel özelliğini gösterir:
 
-- **Bildirimsel Oluşturma (Declarative Rendering)**: Vue, HTML çıktısını JavaScript durumuna (state) dayalı olarak bildirimsel bir şekilde tanımlamamıza olanak tanıyan bir şablon (template) sözdizimi ile standart HTML'i genişletir.
+- **Bildirimsel Render Etme**: Vue, standart HTML'i bir şablon söz dizimiyle genişletir. Bu söz dizimi, HTML çıktısını JavaScript durumuna (state) dayalı olarak bildirimsel bir şekilde tanımlamamızı sağlar.
 
-- **Tepkisellik (Reactivity)**: Vue, JavaScript durum (state) değişikliklerini otomatik olarak izler ve değişiklikler gerçekleştiğinde DOM'u verimli bir şekilde günceller.
+- **Tepkisellik (reactivity)**: Vue, JavaScript durumundaki değişiklikleri otomatik olarak izler ve değişiklik olduğunda DOM'u verimli bir şekilde günceller.
 
-Şimdiden sorularınız olabilir - endişelenmeyin. Kılavuzun geri kalanında en küçük ayrıntısına kadar her şeyi ele alacağız. Şimdilik Vue'nun sunduklarına dair üst düzey bir anlayışa sahip olabilmeniz için lütfen okumaya devam edin.
+Şimdiden sorularınız olabilir, endişelenmeyin. Dokümantasyonun geri kalanında en küçük ayrıntısına kadar her şeyi ele alacağız. Şimdilik Vue'nun sunduklarını genel hatlarıyla anlamak için lütfen okumaya devam edin.
 
 :::tip Ön Koşullar
-Dokümantasyonun geri kalanı temel düzeyde HTML, CSS ve JavaScript bilgisine sahip olduğunuzu varsayar. Frontend (önyüz) geliştirmede tamamen yeniyseniz, ilk adımınız olarak doğrudan bir framework'e atlamak çok iyi bir fikir olmayabilir - önce temelleri kavrayıp sonra geri dönün! İhtiyaç duyarsanız düzeyinizi bu [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript), [HTML](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML) ve [CSS](https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps) özetleriyle kontrol edebilirsiniz. Diğer framework'lerle olan önceki deneyiminiz yardımcı olur, ancak şart değildir.
+Dokümantasyonun geri kalanı temel düzeyde HTML, CSS ve JavaScript bildiğinizi varsayar. Frontend geliştirmede tamamen yeniyseniz ilk adım olarak doğrudan bir framework'e atlamak çok iyi bir fikir olmayabilir. Önce temelleri kavrayın, sonra geri dönün! Gerekirse bilgi düzeyinizi bu [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript), [HTML](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML) ve [CSS](https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps) özetleriyle kontrol edebilirsiniz. Diğer framework'lerle ilgili deneyiminiz işinize yarar ama şart değildir.
 :::
 
-## Aşamalı Framework (The Progressive Framework) {#the-progressive-framework}
+## Aşamalı Framework {#the-progressive-framework}
 
-Vue, frontend geliştirmede ihtiyaç duyulan yaygın özelliklerin çoğunu kapsayan bir framework ve ekosistemdir. Ancak web son derece çeşitlidir; web üzerinde oluşturduğumuz şeyler form ve ölçek olarak büyük ölçüde değişebilir. Vue, bu durum göz önünde bulundurularak esnek ve kademeli olarak benimsenebilecek şekilde tasarlanmıştır. Kullanım durumunuza bağlı olarak Vue, farklı şekillerde kullanılabilir:
+Vue, frontend geliştirmede ihtiyaç duyulan yaygın özelliklerin çoğunu kapsayan bir framework ve ekosistemdir. Ancak web son derece çeşitlidir. Web için geliştirdiğimiz şeyler biçim ve ölçek olarak büyük ölçüde değişebilir. Vue bu nedenle esnek olacak ve kademeli olarak benimsenebilecek şekilde tasarlanmıştır. Vue'yu kullanım senaryonuza göre farklı şekillerde kullanabilirsiniz:
 
-- Bir derleme adımı olmadan statik HTML'i zenginleştirmek
-- Herhangi bir sayfaya Web Bileşenleri (Web Components) olarak gömmek
-- Tek Sayfalı Uygulama (Single-Page Application - SPA)
-- Fullstack / Sunucu Tarafı Oluşturma (Server-Side Rendering - SSR)
-- Jamstack / Statik Site Üretimi (Static Site Generation - SSG)
-- Masaüstü, mobil, WebGL ve hatta terminali hedeflemek
+- Derleme adımı (build step) olmadan statik HTML'i zenginleştirmek
+- Herhangi bir sayfaya Web Bileşenleri olarak gömmek
+- Tek Sayfalı Uygulama (SPA)
+- Fullstack / Sunucu Tarafında Render Etme (SSR)
+- Jamstack / Statik Site Üretimi (SSG)
+- Masaüstünü, mobili, WebGL'i ve hatta terminali hedeflemek
 
-Bu kavramlar gözünüzü korkutuyorsa endişelenmeyin! Eğitim ve kılavuz yalnızca temel HTML ve JavaScript bilgisi gerektirir; bunlardan herhangi birinde uzman olmadan da anlatılanları takip edebilmelisiniz.
+Bu kavramlar gözünüzü korkutuyorsa endişelenmeyin! Eğitim ve rehber yalnızca temel HTML ve JavaScript bilgisi gerektirir. Bunların hiçbirinde uzman olmadan da anlatılanları takip edebilirsiniz.
 
-Eğer Vue'yu teknoloji yığınınızla (stack) en iyi nasıl entegre edebileceğinizle ilgilenen deneyimli bir geliştiriciyseniz veya bu terimlerin ne anlama geldiğini merak ediyorsanız, bunları [Vue'yu Kullanma Yolları](/guide/extras/ways-of-using-vue) bölümünde daha ayrıntılı olarak tartışıyoruz.
+Vue'yu kullandığınız teknolojilerle en iyi nasıl bir araya getireceğinizi araştıran deneyimli bir geliştiriciyseniz veya bu terimlerin ne anlama geldiğini merak ediyorsanız, bunları [Vue Kullanım Yolları](/guide/extras/ways-of-using-vue) sayfasında daha ayrıntılı ele alıyoruz.
 
-Esnekliğe rağmen, Vue'nun nasıl çalıştığına dair temel bilgi tüm bu kullanım durumlarında ortaktır. Şu an sadece bir başlangıç seviyesinde olsanız bile, bu yolda edindiğiniz bilgiler gelecekte daha iddialı hedeflerin üstesinden geldikçe faydalı olmaya devam edecektir. Eğer deneyimliyseniz, hedeflerinize ulaşmak için çözmeye çalıştığınız problemlere bağlı olarak Vue'dan faydalanmanın optimal yolunu aynı verimlilikle bulabilirsiniz. Vue'ya "Aşamalı Framework (The Progressive Framework)" dememizin nedeni de budur: O sizinle birlikte büyüyebilen ve ihtiyaçlarınıza uyum sağlayabilen bir framework'tür.
+Bu esnekliğe rağmen Vue'nun nasıl çalıştığına dair temel bilgi, tüm bu kullanım senaryolarında ortaktır. Şu an yeni başlıyor olsanız bile yol boyunca edindiğiniz bilgiler, ileride daha iddialı hedeflere yöneldiğinizde de işinize yarar. Deneyimliyseniz çözmeye çalıştığınız problemlere göre Vue'dan en uygun şekilde yararlanabilir, aynı üretkenliği koruyabilirsiniz. Vue'ya "Aşamalı Framework" dememizin nedeni budur: sizinle birlikte büyüyebilen ve ihtiyaçlarınıza uyum sağlayabilen bir framework'tür.
 
 ## Tek Dosyalı Bileşenler {#single-file-components}
 
-Derleme aracı etkinleştirilmiş çoğu Vue projesinde, Vue bileşenlerini **Tek Dosyalı Bileşen (Single-File Component)** (SFC olarak kısaltılır veya `*.vue` dosyaları olarak da bilinir) adı verilen HTML benzeri bir dosya formatı kullanarak yazarız. Adından da anlaşıldığı gibi bir Vue SFC; bileşenin mantığını (JavaScript), şablonunu (template - HTML) ve stillerini (CSS) tek bir dosyada kapsüller. İşte SFC formatında yazılmış önceki örneğimiz:
+Derleme aracı kullanan çoğu Vue projesinde bileşenleri, HTML benzeri bir dosya biçimi olan **Tek Dosyalı Bileşen (Single-File Component)** ile yazarız. Bu biçim `*.vue` dosyaları olarak da bilinir ve **SFC** olarak kısaltılır. Adından da anlaşılacağı gibi bir Vue SFC'si bileşenin mantığını (JavaScript), şablonunu (HTML) ve stillerini (CSS) tek bir dosyada toplar. Önceki örneğin SFC biçiminde yazılmış hâli şöyledir:
 
 <div class="options-api">
 
@@ -160,40 +160,40 @@ button {
 
 </div>
 
-SFC, Vue'nun belirleyici bir özelliğidir ve kullanım durumunuz bunu gerektirecek bir derleme (build) kurulumunu haklı çıkarıyorsa Vue bileşenleri yazmanın **önerilen** yoludur. SFC'nin [nasıl ve neden](/guide/scaling-up/sfc) olduğuna dair bu kendi bölümünde daha fazlasını öğrenebilirsiniz - ancak şimdilik yalnızca Vue'nun sizin için tüm derleme araçları kurulumunu halledeceğini bilmeniz yeterlidir.
+SFC, Vue'nun belirleyici bir özelliğidir ve kullanım senaryonuz bir derleme kurulumunu gerektiriyor**sa** Vue bileşenleri yazmanın önerilen yoludur. [SFC'nin nasıl ve neden kullanıldığı](/guide/scaling-up/sfc) hakkında kendi bölümünde daha fazla bilgi edinebilirsiniz. Şimdilik tüm derleme araçlarının kurulumunu Vue'nun sizin yerinize yapacağını bilmeniz yeterlidir.
 
 ## API Stilleri {#api-styles}
 
-Vue bileşenleri (components) iki farklı API stilinde yazılabilir: **Options API** ve **Composition API**.
+Vue bileşenleri iki farklı API stiliyle yazılabilir: **Options API** ve **Composition API**.
 
 ### Options API {#options-api}
 
-Options API ile bir bileşenin mantığını, `data`, `methods` ve `mounted` gibi seçeneklerin bulunduğu bir nesne (object) kullanarak tanımlarız. Seçenekler aracılığıyla tanımlanan özellikler, fonksiyonların içindeki bileşen örneğine (component instance) işaret eden `this` anahtar kelimesi üzerinde dışarıya sunulur:
+Options API ile bir bileşenin mantığını `data`, `methods` ve `mounted` gibi seçeneklerden oluşan bir nesneyle tanımlarız. Seçeneklerle tanımlanan özelliklere fonksiyonların içinde `this` üzerinden erişilir. `this`, bileşen örneğini (instance) işaret eder:
 
 ```vue
 <script>
 export default {
-  // data() içinden döndürülen özellikler tepkisel bir duruma (reactive state)
-  // dönüşür ve `this` üzerinde erişilebilir hale gelir.
+  // data() içinden döndürülen özellikler tepkisel duruma dönüşür
+  // ve `this` üzerinden erişilebilir hâle gelir.
   data() {
     return {
       count: 0
     }
   },
 
-  // methods (metotlar), durumu değiştiren ve güncellemeleri tetikleyen fonksiyonlardır.
-  // Bunlar şablonlar (templates) içinde olay işleyicileri (event handlers) olarak bağlanabilirler.
+  // Metotlar, durumu değiştiren ve güncellemeleri tetikleyen fonksiyonlardır.
+  // Şablonlarda olay işleyicisi olarak bağlanabilirler.
   methods: {
     increment() {
       this.count++
     }
   },
 
-  // Yaşam döngüsü kancaları (Lifecycle hooks), bileşenin yaşam
-  // döngüsünün farklı aşamalarında çağrılır.
-  // Bu fonksiyon bileşen bağlandığında (mounted) çağrılacaktır.
+  // Yaşam döngüsü kancaları, bileşenin yaşam döngüsünün
+  // farklı aşamalarında çağrılır.
+  // Bu fonksiyon, bileşen mount edildiğinde çağrılır.
   mounted() {
-    console.log(`Başlangıçtaki sayı ${this.count} idi.`)
+    console.log(`The initial count is ${this.count}.`)
   }
 }
 </script>
@@ -203,29 +203,29 @@ export default {
 </template>
 ```
 
-[Playground Üzerinde Deneyin](https://play.vuejs.org/#eNptkMFqxCAQhl9lkB522ZL0HNKlpa/Qo4e1ZpLIGhUdl5bgu9es2eSyIMio833zO7NP56pbRNawNkivHJ25wV9nPUGHvYiaYOYGoK7Bo5CkbgiBBOFy2AkSh2N5APmeojePCkDaaKiBt1KnZUuv3Ky0PppMsyYAjYJgigu0oEGYDsirYUAP0WULhqVrQhptF5qHQhnpcUJD+wyQaSpUd/Xp9NysVY/yT2qE0dprIS/vsds5Mg9mNVbaDofL94jZpUgJXUKBCvAy76ZUXY53CTd5tfX2k7kgnJzOCXIF0P5EImvgQ2olr++cbRE4O3+t6JxvXj0ptXVpye1tvbFY+ge/NJZt)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptkMFqxCAQhl9lkB522ZL0HNKlpa/Qo4e1ZpLIGhUdl5bgu9es2eSyIMio833zO7NP56pbRNawNkivHJ25wV9nPUGHvYiaYOYGoK7Bo5CkbgiBBOFy2AkSh2N5APmeojePCkDaaKiBt1KnZUuv3Ky0PppMsyYAjYJgigu0oEGYDsirYUAP0WULhqVrQhptF5qHQhnpcUJD+wyQaSpUd/Xp9NysVY/yT2qE0dprIS/vsds5Mg9mNVbaDofL94jZpUgJXUKBCvAy76ZUXY53CTd5tfX2k7kgnJzOCXIF0P5EImvgQ2olr++cbRE4O3+t6JxvXj0ptXVpye1tvbFY+ge/NJZt)
 
 ### Composition API {#composition-api}
 
-Composition API ile bir bileşenin mantığını içe aktarılan API fonksiyonlarını kullanarak tanımlarız. SFC'lerde Composition API tipik olarak [`<script setup>`](/api/sfc-script-setup) ile birlikte kullanılır. `setup` özniteliği (attribute), Composition API'yi daha az basmakalıp kod (boilerplate) ile kullanmamıza olanak tanıyan derleme zamanı (compile-time) dönüşümlerini Vue'nun gerçekleştirmesini sağlayan bir ipucudur. Örneğin `<script setup>` içinde bildirilen içe aktarmalar ve en üst düzey değişkenler/fonksiyonlar doğrudan şablon (template) içinde kullanılabilir.
+Composition API ile bir bileşenin mantığını, içe aktarılan API fonksiyonlarını kullanarak tanımlarız. SFC'lerde Composition API genellikle [`<script setup>`](/api/sfc-script-setup) ile birlikte kullanılır. `setup` niteliği, Vue'ya derleme zamanında bazı dönüşümler yapmasını söyleyen bir ipucudur. Bu dönüşümler sayesinde Composition API'yi daha az boilerplate ile kullanabiliriz. Örneğin `<script setup>` içinde tanımlanan import'lar ve üst düzey değişkenler / fonksiyonlar doğrudan şablonda kullanılabilir.
 
-Aşağıda, sadece Composition API ve `<script setup>` kullanılmış tamamen aynı şablona sahip bir önceki bileşenin Composition API versiyonu bulunmaktadır:
+Aynı bileşenin, şablonu hiç değişmeden Composition API ve `<script setup>` ile yazılmış hâli şöyledir:
 
 ```vue
 <script setup>
 import { ref, onMounted } from 'vue'
 
-// tepkisel durum (reactive state)
+// tepkisel durum
 const count = ref(0)
 
-// durumu (state) değiştiren ve güncellemeleri tetikleyen fonksiyonlar
+// durumu değiştiren ve güncellemeleri tetikleyen fonksiyonlar
 function increment() {
   count.value++
 }
 
-// yaşam döngüsü kancaları (lifecycle hooks)
+// yaşam döngüsü kancaları
 onMounted(() => {
-  console.log(`Başlangıçtaki sayı ${count.value} idi.`)
+  console.log(`The initial count is ${count.value}.`)
 })
 </script>
 
@@ -234,48 +234,49 @@ onMounted(() => {
 </template>
 ```
 
-[Playground Üzerinde Deneyin](https://play.vuejs.org/#eNpNkMFqwzAQRH9lMYU4pNg9Bye09NxbjzrEVda2iLwS0spQjP69a+yYHnRYad7MaOfiw/tqSliciybqYDxDRE7+qsiM3gWGGQJ2r+DoyyVivEOGLrgRDkIdFCmqa1G0ms2EELllVKQdRQa9AHBZ+PLtuEm7RCKVd+ChZRjTQqwctHQHDqbvMUDyd7mKip4AGNIBRyQujzArgtW/mlqb8HRSlLcEazrUv9oiDM49xGGvXgp5uT5his5iZV1f3r4HFHvDprVbaxPhZf4XkKub/CDLaep1T7IhGRhHb6WoTADNT2KWpu/aGv24qGKvrIrr5+Z7hnneQnJu6hURvKl3ryL/ARrVkuI=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpNkMFqwzAQRH9lMYU4pNg9Bye09NxbjzrEVda2iLwS0spQjP69a+yYHnRYad7MaOfiw/tqSliciybqYDxDRE7+qsiM3gWGGQJ2r+DoyyVivEOGLrgRDkIdFCmqa1G0ms2EELllVKQdRQa9AHBZ+PLtuEm7RCKVd+ChZRjTQqwctHQHDqbvMUDyd7mKip4AGNIBRyQujzArgtW/mlqb8HRSlLcEazrUv9oiDM49xGGvXgp5uT5his5iZV1f3r4HFHvDprVbaxPhZf4XkKub/CDLaep1T7IhGRhHb6WoTADNT2KWpu/aGv24qGKvrIrr5+Z7hnneQnJu6hURvKl3ryL/ARrVkuI=)
 
 ### Hangisini Seçmeliyim? {#which-to-choose}
 
-Her iki API stili de yaygın kullanım durumlarını karşılayabilecek kapasitededir. Onlar tamamen aynı çekirdek sisteme dayanan farklı arayüzlerdir. Hatta, Options API aslında Composition API'nin üzerine inşa edilmiştir! Vue hakkındaki temel kavramlar ve bilgiler bu iki stil arasında ortaktır.
+Her iki API stili de yaygın kullanım senaryolarını eksiksiz karşılar. Bunlar tamamen aynı temel sisteme dayanan farklı arayüzlerdir. Hatta Options API, Composition API'nin üzerine inşa edilmiştir! Vue ile ilgili temel kavramlar ve bilgiler iki stilde de ortaktır.
 
-Options API genel yapısı (örnekte `this` ile gösterildiği gibi) etrafında dönerken nesne yönelimli programlama (OOP) dillerinden gelen kullanıcılar için sınıf-tabanlı zihinsel modelle daha uyumlu olabilmektedir. Ayrıca, tepkisellik (reactivity) ile ilgili detayları soyutlaması ve ilgili kod parçalarını belirli seçenek grupları üzerinden yönetmeye zorlamasıyla başlangıç düzeyindekiler için daha uygundur.
+Options API'nin merkezinde "bileşen örneği" kavramı (örnekte görülen `this`) vardır. Bu yaklaşım, nesne yönelimli dillerden gelen kullanıcıların alışık olduğu sınıf tabanlı düşünme biçimine genellikle daha iyi uyar. Tepkisellik ayrıntılarını soyutladığı ve kodun seçenek gruplarına göre düzenlenmesini zorunlu kıldığı için yeni başlayanlara da daha uygundur.
 
-Composition API ise doğrudan fonksiyon çerçevesine bağlı tepkisel (reactive) durum değişkenleri tanımlama ile karmaşıklığı yönetmek için durumu birden çok fonksiyondan bir araya getirme mantığı etrafında dönmektedir. Diğerine nazaran daha bağımsız formda olduğu için etkili bir biçimde kullanabilmek adına Vue'da tepkiselliğin çalışma sistemini anlamak şarttır. Bunun bir getirisi olarak da yapısıyla sağladığı özgürlük düzeyi, mantığı organize etmekte ve tekrar kullanabilmekte daha güçlü örüntülere imkan tanımasını beraberinde getirir.
+Composition API'nin merkezinde ise tepkisel durum değişkenlerini doğrudan fonksiyon kapsamında tanımlamak ve karmaşıklığı yönetmek için birden çok fonksiyondan gelen durumu birleştirmek vardır. Daha serbest biçimlidir ve etkili kullanılabilmesi için Vue'da tepkiselliğin nasıl çalıştığını anlamak gerekir. Buna karşılık esnekliği, mantığı düzenlemek ve yeniden kullanmak için daha güçlü kalıplara olanak tanır.
 
-Söz konusu bu iki stili karşılaştırmak ve Composition API stili kullanmanın potansiyel yararlarını geniş bağlamda anlamak isterseniz [Composition API SSS](/guide/extras/composition-api-faq) bölümünü daha yakından inceleyebilirsiniz.
+İki stilin karşılaştırması ve Composition API'nin olası faydaları hakkında [Composition API SSS](/guide/extras/composition-api-faq) sayfasında daha fazla bilgi edinebilirsiniz.
 
-Eğer Vue'da henüz yeniyseniz genel tavsiyemiz şudur:
+Vue'da yeniyseniz genel önerimiz şudur:
 
-- Öğrenmeye yönelik amaçlar için, size kavraması daha kolay gelen stili kullanarak ilerleyin. Aklınızda bulunsun; temel kavramların çoğu bu iki stil için de ortaktır. Her zaman sonradan geçişi sağlayarak diğer stili kullanmayı öğrenebilirsiniz.
+- Öğrenme amacıyla, size anlaması daha kolay gelen stili seçin. Temel kavramların çoğu iki stilde de ortaktır. Diğer stili daha sonra istediğiniz zaman öğrenebilirsiniz.
 
-- Üretim (production) kullanımında ise:
-  - Herhangi bir derleme (build) aracı kullanmıyorsanız ya da Vue'yu düşük çaplı aşamalı geliştirmeler (progressive enhancement) yapacağınız başlangıç durumuna daha yakın basitleştirilmiş senaryolarda değerlendirmeyi planlıyorsanız Options API yolunu seçin.
+- Üretimde kullanım için:
 
-  - Eğer Vue kullanarak tam kapsamlı uygulamalar derleme planınız var ise Single-File Components ve Composition API yolunu seçmelisiniz.
+  - Derleme araçları kullanmıyorsanız veya Vue'yu ağırlıklı olarak aşamalı geliştirme gibi karmaşıklığı düşük senaryolarda kullanmayı planlıyorsanız Options API'yi seçin.
 
-Öğrenme evresindeyken sadece tek bir stili kullanmak zorunda değilsiniz. Geriye kalan dokümantasyonlar, iki stil ile kullanılabilecek geçerli kod örnekleri sunacağından ötürü sol tarafta yukarıdaki kısımdan **API Stili (API Preference)** düğmenizi açık konuma getirerek bunlar arasında dilediğiniz vakit geçiş uygulayabilecek duruma geleceksiniz.
+  - Vue ile eksiksiz uygulamalar geliştirmeyi planlıyorsanız Composition API + Tek Dosyalı Bileşenler'i seçin.
 
-## Başka Sorularınız Mı Var? {#still-got-questions}
+Öğrenme aşamasında tek bir stile bağlı kalmanız gerekmez. Dokümantasyonun geri kalanı, uygun olan yerlerde kod örneklerini iki stilde de sunar. Sol kenar çubuğunun üst kısmındaki **API Tercihi anahtarlarını** kullanarak istediğiniz zaman stiller arasında geçiş yapabilirsiniz.
 
-[SSS (Sıkça Sorulan Sorular)](/about/faq) sayfamızı inceleyin.
+## Başka Sorularınız mı Var? {#still-got-questions}
 
-## Kendi Öğrenme Yolunuzu Seçin {#pick-your-learning-path}
+[SSS](/about/faq) sayfamıza göz atın.
 
-Her geliştiricinin farklı bir öğrenme stili vardır. Tercihiniz her ne yöndeyse, size en uygun öğrenme yolunu seçme konusunda serbestsiniz - yine de, mümkün olduğu takdirde içerikte yer alan konularda önden giderek hepsine değinmiş olmanızı öneririz!
+## Öğrenme Yolunuzu Seçin {#pick-your-learning-path}
+
+Her geliştiricinin öğrenme biçimi farklıdır. Tercihinize uyan öğrenme yolunu seçmekte özgürsünüz. Yine de mümkünse içeriğin tamamını gözden geçirmenizi öneririz!
 
 <div class="vt-box-container next-steps">
   <a class="vt-box" href="/tutorial/">
-    <p class="next-steps-link">Eğiticiyi Deneyin</p>
-    <p class="next-steps-caption">Kavramları uygulamalı bir şekilde öğrenmeyi tercih edenler için.</p>
+    <p class="next-steps-link">Eğitimi Deneyin</p>
+    <p class="next-steps-caption">Uygulayarak öğrenmeyi tercih edenler için.</p>
   </a>
   <a class="vt-box" href="/guide/quick-start.html">
-    <p class="next-steps-link">Kılavuzu Okuyun</p>
-    <p class="next-steps-caption">Kılavuz, framework'ün her yönünü tüm ayrıntılarıyla anlatır.</p>
+    <p class="next-steps-link">Rehberi Okuyun</p>
+    <p class="next-steps-caption">Rehber, framework'ün her yönünü tüm ayrıntılarıyla anlatır.</p>
   </a>
   <a class="vt-box" href="/examples/">
     <p class="next-steps-link">Örneklere Göz Atın</p>
-    <p class="next-steps-caption">Temel özellikleri ve yaygın arayüz görevlerine dair örnekleri keşfedin.</p>
+    <p class="next-steps-caption">Temel özelliklerin ve yaygın arayüz görevlerinin örneklerini keşfedin.</p>
   </a>
 </div>

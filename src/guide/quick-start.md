@@ -10,25 +10,25 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 
 ## Vue'yu Çevrimiçi Deneyin {#try-vue-online}
 
-- Vue'yu hızlıca tatmak için, doğrudan [Playground](https://play.vuejs.org/#eNo9jcEKwjAMhl/lt5fpQYfXUQfefAMvvRQbddC1pUuHUPrudg4HIcmXjyRZXEM4zYlEJ+T0iEPgXjn6BB8Zhp46WUZWDjCa9f6w9kAkTtH9CRinV4fmRtZ63H20Ztesqiylphqy3R5UYBqD1UyVAPk+9zkvV1CKbCv9poMLiTEfR2/IXpSoXomqZLtti/IFwVtA9A==) üzerinden deneyebilirsiniz.
+- Vue'yu hızlıca tanımak için doğrudan [Playground](https://play.vuejs.org/#eNo9jcEKwjAMhl/lt5fpQYfXUQfefAMvvRQbddC1pUuHUPrudg4HIcmXjyRZXEM4zYlEJ+T0iEPgXjn6BB8Zhp46WUZWDjCa9f6w9kAkTtH9CRinV4fmRtZ63H20Ztesqiylphqy3R5UYBqD1UyVAPk+9zkvV1CKbCv9poMLiTEfR2/IXpSoXomqZLtti/IFwVtA9A==) üzerinden deneyebilirsiniz.
 
-- Herhangi bir derleme adımı olmadan düz bir HTML kurulumunu tercih ederseniz, başlangıç noktanız olarak bu [JSFiddle](https://jsfiddle.net/yyx990803/2ke1ab0z/)'ı kullanabilirsiniz.
+- Herhangi bir derleme adımı (build step) olmadan düz bir HTML kurulumunu tercih ederseniz, başlangıç noktası olarak bu [JSFiddle](https://jsfiddle.net/yyx990803/2ke1ab0z/)'ı kullanabilirsiniz.
 
-- Node.js'e ve derleme araçları konseptine zaten aşinaysanız, doğrudan tarayıcınızın içinde, [StackBlitz](https://vite.new/vue) üzerinde eksiksiz bir derleme kurulumunu da deneyebilirsiniz.
+- Node.js'i ve derleme araçları kavramını zaten biliyorsanız, doğrudan tarayıcınızda [StackBlitz](https://vite.new/vue) üzerinde eksiksiz bir derleme kurulumunu da deneyebilirsiniz.
 
-- Önerilen kurulumun bir incelemesi için, size ilk Vue uygulamanızı nasıl çalıştıracağınızı, düzenleyeceğinizi ve dağıtacağınızı gösteren bu etkileşimli [Scrimba](http://scrimba.com/links/vue-quickstart) eğitimini izleyebilirsiniz.
+- Önerilen kurulumu adım adım görmek için ilk Vue uygulamanızı nasıl çalıştıracağınızı, düzenleyeceğinizi ve dağıtacağınızı gösteren bu etkileşimli [Scrimba](http://scrimba.com/links/vue-quickstart) eğitimini izleyin.
 
-## Bir Vue Uygulaması Oluşturmak {#creating-a-vue-application}
+## Vue Uygulaması Oluşturma {#creating-a-vue-application}
 
 :::tip Ön Koşullar
 
-- Komut satırı aşinalığı
-- `^22.18.0 || >=24.12.0` sürümünde [Node.js](https://nodejs.org/) yükleyin
+- Komut satırına aşina olmak
+- [Node.js](https://nodejs.org/)'in `^22.18.0 || >=24.12.0` sürümünü yüklemek
   :::
 
-Bu bölümde, yerel makinenizde bir Vue [Tek Sayfalı Uygulama (Single Page Application)](/guide/extras/ways-of-using-vue#single-page-application-spa) taslağını nasıl oluşturacağınızı tanıtacağız. Oluşturulan proje, [Vite](https://vite.dev/) tabanlı bir derleme kurulumunu kullanacak ve Vue [Tek Dosyalı Bileşenler](/guide/scaling-up/sfc) (Single-File Components) kullanmamıza olanak tanıyacaktır.
+Bu bölümde yerel makinenizde bir Vue [Tek Sayfalı Uygulamasının](/guide/extras/ways-of-using-vue#single-page-application-spa) (SPA) iskeletini nasıl oluşturacağınızı göstereceğiz. Oluşturulan proje, [Vite](https://vite.dev/) tabanlı bir derleme kurulumu kullanır ve Vue [Tek Dosyalı Bileşenleri](/guide/scaling-up/sfc) (Single-File Components, SFC) kullanmamızı sağlar.
 
-Güncel bir [Node.js](https://nodejs.org/) sürümünün yüklü olduğundan ve mevcut çalışma dizininizin projeyi oluşturmak istediğiniz dizin olduğundan emin olun. Komut satırınızda aşağıdaki komutu (baştaki `$` işareti olmadan) çalıştırın:
+Güncel bir [Node.js](https://nodejs.org/) sürümünün yüklü olduğundan ve projeyi oluşturmak istediğiniz dizinde bulunduğunuzdan emin olun. Komut satırınızda aşağıdaki komutu (baştaki `$` işareti olmadan) çalıştırın:
 
 ::: code-group
 
@@ -60,7 +60,7 @@ $ vp create vue@latest
 ```
 :::
 
-Bu komut, resmi Vue proje iskeleti oluşturma aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükleyecek ve çalıştıracaktır. TypeScript ve test desteği gibi çeşitli isteğe bağlı özellikler için size birtakım sorular sunulacaktır:
+Bu komut, resmi Vue proje iskeleti oluşturma aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükler ve çalıştırır. TypeScript ve test desteği gibi isteğe bağlı çeşitli özellikler için size birkaç soru sorulur:
 
 <div class="language-sh"><pre><code><span style="color:var(--vt-c-green);">✔</span> <span style="color:#A6ACCD;">Project name: <span style="color:#888;">… <span style="color:#89DDFF;">&lt;</span><span style="color:#888;">your-project-name</span><span style="color:#89DDFF;">&gt;</span></span></span>
 <span style="color:var(--vt-c-green);">✔</span> <span style="color:#A6ACCD;">Add TypeScript? <span style="color:#888;">… <span style="color:#89DDFF;text-decoration:underline">No</span> / Yes</span></span>
@@ -76,7 +76,7 @@ Bu komut, resmi Vue proje iskeleti oluşturma aracı olan [create-vue](https://g
 <span style="color:#A6ACCD;">Scaffolding project in ./<span style="color:#89DDFF;">&lt;</span><span style="color:#888;">your-project-name</span><span style="color:#89DDFF;">&gt;</span>...</span>
 <span style="color:#A6ACCD;">Done.</span></code></pre></div>
 
-Eğer bir seçenekten emin değilseniz, şimdilik enter tuşuna basarak `No` seçeneğini onaylayabilirsiniz. Proje oluşturulduktan sonra, bağımlılıkları yüklemek ve geliştirme sunucusunu (dev server) başlatmak için talimatları izleyin:
+Bir seçenekten emin değilseniz şimdilik enter tuşuna basarak `No` seçeneğini seçin. Proje oluşturulduktan sonra bağımlılıkları yüklemek ve geliştirme sunucusunu başlatmak için talimatları izleyin:
 
 ::: code-group
 
@@ -112,14 +112,14 @@ $ vp run dev
 
 :::
 
-Artık ilk Vue projeniz çalışıyor olmalı! Oluşturulan projedeki örnek bileşenlerin, [Options API (Seçenekler API'si)](/guide/introduction#options-api) yerine [Composition API (Bileşim API'si)](/guide/introduction#composition-api) ve `<script setup>` kullanılarak yazıldığına dikkat edin. İşte bazı ek ipuçları:
+Artık ilk Vue projeniz çalışıyor olmalı! Oluşturulan projedeki örnek bileşenlerin, [Options API](/guide/introduction#options-api) yerine [Composition API](/guide/introduction#composition-api) ve `<script setup>` kullanılarak yazıldığına dikkat edin. İşte bazı ek ipuçları:
 
-- Önerilen IDE kurulumu [Visual Studio Code](https://code.visualstudio.com/) + [Vue - Official extension](https://marketplace.visualstudio.com/items?itemName=Vue.volar)'dır (Resmi Eklenti). Eğer diğer editörleri kullanıyorsanız, [IDE desteği bölümüne](/guide/scaling-up/tooling#ide-support) göz atın.
-- Arka uç (backend) framework'leriyle entegrasyon da dahil olmak üzere araçlarla (tooling) ilgili daha fazla detay, [Araçlar Kılavuzu](/guide/scaling-up/tooling)'nda tartışılmıştır.
-- Altta yatan derleme aracı Vite hakkında daha fazla bilgi edinmek için [Vite dokümanlarına](https://vite.dev/) göz atın.
-- Eğer TypeScript kullanmayı seçerseniz, [TypeScript Kullanım Kılavuzu](typescript/overview)'na göz atın.
+- Önerilen IDE kurulumu [Visual Studio Code](https://code.visualstudio.com/) + [Vue - Official eklentisidir](https://marketplace.visualstudio.com/items?itemName=Vue.volar). Başka bir editör kullanıyorsanız [IDE desteği bölümüne](/guide/scaling-up/tooling#ide-support) göz atın.
+- Backend framework'leriyle entegrasyon da dahil olmak üzere araçlarla ilgili daha fazla ayrıntı [Araçlar](/guide/scaling-up/tooling) sayfasında ele alınır.
+- Arka plandaki derleme aracı Vite hakkında daha fazla bilgi edinmek için [Vite dokümantasyonuna](https://vite.dev/) göz atın.
+- TypeScript kullanmayı seçerseniz [TypeScript Kullanım Rehberi](typescript/overview)'ne göz atın.
 
-Uygulamanızı üretime (production) taşımaya hazır olduğunuzda, aşağıdakileri çalıştırın:
+Uygulamanızı üretime taşımaya hazır olduğunuzda aşağıdaki komutu çalıştırın:
 
 ::: code-group
 
@@ -145,11 +145,11 @@ $ vp run build
 
 :::
 
-Bu, uygulamanızın projenin `./dist` dizininde üretime hazır bir derlemesini oluşturacaktır. Uygulamanızı üretime taşımakla ilgili daha fazla bilgi edinmek için [Üretim Dağıtım Kılavuzu](/guide/best-practices/production-deployment)'na göz atın.
+Bu komut, uygulamanızın üretime hazır derlemesini projenin `./dist` dizininde oluşturur. Uygulamanızı üretime taşıma hakkında daha fazla bilgi edinmek için [Üretime Dağıtım](/guide/best-practices/production-deployment) sayfasına göz atın.
 
 [Sonraki Adımlar >](#next-steps)
 
-## Vue'yu CDN'den Kullanmak {#using-vue-from-cdn}
+## Vue'yu CDN'den Kullanma {#using-vue-from-cdn}
 
 Vue'yu doğrudan bir CDN üzerinden bir `script` etiketi aracılığıyla kullanabilirsiniz:
 
@@ -159,11 +159,11 @@ Vue'yu doğrudan bir CDN üzerinden bir `script` etiketi aracılığıyla kullan
 
 Burada [unpkg](https://unpkg.com/) kullanıyoruz, ancak npm paketleri sunan herhangi bir CDN'yi (örneğin [jsdelivr](https://www.jsdelivr.com/package/npm/vue) veya [cdnjs](https://cdnjs.com/libraries/vue)) de kullanabilirsiniz. Elbette bu dosyayı indirip kendiniz de sunabilirsiniz.
 
-Vue'yu bir CDN'den kullanırken işin içine bir "derleme adımı" girmez. Bu, kurulumu çok daha basit hale getirir ve statik HTML'yi geliştirmek veya bir arka uç framework'ü ile entegre olmak için uygundur. Ancak, Tek Dosyalı Bileşen (SFC) sözdizimini (syntax) kullanamazsınız.
+Vue'yu bir CDN'den kullanırken "derleme adımı" yoktur. Bu, kurulumu çok daha basit hâle getirir ve statik HTML'i zenginleştirmek veya bir backend framework'ü ile entegre olmak için uygundur. Ancak Tek Dosyalı Bileşen (SFC) söz dizimini kullanamazsınız.
 
-### Global Derlemeyi Kullanmak {#using-the-global-build}
+### Global Derlemeyi Kullanma {#using-the-global-build}
 
-Yukarıdaki bağlantı, tüm üst düzey API'lerin global `Vue` nesnesi üzerinde özellikler (properties) olarak sunulduğu Vue _global derlemesini_ yükler. İşte global derlemeyi kullanan eksiksiz bir örnek:
+Yukarıdaki bağlantı, tüm üst düzey API'lerin global `Vue` nesnesinin özellikleri olarak sunulduğu Vue _global derlemesini_ yükler. İşte global derlemeyi kullanan eksiksiz bir örnek:
 
 <div class="options-api">
 
@@ -201,7 +201,7 @@ Yukarıdaki bağlantı, tüm üst düzey API'lerin global `Vue` nesnesi üzerind
 
   createApp({
     setup() {
-      const message = ref('Hello Vue!')
+      const message = ref('Hello vue!')
       return {
         message
       }
@@ -213,14 +213,14 @@ Yukarıdaki bağlantı, tüm üst düzey API'lerin global `Vue` nesnesi üzerind
 [CodePen Demosu >](https://codepen.io/vuejs-examples/pen/eYQpQEG)
 
 :::tip
-Kılavuz boyunca Composition API'ye dair örneklerin çoğu, derleme araçları gerektiren `<script setup>` sözdizimini kullanacaktır. Eğer Composition API'yi bir derleme adımı olmadan kullanmayı planlıyorsanız, [`setup()` seçeneğinin](/api/composition-api-setup) kullanımını inceleyin.
+Rehber boyunca Composition API örneklerinin çoğu, derleme araçları gerektiren `<script setup>` söz dizimini kullanır. Composition API'yi derleme adımı olmadan kullanmayı planlıyorsanız [`setup()` seçeneğinin](/api/composition-api-setup) kullanımına bakın.
 :::
 
 </div>
 
-### ES Modülü Derlemesini Kullanmak {#using-the-es-module-build}
+### ES Modülü Derlemesini Kullanma {#using-the-es-module-build}
 
-Dokümantasyonun geri kalanı boyunca, öncelikle [ES modülleri](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) sözdizimini kullanacağız. Çoğu modern tarayıcı artık ES modüllerini yerel (native) olarak desteklemektedir, bu nedenle Vue'yu bir CDN'den yerel ES modülleri aracılığıyla şu şekilde kullanabiliriz:
+Dokümantasyonun geri kalanında ağırlıklı olarak [ES modülleri](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) söz dizimini kullanacağız. Modern tarayıcıların çoğu artık ES modüllerini yerel olarak destekler. Bu nedenle Vue'yu bir CDN'den yerel ES modülleriyle şu şekilde kullanabiliriz:
 
 <div class="options-api">
 
@@ -263,7 +263,7 @@ Dokümantasyonun geri kalanı boyunca, öncelikle [ES modülleri](https://develo
 
 </div>
 
-`<script type="module">` kullandığımıza ve içe aktarılan CDN URL'sinin bunun yerine Vue'nun **ES modülleri derlemesini** işaret ettiğine dikkat edin.
+`<script type="module">` kullandığımıza ve içe aktarılan CDN URL'sinin bu kez Vue'nun **ES modülleri derlemesini** işaret ettiğine dikkat edin.
 
 <div class="options-api">
 
@@ -276,15 +276,15 @@ Dokümantasyonun geri kalanı boyunca, öncelikle [ES modülleri](https://develo
 
 </div>
 
-### Import Maps'i Etkinleştirmek {#enabling-import-maps}
+### Import Maps'i Etkinleştirme {#enabling-import-maps}
 
-Yukarıdaki örnekte tam CDN URL'sinden import yapıyoruz, ancak dokümantasyonun geri kalanında şuna benzer kodlar göreceksiniz:
+Yukarıdaki örnekte tam CDN URL'sinden içe aktarıyoruz, ancak dokümantasyonun geri kalanında şuna benzer kodlar göreceksiniz:
 
 ```js
 import { createApp } from 'vue'
 ```
 
-[Import Maps (İçe Aktarma Haritaları)](https://caniuse.com/import-maps) kullanarak tarayıcıya `vue` içe aktarımını nerede bulacağını öğretebiliriz:
+[Import Maps](https://caniuse.com/import-maps) kullanarak tarayıcıya `vue` import'unu nerede bulacağını öğretebiliriz:
 
 <div class="options-api">
 
@@ -347,21 +347,21 @@ import { createApp } from 'vue'
 
 </div>
 
-Ayrıca içe aktarma haritasına diğer bağımlılıklar için kayıtlar da ekleyebilirsiniz - ancak bunların, kullanmayı planladığınız kütüphanenin ES modülleri sürümünü işaret ettiğinden emin olun.
+Import map'e diğer bağımlılıklar için de kayıt ekleyebilirsiniz. Ancak bu kayıtların, kullanmayı planladığınız kütüphanenin ES modülleri sürümünü işaret ettiğinden emin olun.
 
 :::tip Import Maps Tarayıcı Desteği
-Import Maps, nispeten yeni bir tarayıcı özelliğidir. [Destek aralığındaki (support range)](https://caniuse.com/import-maps) bir tarayıcıyı kullandığınızdan emin olun. Özellikle, yalnızca Safari 16.4+ sürümlerinde desteklenmektedir.
+Import Maps nispeten yeni bir tarayıcı özelliğidir. [Destek aralığındaki](https://caniuse.com/import-maps) bir tarayıcı kullandığınızdan emin olun. Özellikle Safari'de yalnızca 16.4+ sürümlerinde desteklenir.
 :::
 
-:::warning Üretimde Kullanım İle İlgili Notlar
-Şu ana kadarki örneklerde Vue'nun geliştirme derlemesi (development build) kullanılmıştır - eğer Vue'yu üretimde bir CDN'den kullanmayı planlıyorsanız, [Üretim Dağıtım Kılavuzu](/guide/best-practices/production-deployment#without-build-tools)'na göz atmayı unutmayın.
+:::warning Üretimde Kullanımla İlgili Notlar
+Şu ana kadarki örnekler Vue'nun geliştirme derlemesini kullanıyor. Vue'yu üretimde bir CDN'den kullanmayı planlıyorsanız [Üretime Dağıtım](/guide/best-practices/production-deployment#without-build-tools) sayfasına mutlaka göz atın.
 
-Vue'yu bir derleme sistemi olmadan kullanmak mümkün olsa da, göz önünde bulundurulabilecek alternatif bir yaklaşım, (geçmişte) [`jquery/jquery`](https://github.com/jquery/jquery) veya (günümüzde) [`alpinejs/alpine`](https://github.com/alpinejs/alpine) kütüphanelerinin kullanılabileceği bağlamlara daha uygun olabilecek [`vuejs/petite-vue`](https://github.com/vuejs/petite-vue) kullanmaktır.
+Vue'yu bir derleme sistemi olmadan kullanmak mümkündür. Ancak geçmişte [`jquery/jquery`](https://github.com/jquery/jquery), günümüzde ise [`alpinejs/alpine`](https://github.com/alpinejs/alpine) kullanılabilecek durumlara daha uygun olabilecek [`vuejs/petite-vue`](https://github.com/vuejs/petite-vue) da değerlendirilebilecek alternatif bir yaklaşımdır.
 :::
 
-### Modülleri Bölmek {#splitting-up-the-modules}
+### Modüllere Bölme {#splitting-up-the-modules}
 
-Kılavuzda derinleştikçe, kodumuzu yönetilmesi daha kolay olacak şekilde ayrı JavaScript dosyalarına bölmemiz gerekebilir. Örneğin:
+Rehberde derinleştikçe, yönetimi daha kolay olsun diye kodumuzu ayrı JavaScript dosyalarına bölmemiz gerekebilir. Örneğin:
 
 ```html [index.html]
 <div id="app"></div>
@@ -401,17 +401,17 @@ export default {
 
 </div>
 
-Yukarıdaki `index.html` dosyasını doğrudan tarayıcınızda açarsanız, bir hata verdiğini göreceksiniz; çünkü ES modülleri `file://` protokolü üzerinden çalışamaz. Bu protokol, tarayıcının yerel bir dosyayı açtığında kullandığı protokoldür.
+Yukarıdaki `index.html` dosyasını doğrudan tarayıcınızda açarsanız hata verdiğini görürsünüz. Bunun nedeni, ES modüllerinin `file://` protokolü üzerinden çalışamamasıdır. Bu protokol, tarayıcının yerel bir dosyayı açtığınızda kullandığı protokoldür.
 
-Güvenlik nedenleriyle, ES modülleri yalnızca `http://` protokolü üzerinden çalışabilir. Bu, tarayıcıların web'deki sayfaları açarken kullandığı protokoldür. ES modüllerinin yerel makinemizde çalışabilmesi için, `index.html` dosyasını `http://` protokolü üzerinden yerel bir HTTP sunucusu ile sunmamız (serve etmemiz) gerekir.
+Güvenlik nedenleriyle ES modülleri yalnızca `http://` protokolü üzerinden çalışabilir. Bu, tarayıcıların web'deki sayfaları açarken kullandığı protokoldür. ES modüllerinin yerel makinemizde çalışması için `index.html` dosyasını yerel bir HTTP sunucusuyla `http://` protokolü üzerinden sunmamız gerekir.
 
 Yerel bir HTTP sunucusu başlatmak için öncelikle [Node.js](https://nodejs.org/en/)'in yüklü olduğundan emin olun, ardından HTML dosyanızla aynı dizinde komut satırından `npx serve` komutunu çalıştırın. Doğru MIME türlerine sahip statik dosyaları sunabilen başka herhangi bir HTTP sunucusu da kullanabilirsiniz.
 
-İçe aktarılan bileşenin (component) şablonunun (template) satır içi (inlined) bir JavaScript dizesi (string) olarak bulunduğunu fark etmiş olabilirsiniz. Eğer VS Code kullanıyorsanız, [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) eklentisini yükleyebilir ve bu dizeler için sözdizimi vurgulaması (syntax highlighting) almak üzere onların başına bir `/*html*/` yorumu ekleyebilirsiniz.
+İçe aktarılan bileşenin şablonunun satır içi bir JavaScript string'i olarak yazıldığını fark etmiş olabilirsiniz. VS Code kullanıyorsanız [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) eklentisini yükleyebilir ve string'lerin başına `/*html*/` yorumunu ekleyerek söz dizimi vurgulaması elde edebilirsiniz.
 
 ## Framework'ler {#frameworks}
 
-[SSR](/guide/scaling-up/ssr) ve diğer özellikleri kutudan çıktığı haliyle destekleyen Vue framework'leri vardır:
+Sunucu tarafında render etmeyi ([SSR](/guide/scaling-up/ssr)) ve diğer özellikleri hazır olarak destekleyen Vue framework'leri vardır:
 - [Nuxt](https://nuxt.com/)
 - [Vike](https://vike.dev/)
 - [Astro](https://astro.build/)
@@ -420,7 +420,7 @@ Yerel bir HTTP sunucusu başlatmak için öncelikle [Node.js](https://nodejs.org
 :::tip
 Genel öneri, yalnızca SSR'a ihtiyacınız varsa bir framework kullanmanızdır.
 
-SSR'a ihtiyacınız yoksa [Vite](https://vite.dev/) yeterlidir. Yukarıdaki [Bir Vue Uygulaması Oluşturma](#creating-a-vue-application) bölümü de Vite tabanlı bir proje kurar.
+SSR'a ihtiyacınız yoksa [Vite](https://vite.dev/) yeterlidir. Yukarıdaki [Vue Uygulaması Oluşturma](#creating-a-vue-application) bölümü de Vite tabanlı bir proje kurar.
 :::
 
 :::info
@@ -429,19 +429,19 @@ Vue framework'leri genellikle arka planda Vite kullanır. Bu nedenle SSR'a ihtiy
 
 ## Sonraki Adımlar {#next-steps}
 
-Eğer [Giriş](/guide/introduction) bölümünü atladıysanız, dokümantasyonun geri kalanına geçmeden önce onu okumanızı şiddetle tavsiye ederiz.
+[Giriş](/guide/introduction) sayfasını atladıysanız dokümantasyonun geri kalanına geçmeden önce okumanızı önemle öneririz.
 
 <div class="vt-box-container next-steps">
   <a class="vt-box" href="/guide/essentials/application.html">
-    <p class="next-steps-link">Kılavuza Devam Edin</p>
-    <p class="next-steps-caption">Kılavuz, framework'ün her yönünü tüm ayrıntılarıyla anlatır.</p>
+    <p class="next-steps-link">Rehbere Devam Edin</p>
+    <p class="next-steps-caption">Rehber, framework'ün her yönünü tüm ayrıntılarıyla anlatır.</p>
   </a>
   <a class="vt-box" href="/tutorial/">
-    <p class="next-steps-link">Eğiticiyi Deneyin</p>
-    <p class="next-steps-caption">Kavramları uygulamalı bir şekilde öğrenmeyi tercih edenler için.</p>
+    <p class="next-steps-link">Eğitimi Deneyin</p>
+    <p class="next-steps-caption">Uygulayarak öğrenmeyi tercih edenler için.</p>
   </a>
   <a class="vt-box" href="/examples/">
     <p class="next-steps-link">Örneklere Göz Atın</p>
-    <p class="next-steps-caption">Temel özellikleri ve yaygın arayüz görevlerine dair örnekleri keşfedin.</p>
+    <p class="next-steps-caption">Temel özelliklerin ve yaygın arayüz görevlerinin örneklerini keşfedin.</p>
   </a>
 </div>
