@@ -1,27 +1,27 @@
 # Vue Kullanım Yolları {#ways-of-using-vue}
 
-Web için her duruma uyan tek bir yaklaşım olmadığına inanıyoruz. Bu nedenle Vue, esnek ve kademeli olarak benimsenebilir şekilde tasarlanmıştır. Kullanım durumunuza bağlı olarak Vue, yığın karmaşıklığı, geliştirici deneyimi ve nihai performans arasında en uygun dengeyi kurmak için farklı şekillerde kullanılabilir.
+Web için her duruma uyan tek bir yaklaşım olmadığına inanıyoruz. Bu nedenle Vue, esnek ve kademeli olarak benimsenebilir şekilde tasarlanmıştır. Kullanım senaryonuza bağlı olarak Vue, teknoloji yığınının karmaşıklığı, geliştirici deneyimi ve nihai performans arasında en uygun dengeyi kurmak için farklı şekillerde kullanılabilir.
 
 ## Bağımsız Betik {#standalone-script}
 
-Vue, bağımsız bir betik dosyası olarak kullanılabilir ve derleme adımı gerektirmez! HTML'in büyük bir kısmını render eden bir backend framework'ünüz varsa veya frontend mantığınız derleme adımını gerektirecek kadar karmaşık değilse, Vue'yu projenize eklemenin en kısa yolu budur. Bu tür durumlarda Vue'yu jQuery'nin daha bildirimsel bir alternatifi olarak düşünebilirsiniz.
+Vue, bağımsız bir betik dosyası olarak kullanılabilir ve derleme adımı (build step) gerektirmez! HTML'in büyük bir kısmını render eden bir backend framework'ünüz varsa veya frontend mantığınız derleme adımını gerektirecek kadar karmaşık değilse, Vue'yu projenize eklemenin en kısa yolu budur. Bu tür durumlarda Vue'yu jQuery'nin daha bildirimsel (declarative) bir alternatifi olarak düşünebilirsiniz.
 
-Daha önce, mevcut HTML'i aşamalı olarak geliştirmek için özel olarak optimize edilmiş [petite-vue](https://github.com/vuejs/petite-vue) adında alternatif bir dağıtım sunuyorduk. Ancak, petite-vue artık aktif olarak sürdürülmemektedir ve yayınlanan son sürümü Vue 3.2.27'dir.
+Daha önce, mevcut HTML'i aşamalı olarak geliştirmek için özel olarak optimize edilmiş [petite-vue](https://github.com/vuejs/petite-vue) adında alternatif bir dağıtım sunuyorduk. Ancak, petite-vue artık aktif olarak geliştirilmiyor; son sürümü Vue 3.2.27 döneminde yayınlandı.
 
 ## Gömülü Web Bileşenleri {#embedded-web-components}
 
 Vue'yu, nasıl render edildiklerine bakılmaksızın herhangi bir HTML sayfasına gömülebilen [standart Web Bileşenleri oluşturmak](/guide/extras/web-components) için kullanabilirsiniz. Bu seçenek, Vue'yu, bileşenleri kullanan uygulamadan tamamen bağımsız bir şekilde kullanmanıza olanak tanır: ortaya çıkan web bileşenleri eski uygulamalara, statik HTML'e ve hatta diğer framework'lerle oluşturulmuş uygulamalara gömülebilir.
 
-## Tek Sayfalı Uygulama (SPA) {#single-page-application-spa}
+## Tek Sayfalık Uygulama (SPA) {#single-page-application-spa}
 
-Bazı uygulamalar frontend'de zengin etkileşim, çok adımlı oturumlar ve karmaşık durum (state) mantığı gerektirir. Bu tür uygulamaları oluşturmanın en iyi yolu, Vue'nun yalnızca tüm sayfayı kontrol etmekle kalmayıp, aynı zamanda sayfayı yeniden yüklemeye gerek kalmadan veri güncellemelerini ve gezinmeyi de işlediği bir mimari kullanmaktır. Bu tür uygulamalar genellikle Tek Sayfalı Uygulama (Single-Page Application) olarak adlandırılır.
+Bazı uygulamalar frontend'de zengin etkileşim, çok adımlı oturumlar ve karmaşık durum (state) mantığı gerektirir. Bu tür uygulamaları oluşturmanın en iyi yolu, Vue'nun yalnızca tüm sayfayı kontrol etmekle kalmayıp, aynı zamanda sayfayı yeniden yüklemeye gerek kalmadan veri güncellemelerini ve gezinmeyi de işlediği bir mimari kullanmaktır. Bu tür uygulamalar genellikle Tek Sayfalık Uygulama (SPA) olarak adlandırılır.
 
 Vue, modern SPA'lar oluşturmak için harika bir geliştirici deneyimiyle birlikte çekirdek kütüphaneler ve [kapsamlı araç desteği](/guide/scaling-up/tooling) sunar, bunlara şunlar dahildir:
 
-- İstemci tarafı yönlendirici
+- İstemci tarafı router
 - İnanılmaz hızlı derleme araç zinciri
 - IDE desteği
-- Tarayıcı geliştirici araçları
+- Tarayıcı devtools'u
 - TypeScript entegrasyonları
 - Test araçları
 
@@ -57,4 +57,4 @@ Vue, öncelikli olarak web uygulamaları oluşturmak için tasarlanmış olsa da
 - [Ionic Vue](https://ionicframework.com/docs/vue/overview) ile mobil uygulamalar geliştirmek
 - Aynı kod tabanından [Quasar](https://quasar.dev/) veya [Tauri](https://tauri.app) ile masaüstü ve mobil uygulamalar geliştirmek
 - [TresJS](https://tresjs.org/) ile 3 boyutlu WebGL deneyimleri oluşturmak
-- Vue'nun [Custom Renderer API'si](/api/custom-renderer) ile [terminal](https://github.com/vue-terminal/vue-termui) için olanlar gibi özel render ediciler oluşturmak!
+- Vue'nun [Özel Render Edici API'si](/api/custom-renderer) ile [terminal](https://github.com/vue-terminal/vue-termui) için olanlar gibi özel render ediciler oluşturmak!

@@ -1,8 +1,8 @@
-# Vue Uygulaması Oluşturmak{#creating-a-vue-application}
+# Uygulama Oluşturma {#creating-a-vue-application}
 
 ## Uygulama Örneği {#the-application-instance}
 
-Her Vue uygulaması, [`createApp`](/api/application#createapp) fonksiyonu ile yeni bir **uygulama örneği** oluşturularak başlar:
+Her Vue uygulaması, [`createApp`](/api/application#createapp) fonksiyonu ile yeni bir **uygulama örneği (instance)** oluşturularak başlar:
 
 ```js
 import { createApp } from 'vue'
@@ -14,22 +14,22 @@ const app = createApp({
 
 ## Kök Bileşen {#the-root-component}
 
-`createApp` fonksiyonuna verdiğimiz nesne, aslında bir bileşendir. Her uygulama, alt bileşenler içerebilen bir "kök bileşen" gerektirir.
+`createApp` fonksiyonuna verdiğimiz nesne aslında bir bileşendir. Her uygulama, alt bileşen olarak başka bileşenler içerebilen bir "kök bileşen" gerektirir.
 
-Eğer tek Dosyalı Bileşenler kullanıyorsanız, kök bileşeni genellikle başka bir dosyadan içeri aktarırız:
+Tek Dosyalı Bileşenler (Single-File Components) kullanıyorsanız kök bileşeni genellikle başka bir dosyadan içe aktarırız:
 
 ```js
 import { createApp } from 'vue'
-// Tek dosyalı bir bileşenden kök App bileşenini içe aktarın.
+// Kök bileşen olan App'i tek dosyalı bir bileşenden içe aktarın.
 import App from './App.vue'
 
 const app = createApp(App)
 ```
 
-Bu rehberdeki birçok örnek yalnızca tek bir bileşene ihtiyaç duysa da, gerçek uygulamaların çoğu iç içe geçmiş, yeniden kullanılabilir bileşenlerden oluşan bir ağaç şeklinde düzenlenir. Örneğin, bir Todo uygulamasının bileşen ağacı şöyle görünebilir:
+Bu rehberdeki birçok örnek yalnızca tek bir bileşene ihtiyaç duysa da gerçek uygulamaların çoğu, iç içe geçmiş ve yeniden kullanılabilir bileşenlerden oluşan bir ağaç şeklinde düzenlenir. Örneğin bir Todo uygulamasının bileşen ağacı şöyle görünebilir:
 
 ```
-App (kök bileşen)
+App (root component)
 ├─ TodoList
 │  └─ TodoItem
 │     ├─ TodoDeleteButton
@@ -39,11 +39,11 @@ App (kök bileşen)
    └─ TodoStatistics
 ```
 
-Rehberin sonraki bölümlerinde, birden fazla bileşeni birlikte nasıl tanımlayıp bir araya getireceğimizi ele alacağız. Fakat ondan önce, tek bir bileşenin içinde neler olduğuna odaklanmamız gerekiyor.
+Rehberin sonraki bölümlerinde birden fazla bileşeni nasıl tanımlayıp bir araya getireceğimizi ele alacağız. Ondan önce tek bir bileşenin içinde neler olduğuna odaklanacağız.
 
-## Uygulamayı Bağlamak {#mounting-the-app}
+## Uygulamayı Mount Etme {#mounting-the-app}
 
-Bir uygulama örneği, `.mount()` yöntemi çağrılana kadar hiçbir şey render etmez. Bu yöntem, gerçek bir DOM elemanı ya da bir seçici dizesi olabilen bir "kapsayıcı" argümanı bekler:
+Bir uygulama örneği, `.mount()` metodu çağrılana kadar hiçbir şey render etmez. Bu metot bir "kapsayıcı" argümanı bekler. Kapsayıcı, gerçek bir DOM elementi ya da bir seçici dizesi olabilir:
 
 ```html
 <div id="app"></div>
@@ -53,13 +53,13 @@ Bir uygulama örneği, `.mount()` yöntemi çağrılana kadar hiçbir şey rende
 app.mount('#app')
 ```
 
-Uygulamanın kök bileşeninin içeriği, kapsayıcı elemanın içinde render edilir. Kapsayıcı elemanın kendisi uygulamanın bir parçası sayılmaz.
+Uygulamanın kök bileşeninin içeriği, kapsayıcı elementin içinde render edilir. Kapsayıcı elementin kendisi uygulamanın bir parçası sayılmaz.
 
-`.mount()` yöntemi, uygulama yapılandırmalarının ve varlık kayıtlarının tamamı bittikten sonra çağrılmalıdır. Ayrıca döndürdüğü değerin, varlık kayıt yöntemlerinden farklı olarak uygulama örneği değil, kök bileşen örneği olduğunu unutmamanızda fayda var.
+`.mount()` metodu her zaman tüm uygulama yapılandırmaları ve varlık kayıtları tamamlandıktan sonra çağrılmalıdır. Ayrıca varlık kayıt metotlarından farklı olarak bu metodun uygulama örneğini değil, kök bileşen örneğini döndürdüğünü unutmayın.
 
-### In-DOM Kök Bileşen Şablonu {#in-dom-root-component-template}
+### DOM İçi Kök Bileşen Şablonu {#in-dom-root-component-template}
 
-Kök bileşen için şablon genellikle bileşenin kendisinin bir parçasıdır. Ancak şablonu doğrudan bağlama kapsayıcısının içine yazarak ayrı şekilde vermek de mümkündür:
+Kök bileşenin şablonu genellikle bileşenin kendisinin bir parçasıdır. Ancak şablonu doğrudan mount kapsayıcısının içine yazarak ayrıca vermek de mümkündür:
 
 ```html
 <div id="app">
@@ -81,13 +81,13 @@ const app = createApp({
 app.mount('#app')
 ```
 
-Kök bileşende zaten bir `template` seçeneği yoksa Vue, kapsayıcının `innerHTML` içeriğini otomatik olarak şablon olarak kullanır.
+Kök bileşende bir `template` seçeneği yoksa Vue otomatik olarak kapsayıcının `innerHTML` içeriğini şablon olarak kullanır.
 
-In-DOM şablonları genellikle [Vue'yu bir build adımı olmadan kullanan](/guide/quick-start.html#using-vue-from-cdn) uygulamalarda tercih edilir. Sunucu taraflı framework'lerle birlikte de kullanılabilir. Bu durumda kök şablon, sunucu tarafından dinamik olarak üretilebilir.
+DOM içi şablonlar genellikle derleme adımı (build step) olmadan [Vue kullanan uygulamalarda](/guide/quick-start.html#using-vue-from-cdn) tercih edilir. Sunucu taraflı framework'lerle birlikte de kullanılabilirler. Bu durumda kök şablonu sunucu dinamik olarak üretebilir.
 
 ## Uygulama Yapılandırmaları {#app-configurations}
 
-Uygulama örneği, uygulama düzeyindeki bazı seçenekleri yapılandırmamıza olanak tanıyan bir `.config` nesnesi sunar. Örneğin, tüm alt bileşenlerdeki hataları yakalayan uygulama düzeyinde bir hata işleyici tanımlayabilirsiniz:
+Uygulama örneği, uygulama düzeyindeki bazı seçenekleri yapılandırmamızı sağlayan bir `.config` nesnesi sunar. Örneğin tüm alt bileşenlerdeki hataları yakalayan, uygulama düzeyinde bir hata işleyicisi tanımlayabiliriz:
 
 ```js
 app.config.errorHandler = (err) => {
@@ -95,19 +95,19 @@ app.config.errorHandler = (err) => {
 }
 ```
 
-Uygulama örneği, kapsamındaki varlıkları kaydetmek için bazı yöntemler de sağlıyor. Örneğin bir bileşeni kaydetmek için:
+Uygulama örneği, uygulama kapsamındaki varlıkları kaydetmek için birkaç metot da sağlar. Örneğin bir bileşeni kaydetmek için:
 
 ```js
 app.component('TodoDeleteButton', TodoDeleteButton)
 ```
 
-Bu sayede `TodoDeleteButton`, uygulamanın her yerinde kullanılabilir hale gelir. Rehberin sonraki bölümlerinde bileşenler ve diğer varlık türleri için kayıt işlemini ele alacağız. Uygulama örneği API'lerinin tam listesini [API referansında](/api/application) da inceleyebilirsiniz.
+Bu sayede `TodoDeleteButton`, uygulamamızın her yerinde kullanılabilir. Rehberin sonraki bölümlerinde bileşenlerin ve diğer varlık türlerinin kaydını ele alacağız. Uygulama örneği API'lerinin tam listesine [API referansında](/api/application) da göz atabilirsiniz.
 
-Bağlama işleminden önce tüm yapılandırmaları tamamladığınızdan emin olun!
+Tüm uygulama yapılandırmalarını uygulamayı mount etmeden önce yaptığınızdan emin olun!
 
 ## Birden Fazla Uygulama Örneği {#multiple-application-instances}
 
-Aynı sayfada tek bir uygulama örneğiyle sınırlı değilsiniz. `createApp` API'si, aynı sayfada birden fazla Vue uygulamasının birlikte var olmasına izin verir. Her birinin yapılandırma ve global varlıklar için kendi kapsamı bulunur:
+Aynı sayfada tek bir uygulama örneğiyle sınırlı değilsiniz. `createApp` API'si, aynı sayfada birden fazla Vue uygulamasının birlikte var olmasına izin verir. Her uygulamanın yapılandırma ve global varlıklar için kendi kapsamı bulunur:
 
 ```js
 const app1 = createApp({
@@ -121,4 +121,4 @@ const app2 = createApp({
 app2.mount('#container-2')
 ```
 
-Vue'yu sunucu tarafından render edilmiş HTML'yi zenginleştirmek için kullanıyor ve yalnızca büyük bir sayfanın belirli bölümlerini Vue ile yönetmek istiyorsanız, tüm sayfaya tek bir Vue uygulama örneği bağlamaktan kaçının. Bunun yerine birden fazla küçük uygulama örneği oluşturun ve her birini sorumlu olduğu elemana bağlayın.
+Vue'yu sunucuda render edilmiş HTML'i zenginleştirmek için kullanıyorsanız ve Vue'nun büyük bir sayfanın yalnızca belirli bölümlerini yönetmesi gerekiyorsa, tüm sayfaya tek bir Vue uygulama örneği mount etmekten kaçının. Bunun yerine birden fazla küçük uygulama örneği oluşturun ve her birini sorumlu olduğu elemente mount edin.

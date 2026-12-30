@@ -6,7 +6,7 @@
       <div></div>
       <div></div>
     </div>
-    <div>Repl is loading...</div>
+    <div>Kod ortamı yükleniyor…</div>
   </div>
 </template>
 

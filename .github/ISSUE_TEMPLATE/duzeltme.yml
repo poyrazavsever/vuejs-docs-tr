@@ -1,0 +1,33 @@
+name: 🐛 Çeviri hatası
+description: Yanlış, eksik veya anlaşılmayan bir çeviri bildirin.
+title: "[DÜZELTME]: "
+labels: ["bug", "translation"]
+body:
+  - type: input
+    id: sayfa
+    attributes:
+      label: 📍 Sayfa
+      description: Sayfanın adresi veya dosya yolu.
+      placeholder: https://vuejs-docs-tr.vercel.app/guide/introduction
+    validations:
+      required: true
+  - type: textarea
+    id: simdi
+    attributes:
+      label: Şu anki hali
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Önerdiğiniz hali
+      description: Aklınızda bir öneri yoksa sorunun ne olduğunu yazın.
+    validations:
+      required: true
+  - type: dropdown
+    id: pr
+    attributes:
+      label: 🙋 Düzeltmeyi kendiniz yapmak ister misiniz?
+      options:
+        - Evet, PR açabilirim
+        - Hayır

@@ -1,18 +1,18 @@
 # Props {#props}
 
-> Bu sayfa, [Bileşenlerin Temelleri](/guide/essentials/component-basics)'ni okuduğunuzu varsayar. Bileşenlere yeniyseniz, önce bunu okuyun.
+> Bu sayfa, [Bileşenlerin Temelleri](/guide/essentials/component-basics) sayfasını okuduğunuzu varsayar. Bileşenlerle yeni tanışıyorsanız önce o sayfayı okuyun.
 
 <div class="options-api">
   <VueSchoolLink href="https://vueschool.io/lessons/vue-3-reusable-components-with-props" title="Ücretsiz Vue.js Props Dersi"/>
 </div>
 
-## Props Tanımlama {#props-declaration}
+## Prop'ları Tanımlama {#props-declaration}
 
-Vue bileşenleri, bileşene iletilen dış özelliklerden (props) hangilerinin aktarılacak öznitelikler (fallthrough attributes) olarak ele alınacağını Vue’nün bilmesi için açık bir props tanımlaması gerektirir (bu konu [kendi bölümünde](/guide/components/attrs) ele alınacaktır).
+Vue bileşenlerinde prop'ların açıkça tanımlanması gerekir. Vue, bileşene dışarıdan geçirilen prop'lardan hangilerini aktarılan nitelik (fallthrough attribute) olarak ele alacağını böylece bilir. Bu konuyu [kendi bölümünde](/guide/components/attrs) ele alacağız.
 
 <div class="composition-api">
 
-`<script setup>` kullanan SFC'lerde (Tek Dosyalı Bileşenlerde), props `defineProps()` makrosu kullanılarak tanımlanabilir:
+`<script setup>` kullanan Tek Dosyalı Bileşenlerde (SFC) prop'ları `defineProps()` makrosuyla tanımlayabilirsiniz:
 
 ```vue
 <script setup>
@@ -22,31 +22,31 @@ console.log(props.foo)
 </script>
 ```
 
-`<script setup>` kullanılmayan bileşenlerde, props'lar [`props`](/api/options-state#props) seçeneği kullanılarak tanımlanır:
+`<script setup>` kullanmayan bileşenlerde prop'lar [`props`](/api/options-state#props) seçeneğiyle tanımlanır:
 
 ```js
 export default {
   props: ['foo'],
   setup(props) {
-    // setup() props'u ilk argüman olarak alır.
+    // setup(), props'u ilk argüman olarak alır.
     console.log(props.foo)
   }
 }
 ```
 
-Dikkat edin, `defineProps()` fonksiyonuna geçirilen argüman, `props` seçeneğine verilen değerle aynıdır: her iki tanımlama stili de aynı props seçenekleri API’sini kullanır.
+`defineProps()` makrosuna geçirilen argümanın `props` seçeneğine verilen değerle aynı olduğuna dikkat edin. İki tanımlama biçimi de aynı props seçenekleri API'sini kullanır.
 
 </div>
 
 <div class="options-api">
 
-Props'lar [`props`](/api/options-state#props) seçeneği kullanılarak tanımlanır:
+Prop'lar [`props`](/api/options-state#props) seçeneğiyle tanımlanır:
 
 ```js
 export default {
   props: ['foo'],
   created() {
-    // props'lar `this` üzerinden erişilebilir
+    // prop'lara `this` üzerinden erişilir
     console.log(this.foo)
   }
 }
@@ -54,7 +54,7 @@ export default {
 
 </div>
 
-Söz dizisi kullanarak props tanımlamanın yanı sıra, nesne söz dizimini de kullanabiliriz:
+Prop'ları string dizisiyle tanımlamanın yanı sıra nesne söz dizimini de kullanabiliriz:
 
 <div class="options-api">
 
@@ -90,19 +90,19 @@ export default {
 
 </div>
 
-Nesne tanımlama söz diziminde her bir özellik için anahtar, prop’un adıdır; değer ise beklenen tipin constructor fonksiyonu olmalıdır.
+Nesneyle tanımlama söz dizimindeki her özellikte anahtar prop'un adıdır. Değer ise beklenen türün yapıcı fonksiyonu olmalıdır.
 
-Bu yalnızca bileşeninizi dokümante etmekle kalmaz, aynı zamanda diğer geliştiriciler bileşeninizi kullanırken yanlış bir tip ile props geçerse tarayıcı konsolunda uyarı verilmesini de sağlar. [Prop doğrulama](#prop-validation) konusunu bu sayfanın ilerleyen bölümlerinde daha ayrıntılı ele alacağız.
+Bu tanım bileşeninizi belgelemekle kalmaz, bileşeninizi kullanan diğer geliştiricileri yanlış türde bir değer geçirdiklerinde tarayıcı konsolunda uyarır. [Prop doğrulama](#prop-validation) konusunu bu sayfanın ilerleyen bölümlerinde daha ayrıntılı ele alacağız.
 
 <div class="options-api">
 
-Ayrıca göz atın: [Bileşen Props’larının Tiplenmesi](/guide/typescript/options-api#typing-component-props) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Bileşen Prop'larının Türlerini Belirtme](/guide/typescript/options-api#typing-component-props) <sup class="vt-badge ts" />
 
 </div>
 
 <div class="composition-api">
 
-Eğer `<script setup>` ile TypeScript kullanıyorsanız, props’ları yalnızca tip anotasyonları kullanarak da tanımlamak mümkündür:
+`<script setup>` ile TypeScript kullanıyorsanız prop'ları yalnızca tür anotasyonlarıyla da tanımlayabilirsiniz:
 
 ```vue
 <script setup lang="ts">
@@ -113,50 +113,50 @@ defineProps<{
 </script>
 ```
 
-Daha fazla detay: [Bileşen Props’larının Tiplenmesi](/guide/typescript/composition-api#typing-component-props) <sup class="vt-badge ts" />
+Daha fazla ayrıntı: [Bileşen Prop'larının Türlerini Belirtme](/guide/typescript/composition-api#typing-component-props) <sup class="vt-badge ts" />
 
 </div>
 
 <div class="composition-api">
 
-## Reaktif Props Parçalama <sup class="vt-badge" data-text="3.5+" /> \*\* {#reactive-props-destructure}
+## Tepkisel Prop'larda Yapı Bozumu <sup class="vt-badge" data-text="3.5+" /> \*\* {#reactive-props-destructure}
 
-Vue’nün tepkisellik sistemi, durum kullanımını özellik erişimine göre izler. Örneğin, bir computed getter veya watcher içinde `props.foo` değerine eriştiğinizde, `foo` prop’u bir bağımlılık olarak izlenir.
+Vue'nun tepkisellik (reactivity) sistemi, durum (state) kullanımını özellik erişimlerine göre izler. Örneğin bir hesaplanan özelliğin (computed property) getter'ında veya bir izleyicide (watcher) `props.foo` değerine eriştiğinizde `foo` prop'u bağımlılık olarak izlenir.
 
-Dolayısıyla, aşağıdaki kod göz önüne alındığında:
+Aşağıdaki kodu ele alalım:
 
 ```js
 const { foo } = defineProps(['foo'])
 
 watchEffect(() => {
   // 3.5 öncesinde yalnızca bir kez çalışır
-  // 3.5+ sürümünde "foo" prop’u değiştiğinde yeniden çalışır
+  // 3.5+ sürümlerinde "foo" prop'u değiştiğinde yeniden çalışır
   console.log(foo)
 })
 ```
 
-3.4 ve altı sürümlerde `foo` gerçek bir sabittir ve hiçbir zaman değişmez. 3.5 ve üzeri sürümlerde ise Vue’nün derleyicisi, aynı `<script setup>` bloğu içinde `defineProps` ile parçalanmış değişkenlere erişildiğinde otomatik olarak başa `props.` ekler. Bu nedenle yukarıdaki kod aşağıdakine eşdeğer hale gelir:
+3.4 ve altındaki sürümlerde `foo` gerçek bir sabittir ve hiçbir zaman değişmez. 3.5 ve üzerindeki sürümlerde ise aynı `<script setup>` bloğundaki kod, `defineProps` üzerinden yapı bozumuyla (destructure) alınan değişkenlere eriştiğinde Vue'nun derleyicisi başlarına otomatik olarak `props.` ekler. Bu nedenle yukarıdaki kod aşağıdakine eşdeğer hâle gelir:
 
 ```js {5}
 const props = defineProps(['foo'])
 
 watchEffect(() => {
-  // `foo`, derleyici tarafından `props.foo` olarak dönüştürülür
+  // derleyici `foo` ifadesini `props.foo` biçimine dönüştürür
   console.log(props.foo)
 })
 ```
 
-Ayrıca, props’lar için varsayılan değerleri tanımlamak amacıyla JavaScript’in yerleşik varsayılan değer söz dizimini kullanabilirsiniz. Bu, özellikle tip tabanlı props tanımlaması kullanıldığında oldukça faydalıdır:
+Ayrıca prop'ların varsayılan değerlerini JavaScript'in kendi varsayılan değer söz dizimiyle tanımlayabilirsiniz. Bu, özellikle prop'ları tür tabanlı tanımlarken kullanışlıdır:
 
 ```ts
 const { foo = 'hello' } = defineProps<{ foo?: string }>()
 ```
 
-Eğer IDE’nizde parçalanmış props ile normal değişkenler arasında daha belirgin bir görsel ayrım tercih ediyorsanız, Vue’nün VSCode uzantısı, parçalanmış props için satır içi ipuçları özelliğini etkinleştiren bir ayar sunar.
+Yapı bozumuyla alınan prop'ların IDE'nizde normal değişkenlerden görsel olarak daha kolay ayırt edilmesini isterseniz Vue'nun VSCode eklentisinde bu prop'lar için satır içi ipuçlarını (inlay hints) etkinleştiren bir ayar vardır.
 
-### Parçalanmış Props’ları Fonksiyonlara Aktarma {#passing-destructured-props-into-functions}
+### Yapı Bozumuyla Alınan Prop'ları Fonksiyonlara Geçirme {#passing-destructured-props-into-functions}
 
-Parçalanmış bir prop’u bir fonksiyona geçirdiğimizde, örneğin:
+Yapı bozumuyla alınan bir prop'u bir fonksiyona geçirdiğimizi düşünelim:
 
 ```js
 const { foo } = defineProps(['foo'])
@@ -164,29 +164,29 @@ const { foo } = defineProps(['foo'])
 watch(foo, /* ... */)
 ```
 
-Bu beklenen şekilde çalışmaz çünkü bu durum `watch(props.foo, ...)` ile eşdeğerdir — yani `watch` fonksiyonuna reaktif bir veri kaynağı yerine bir değer geçiriyoruz. Aslında Vue’nün derleyicisi bu tür durumları tespit eder ve bir uyarı verir.
+Bu kod beklendiği gibi çalışmaz çünkü `watch(props.foo, ...)` ile eşdeğerdir: `watch` fonksiyonuna tepkisel bir veri kaynağı yerine bir değer geçiriyoruz. Vue'nun derleyicisi bu tür durumları yakalar ve uyarı verir.
 
-Normal bir prop’u `watch(() => props.foo, ...)` şeklinde izleyebildiğimiz gibi, parçalanmış bir prop’u da bir getter içine alarak izleyebiliriz:
+Normal bir prop'u `watch(() => props.foo, ...)` ile izleyebildiğimiz gibi, yapı bozumuyla alınan bir prop'u da bir getter ile sarmalayarak izleyebiliriz:
 
 ```js
 watch(() => foo, /* ... */)
 ```
 
-Buna ek olarak, reaktiviteyi koruyarak parçalanmış bir prop’u harici bir fonksiyona aktarmamız gerektiğinde önerilen yaklaşım budur:
+Yapı bozumuyla alınan bir prop'u tepkiselliği koruyarak harici bir fonksiyona geçirmemiz gerektiğinde de önerilen yaklaşım budur:
 
 ```js
 useComposable(() => foo)
 ```
 
-Harici fonksiyon, sağlanan prop’taki değişiklikleri izlemesi gerektiğinde getter’ı çağırabilir (veya [toValue](/api/reactivity-utilities.html#tovalue) ile normalize edebilir); örneğin bir computed veya watcher getter içinde.
+Harici fonksiyon, sağlanan prop'taki değişiklikleri izlemesi gerektiğinde, örneğin bir hesaplanan özelliğin veya izleyicinin getter'ında, bu getter'ı çağırabilir (veya [toValue](/api/reactivity-utilities.html#tovalue) ile normalleştirebilir).
 
 </div>
 
-## Prop Aktarım Detayları {#prop-passing-details}
+## Prop Geçirmenin Ayrıntıları {#prop-passing-details}
 
-### Prop İsimlendirme Stili {#prop-name-casing}
+### Prop Adlarında Büyük/Küçük Harf Kullanımı {#prop-name-casing}
 
-Uzun prop isimlerini camelCase kullanarak tanımlarız çünkü bu, bunları nesne anahtarı olarak kullanırken tırnak işaretleri kullanma ihtiyacını ortadan kaldırır ve geçerli JavaScript tanımlayıcıları oldukları için şablon ifadelerinde doğrudan referans verilmesine olanak tanır:
+Uzun prop adlarını camelCase ile tanımlarız. Böylece bu adları özellik anahtarı olarak kullanırken tırnak işareti yazmamız gerekmez. Bu adlar geçerli JavaScript tanımlayıcıları olduğu için onlara şablon ifadelerinde doğrudan başvurabiliriz:
 
 <div class="composition-api">
 
@@ -213,23 +213,23 @@ export default {
 <span>{{ greetingMessage }}</span>
 ```
 
-Teknik olarak, props’ları bir alt bileşene aktarırken camelCase de kullanabilirsiniz ([DOM içi şablonlar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) hariç). Ancak yaygın kullanım, HTML öznitelikleriyle uyum sağlamak için tüm durumlarda kebab-case kullanılması yönündedir:
+Teknik olarak prop'ları bir alt bileşene geçirirken de camelCase kullanabilirsiniz ([DOM içi şablonlar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) hariç). Ancak yaygın kural, HTML nitelikleriyle uyumlu olması için her durumda kebab-case kullanmaktır:
 
 ```vue-html
 <MyComponent greeting-message="hello" />
 ```
 
-Mümkün olduğunda [bileşen etiketleri için PascalCase](/guide/components/registration#component-name-casing) kullanırız çünkü bu, şablon okunabilirliğini artırarak Vue bileşenlerini yerleşik (native) HTML öğelerinden ayırmayı kolaylaştırır. Ancak props aktarırken camelCase kullanmanın aynı düzeyde pratik bir avantajı olmadığı için, her dilin kendi kullanım kurallarını takip etmeyi tercih ederiz.
+Mümkün olduğunda [bileşen etiketlerinde PascalCase](/guide/components/registration#component-name-casing) kullanırız. Bu, Vue bileşenlerini yerleşik elementlerden ayırarak şablonun okunabilirliğini artırır. Prop geçirirken camelCase kullanmanın ise o kadar pratik bir faydası yoktur. Bu nedenle her dilin kendi kurallarına uymayı tercih ederiz.
 
-### Statik ve Dinamik Props {#static-vs-dynamic-props}
+### Statik ve Dinamik Prop'lar {#static-vs-dynamic-props}
 
-Şu ana kadar props’ların statik değerler olarak iletildiğini gördünüz, örneğin:
+Şimdiye kadar prop'ların aşağıdaki gibi statik değerler olarak geçirildiğini gördünüz:
 
 ```vue-html
 <BlogPost title="My journey with Vue" />
 ```
 
-Ayrıca props’ların `v-bind` ya da bunun kısayolu olan `:` kullanılarak dinamik olarak atandığını da gördünüz, örneğin:
+Prop'ların `v-bind` veya kısa yazımı olan `:` ile dinamik olarak atandığını da gördünüz:
 
 ```vue-html
 <!-- Bir değişkenin değerini dinamik olarak ata -->
@@ -239,14 +239,14 @@ Ayrıca props’ların `v-bind` ya da bunun kısayolu olan `:` kullanılarak din
 <BlogPost :title="post.title + ' by ' + post.author.name" />
 ```
 
-### Farklı Değer Türlerinin İletilmesi {#passing-different-value-types}
+### Farklı Türde Değerler Geçirme {#passing-different-value-types}
 
-Yukarıdaki iki örnekte, string değerler ilettik; ancak bir prop’a _herhangi bir_ türde değer iletilebilir.
+Yukarıdaki iki örnekte string değerler geçirdik ancak bir prop'a _herhangi bir_ türde değer geçirilebilir.
 
 #### Sayı {#number}
 
 ```vue-html
-<!-- `42` statik olsa bile, Vue'ye bunun bir string değil                   -->
+<!-- `42` statik olsa bile, Vue'ya bunun bir string değil                   -->
 <!-- JavaScript ifadesi olduğunu belirtmek için v-bind kullanmamız gerekir. -->
 <BlogPost :likes="42" />
 
@@ -257,10 +257,10 @@ Yukarıdaki iki örnekte, string değerler ilettik; ancak bir prop’a _herhangi
 #### Boolean {#boolean}
 
 ```vue-html
-<!-- Prop'u değer vermeden eklemek, `true` anlamına gelir. -->
+<!-- Prop'u değer vermeden yazmak `true` anlamına gelir. -->
 <BlogPost is-published />
 
-<!-- `false` statik olsa bile, Vue'ye bunun bir string değil                -->
+<!-- `false` statik olsa bile, Vue'ya bunun bir string değil                -->
 <!-- JavaScript ifadesi olduğunu belirtmek için v-bind kullanmamız gerekir. -->
 <BlogPost :is-published="false" />
 
@@ -271,7 +271,7 @@ Yukarıdaki iki örnekte, string değerler ilettik; ancak bir prop’a _herhangi
 #### Dizi {#array}
 
 ```vue-html
-<!-- Dizi statik olsa bile, Vue'ye bunun bir string değil                   -->
+<!-- Dizi statik olsa bile, Vue'ya bunun bir string değil                   -->
 <!-- JavaScript ifadesi olduğunu belirtmek için v-bind kullanmamız gerekir. -->
 <BlogPost :comment-ids="[234, 266, 273]" />
 
@@ -282,7 +282,7 @@ Yukarıdaki iki örnekte, string değerler ilettik; ancak bir prop’a _herhangi
 #### Nesne {#object}
 
 ```vue-html
-<!-- Nesne statik olsa bile, Vue'ye bunun bir string değil                  -->
+<!-- Nesne statik olsa bile, Vue'ya bunun bir string değil                  -->
 <!-- JavaScript ifadesi olduğunu belirtmek için v-bind kullanmamız gerekir. -->
 <BlogPost
   :author="{
@@ -295,9 +295,9 @@ Yukarıdaki iki örnekte, string değerler ilettik; ancak bir prop’a _herhangi
 <BlogPost :author="post.author" />
 ```
 
-### Bir Nesne Kullanarak Birden Fazla Özellik Bağlama {#binding-multiple-properties-using-an-object}
+### Bir Nesneyle Birden Fazla Özellik Bağlama {#binding-multiple-properties-using-an-object}
 
-Bir nesnenin tüm özelliklerini props olarak iletmek istiyorsanız, [`v-bind`’ı argümansız olarak kullanabilirsiniz](/guide/essentials/template-syntax#dynamically-binding-multiple-attributes) (`:prop-name` yerine `v-bind`). Örneğin, bir `post` nesnesi verildiğinde:
+Bir nesnenin tüm özelliklerini prop olarak geçirmek istiyorsanız [`v-bind`'ı argümansız](/guide/essentials/template-syntax#dynamically-binding-multiple-attributes) kullanabilirsiniz (`:prop-name` yerine `v-bind`). Örneğin elimizde bir `post` nesnesi olsun:
 
 <div class="options-api">
 
@@ -332,7 +332,7 @@ Aşağıdaki şablon:
 <BlogPost v-bind="post" />
 ```
 
-Şuna eşdeğer olacaktır:
+Şununla eşdeğerdir:
 
 ```vue-html
 <BlogPost :id="post.id" :title="post.title" />
@@ -340,23 +340,23 @@ Aşağıdaki şablon:
 
 ### Bağlamalar Birleştirilirken Uygulanan Kurallar {#merge-behavior-when-combining-bindings}
 
-`v-bind` aynı bileşen üzerinde açıkça yazılmış bağlamalarla birlikte kullanıldığında, Vue bunları birleştirmek için dahili olarak `mergeProps()` fonksiyonunu çağırır. Birleştirme yöntemi anahtarın türüne göre değişir:
+`v-bind` aynı bileşen üzerinde açıkça yazılmış bağlamalarla birlikte kullanıldığında Vue, bunları birleştirmek için dahili olarak `mergeProps()` fonksiyonunu çağırır. Birleştirme yöntemi anahtarın türüne göre değişir:
 
-- **Normal prop'lar** — son değer geçerli olur:
+- **Normal prop'lar:** Son değer geçerli olur:
 
 ```vue-html
 <!-- title === 'bar' -->
 <BlogPost title="foo" v-bind="{ title: 'bar' }" />
 ```
 
-- **Olay dinleyicileri** — dinleyicileri bir `v-bind` nesnesiyle iletirken [`onEventName` anahtar biçimini kullanın](/guide/extras/render-function#v-on). Aynı olaya ait tüm işleyiciler çağrılır (bkz. [`v-on` Dinleyicilerinin Aktarılması](/guide/components/attrs#v-on-listener-inheritance)):
+- **Olay dinleyicileri:** Dinleyicileri bir `v-bind` nesnesiyle geçirirken [`onEventName` anahtar biçimini kullanın](/guide/extras/render-function#v-on). Aynı olayın tüm işleyicileri çağrılır (bkz. [`v-on` Dinleyicilerinin Kalıtımı](/guide/components/attrs#v-on-listener-inheritance)):
 
 ```vue-html
 <!-- 1 ve 2 değerlerini loglar -->
 <BlogPost @click="console.log(1)" v-bind="{ onClick: () => console.log(2) }" />
 ```
 
-- **`class` ve `style`** benzer bir yöntemle birleştirilir (bkz. [`class` ve `style` Birleştirme](/guide/components/attrs#class-and-style-merging)).
+- **`class` ve `style`** benzer bir yöntemle birleştirilir (bkz. [`class` ve `style` Değerlerini Birleştirme](/guide/components/attrs#class-and-style-merging)).
 
 :::tip
 Birleştirme kurallarının tamamı [`mergeProps()`](/api/render-function#mergeprops) API referansında açıklanmıştır.
@@ -364,16 +364,16 @@ Birleştirme kurallarının tamamı [`mergeProps()`](/api/render-function#mergep
 
 ## Tek Yönlü Veri Akışı {#one-way-data-flow}
 
-Tüm props’lar, alt özellik ile üst özellik arasında tek yönlü aşağı doğru bir bağ oluşturur: üst özellik güncellendiğinde bu değişiklik alt özelliğe yansır, ancak tersi mümkün değildir. Bu, alt bileşenlerin yanlışlıkla üst bileşenlerin durumunu değiştirmesini engeller ve uygulamanızdaki veri akışının anlaşılmasını zorlaştırabilecek durumların önüne geçer.
+Tüm prop'lar, alt bileşendeki özellik ile üst bileşendeki özellik arasında **yukarıdan aşağıya tek yönlü bir bağlama** oluşturur. Üst bileşendeki özellik güncellendiğinde değişiklik alt bileşene akar ancak bunun tersi olmaz. Bu, alt bileşenlerin yanlışlıkla üst bileşenin durumunu değiştirmesini ve uygulamanızdaki veri akışının zor anlaşılır hâle gelmesini önler.
 
-Ayrıca, her üst bileşen güncellendiğinde, alt bileşendeki tüm props’lar en güncel değerleriyle yeniden güncellenir. Bu, bir prop’u alt bileşen içinde değiştirmeye (mutate etmeye) çalışmamanız gerektiği anlamına gelir. Eğer bunu yaparsanız, Vue konsolda size bir uyarı gösterecektir:
+Ayrıca üst bileşen her güncellendiğinde alt bileşendeki tüm prop'lar en güncel değerleriyle yenilenir. Bu nedenle bir prop'u alt bileşen içinde değiştirmeye **çalışmamalısınız**. Çalışırsanız Vue sizi konsolda uyarır:
 
 <div class="composition-api">
 
 ```js
 const props = defineProps(['foo'])
 
-// ❌ uyarı, props salt okunurdur!
+// ❌ uyarı, prop'lar salt okunurdur!
 props.foo = 'bar'
 ```
 
@@ -384,7 +384,7 @@ props.foo = 'bar'
 export default {
   props: ['foo'],
   created() {
-    // ❌ uyarı, props salt okunurdur!
+    // ❌ uyarı, prop'lar salt okunurdur!
     this.foo = 'bar'
   }
 }
@@ -392,9 +392,9 @@ export default {
 
 </div>
 
-Bir prop’u değiştirmeye (mutate etmeye) yönelme eğiliminin genellikle iki durumu vardır:
+Bir prop'u değiştirmenin cazip göründüğü genellikle iki durum vardır:
 
-1. **Prop başlangıç değeri olarak iletilir; alt bileşen ise bunu sonrasında yerel bir data özelliği olarak kullanmak ister.** Bu durumda, prop’u başlangıç değeri olarak kullanan yerel bir data özelliği tanımlamak en iyi yaklaşımdır:
+1. **Prop bir başlangıç değeri geçirmek için kullanılır, alt bileşen de onu sonrasında yerel bir veri özelliği olarak kullanmak ister.** Bu durumda en iyisi, başlangıç değerini prop'tan alan yerel bir veri özelliği tanımlamaktır:
 
    <div class="composition-api">
 
@@ -424,14 +424,14 @@ Bir prop’u değiştirmeye (mutate etmeye) yönelme eğiliminin genellikle iki 
 
    </div>
 
-2. **Prop, dönüştürülmesi gereken ham bir değer olarak iletilir.** Bu durumda, prop’un değerini kullanan bir computed özellik tanımlamak en iyi yaklaşımdır:
+2. **Prop, dönüştürülmesi gereken ham bir değer olarak geçirilir.** Bu durumda en iyisi, prop'un değerini kullanan bir hesaplanan özellik tanımlamaktır:
 
    <div class="composition-api">
 
    ```js
    const props = defineProps(['size'])
 
-   // prop değiştiğinde otomatik olarak güncellenen computed özellik
+   // prop değiştiğinde otomatik olarak güncellenen hesaplanan özellik
    const normalizedSize = computed(() => props.size.trim().toLowerCase())
    ```
 
@@ -442,7 +442,7 @@ Bir prop’u değiştirmeye (mutate etmeye) yönelme eğiliminin genellikle iki 
    export default {
      props: ['size'],
      computed: {
-       // prop değiştiğinde otomatik olarak güncellenen computed özellik
+       // prop değiştiğinde otomatik olarak güncellenen hesaplanan özellik
        normalizedSize() {
          return this.size.trim().toLowerCase()
        }
@@ -452,33 +452,33 @@ Bir prop’u değiştirmeye (mutate etmeye) yönelme eğiliminin genellikle iki 
 
    </div>
 
-### Nesne / Dizi Props’larını Değiştirme {#mutating-object-array-props}
+### Nesne / Dizi Türündeki Prop'ları Değiştirme {#mutating-object-array-props}
 
-Nesneler ve diziler props olarak iletildiğinde, alt bileşen prop bağını değiştiremez; ancak nesne ya da dizinin iç içe özelliklerini **değiştirebilir**. Bunun nedeni, JavaScript’te nesnelerin ve dizilerin referansla aktarılmasıdır ve Vue’nün bu tür değişiklikleri engellemesi makul olmayan bir maliyet oluşturur.
+Nesneler ve diziler prop olarak geçirildiğinde alt bileşen prop bağlamasını değiştiremez ancak nesnenin veya dizinin iç içe özelliklerini **değiştirebilir**. Bunun nedeni, JavaScript'te nesnelerin ve dizilerin referansla geçirilmesidir. Vue'nun bu tür değişiklikleri engellemesinin maliyeti ise makul olmayacak kadar yüksektir.
 
-Bu tür değişikliklerin temel sakıncası, alt bileşenin üst durumu üst bileşen açısından açık olmayan bir şekilde etkileyebilmesidir; bu da gelecekte veri akışını anlamayı zorlaştırabilir. En iyi uygulama olarak, üst ve alt tasarım gereği sıkı şekilde bağlı olmadıkça bu tür değişikliklerden kaçınmalısınız. Çoğu durumda alt bileşen, değişikliğin üst bileşen tarafından yapılmasını sağlamak için [bir olay tetiklemelidir](/guide/components/events).
+Bu tür değişikliklerin temel sakıncası, alt bileşenin üst bileşendeki durumu üst bileşen açısından belirgin olmayan bir şekilde etkilemesine izin vermesidir. Bu da ileride veri akışını anlamayı zorlaştırabilir. Üst ve alt bileşen tasarım gereği birbirine sıkıca bağlı değilse bu tür değişikliklerden kaçınmalısınız. Çoğu durumda alt bileşen [bir olay emit etmeli](/guide/components/events) ve değişikliği üst bileşene bırakmalıdır.
 
 ## Prop Doğrulama {#prop-validation}
 
-Bileşenler, daha önce gördüğünüz türler gibi props’ları için gereksinimler belirleyebilir. Eğer bu gereksinimlerden biri karşılanmazsa, Vue tarayıcının JavaScript konsolunda bir uyarı gösterir. Bu özellik, özellikle başkaları tarafından kullanılmak üzere geliştirilen bileşenlerde oldukça faydalıdır.
+Bileşenler, daha önce gördüğünüz türler gibi prop'ları için gereksinimler belirleyebilir. Bir gereksinim karşılanmazsa Vue sizi tarayıcının JavaScript konsolunda uyarır. Bu, özellikle başkalarının kullanması için bir bileşen geliştirirken faydalıdır.
 
-Prop doğrulamalarını belirtmek için, string dizisi yerine <span class="composition-api">`defineProps()` makrosuna</span><span class="options-api">`props` seçeneğine</span> doğrulama gereksinimlerini içeren bir nesne sağlayabilirsiniz. Örneğin:
+Prop doğrulamalarını belirtmek için <span class="composition-api">`defineProps()` makrosuna</span><span class="options-api">`props` seçeneğine</span> string dizisi yerine doğrulama gereksinimlerini içeren bir nesne verebilirsiniz. Örneğin:
 
 <div class="composition-api">
 
 ```js
 defineProps({
-  // Temel tip kontrolü
+  // Temel tür kontrolü
   // (`null` ve `undefined` değerleri her türü kabul eder)
   propA: Number,
-  // Birden fazla olası tip
+  // Birden fazla olası tür
   propB: [String, Number],
   // Zorunlu string
   propC: {
     type: String,
     required: true
   },
-  // Zorunlu ama nullable string
+  // Zorunlu ama null olabilen string
   propD: {
     type: [String, null],
     required: true
@@ -491,14 +491,15 @@ defineProps({
   // Varsayılan değeri olan nesne
   propF: {
     type: Object,
-    // Nesne veya dizi varsayılanları bir factory (fabrika) fonksiyonundan döndürülmelidir.
-    // Bu fonksiyon, bileşenin aldığı ham props değerlerini argüman olarak alır.
+    // Nesne veya dizi varsayılanları bir üretici fonksiyondan
+    // (factory function) döndürülmelidir. Bu fonksiyon, bileşenin
+    // aldığı ham prop'ları argüman olarak alır.
     default(rawProps) {
       return { message: 'hello' }
     }
   },
-  // Özel validator (doğrulama) fonksiyonu
-  // 3.4+ sürümünde tüm props ikinci argüman olarak da iletilir
+  // Özel doğrulama fonksiyonu
+  // 3.4+ sürümlerinde tüm prop'lar 2. argüman olarak geçirilir
   propG: {
     validator(value, props) {
       // Değer şu string'lerden biri olmalıdır
@@ -508,8 +509,8 @@ defineProps({
   // Varsayılan değeri olan fonksiyon
   propH: {
     type: Function,
-    // Nesne veya dizi varsayılanlarından farklı olarak bu bir factory (fabrika) fonksiyonu değildir
-    // bu, varsayılan değer olarak kullanılan bir fonksiyondur
+    // Nesne veya dizi varsayılanından farklı olarak bu bir üretici
+    // fonksiyon değil, varsayılan değer olarak kullanılacak fonksiyondur
     default() {
       return 'Default function'
     }
@@ -517,8 +518,8 @@ defineProps({
 })
 ```
 
-:::tip İpucu
-`defineProps()` argümanı içindeki kod, `<script setup>` içinde tanımlanan diğer değişkenlere **erişemez**, çünkü bu ifade derleme sırasında dış bir fonksiyon kapsamına taşınır.
+:::tip
+`defineProps()` argümanının içindeki kod, **`<script setup>` içinde tanımlanan diğer değişkenlere erişemez** çünkü ifadenin tamamı derleme sırasında dıştaki bir fonksiyon kapsamına taşınır.
 :::
 
 </div>
@@ -527,17 +528,17 @@ defineProps({
 ```js
 export default {
   props: {
-    // Temel tip kontrolü
+    // Temel tür kontrolü
     // (`null` ve `undefined` değerleri her türü kabul eder)
     propA: Number,
-    // Birden fazla olası tip
+    // Birden fazla olası tür
     propB: [String, Number],
     // Zorunlu string
     propC: {
       type: String,
       required: true
     },
-    // Zorunlu ama nullable string
+    // Zorunlu ama null olabilen string
     propD: {
       type: [String, null],
       required: true
@@ -550,14 +551,15 @@ export default {
     // Varsayılan değeri olan nesne
     propF: {
       type: Object,
-      // Nesne veya dizi varsayılanları bir factory (fabrika) fonksiyonundan döndürülmelidir.
-      // Bu fonksiyon, bileşenin aldığı ham props değerlerini argüman olarak alır.
+      // Nesne veya dizi varsayılanları bir üretici fonksiyondan
+      // (factory function) döndürülmelidir. Bu fonksiyon, bileşenin
+      // aldığı ham prop'ları argüman olarak alır.
       default(rawProps) {
         return { message: 'hello' }
       }
     },
-    // Özel validator (doğrulama) fonksiyonu
-    // 3.4+ sürümünde tüm props ikinci argüman olarak da iletilir
+    // Özel doğrulama fonksiyonu
+    // 3.4+ sürümlerinde tüm prop'lar 2. argüman olarak geçirilir
     propG: {
       validator(value, props) {
         // Değer şu string'lerden biri olmalıdır
@@ -567,8 +569,8 @@ export default {
     // Varsayılan değeri olan fonksiyon
     propH: {
       type: Function,
-      // Nesne veya dizi varsayılanlarından farklı olarak bu bir factory (fabrika) fonksiyonu değildir
-      // bu, varsayılan değer olarak kullanılan bir fonksiyondur
+      // Nesne veya dizi varsayılanından farklı olarak bu bir üretici
+      // fonksiyon değil, varsayılan değer olarak kullanılacak fonksiyondur
       default() {
         return 'Default function'
       }
@@ -579,34 +581,34 @@ export default {
 
 </div>
 
-Ek detaylar:
+Ek ayrıntılar:
 
-- Tüm props’lar varsayılan olarak opsiyoneldir; `required: true` belirtilmediği sürece zorunlu değildir.
+- `required: true` belirtilmediği sürece tüm prop'lar varsayılan olarak isteğe bağlıdır.
 
-- `Boolean` dışında kalan opsiyonel bir prop sağlanmadığında, değeri `undefined` olur.
+- `Boolean` dışındaki isteğe bağlı bir prop geçirilmediğinde değeri `undefined` olur.
 
-- `Boolean` türündeki ve gönderilmeyen props’lar `false` olarak değerlendirilir. Bunu değiştirmek için prop’a bir `default` değeri atayabilirsiniz — örneğin `default: undefined` kullanarak, Boolean olmayan bir prop gibi davranmasını sağlayabilirsiniz.
+- Geçirilmeyen `Boolean` prop'ları `false` değerine dönüştürülür. Prop için bir `default` belirleyerek bunu değiştirebilirsiniz. Örneğin `default: undefined`, prop'un Boolean olmayan bir prop gibi davranmasını sağlar.
 
-- Eğer bir `default` değeri belirtilmişse, çözümlenen prop değeri `undefined` olduğunda bu değer kullanılır — bu durum hem prop’un hiç gönderilmediği hem de açıkça `undefined` olarak iletildiği durumları kapsar.
+- Bir `default` değeri belirtilmişse prop'un çözümlenen değeri `undefined` olduğunda bu değer kullanılır. Bu, hem prop'un geçirilmediği hem de açıkça `undefined` değerinin geçirildiği durumları kapsar.
 
-Prop doğrulaması başarısız olduğunda, Vue (geliştirme sürümü kullanılıyorsa) konsolda bir uyarı üretir.
+Prop doğrulaması başarısız olduğunda Vue, geliştirme sürümünü kullanıyorsanız konsolda bir uyarı verir.
 
 <div class="composition-api">
 
-[Tip tabanlı props tanımlamaları](/api/sfc-script-setup#type-only-props-emit-declarations) <sup class="vt-badge ts" /> kullanılıyorsa, Vue tip anotasyonlarını karşılık gelen runtime prop tanımlarına dönüştürmek için elinden geleni yapar. Örneğin, `defineProps<{ msg: string }>` ifadesi `{ msg: { type: String, required: true }}` olarak derlenir.
+[Tür tabanlı prop tanımları](/api/sfc-script-setup#type-only-props-emit-declarations) <sup class="vt-badge ts" /> kullanıyorsanız Vue, tür anotasyonlarını eşdeğer çalışma zamanı prop tanımlarına derlemek için elinden geleni yapar. Örneğin `defineProps<{ msg: string }>`, `{ msg: { type: String, required: true }}` olarak derlenir.
 
 </div>
 <div class="options-api">
 
 ::: tip Not
-Props’ların, bir bileşen örneği oluşturulmadan **önce** doğrulandığını unutmayın. Bu nedenle örnek (instance) özellikleri (örneğin `data`, `computed` vb.), `default` veya `validator` fonksiyonları içinde kullanılamaz.
+Prop'ların, bileşen örneği (instance) oluşturulmadan **önce** doğrulandığını unutmayın. Bu nedenle örneğin özellikleri (`data`, `computed` vb.) `default` veya `validator` fonksiyonlarının içinde kullanılamaz.
 :::
 
 </div>
 
-### Runtime Tip Kontrolleri {#runtime-type-checks}
+### Çalışma Zamanı Tür Kontrolleri {#runtime-type-checks}
 
-`type` aşağıdaki yerleşik constructor’lardan biri olabilir:
+`type` aşağıdaki yerleşik yapıcı fonksiyonlardan biri olabilir:
 
 - `String`
 - `Number`
@@ -618,7 +620,7 @@ Props’ların, bir bileşen örneği oluşturulmadan **önce** doğrulandığı
 - `Symbol`
 - `Error`
 
-Buna ek olarak, `type` bir özel sınıf veya constructor fonksiyonu da olabilir ve doğrulama `instanceof` kontrolü ile yapılır. Örneğin, aşağıdaki sınıf verildiğinde:
+Ayrıca `type` özel bir sınıf veya yapıcı fonksiyon da olabilir. Bu durumda kontrol `instanceof` ile yapılır. Örneğin aşağıdaki sınıfı ele alalım:
 
 ```js
 class Person {
@@ -629,7 +631,7 @@ class Person {
 }
 ```
 
-Bunu bir prop’un tipi olarak kullanabilirsiniz:
+Bu sınıfı bir prop'un türü olarak kullanabilirsiniz:
 
 <div class="composition-api">
 
@@ -652,11 +654,11 @@ export default {
 
 </div>
 
-Vue, `author` prop’unun değerinin gerçekten `Person` sınıfının bir örneği olup olmadığını doğrulamak için `instanceof Person` kontrolünü kullanır.
+Vue, `author` prop'unun değerinin gerçekten `Person` sınıfının bir örneği olup olmadığını `instanceof Person` ile doğrular.
 
-### Nullable Tip {#nullable-type}
+### Null Olabilen Tür {#nullable-type}
 
-Eğer tip zorunlu ancak null değeri alabiliyorsa, `null` içeren dizi söz dizimini kullanabilirsiniz:
+Değer zorunluysa ama null olabiliyorsa `null` içeren dizi söz dizimini kullanabilirsiniz:
 
 <div class="composition-api">
 
@@ -685,11 +687,11 @@ export default {
 
 </div>
 
-`type` yalnızca `null` olarak belirtilirse ve dizi söz dizimi kullanılmazsa, bu durumda her tür kabul edilir.
+Dizi söz dizimini kullanmadan `type` için yalnızca `null` yazarsanız her türün kabul edileceğini unutmayın.
 
 ## Boolean Dönüştürme {#boolean-casting}
 
-`Boolean` tipindeki props’lar, yerleşik boolean attribute’ların davranışını taklit etmek için özel dönüştürme kurallarına sahiptir. Aşağıdaki şekilde tanımlanmış bir `<MyComponent>` verildiğinde:
+`Boolean` türündeki prop'ların, yerleşik boolean niteliklerin davranışını taklit eden özel dönüştürme kuralları vardır. Aşağıdaki tanıma sahip bir `<MyComponent>` düşünün:
 
 <div class="composition-api">
 
@@ -722,27 +724,27 @@ Bileşen şu şekilde kullanılabilir:
 <MyComponent />
 ```
 
-Bir prop birden fazla tip kabul edecek şekilde tanımlandığında, `Boolean` için geçerli olan dönüştürme kuralları da uygulanır. Ancak `String` ve `Boolean` birlikte kullanıldığında bir istisna vardır — Boolean dönüştürme kuralı yalnızca Boolean, String’den önce geliyorsa uygulanır:
+Bir prop birden fazla türü kabul edecek şekilde tanımlandığında `Boolean` dönüştürme kuralları da uygulanır. Ancak hem `String` hem de `Boolean` kabul edildiğinde bir uç durum vardır: Boolean dönüştürme kuralı yalnızca Boolean, String'den önce yazılmışsa uygulanır:
 
 <div class="composition-api">
 
 ```js
-// disabled true olarak değerlendirilir
+// disabled, true değerine dönüştürülür
 defineProps({
   disabled: [Boolean, Number]
 })
 
-// disabled true olarak değerlendirilir
+// disabled, true değerine dönüştürülür
 defineProps({
   disabled: [Boolean, String]
 })
 
-// disabled true olarak değerlendirilir
+// disabled, true değerine dönüştürülür
 defineProps({
   disabled: [Number, Boolean]
 })
 
-// disabled boş bir string olarak değerlendirilir (disabled="")
+// disabled, boş bir string olarak ayrıştırılır (disabled="")
 defineProps({
   disabled: [String, Boolean]
 })
@@ -752,28 +754,28 @@ defineProps({
 <div class="options-api">
 
 ```js
-// disabled true olarak değerlendirilir
+// disabled, true değerine dönüştürülür
 export default {
   props: {
     disabled: [Boolean, Number]
   }
 }
 
-// disabled true olarak değerlendirilir
+// disabled, true değerine dönüştürülür
 export default {
   props: {
     disabled: [Boolean, String]
   }
 }
 
-// disabled true olarak değerlendirilir
+// disabled, true değerine dönüştürülür
 export default {
   props: {
     disabled: [Number, Boolean]
   }
 }
 
-// disabled boş bir string olarak değerlendirilir (disabled="")
+// disabled, boş bir string olarak ayrıştırılır (disabled="")
 export default {
   props: {
     disabled: [String, Boolean]

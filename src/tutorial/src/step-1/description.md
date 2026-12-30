@@ -2,35 +2,35 @@
 
 Vue eğitimine hoş geldiniz!
 
-Bu eğitimin amacı, Vue ile doğrudan tarayıcı üzerinden çalışmayı size hızlıca deneyimletmektir. Bu bölüm kapsamlı bir rehber olma iddiası taşımaz, bu yüzden bir sonraki adıma geçmeden önce her detayı bütünüyle kavramış olmanıza gerek yoktur. Yine de bu eğitimi tamamladıktan sonra, her konuyu daha derinlemesine ele alan <a target="_blank" href="/guide/introduction.html">Rehber</a> bölümünü mutlaka okumanızı öneririz.
+Bu eğitimin amacı, Vue ile çalışmanın nasıl bir his olduğunu doğrudan tarayıcıda, hızlıca deneyimletmektir. Kapsamlı olmayı hedeflemez ve ilerlemeden önce her şeyi anlamanız gerekmez. Yine de tamamladıktan sonra her konuyu daha ayrıntılı ele alan <a target="_blank" href="/guide/introduction.html">Rehber</a>'i de mutlaka okuyun.
 
-## Ön Gereksinimler {#prerequisites}
+## Ön Koşullar {#prerequisites}
 
-Bu eğitim, temel düzeyde HTML, CSS ve JavaScript bilginizin olduğunu varsayar. Eğer ön yüz (front-end) geliştirmede tamamen yeniyseniz, ilk adım olarak doğrudan bir framework ile çalışmaya başlamak iyi bir fikir olmayabilir. Öncelikle temelleri kavrayıp ardından geri dönün! Daha önceden farklı framework'lerle çalışmış olmak öğrenme sürecini kolaylaştırsa da bir zorunluluk değildir.
+Bu eğitim temel düzeyde HTML, CSS ve JavaScript bildiğinizi varsayar. Frontend geliştirmede tamamen yeniyseniz ilk adım olarak doğrudan bir framework'e atlamak çok iyi bir fikir olmayabilir. Önce temelleri kavrayın, sonra geri dönün! Diğer framework'lerle ilgili deneyiminiz işinize yarar ama şart değildir.
 
-## Eğitim Aracı Nasıl Kullanılır? {#how-to-use-this-tutorial}
+## Bu Eğitim Nasıl Kullanılır? {#how-to-use-this-tutorial}
 
-Kodlarınızı <span class="wide">sağ tarafta bulunan alanda</span><span class="narrow">aşağıdaki alanda</span> düzenleyebilir ve sonucun eşzamanlı bir şekilde "Preview" alanında güncellendiğini görebilirsiniz. Her eğitim adımında Vue'nun temel bir özelliği tanıtılacak ve demoyu çalışır hale getirmek için kodu tamamlamanız beklenecektir. Eğer takılırsanız, çalışan kodu sizin için gösteren bir "Bana göster!" (Show me!) butonu olacaktır. Bu butona çok fazla bel bağlamamaya çalışın; sorunları kendi başınıza çözerek daha hızlı öğrenirsiniz.
+Kodu <span class="wide">sağ tarafta</span><span class="narrow">aşağıda</span> düzenleyebilir ve sonucun anında güncellendiğini görebilirsiniz. Her adım Vue'nun temel bir özelliğini tanıtır ve demoyu çalışır hâle getirmek için kodu tamamlamanız beklenir. Takılırsanız çalışan kodu gösteren bir "Bana göster!" düğmesi vardır. Bu düğmeye çok fazla güvenmemeye çalışın, sorunları kendi başınıza çözerek daha hızlı öğrenirsiniz.
 
-Vue 2 veya diğer framework'lerden gelen deneyimli bir geliştiriciyseniz, bu eğitimden en iyi şekilde yararlanmak için değiştirebileceğiniz birkaç ayar bulunmaktadır. Yeni başlıyorsanız, varsayılan ayarlarla devam etmeniz önerilir.
+Vue 2'den veya diğer framework'lerden gelen deneyimli bir geliştiriciyseniz, bu eğitimden en iyi şekilde yararlanmak için değiştirebileceğiniz birkaç ayar vardır. Yeni başlıyorsanız varsayılan ayarlarla devam etmenizi öneririz.
 
 <details>
-<summary>Eğitim Ayar Detayları</summary>
+<summary>Eğitim Ayarlarının Ayrıntıları</summary>
 
-- Vue iki API stili sunar: Options API ve Composition API. Bu eğitim her ikisi için de çalışacak şekilde tasarlanmıştır; üstteki **API Tercihi** (API Preference) anahtarlarını kullanarak tercih ettiğiniz stili seçebilirsiniz. <a target="_blank" href="/guide/introduction.html#api-styles">API stilleri hakkında daha fazla bilgi edinin</a>.
+- Vue iki API stili sunar: Options API ve Composition API. Bu eğitim ikisiyle de çalışacak şekilde tasarlanmıştır. Üstteki **API Tercihi** anahtarlarını kullanarak istediğiniz stili seçebilirsiniz. <a target="_blank" href="/guide/introduction.html#api-styles">API stilleri hakkında daha fazla bilgi edinin</a>.
 
-- Kod örneklerini SFC veya HTML modunda inceleme seçeneğiniz de var. SFC modu, Vue'yu bir derleme adımıyla (build step) geliştiren çoğu yazılımcının standart tercihi olan <a target="_blank" href="/guide/introduction.html#single-file-components">Tek Dosyalı Bileşen</a> (SFC) formatını baz alır. HTML modu ise hiçbir derleme aracına ihtiyaç duymadan kodun en yalın kullanım şeklini gösterir.
+- SFC modu ile HTML modu arasında da geçiş yapabilirsiniz. SFC modu, kod örneklerini <a target="_blank" href="/guide/introduction.html#single-file-components">Tek Dosyalı Bileşen</a> (Single-File Component), yani SFC biçiminde gösterir. Vue'yu bir derleme adımıyla (build step) kullanan geliştiricilerin çoğu bu biçimi kullanır. HTML modu ise derleme adımı olmadan kullanımı gösterir.
 
 <div class="html">
 
-:::tip İpucu
-Kendi uygulamalarınızda bir derleme adımı olmadan HTML modunu kullanacaksanız, scriptlerinizin içindeki import'ları şu şekilde kullandığınızdan emin olun:
+:::tip
+Kendi uygulamalarınızda HTML modunu derleme adımı olmadan kullanacaksanız, ya script'lerinizdeki import'ları şu şekilde değiştirin:
 
 ```js
 import { ... } from 'vue/dist/vue.esm-bundler.js'
 ```
 
-Veya **paketleyicinizi** (bundler) `vue` paketini buna göre çözümleyecek şekilde yapılandırın. [Vite](https://vite.dev/) için örnek yapılandırma:
+ya da derleme aracınızı `vue` paketini buna göre çözümleyecek şekilde yapılandırın. [Vite](https://vite.dev/) için örnek yapılandırma:
 
 ```js [vite.config.js]
 export default {
@@ -42,11 +42,11 @@ export default {
 }
 ```
 
-Daha fazla bilgi için [Araçlar içerisindeki ilgili bölüme](/guide/scaling-up/tooling.html#note-on-in-browser-template-compilation) bakın.
+Daha fazla bilgi için [Araçlar sayfasındaki ilgili bölüme](/guide/scaling-up/tooling.html#note-on-in-browser-template-compilation) bakın.
 :::
 
 </div>
 
 </details>
 
-Hazır mısınız? Başlamak için "Sonraki" (Next) butonuna tıklayın.
+Hazır mısınız? Başlamak için "Sonraki" düğmesine tıklayın.

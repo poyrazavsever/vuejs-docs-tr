@@ -2,7 +2,7 @@
 
 ## provide {#provide}
 
-Alt bileşenler tarafından enjekte edilebilecek değerler sağlayın.
+Alt ağaçtaki bileşenlerin inject edebileceği değerler sağlar.
 
 - **Tür**
 
@@ -12,11 +12,11 @@ Alt bileşenler tarafından enjekte edilebilecek değerler sağlayın.
   }
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
-  `provide` ve [`inject`](#inject) birlikte kullanıldığında, bir üst bileşenin, bileşen hiyerarşisinin ne kadar derin olduğuna bakılmaksızın, aynı üst zincirde oldukları sürece tüm alt bileşenleri için bağımlılık enjektörü görevi görmesini sağlar.
+  `provide` ve [`inject`](#inject) birlikte kullanılır. Bir üst bileşenin, aynı üst bileşen zincirinde oldukları sürece hiyerarşi ne kadar derin olursa olsun alt ağacındaki tüm bileşenler için bağımlılık sağlayıcısı olmasına imkân tanırlar.
 
-  `provide` seçeneği ya bir nesne ya da bir nesne döndüren bir fonksiyon olmalıdır. Bu nesne, alt bileşenlerine enjekte edilebilecek özellikleri içerir. Bu nesnede semboller anahtar olarak kullanılabilir.
+  `provide` seçeneği bir nesne veya nesne döndüren bir fonksiyon olmalıdır. Bu nesne, alt ağaçtaki bileşenlerin inject edebileceği özellikleri içerir. Nesnenin anahtarlarında Symbol kullanabilirsiniz.
 
 - **Örnek**
 
@@ -33,7 +33,7 @@ Alt bileşenler tarafından enjekte edilebilecek değerler sağlayın.
   }
   ```
 
-  Bileşen bazında durum bilgisi sağlamak için bir fonksiyon kullanma:
+  Her bileşene özel durum (state) sağlamak için fonksiyon kullanma:
 
   ```js
   export default {
@@ -50,13 +50,13 @@ Alt bileşenler tarafından enjekte edilebilecek değerler sağlayın.
   }
   ```
 
-  Yukarıdaki örnekte, sağlanan `msg`'nin tepkisel OLMADIĞINI unutmayın. Daha fazla bilgi için [Tepkisellikle Çalışmak](/guide/components/provide-inject#working-with-reactivity) bölümüne bakın.
+  Yukarıdaki örnekte sağlanan `msg` değerinin tepkisel OLMAYACAĞINI unutmayın. Daha fazla ayrıntı için [Tepkisellikle Çalışma](/guide/components/provide-inject#working-with-reactivity) bölümüne bakın.
 
-- **Ayrıca bakın:** [Provide / Inject](/guide/components/provide-inject)
+- **Ayrıca bakınız** [Provide / Inject](/guide/components/provide-inject)
 
 ## inject {#inject}
 
-Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri tanımlayın.
+Üst bileşen zincirindeki sağlayıcılarda bulunup mevcut bileşene inject edilecek özellikleri bildirir.
 
 - **Tür**
 
@@ -75,20 +75,21 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
   }
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
   `inject` seçeneği şunlardan biri olmalıdır:
 
-  - String'lerden oluşan bir dizi (array), veya
-  - Anahtarların yerel bağlama (local binding) adı olduğu ve değerin şunlardan biri olduğu bir nesne:
-    - Mevcut enjeksiyonlarda aranacak anahtar (string veya Symbol), veya
-    - Aşağıdakileri içeren bir nesne:
-      - `from` özelliği, mevcut enjeksiyonlarda aranacak anahtar (string veya Symbol), ve
-      - `default` özelliği, geri dönüş (fallback) değeri olarak kullanılır. Props varsayılan değerlerine benzer şekilde, birden fazla Bileşen Örneği (Component Instance) arasında değer paylaşımını önlemek için nesne türlerinde bir üretici fonksiyon (factory function) kullanılması gerekir.
+  - Bir string dizisi veya
+  - Anahtarları yerel bağlama adları olan bir nesne. Bu nesnedeki değer şunlardan biridir:
+    - Inject edilebilecek değerler arasında aranacak anahtar (string veya Symbol) veya
+    - Şu özellikleri içeren bir nesne:
+      - `from` özelliği, inject edilebilecek değerler arasında aranacak anahtardır (string veya Symbol).
+      - `default` özelliği, yedek değer olarak kullanılır. Prop'ların varsayılan değerlerinde olduğu gibi, birden fazla bileşen örneğinin (instance) aynı değeri paylaşmasını önlemek için nesne türlerinde bir üretici fonksiyon (factory function) gerekir.
 
-  Eğer ne eşleşen bir özellik ne de varsayılan bir değer sağlanmamışsa, enjekte edilen özellik `undefined` olacaktır.
+  Eşleşen bir özellik de varsayılan değer de sağlanmamışsa inject edilen özellik `undefined` olur.
 
-  Enjekte edilen bağlamaların (bindings) tepkisel (reactive) OLMADIĞINA dikkat edin. Bu bilinçli bir tasarımdır. Ancak, enjekte edilen değer tepkisel bir nesne ise, o nesne üzerindeki özellikler tepkisel kalmaya devam eder. Daha fazla detay için [Tepkisellikle Çalışmak](/guide/components/provide-inject#working-with-reactivity) bölümüne bakınız.
+  Inject edilen bağlamaların tepkisel OLMADIĞINA dikkat edin. Bu bilinçli bir tercihtir. Ancak inject edilen değer tepkisel bir nesneyse o nesnenin özellikleri tepkisel kalır. Daha fazla ayrıntı için [Tepkisellikle Çalışma](/guide/components/provide-inject#working-with-reactivity) bölümüne bakın.
+
 - **Örnek**
 
   Temel kullanım:
@@ -102,7 +103,7 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
   }
   ```
 
-  Enjekte edilen bir değeri bir prop için varsayılan değer olarak kullanma:
+  Inject edilen bir değeri bir prop'un varsayılan değeri olarak kullanma:
 
   ```js
   const Child = {
@@ -117,7 +118,7 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
   }
   ```
 
-  Veri girişi olarak enjekte edilen bir değer kullanma:
+  Inject edilen bir değeri `data` içinde kullanma:
 
   ```js
   const Child = {
@@ -130,7 +131,7 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
   }
   ```
 
-  Enjeksiyonlar isteğe bağlı olabilir ve varsayılan bir değere sahip olabilir:
+  Varsayılan değer verilerek inject işlemi isteğe bağlı hâle getirilebilir:
 
   ```js
   const Child = {
@@ -139,7 +140,8 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
     }
   }
   ```
-  Eğer farklı bir ada sahip bir özellikten enjekte edilmesi gerekiyorsa, kaynak özelliği belirtmek için `from` ifadesini kullanın:
+
+  Değerin farklı ada sahip bir özellikten inject edilmesi gerekiyorsa kaynak özelliği `from` ile belirtin:
 
   ```js
   const Child = {
@@ -152,7 +154,7 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
   }
   ```
 
-  Varsayılan değerlerde olduğu gibi, ilkel olmayan değerler için de bir fabrika fonksiyonu kullanmanız gerekir:
+  Prop'ların varsayılan değerlerinde olduğu gibi, ilkel olmayan değerler için üretici fonksiyon kullanmanız gerekir:
 
   ```js
   const Child = {
@@ -165,11 +167,11 @@ Ata sağlayıcılardan alınarak mevcut bileşene enjekte edilecek özellikleri 
   }
   ```
 
-- **Ayrıca bakın:** [Provide / Inject](/guide/components/provide-inject)
+- **Ayrıca bakınız** [Provide / Inject](/guide/components/provide-inject)
 
 ## mixins {#mixins}
 
-Mevcut bileşene eklenecek seçenek nesnelerinin bir dizisi.
+Mevcut bileşene mixin olarak eklenecek seçenek nesnelerinden oluşan bir dizi.
 
 - **Tür**
 
@@ -179,17 +181,15 @@ Mevcut bileşene eklenecek seçenek nesnelerinin bir dizisi.
   }
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
- `mixins` seçeneği, mixin nesnelerinden oluşan bir dizi kabul eder. Bu mixin nesneleri, normal örnek nesneler gibi örnek seçenekler içerebilir ve belirli seçenek birleştirme mantığı kullanılarak nihai seçeneklerle birleştirilirler. Örneğin, mixin'iniz bir `created` kancası içeriyorsa ve bileşenin kendisi de bir tane içeriyorsa, her iki işlev de çağrılır.
+  `mixins` seçeneği, mixin nesnelerinden oluşan bir dizi kabul eder. Bu nesneler, normal örnek nesneleri gibi örnek seçenekleri içerebilir. Bu seçenekler, belirli bir seçenek birleştirme mantığıyla nihai seçeneklerle birleştirilir. Örneğin mixin'inizde bir `created` kancası varsa ve bileşenin kendisinde de bir tane varsa iki fonksiyon da çağrılır.
 
-Mixin kancaları, sağlandıkları sırayla ve bileşenin kendi kancalarından önce çağrılır.
+  Mixin kancaları verildikleri sırayla ve bileşenin kendi kancalarından önce çağrılır.
 
-:::warning Artık Önerilmiyor
-Vue 2'de mixin'ler, bileşen mantığının yeniden kullanılabilir parçalarını oluşturmanın birincil mekanizmasıydı. Mixin'ler Vue 3'te desteklenmeye devam etse de, bileşenler arasında kod yeniden kullanımı için tercih edilen yaklaşım artık [Composition API kullanan Composable fonksiyonlar](/guide/reusability/composables)'dır.
-:::
-
-  
+  :::warning Artık Önerilmiyor
+  Vue 2'de bileşen mantığının yeniden kullanılabilir parçalarını oluşturmanın başlıca yolu mixin'lerdi. Mixin'ler Vue 3'te desteklenmeye devam eder ancak bileşenler arasında kodu yeniden kullanmak için artık [Composition API kullanan composable fonksiyonlar](/guide/reusability/composables) tercih edilir.
+  :::
 
 - **Örnek**
 
@@ -213,7 +213,7 @@ Vue 2'de mixin'ler, bileşen mantığının yeniden kullanılabilir parçaların
 
 ## extends {#extends}
 
-Genişletilecek bir "temel sınıf" (base class) bileşeni.
+Genişletilecek "temel sınıf" (base class) bileşeni.
 
 - **Tür**
 
@@ -223,15 +223,15 @@ Genişletilecek bir "temel sınıf" (base class) bileşeni.
   }
   ```
 
-- **Detaylar**
+- **Ayrıntılar**
 
-  Bir bileşenin, diğer bir bileşenin seçeneklerini miras alarak onu genişletmesine olanak tanır.
+  Bir bileşenin, seçeneklerini devralarak başka bir bileşeni genişletmesini sağlar.
 
-  Uygulama açısından, `extends` neredeyse `mixins` ile aynıdır. `extends` ile belirtilen bileşen, ilk mixinmiş gibi ele alınacaktır.
+  Uygulanışı açısından `extends`, `mixins` ile neredeyse aynıdır. `extends` ile belirtilen bileşen, ilk mixin'miş gibi ele alınır.
 
-  Ancak, `extends` ve `mixins` farklı amaçları ifade eder. `mixins` seçeneği öncelikle işlevsellik parçalarını bir araya getirmek için kullanılırken, `extends` öncelikle miras alma ile ilgilidir.
+  Ancak `extends` ve `mixins` farklı amaçları ifade eder. `mixins` seçeneği öncelikle işlevsellik parçalarını bir araya getirmek için kullanılır, `extends` ise öncelikle kalıtımla ilgilidir.
 
-  `mixins`'te olduğu gibi, `setup()` hariç tüm seçenekler ilgili birleştirme stratejisi kullanılarak birleştirilecektir.
+  `mixins`'te olduğu gibi tüm seçenekler (`setup()` hariç) ilgili birleştirme stratejisiyle birleştirilir.
 
 - **Örnek**
 
@@ -245,11 +245,11 @@ Genişletilecek bir "temel sınıf" (base class) bileşeni.
   ```
 
   :::warning Composition API İçin Önerilmiyor
-  `extends`, Options API için tasarlanmıştır ve `setup()` kancasının birleştirilmesini işlemez.
+  `extends`, Options API için tasarlanmıştır ve `setup()` kancasını birleştirmez.
 
-  Composition API'de mantığın yeniden kullanımı için tercih edilen zihinsel model, "kalıtım" (inheritance) yerine "kompozisyon"dur (compose). Bir bileşenden gelen ve başka bir bileşende yeniden kullanılması gereken mantığınız varsa, ilgili mantığı bir [Composable](/guide/reusability/composables#composables) içine çıkarmayı düşünün.
+  Composition API'de mantığı yeniden kullanmak için tercih edilen zihinsel model "kalıtım" (inheritance) değil, "kompozisyon"dur (composition). Bir bileşendeki mantığı başka bir bileşende yeniden kullanmanız gerekiyorsa ilgili mantığı bir [composable'a](/guide/reusability/composables#composables) çıkarmayı düşünün.
 
-  Yine de Composition API kullanarak bir bileşeni "genişletmeyi" (extend) düşünüyorsanız, genişleten bileşenin `setup()` işlevinde temel bileşenin `setup()` işlevini çağırabilirsiniz:
+  Yine de Composition API kullanan bir bileşeni "genişletmek" istiyorsanız temel bileşenin `setup()` fonksiyonunu, onu genişleten bileşenin `setup()` fonksiyonunda çağırabilirsiniz:
 
   ```js
   import Base from './Base.js'

@@ -4,11 +4,11 @@
 
 Sunucu tarafında yönlendirme, sunucunun kullanıcının ziyaret ettiği URL yoluna göre bir yanıt göndermesi anlamına gelir. Geleneksel, sunucuda render edilen bir web uygulamasında bir bağlantıya tıkladığımızda tarayıcı sunucudan bir HTML yanıtı alır ve tüm sayfayı yeni HTML ile yeniden yükler.
 
-Ancak bir [Tek Sayfa Uygulamasında](https://developer.mozilla.org/en-US/docs/Glossary/SPA) (SPA), istemci tarafındaki JavaScript gezinmeyi yakalayıp dinamik olarak yeni veri çekebilir ve sayfanın tamamı yeniden yüklenmeden mevcut sayfayı güncelleyebilir. Bu genellikle çok daha akıcı bir kullanıcı deneyimi sağlar; özellikle kullanıcının uzun bir zaman dilimi boyunca pek çok etkileşimde bulunmasının beklendiği, gerçek anlamda "uygulama" niteliğindeki kullanım senaryolarında.
+Ancak bir [Tek Sayfalık Uygulamada](https://developer.mozilla.org/en-US/docs/Glossary/SPA) (SPA), istemci tarafındaki JavaScript gezinmeyi yakalayıp dinamik olarak yeni veri çekebilir ve sayfanın tamamı yeniden yüklenmeden mevcut sayfayı güncelleyebilir. Bu genellikle çok daha akıcı bir kullanıcı deneyimi sağlar; özellikle kullanıcının uzun bir zaman dilimi boyunca pek çok etkileşimde bulunmasının beklendiği, gerçek anlamda "uygulama" niteliğindeki kullanım senaryolarında.
 
-Bu tür SPA'larda "yönlendirme" istemci tarafında, yani tarayıcıda yapılır. İstemci tarafı yönlendirici; [History API](https://developer.mozilla.org/en-US/docs/Web/API/History) veya [`hashchange` olayı](https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event) gibi tarayıcı API'lerini kullanarak uygulamanın render edilen görünümünü yönetmekten sorumludur.
+Bu tür SPA'larda "yönlendirme" istemci tarafında, yani tarayıcıda yapılır. İstemci tarafındaki router; [History API](https://developer.mozilla.org/en-US/docs/Web/API/History) veya [`hashchange` olayı](https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event) gibi tarayıcı API'lerini kullanarak uygulamanın render edilen görünümünü yönetmekten sorumludur.
 
-## Resmi Yönlendirici {#official-router}
+## Resmi Router {#official-router}
 
 <!-- TODO update links -->
 <div>
@@ -17,11 +17,11 @@ Bu tür SPA'larda "yönlendirme" istemci tarafında, yani tarayıcıda yapılır
   </VueSchoolLink>
 </div>
 
-Vue, SPA'ler oluşturmak için oldukça uygundur. Çoğu SPA için resmi olarak desteklenen [Vue Router kütüphanesinin](https://github.com/vuejs/router) kullanılması önerilir. Daha fazla ayrıntı için Vue Router'ın [dokümantasyonuna](https://router.vuejs.org/) bakın.
+Vue, SPA'lar oluşturmak için oldukça uygundur. Çoğu SPA için resmi olarak desteklenen [Vue Router kütüphanesinin](https://github.com/vuejs/router) kullanılması önerilir. Daha fazla ayrıntı için Vue Router'ın [dokümantasyonuna](https://router.vuejs.org/) bakın.
 
 ## Sıfırdan Basit Yönlendirme {#simple-routing-from-scratch}
 
-Yalnızca çok basit bir yönlendirmeye ihtiyacınız varsa ve tam özellikli bir yönlendirici kütüphanesi kullanmak istemiyorsanız bunu [Dinamik Bileşenler](/guide/essentials/component-basics#dynamic-components) ile yapabilir; tarayıcıdaki [`hashchange` olaylarını](https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event) dinleyerek veya [History API](https://developer.mozilla.org/en-US/docs/Web/API/History) kullanarak mevcut bileşen durumunu güncelleyebilirsiniz.
+Yalnızca çok basit bir yönlendirmeye ihtiyacınız varsa ve tam özellikli bir router kütüphanesi kullanmak istemiyorsanız bunu [Dinamik Bileşenler](/guide/essentials/component-basics#dynamic-components) ile yapabilir; tarayıcıdaki [`hashchange` olaylarını](https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event) dinleyerek veya [History API](https://developer.mozilla.org/en-US/docs/Web/API/History) kullanarak mevcut bileşen durumunu (state) güncelleyebilirsiniz.
 
 İşte en yalın haliyle bir örnek:
 

@@ -1,6 +1,12 @@
-# vuejs.org
+# Vue.js Türkçe Dokümantasyon
 
-## Katkıda Bulunma
+[Vue 3 dokümantasyonunun](https://vuejs.org) topluluk tarafından sürdürülen Türkçe çevirisi. Siteyi [vuejs-docs-tr.vercel.app](https://vuejs-docs-tr.vercel.app/) adresinde okuyabilirsiniz.
+
+> Bu, Vue ekibinin resmi bir projesi değildir.
+
+Çeviriye yardım etmek için [katkı rehberine](.github/CONTRIBUTING.md) bakın.
+
+## Yerelde Çalıştırma
 
 Bu site [VitePress](https://github.com/vuejs/vitepress) ile oluşturulmuştur ve [@vue/theme](https://github.com/vuejs/vue-theme) bağımlılığına sahiptir. Site içeriği, `src` altında yer alan Markdown dosyalarında yazılır. Basit düzenlemeler için dosyayı doğrudan GitHub üzerinde düzenleyip Pull Request oluşturabilirsiniz.
 

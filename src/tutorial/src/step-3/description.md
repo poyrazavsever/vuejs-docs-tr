@@ -1,19 +1,19 @@
-# Attribute Bindings {#attribute-bindings}
+# Nitelik Bağlama {#attribute-bindings}
 
-In Vue, mustaches are only used for text interpolation. To bind an attribute to a dynamic value, we use the `v-bind` directive:
+Vue'da çift süslü parantezleri (mustache) yalnızca metin interpolasyonu (interpolation) için kullanırız. Bir niteliği dinamik bir değere bağlamak için `v-bind` yönergesini (directive) kullanırız:
 
 ```vue-html
 <div v-bind:id="dynamicId"></div>
 ```
 
-A **directive** is a special attribute that starts with the `v-` prefix. They are part of Vue's template syntax. Similar to text interpolations, directive values are JavaScript expressions that have access to the component's state. The full details of `v-bind` and directive syntax are discussed in <a target="_blank" href="/guide/essentials/template-syntax.html">Guide - Template Syntax</a>.
+**Yönerge**, `v-` önekiyle başlayan özel bir niteliktir. Yönergeler Vue'nun şablon söz diziminin bir parçasıdır. Metin interpolasyonunda olduğu gibi yönergelerin değerleri de bileşenin durumuna (state) erişebilen JavaScript ifadeleridir. `v-bind` ve yönergelerin söz dizimiyle ilgili tüm ayrıntıları rehberin <a target="_blank" href="/guide/essentials/template-syntax.html">Şablon Söz Dizimi</a> bölümünde ele alıyoruz.
 
-The part after the colon (`:id`) is the "argument" of the directive. Here, the element's `id` attribute will be synced with the `dynamicId` property from the component's state.
+İki noktadan sonraki kısım (`:id`) yönergenin "argümanı"dır. Bu örnekte Vue, elementin `id` niteliğini bileşenin durumundaki `dynamicId` özelliğiyle eşitler.
 
-Because `v-bind` is used so frequently, it has a dedicated shorthand syntax:
+`v-bind` çok sık kullanıldığı için kendine özgü bir kısa yazımı vardır:
 
 ```vue-html
 <div :id="dynamicId"></div>
 ```
 
-Now, try to add a dynamic `class` binding to the `<h1>`, using the `titleClass` <span class="options-api">data property</span><span class="composition-api">ref</span> as its value. If it's bound correctly, the text should turn red.
+Şimdi `<h1>` elementine dinamik bir `class` bağlaması eklemeyi deneyin. Bağlamanın değeri olarak `titleClass` <span class="options-api">veri özelliğini</span><span class="composition-api">ref'ini</span> kullanın. Bağlamayı doğru yaptıysanız metnin rengi kırmızıya dönmeli.

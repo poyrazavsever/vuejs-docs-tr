@@ -20,15 +20,15 @@ if (typeof window !== 'undefined') {
 
 # Bileşen Olayları {#component-events}
 
-> Bu sayfa, [Bileşenlerin Temelleri](/guide/essentials/component-basics)'ni okuduğunuzu varsayar. Bileşenlere yeniyseniz, önce bunu okuyun.
+> Bu sayfa, [Bileşenlerin Temelleri](/guide/essentials/component-basics) sayfasını okuduğunuzu varsayar. Bileşenlerle yeni tanışıyorsanız önce o sayfayı okuyun.
 
 <div class="options-api">
   <VueSchoolLink href="https://vueschool.io/lessons/defining-custom-events-emits" title="Ücretsiz Vue.js Özel Olay Tanımlama Dersi"/>
 </div>
 
-## Olayları Tetikleme ve Dinleme {#emitting-and-listening-to-events}
+## Olayları Emit Etme ve Dinleme {#emitting-and-listening-to-events}
 
-Bir bileşen, yerleşik `$emit` fonksiyonunu kullanarak özel olayları doğrudan template (şablon) ifadeleri içinde (örneğin bir `v-on` işleyicisinde) tetikleyebilir:
+Bir bileşen, yerleşik `$emit` metoduyla özel olayları doğrudan şablon ifadelerinde (örneğin bir `v-on` işleyicisinde) emit edebilir:
 
 ```vue-html
 <!-- MyComponent -->
@@ -37,7 +37,7 @@ Bir bileşen, yerleşik `$emit` fonksiyonunu kullanarak özel olayları doğruda
 
 <div class="options-api">
 
-`$emit()` fonksiyonu, bileşen örneğinde `this.$emit()` olarak da kullanılabilir:
+`$emit()` metodu, bileşen örneğinde (instance) `this.$emit()` olarak da kullanılabilir:
 
 ```js
 export default {
@@ -51,27 +51,27 @@ export default {
 
 </div>
 
-Üst bileşen daha sonra bunu `v-on` kullanarak dinleyebilir:
+Üst bileşen de bu olayı `v-on` ile dinleyebilir:
 
 ```vue-html
 <MyComponent @some-event="callback" />
 ```
 
-`.once` değiştiricisi, bileşen olay dinleyicilerinde de desteklenir:
+Bileşenlerin olay dinleyicileri `.once` değiştiricisini (modifier) de destekler:
 
 ```vue-html
 <MyComponent @some-event.once="callback" />
 ```
 
-Bileşenlerde ve props’larda olduğu gibi, olay adları da otomatik bir büyük/küçük harf dönüşümü sağlar. Dikkat ederseniz, camelCase ile yazılmış bir olay tetikledik; ancak üst bileşende bunu kebab-case ile yazılmış bir dinleyici ile dinleyebiliyoruz. [Props İsimlendirme Stili](/guide/components/props#prop-name-casing)'nde olduğu gibi, template’lerde (şablonlarda) kebab-case olay dinleyicileri kullanmanızı öneririz.
+Bileşenlerde ve prop'larda olduğu gibi olay adlarında da büyük/küçük harf dönüşümü otomatik yapılır. Olayı camelCase bir adla emit ettiğimize ancak üst bileşende kebab-case bir dinleyiciyle dinleyebildiğimize dikkat edin. [Prop adlarında](/guide/components/props#prop-name-casing) olduğu gibi, şablonlarda olay dinleyicilerini de kebab-case ile yazmanızı öneririz.
 
-:::tip İpucu
-Yerleşik DOM olaylarının aksine, bileşen tarafından tetiklenen olaylar **yukarı doğru yayılmaz (bubble olmaz)**. Yalnızca doğrudan alt bileşen tarafından tetiklenen olayları dinleyebilirsiniz. Aynı seviyedeki veya derin şekilde iç içe geçmiş bileşenler arasında iletişim gerekiyorsa, harici bir event bus ya da [küresel durum yönetimi çözümü](/guide/scaling-up/state-management) kullanın.
+:::tip
+Yerleşik DOM olaylarının aksine, bileşenlerin emit ettiği olaylar üst elementlere **yayılmaz (bubble)**. Yalnızca doğrudan alt bileşenin emit ettiği olayları dinleyebilirsiniz. Kardeş bileşenlerin veya derin şekilde iç içe geçmiş bileşenlerin iletişim kurması gerekiyorsa harici bir olay veri yolu (event bus) veya [global bir durum yönetimi çözümü](/guide/scaling-up/state-management) (state management) kullanın.
 :::
 
 ## Olay Argümanları {#event-arguments}
 
-Bazen bir olayla birlikte belirli bir değeri iletmek faydalı olabilir. Örneğin, `<BlogPost>` bileşeninin metni ne kadar büyüteceğini kendisinin belirlemesini isteyebiliriz. Bu gibi durumlarda, bu değeri iletmek için `$emit` fonksiyonuna ek argümanlar ekleyebiliriz:
+Bazen bir olayla birlikte belirli bir değer emit etmek faydalıdır. Örneğin metnin ne kadar büyütüleceğini `<BlogPost>` bileşeninin belirlemesini isteyebiliriz. Bu durumda değeri `$emit` metoduna ek argüman olarak geçirebiliriz:
 
 ```vue-html
 <button @click="$emit('increaseBy', 1)">
@@ -79,19 +79,19 @@ Bazen bir olayla birlikte belirli bir değeri iletmek faydalı olabilir. Örneğ
 </button>
 ```
 
-Ardından, üst bileşende olayı dinlerken, dinleyici olarak satır içi bir ok fonksiyonu kullanabiliriz; bu sayede olay argümanına erişebiliriz:
+Ardından olayı üst bileşende dinlerken satır içi bir ok fonksiyonu kullanabiliriz. Bu fonksiyon olay argümanına erişmemizi sağlar:
 
 ```vue-html
 <MyButton @increase-by="(n) => count += n" />
 ```
 
-Ya da olay işleyicisi bir fonksiyonsa:
+Olay işleyicisi bir metotsa şöyle yazabiliriz:
 
 ```vue-html
 <MyButton @increase-by="increaseCount" />
 ```
 
-Bu durumda değer, ilgili fonksiyonun ilk parametresi olarak iletilir:
+Bu durumda değer, metodun ilk parametresi olarak geçirilir:
 
 <div class="options-api">
 
@@ -114,13 +114,13 @@ function increaseCount(n) {
 
 </div>
 
-:::tip İpucu
-Olay adından sonra `$emit()` fonksiyonuna eklenen tüm ek argümanlar dinleyiciye iletilir. Örneğin, `$emit('foo', 1, 2, 3)` kullanıldığında dinleyici fonksiyonu üç argüman alır.
+:::tip
+`$emit()` metoduna olay adından sonra geçirilen tüm ek argümanlar dinleyiciye iletilir. Örneğin `$emit('foo', 1, 2, 3)` çağrısında dinleyici fonksiyon üç argüman alır.
 :::
 
-## Tetiklenen Olayların Bildirilmesi {#declaring-emitted-events}
+## Emit Edilen Olayları Bildirme {#declaring-emitted-events}
 
-Bir bileşen, tetikleyeceği olayları açıkça <span class="composition-api">[`defineEmits()`](/api/sfc-script-setup#defineprops-defineemits) makrosunu</span><span class="options-api">[`emits`](/api/options-state#emits) seçeneğini</span> kullanarak bildirebilir:
+Bir bileşen, emit edeceği olayları <span class="composition-api">[`defineEmits()`](/api/sfc-script-setup#defineprops-defineemits) makrosuyla</span><span class="options-api">[`emits`](/api/options-state#emits) seçeneğiyle</span> açıkça bildirebilir:
 
 <div class="composition-api">
 
@@ -130,7 +130,7 @@ defineEmits(['inFocus', 'submit'])
 </script>
 ```
 
-`<template>` içinde kullandığımız `$emit` fonksiyonuna, bir bileşenin `<script setup>` bölümünde doğrudan erişilemez; ancak `defineEmits()` bunun yerine kullanabileceğimiz eşdeğer bir fonksiyon döndürür:
+`<template>` içinde kullandığımız `$emit` metoduna bileşenin `<script setup>` bölümünden erişilemez. Ancak `defineEmits()`, bunun yerine kullanabileceğimiz eşdeğer bir fonksiyon döndürür:
 
 ```vue
 <script setup>
@@ -142,9 +142,9 @@ function buttonClick() {
 </script>
 ```
 
-`defineEmits()` makrosu bir fonksiyon içinde **kullanılamaz**; yukarıdaki örnekte olduğu gibi doğrudan `<script setup>` içinde yer almalıdır.
+`defineEmits()` makrosu bir fonksiyonun içinde **kullanılamaz**. Yukarıdaki örnekte olduğu gibi doğrudan `<script setup>` içine yazılmalıdır.
 
-Eğer `<script setup>` yerine açık bir `setup` fonksiyonu kullanıyorsanız, olaylar [`emits`](/api/options-state#emits) seçeneği ile bildirilmelidir ve `emit` fonksiyonu `setup()` bağlamı üzerinden erişilebilir:
+`<script setup>` yerine açıkça bir `setup` fonksiyonu kullanıyorsanız olayları [`emits`](/api/options-state#emits) seçeneğiyle bildirmelisiniz. `emit` fonksiyonuna ise `setup()` bağlamı üzerinden erişebilirsiniz:
 
 ```js
 export default {
@@ -155,7 +155,7 @@ export default {
 }
 ```
 
-`setup()` bağlamındaki diğer özelliklerde olduğu gibi, `emit` güvenli bir şekilde ayrıştırılabilir:
+`setup()` bağlamının diğer özelliklerinde olduğu gibi `emit` için de yapı bozumunu (destructure) güvenle kullanabilirsiniz:
 
 ```js
 export default {
@@ -177,7 +177,7 @@ export default {
 
 </div>
 
-`emits` seçeneği ve `defineEmits()` makrosu ayrıca nesne söz dizimini de destekler. TypeScript kullanıyorsanız, argümanlara tip atayabilirsiniz; bu da tetiklenen olayların payload’ı için çalışma zamanında doğrulama yapmamıza olanak tanır:
+`emits` seçeneği ve `defineEmits()` makrosu nesne söz dizimini de destekler. TypeScript kullanıyorsanız argümanların türünü belirtebilirsiniz. Nesne söz dizimi, emit edilen olayların taşıdığı veriyi (payload) çalışma zamanında doğrulamamızı sağlar:
 
 <div class="composition-api">
 
@@ -185,14 +185,14 @@ export default {
 <script setup lang="ts">
 const emit = defineEmits({
   submit(payload: { email: string, password: string }) {
-    // doğrulamanın başarılı / başarısız olduğunu
-    // belirtmek için `true` veya `false` döndürülür
+    // doğrulamanın geçip geçmediğini belirtmek için
+    // `true` veya `false` döndürün
   }
 })
 </script>
 ```
 
-Eğer `<script setup>` ile TypeScript kullanıyorsanız, tetiklenen olayları yalnızca tip tanımlamaları kullanarak da bildirebilirsiniz:
+`<script setup>` ile TypeScript kullanıyorsanız emit edilen olayları yalnızca tür anotasyonlarıyla da bildirebilirsiniz:
 
 ```vue
 <script setup lang="ts">
@@ -203,7 +203,7 @@ const emit = defineEmits<{
 </script>
 ```
 
-Daha fazla detay: [Bileşen Emit’lerinin Tiplenmesi](/guide/typescript/composition-api#typing-component-emits) <sup class="vt-badge ts" />
+Daha fazla ayrıntı: [Bileşenin Emit Ettiği Olayların Türlerini Belirtme](/guide/typescript/composition-api#typing-component-emits) <sup class="vt-badge ts" />
 
 </div>
 <div class="options-api">
@@ -212,28 +212,28 @@ Daha fazla detay: [Bileşen Emit’lerinin Tiplenmesi](/guide/typescript/composi
 export default {
   emits: {
     submit(payload: { email: string, password: string }) {
-      // doğrulamanın başarılı / başarısız olduğunu
-      // belirtmek için `true` veya `false` döndürülür
+      // doğrulamanın geçip geçmediğini belirtmek için
+      // `true` veya `false` döndürün
     }
   }
 }
 ```
 
-Ayrıca göz atın: [Bileşen Emit’lerinin Tiplenmesi](/guide/typescript/options-api#typing-component-emits) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Bileşenin Emit Ettiği Olayların Türlerini Belirtme](/guide/typescript/options-api#typing-component-emits) <sup class="vt-badge ts" />
 
 </div>
 
-Her ne kadar zorunlu olmasa da, bir bileşenin nasıl çalışması gerektiğini daha iyi belgelemek için tüm tetiklenen olayların tanımlanması önerilir. Ayrıca Vue’nün, bilinen dinleyicileri [aktarılacak öznitelikler (fallthrough attributes)](/guide/components/attrs#v-on-listener-inheritance) kapsamından hariç tutmasını sağlar ve böylece üçüncü parti kodlar tarafından manuel olarak tetiklenen DOM olaylarının neden olabileceği uç durumları önler.
+Zorunlu olmasa da bir bileşenin nasıl çalışması gerektiğini daha iyi belgelemek için emit edilen tüm olayları tanımlamanız önerilir. Bu, Vue'nun bilinen dinleyicileri [aktarılan niteliklerin](/guide/components/attrs#v-on-listener-inheritance) (fallthrough attribute) dışında tutmasını da sağlar. Böylece üçüncü taraf kodların elle gönderdiği DOM olaylarından kaynaklanan uç durumlar önlenir.
 
-:::tip İpucu
-Eğer `emits` seçeneğinde yerleşik bir olay (örneğin `click`) tanımlanmışsa, dinleyici artık yalnızca bileşen tarafından tetiklenen `click` olaylarını dinler ve yerleşik `click` olaylarına yanıt vermez.
+:::tip
+`emits` seçeneğinde yerleşik bir olay (örneğin `click`) tanımlanmışsa dinleyici artık yalnızca bileşenin emit ettiği `click` olaylarını dinler ve yerleşik `click` olaylarına yanıt vermez.
 :::
 
-## Olay Doğrulama {#events-validation}
+## Olayları Doğrulama {#events-validation}
 
-Prop tip doğrulamasında olduğu gibi, bir tetiklenen olay da dizi söz dizimi yerine nesne söz dizimi ile tanımlandığında doğrulanabilir.
+Prop'ların tür doğrulamasına benzer şekilde, emit edilen bir olay da dizi söz dizimi yerine nesne söz dizimiyle tanımlanmışsa doğrulanabilir.
 
-Doğrulama eklemek için olaya, <span class="options-api">`this.$emit`</span><span class="composition-api">`emit`</span> çağrısına eklenen argümanları alan ve olayın geçerli olup olmadığını belirtmek için bir boolean değer döndüren bir fonksiyon atanır.
+Doğrulama eklemek için olaya bir fonksiyon atanır. Bu fonksiyon, <span class="options-api">`this.$emit`</span><span class="composition-api">`emit`</span> çağrısına geçirilen argümanları alır ve olayın geçerli olup olmadığını belirten bir boolean döndürür.
 
 <div class="composition-api">
 
@@ -243,7 +243,7 @@ const emit = defineEmits({
   // Doğrulama yok
   click: null,
 
-  // submit olayının doğrulanması
+  // submit olayını doğrula
   submit: ({ email, password }) => {
     if (email && password) {
       return true
@@ -269,7 +269,7 @@ export default {
     // Doğrulama yok
     click: null,
 
-    // submit olayının doğrulanması
+    // submit olayını doğrula
     submit: ({ email, password }) => {
       if (email && password) {
         return true

@@ -1,193 +1,59 @@
-# Vue Dokumantasyonu Turkce Ceviri Kurallari ve Isleyis
+# Çeviri kuralları ve işleyiş
 
-Bu dokuman, ceviriyi tek kisilik ama profesyonel bir akisla yurutmek icin hazirlanmistir.
+Sayfaları çeviren herkes, insan ya da yapay zekâ, bu kurallara uyar. İki kural çelişirse üstteki geçerlidir. Terimlerin listesi [`GLOSSARY.md`](../GLOSSARY.md), PR ve commit kuralları [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md) dosyasındadır.
 
-## 1) Ana Prensipler
+## 1. Anlam ve dil
 
-- Metni birebir degil, teknik anlama sadik kalacak sekilde cevir.
-- Okuyucunun bilissel yukunu dusuk tut: kisa cumle, net paragraf, tek fikir.
-- Basliklar problem odakli kalmali.
-- Kod ornekleri cevrilmez; aciklama metni cevrilir.
-- Terimler tum dosyalarda tutarli olmali.
+1. **Teknik anlam eksiksiz aktarılır.** Cümle atlanmaz, bilgi eklenmez, özetlenmez. "May", "should" ve "must" arasındaki fark korunur: "-ebilir", "-meli" ve "gerekir".
+2. **Cümle Türkçe düşünülür.** Kelime sırası ve cümle bölünmesi değişebilir. Uzun İngilizce cümle iki kısa cümle olabilir. Yüksek sesle okununca çeviri olduğu anlaşılmamalı.
+3. **Okuyucuya "siz" denir.** Talimat "Düğmeye tıklayın" biçiminde yazılır. "We recommend" "öneririz" olur.
+4. **Geniş zaman ve etken çatı tercih edilir:** "Vue bileşeni yeniden render eder". "-mektedir" ve "tarafından" zincirlerinden kaçınılır.
+5. **Deyimler anlamıyla çevrilir.** "One size fits all" için "herkese uyan tek beden" değil, "her duruma uyan tek yaklaşım" yazılır.
+6. **Zorluğu küçümseyen kelimeler yazılmaz:** "kolayca", "basitçe", "sadece ... yapmanız yeterli". Sınır anlatan "only" için "yalnızca" kullanılır.
+7. **Ünlem ve vurgu aslındaki kadar kalır.** Uzun çizgi yerine virgül, iki nokta veya yeni cümle kullanılabilir.
+8. **Kesme işareti özel adlara ve İngilizce bırakılan terimlere gelen eklerde kullanılır:** "Vue'nun", "prop'ları", "API'si". Ek, kelimenin okunuşuna uyar: "Vite'ın", "`ref()`'in", "SFC'ler".
 
-Referans kaynaklar:
+## 2. Terimler
 
-- README.md
-- .github/contributing/writing-guide.md
-- .github/pull_request_template.md
-- .vitepress/config.ts
+1. **Sözlüğün ilk tablosundaki kavramlar Türkçe yazılır ve sayfada düz metinde ilk geçtiği yerde İngilizcesi parantez içinde verilir:** "Her örnek (instance) bir yaşam döngüsünden (lifecycle) geçer." Parantez, sözlükteki gibi küçük harfle ve tekil yazılır. "Bileşen" ve "olay" gibi ikinci tablodaki terimler parantezsiz yazılır. Kısaltması olan terimde kısaltma kalır: "Tek Dosyalı Bileşen (SFC)".
+2. **Sonraki geçişlerde yalnızca Türkçesi yazılır.** Aynı parantez sayfada ikinci kez açılmaz.
+3. **Başlıklara, tablo başlıklarına ve link metinlerine parantez konmaz.** İlk geçiş bunlardaysa parantez, ardından gelen ilk cümleye konur.
+4. **Birleşik terimde parantez terimin tamamına açılır:** "yaşam döngüsü kancası (lifecycle hook)". Parçalar ayrıca açıklanmaz.
+5. **İngilizcesi kullanılan terimler çevrilmez ve parantezle açıklanmaz:** prop, slot, ref, composable, framework.
+6. **API adları asla çevrilmez:** `computed()`, `<Transition>`, `v-model`, `setup()`, seçenek ve dosya adları. Aslında kod biçiminde yazılan her şey öyle kalır.
+7. **Sözlükte olmayan terim için sırayla:** diğer Türkçe sayfalarda nasıl kullanıldığına bakılır. Yoksa yerleşik bir Türkçesi varsa o ve ilk geçişte parantez, yoksa İngilizcesi kullanılır. Birden fazla sayfada geçecekse sözlüğe eklenir.
 
-## 2) Teknik Kurallar (Mutlaka Uygula)
+## 3. Dokunulmayacaklar
 
-### 2.1 Link ve Path Kurali
+1. **Anchor'lar ve başlık işaretleri:** `## Hesaplanan Özellikler \*\* {#computed-properties}` içindeki `\*\*` ve `{#...}` aynen kalır. Başlık seviyesi değişmez.
+2. **Link yolları.** Yalnızca görünen metin çevrilir.
+3. **Kod.** Yalnızca yorum satırları çevrilir. Değişken adları, metinler, girintiler, `// ...` işaretleri, `{2-4}` gibi satır vurguları ve blok etiketleri aynen kalır.
+4. **Yapı.** `:::` kutuları, `<div class="composition-api">` gibi sarmalayıcılar, boş satırlar, liste ve tablo düzeni, HTML yorumları, `<script>` ve `<style>` blokları korunur. Kutu başlığı varsa çevrilir (`::: tip Not`), yoksa eklenmez.
+5. **Frontmatter anahtarları.** Yalnızca `title` ve `description` gibi görünen değerler çevrilir.
 
-- Dahili linklerin path kismini degistirme.
-- Sadece gorunen metni cevir.
-- Ornek: /guide/quick-start gibi pathler ayni kalmali.
+## 4. Bölüme özel kurallar
 
-### 2.2 Anchor ve Baslik Kurali
+- **API sayfaları:** kalıp etiketler hep aynıdır: Type → Tür, Details → Ayrıntılar, Example → Örnek, Usage → Kullanım, See also → Ayrıca bakınız, Arguments → Argümanlar, Expects → Beklenen değer, Shorthand → Kısa yazım, Default → Varsayılan. TypeScript tanımları koddur, yalnızca yorumları çevrilir.
+- **Sürüm notları:** "Only available / supported in 3.4+" her yerde "Yalnızca 3.4+ sürümlerinde kullanılabilir / desteklenir" olur.
+- **Tutorial:** yalnızca `description.md` çevrilir. "Try it" gibi yönlendirmeler ekrandaki düğme adlarıyla uyumlu olmalı.
+- **Style guide:** kural adları ve "Bad / Good" → "Kötü / İyi".
+- **Sayfa adları:** sayfa başlığı ve o sayfaya verilen linkler, `.vitepress/config.ts` menüsündeki Türkçe adı kullanır. Link cümlenin içindeyse cümleye uyacak biçimde çekimlenir.
+- **Görseller:** görsel dosyası değiştirilmez, `alt` metni çevrilir. İçinde metin olan diyagramlar ayrı bir iştir.
+- **Hukuki ve topluluk metinleri** (davranış kuralları, gizlilik): serbest çeviri yapılmaz, aslına yakın kalınır.
+- **Çevrilmeyen sayfalar:** `src/partners/`, `src/ecosystem/themes`, `src/about/team` içindeki kişi ve şirket verileri.
 
-- Header sonundaki anchor etiketlerini koru.
-- Ornek: {#creating-a-vue-application} gibi etiketleri degistirme.
-- API sayfalarinda anchor bozulmasi nav ve header listelerini etkiler.
+## 5. Bir sayfanın bitmiş sayılması
 
-### 2.3 Frontmatter Kurali
+1. `pnpm ceviri:kontrol` hatasız geçer. Uyarılar okunur, haklı olanlar düzeltilir.
+2. `node .github/scripts/ceviri.mjs kalan <dosya>` boş döner veya kalan satırlar bilerek İngilizcedir.
+3. Sayfa, İngilizcesi yanında açıkken baştan sona ikinci kez okunur: önce anlam, sonra Türkçe.
+4. Sayfa başlığı `.vitepress/config.ts` menüsündeki adıyla uyuşur.
+5. `pnpm build` geçer.
 
-- Frontmatter alanlarini (title, description, aside vb.) gereksiz degistirme.
-- Yeni alan ekleme gerekiyorsa not dus ve ayri commit yap.
+## 6. Yapay zekâ ile toplu çeviri
 
-### 2.4 Kod Bloklari Kurali
-
-- Kod bloklarindaki API isimlerini, degisken adlarini, import yollarini cevirme.
-- Sadece yorum satiri cevrilebilir; o da anlami bozmayacaksa.
-
-### 2.5 Tutorial Ozel Kurali
-
-- Tutorial tarafinda sadece description.md dosyalarini cevir.
-- App kodu ve teknik adim dosyalarinda metin degisikligi yapma.
-- Not: .vitepress/config.ts icinde tutorial description dosyalari srcExclude ile ayrica ele aliniyor. Bu dosyalar tutorial data yukleyicisi ile kullaniliyor.
-
-## 3) Terim Sozlugu Sistemi
-
-Ceviriye baslamadan once bir sozluk dosyasi olustur ve tum cevirilerde onu kullan.
-
-Onerilen baslangic terimleri:
-
-- component -> bilesen
-- root component -> kok bilesen
-- application instance -> uygulama ornegi
-- state -> durum
-- props -> props
-- slot -> slot
-- composable -> composable
-- directive -> direktif
-- watcher -> izleyici (watcher)
-- mount -> mount etmek
-- render -> render etmek
-- template -> sablon
-
-Kural:
-
-- Bir terim secildi mi degistirme.
-- Eger yeni terim secersen sozlugu hemen guncelle.
-
-## 4) Gorsel ve Fotograf Ceviri Kurallari
-
-Bu kisim kritik. Cok sayida diyagram ve gorsel bulunuyor.
-
-### 4.1 Gorselleri Siniflandir
-
-1. Metin icermeyen gorseller (logo, ikon): ceviri gerekmez.
-2. Metin iceren diyagram/sema: ceviri gerekir.
-3. Ekran goruntusu: yalnizca metin anlamsal deger tasiyorsa cevir.
-
-### 4.2 Gorsel Kaynaklari Nerede
-
-- Cogu gorsel src/\*\*/images altinda.
-- Partner ve sabit varliklar src/public/images altinda.
-- Bazi markdown dosyalarinda Figma kaynak linki yorum satiri olarak var.
-
-Ornek Figma referansi bulunan sayfalar:
-
-- src/guide/essentials/template-syntax.md
-- src/guide/essentials/lifecycle.md
-- src/guide/essentials/component-basics.md
-- src/guide/built-ins/transition.md
-- src/guide/components/provide-inject.md
-- src/guide/components/slots.md
-- src/guide/extras/rendering-mechanism.md
-
-### 4.3 Gorsel Ceviri Is Akisi
-
-1. Ilgili markdown dosyasinda gorsel pathini bul.
-2. Gorsel metin iceriyor mu kontrol et.
-3. Figma kaynagi varsa once oradan ceviri yap:
-   - frame kopyasi al
-   - metinleri Turkceye cevir
-   - ayni boyut ve oranla export et
-4. Figma yoksa:
-   - SVG ise vektor editor ile metni duzenle
-   - PNG/JPG ise yeniden uretim ya da temiz overlay yontemi kullan
-5. Dosya adi stratejisi:
-   - Tercihen ayni dosya adini koru (link degisikliklerini azaltir)
-   - Yeni ad kullanirsan markdown linkini ayni committe guncelle
-6. Kalite kontrol:
-   - Bulaniklik var mi
-   - Metin okunabilir mi
-   - Mobilde tasma var mi
-   - Dosya boyutu asiri buyudu mu
-7. Koyu tema acik tema varyanti varsa ikisini de guncelle.
-
-### 4.4 Alt Metin ve Aciklama
-
-- Gorsele ait alt metin varsa Turkceye cevir.
-- Teknik terimlerin tutarliligini alt metinde de koru.
-
-## 5) Commit ve PR Kurallari
-
-### 5.1 Commit Stratejisi
-
-- Kucuk ve odakli commit at.
-- Oneri formati:
-  - docs(tr): translate essentials application and template syntax
-  - docs(tr): translate tutorial steps 1-4
-  - docs(tr): update translated lifecycle diagram
-
-### 5.2 PR Stratejisi
-
-- Ilk PR hedefi: 35 dosya (Milestone 1).
-- PR aciklamasinda su 3 bolum olsun:
-  - Problem
-  - Proposed Solution
-  - Additional Information
-- Cevrilen dosya listesini acikca ekle.
-- Bilinen eksikleri yaz.
-
-## 6) Gunluk Calisma Sistemi (Yogun)
-
-### Gunluk Ritm
-
-- Sabah 2.5 saat: yeni ceviri
-- Oglen 2.5 saat: yeni ceviri
-- Aksam 1.5 saat: dil ve terim duzeltme
-- Gun sonu 30 dk: takip dosyasi guncelleme
-
-### Gun Sonu Checklist
-
-- O gunun tum hedef dosyalari bitti mi
-- Link kontrolu yapildi mi
-- Baslik yapisi bozuldu mu
-- Terim tutarliligi korundu mu
-
-## 7) Teknik Dogrulama Kapisi
-
-Milestone veya buyuk batch sonunda mutlaka calistir:
-
-- pnpm run type
-- pnpm run build
-- pnpm run preview
-
-Hata varsa:
-
-- Yeni dosyaya gecme
-- Once mevcut batchi temizle
-
-## 8) Ceviride Yapilmayacaklar
-
-- Kod orneklerinin mantigini degistirme.
-- Path, import, API adlarini Turkcelestirme.
-- Anchor etiketlerini bozma.
-- Tek committe cok farkli bolumleri birlestirme.
-
-## 9) Ozel Notlar
-
-- error-reference veri dosyasi kaynakli oldugu icin normal metin cevirisi mantigiyla ele alinmaz.
-- public altindaki statik varliklarda gelisiguzel ad degisikligi yapma.
-- JSON tabanli metinler (team, themes, partners) ayri bir batch olarak ele alinmali.
-
-## 10) Uygulama Sirasi
-
-- Dosya sirasi ve gunluk hedefler icin su dosyayi kullan:
-  - translation/TR-CEVIRI-DOSYA-SIRASI.md
-
-Bu dokumani tek gercek kaynak olarak kullan. Yeni bir kural eklersen once bu dosyayi guncelle, sonra ceviriye devam et.
+1. Her sayfa ayrı bir işte, bu dosya, sözlük ve İngilizce aslı okunarak çevrilir. Aynı dosyaya iki iş birden yazmaz.
+2. Çeviren ile kontrol eden ayrıdır. İkinci iş yalnızca İngilizceyle karşılaştırır ve düzeltir.
+3. Bölüm başına bir PR açılır. PR açılmadan önce 5. maddedeki koşullar sağlanır.
+4. Bir katkıcının üstlendiği sayfa, açık bir PR'ı varsa çevrilmez.
+5. İngilizce metinde hata görülürse çeviride düzeltilmez, PR açıklamasında belirtilir.

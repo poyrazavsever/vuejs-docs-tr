@@ -17,7 +17,7 @@ const props = defineProps<{
     :filter="props.filter"
     :cardComponent="PartnerCard"
     :showLinkToAll="props.showLinkToAll"
-    browseLinkText="Browse More Developers"
+    browseLinkText="Diğer Geliştiriciler"
     browseLinkUrl="./all.html"
     shuffleItems
   />

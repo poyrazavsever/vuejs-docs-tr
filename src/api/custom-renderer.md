@@ -1,10 +1,10 @@
-# Custom Renderer API {#custom-renderer-api}
+# Özel Render Edici API'si {#custom-renderer-api}
 
 ## createRenderer() {#createrenderer}
 
-Creates a custom renderer. By providing platform-specific node creation and manipulation APIs, you can leverage Vue's core runtime to target non-DOM environments.
+Özel bir render edici oluşturur. Platforma özgü düğüm oluşturma ve değiştirme API'lerini sağlayarak Vue'nun çekirdek çalışma zamanını DOM dışındaki ortamları hedeflemek için kullanabilirsiniz.
 
-- **Type**
+- **Tür**
 
   ```ts
   function createRenderer<HostNode, HostElement>(
@@ -53,7 +53,7 @@ Creates a custom renderer. By providing platform-specific node creation and mani
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   import { createRenderer } from '@vue/runtime-core'
@@ -66,12 +66,12 @@ Creates a custom renderer. By providing platform-specific node creation and mani
     // ...
   })
 
-  // `render` is the low-level API
-  // `createApp` returns an app instance
+  // `render` düşük düzeyli API'dir
+  // `createApp` bir uygulama örneği döndürür
   export { render, createApp }
 
-  // re-export Vue core APIs
+  // Vue'nun çekirdek API'lerini yeniden dışa aktar
   export * from '@vue/runtime-core'
   ```
 
-  Vue's own `@vue/runtime-dom` is [implemented using the same API](https://github.com/vuejs/core/blob/main/packages/runtime-dom/src/index.ts). For a simpler implementation, check out [`@vue/runtime-test`](https://github.com/vuejs/core/blob/main/packages/runtime-test/src/index.ts) which is a private package for Vue's own unit testing.
+  Vue'nun kendi `@vue/runtime-dom` paketi de [aynı API kullanılarak geliştirilmiştir](https://github.com/vuejs/core/blob/main/packages/runtime-dom/src/index.ts). Daha sade bir uygulama için Vue'nun kendi birim testlerinde kullandığı özel paket olan [`@vue/runtime-test`](https://github.com/vuejs/core/blob/main/packages/runtime-test/src/index.ts) paketine göz atın.

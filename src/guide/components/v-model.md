@@ -6,11 +6,11 @@
 
 ## Temel Kullanım {#basic-usage}
 
-`v-model`, bir bileşende iki yönlü bağlama uygulamak için kullanılabilir.
+`v-model`, bir bileşende çift yönlü bağlama (two-way binding) kurmak için kullanılabilir.
 
 <div class="composition-api">
 
-Vue 3.4 itibarıyla bunu başarmanın önerilen yolu, [`defineModel()`](/api/sfc-script-setup#definemodel) makrosunu kullanmaktır:
+Vue 3.4'ten itibaren bunun için önerilen yaklaşım [`defineModel()`](/api/sfc-script-setup#definemodel) makrosunu kullanmaktır:
 
 ```vue [Child.vue]
 <script setup>
@@ -27,18 +27,18 @@ function update() {
 </template>
 ```
 
-Üst bileşen ardından bir değeri `v-model` ile bağlayabilir:
+Üst bileşen de `v-model` ile bir değer bağlayabilir:
 
 ```vue-html [Parent.vue]
 <Child v-model="countModel" />
 ```
 
-`defineModel()` tarafından döndürülen değer bir ref’tir. Herhangi bir ref gibi erişilebilir ve değiştirilebilir; ancak üst bileşendeki bir değer ile yerel değer arasında iki yönlü bağlama oluşturur:
+`defineModel()` bir ref döndürür. Bu ref'e diğer ref'ler gibi erişebilir ve değerini değiştirebilirsiniz. Tek farkı, üst bileşendeki bir değer ile yerel değer arasında çift yönlü bağlama kurmasıdır:
 
-- `.value` değeri, üst bileşendeki `v-model` ile bağlanan değerle eşitlenir;
-- Alt bileşen tarafından değiştirildiğinde, üst bileşendeki bağlanan değerin de güncellenmesini sağlar.
+- `.value` değeri, üst bileşenin `v-model` ile bağladığı değerle eşitlenir.
+- Alt bileşen bu değeri değiştirdiğinde üst bileşende bağlanan değer de güncellenir.
 
-Bu ref’i yerleşik bir input öğesine de `v-model` ile bağlayabileceğiniz anlamına gelir; böylece yerleşik input'ları sarmalarken aynı `v-model` kullanımını sunmak kolaylaşır:
+Bu sayede ref'i `v-model` ile yerleşik bir input elementine de bağlayabilirsiniz. Böylece yerleşik input elementlerini sarmalarken aynı `v-model` kullanımını doğrudan sunabilirsiniz:
 
 ```vue
 <script setup>
@@ -52,14 +52,14 @@ const model = defineModel()
 
 [Playground'da deneyin](https://play.vuejs.org/#eNqFUtFKwzAU/ZWYl06YLbK30Q10DFSYigq+5KW0t11mmoQknZPSf/cm3eqEsT0l555zuefmpKV3WsfbBuiUpjY3XDtiwTV6ziSvtTKOLNZcFKQ0qiZRnATkG6JB0BIDJen2kp5iMlfSOlLbisw8P4oeQAhFPpURxVV0zWSa9PNwEgIHtRaZA0SEpOvbeduG5q5LE0Sh2jvZ3tSqADFjFHlGSYJkmhz10zF1FseXvIo3VklcrfX9jOaq1lyAedGOoz1GpyQwnsvQ3fdTqDnTwPhQz9eQf52ob+zO1xh9NWDBbIHRgXOZqcD19PL9GXZ4H0h03whUnyHfwCrReI+97L6RBdo+0gW3j+H9uaw+7HLnQNrDUt6oV3ZBzyhmsjiz+p/dSTwJfUx2+IpD1ic+xz5enwQGXEDJJaw8Gl2I1upMzlc/hEvdOBR6SNKAjqP1J6P/o6XdL11L5h4=)
 
-### Arka planda {#under-the-hood}
+### Arka Planda {#under-the-hood}
 
-`defineModel`, kullanışlı bir makrodur. Derleyici bunu aşağıdakilere dönüştürür:
+`defineModel`, işinizi kolaylaştıran bir makrodur. Derleyici bu makroyu şunlara dönüştürür:
 
-- Yerel ref’in değeriyle eşitlenen `modelValue` adlı bir prop;
-- Yerel ref’in değeri değiştirildiğinde tetiklenen `update:modelValue` adlı bir olay.
+- Yerel ref'in değerinin eşitlendiği `modelValue` adlı bir prop.
+- Yerel ref'in değeri değiştirildiğinde emit edilen `update:modelValue` adlı bir olay.
 
-Yukarıda gösterilen aynı alt bileşen, 3.4 öncesinde şu şekilde uygulanırdı:
+Yukarıdaki alt bileşeni 3.4 öncesinde şöyle yazardınız:
 
 ```vue [Child.vue]
 <script setup>
@@ -75,7 +75,7 @@ const emit = defineEmits(['update:modelValue'])
 </template>
 ```
 
-Ardından, üst bileşendeki `v-model="foo"` ifadesi şuna derlenir:
+Üst bileşendeki `v-model="foo"` ise şuna derlenir:
 
 ```vue-html [Parent.vue]
 <Child
@@ -84,20 +84,20 @@ Ardından, üst bileşendeki `v-model="foo"` ifadesi şuna derlenir:
 />
 ```
 
-Gördüğünüz gibi bu çok daha uzundur. Ancak, arka planda neler olduğunu anlamak faydalıdır.
+Gördüğünüz gibi bu kod çok daha uzundur. Yine de arka planda neler olduğunu anlamak faydalıdır.
 
-`defineModel` bir prop bildirdiğinden, altta yatan prop’un seçeneklerini `defineModel`’e ileterek bildirebilirsiniz:
+`defineModel` bir prop tanımladığı için bu prop'un seçeneklerini `defineModel`'e geçirerek belirleyebilirsiniz:
 
 ```js
-// v-model'i zorunlu yapma
+// v-model'i zorunlu kılar
 const model = defineModel({ required: true })
 
-// varsayılan değer atama
+// varsayılan değer belirler
 const model = defineModel({ default: 0 })
 ```
 
-:::warning Uyarı
-`defineModel` prop’u için bir `default` değeriniz varsa ve üst bileşenden bu prop için hiçbir değer iletmezseniz, üst ve alt bileşenler arasında senkronizasyon bozulmasına neden olabilir. Aşağıdaki örnekte üst bileşendeki `myRef` tanımsızdır, ancak alt bileşendeki `model` değeri 1’dir:
+:::warning
+`defineModel` prop'una bir `default` değeri verir ancak üst bileşenden bu prop için değer geçirmezseniz üst ve alt bileşen arasındaki eşitleme bozulabilir. Aşağıdaki örnekte üst bileşendeki `myRef` undefined, alt bileşendeki `model` ise 1'dir:
 
 ```vue [Child.vue]
 <script setup>
@@ -115,20 +115,20 @@ const myRef = ref()
 </template>
 ```
 
-Ayrıca `defineProps` ile `withDefaults` kullanımında olduğu gibi, diziler veya nesneler gibi değiştirilebilir referans türlerinin varsayılan değerleri `defineModel` içinde de bir fonksiyonla sarmalanmalıdır. Böylece istenmeyen değişikliklerin ve dış yan etkilerin önüne geçilir.
+Ayrıca `defineProps` ile `withDefaults` kullanırken, diziler ve nesneler gibi değiştirilebilir referans türlerinin varsayılan değerleri `defineModel` içinde fonksiyonla sarmalanmalıdır. Bu, yanlışlıkla yapılan değişiklikleri ve dışarıya yansıyan yan etkileri (side effect) önler.
 :::
 
 </div>
 
 <div class="options-api">
 
-Önce `v-model`’in yerleşik bir öğede nasıl kullanıldığını yeniden hatırlayalım:
+Önce `v-model`'in yerleşik bir elementte nasıl kullanıldığını hatırlayalım:
 
 ```vue-html
 <input v-model="searchText" />
 ```
 
-Arka planda, şablon derleyicisi `v-model`’i bizim için daha uzun eşdeğerine dönüştürür. Dolayısıyla yukarıdaki kod, aşağıdakiyle aynı işi yapar:
+Şablon derleyicisi arka planda `v-model`'i bizim için daha uzun olan eşdeğerine dönüştürür. Yani yukarıdaki kod şununla aynı işi yapar:
 
 ```vue-html
 <input
@@ -137,7 +137,7 @@ Arka planda, şablon derleyicisi `v-model`’i bizim için daha uzun eşdeğerin
 />
 ```
 
-Bir bileşende kullanıldığında `v-model` bunun yerine şuna dönüşür:
+`v-model` bir bileşende kullanıldığında ise şuna dönüşür:
 
 ```vue-html
 <CustomInput
@@ -146,12 +146,12 @@ Bir bileşende kullanıldığında `v-model` bunun yerine şuna dönüşür:
 />
 ```
 
-Bunun gerçekten çalışması için `<CustomInput>` bileşeninin iki şey yapması gerekir:
+Ancak bunun gerçekten çalışması için `<CustomInput>` bileşeninin iki şey yapması gerekir:
 
-1. Yerleşik bir `<input>` öğesinin `value` özniteliğini `modelValue` prop’una bağlamalı
-2. Yerleşik `input` olayı tetiklendiğinde, yeni değerle `update:modelValue` özel olayını tetiklemeli
+1. Yerleşik `<input>` elementinin `value` niteliğini `modelValue` prop'una bağlamak
+2. Yerleşik `input` olayı tetiklendiğinde yeni değerle birlikte `update:modelValue` özel olayını emit etmek
 
-Örnek uygulama:
+Bunu uygulamada görelim:
 
 ```vue [CustomInput.vue]
 <script>
@@ -169,7 +169,7 @@ export default {
 </template>
 ```
 
-Artık `v-model` bu bileşenle sorunsuz çalışmalıdır:
+Artık `v-model` bu bileşenle sorunsuz çalışır:
 
 ```vue-html
 <CustomInput v-model="searchText" />
@@ -177,7 +177,7 @@ Artık `v-model` bu bileşenle sorunsuz çalışmalıdır:
 
 [Playground'da deneyin](https://play.vuejs.org/#eNqFkctqwzAQRX9lEAEn4Np744aWrvoD3URdiHiSGvRCHpmC8b93JDfGKYGCkJjXvTrSJF69r8aIohHtcA69p6O0vfEuELzFgZx5tz4SXIIzUFT1JpfGCmmlxe/c3uFFRU0wSQtwdqxh0dLQwHSnNJep3ilS+8PSCxCQYrC3CMDgMKgrNlB8odaOXVJ2TgdvvNp6vSwHhMZrRcgRQLs1G5+M61A/S/ErKQXUR5immwXMWW1VEKX4g3j3Mo9QfXCeKU9FtvpQmp/lM0Oi6RP/qYieebHZNvyL0acLLODNmGYSxCogxVJ6yW1c2iWz/QOnEnY48kdUpMIVGSllD8t8zVZb+PkHqPG4iw==)
 
-Bu bileşen içinde `v-model`’i uygulamanın bir başka yolu, hem getter hem de setter içeren yazılabilir bir computed özellik kullanmaktır. `get` yöntemi `modelValue` prop’unu döndürmeli, `set` yöntemi ise karşılık gelen olayı yayımlamalıdır:
+Bu bileşende `v-model`'i uygulamanın bir başka yolu, hem getter'ı hem de setter'ı olan yazılabilir bir `computed` özelliği kullanmaktır. `get` metodu `modelValue` özelliğini döndürmeli, `set` metodu ise ilgili olayı emit etmelidir:
 
 ```vue [CustomInput.vue]
 <script>
@@ -206,7 +206,7 @@ export default {
 
 ## `v-model` Argümanları {#v-model-arguments}
 
-Bir bileşendeki `v-model` bir argüman da alabilir:
+Bir bileşendeki `v-model` argüman da alabilir:
 
 ```vue-html
 <MyComponent v-model:title="bookTitle" />
@@ -214,7 +214,7 @@ Bir bileşendeki `v-model` bir argüman da alabilir:
 
 <div class="composition-api">
 
-Alt bileşende, karşılık gelen argümanı desteklemek için `defineModel()` fonksiyonunun ilk argümanı olarak bir string değer iletebiliriz:
+Bu argümanı alt bileşende desteklemek için `defineModel()` makrosuna ilk argüman olarak bir string geçirebiliriz:
 
 ```vue [MyComponent.vue]
 <script setup>
@@ -228,7 +228,7 @@ const title = defineModel('title')
 
 [Playground'da deneyin](https://play.vuejs.org/#eNqFklFPwjAUhf9K05dhgiyGNzJI1PCgCWqUx77McQeFrW3aOxxZ9t+9LTAXA/q2nnN6+t12Db83ZrSvgE944jIrDTIHWJmZULI02iJrmIWctSy3umQRRaPOWhweNX0pUHiyR3FP870UZkyoTCuH7FPr3VJiAWzqSwfR/rbUKyhYatdV6VugTktTQHQjVBIfeYiEFgikpwi0YizZ3M2aplfXtklMWvD6UKf+CfrUVPBuh+AspngSd718yH+hX7iS4xihjUZYQS4VLPwJgyiI/3FLZSrafzAeBqFG4jgxeuEqGTo6OZfr0dZpRVxNuFWeEa4swL4alEQm+IQFx3tpUeiv56ChrWB41rMNZLsL+tbVXhP8zYIDuyeQzkN6HyBWb88/XgJ3ZxJ95bH/MN/B6aLyjMfYQ6VWhN3LBdqn8FdJtV66eY2g3HkoD+qTbcgLTo/jX+ra6D+449E47BOq5e039mr+gA==)
 
-Prop seçenekleri de gerekiyorsa, model adından sonra iletilmelidir:
+Prop seçenekleri de gerekiyorsa bunlar model adından sonra geçirilmelidir:
 
 ```js
 const title = defineModel('title', { required: true })
@@ -262,7 +262,7 @@ defineEmits(['update:title'])
 </div>
 <div class="options-api">
 
-Bu durumda, varsayılan `modelValue` prop’u ve `update:modelValue` olayı yerine alt bileşen bir `title` prop’u beklemeli ve üst bileşendeki değeri güncellemek için `update:title` olayını tetiklemelidir:
+Bu durumda alt bileşen, varsayılan `modelValue` prop'u ve `update:modelValue` olayı yerine bir `title` prop'u beklemeli ve üst bileşendeki değeri güncellemek için `update:title` olayını emit etmelidir:
 
 ```vue [MyComponent.vue]
 <script>
@@ -287,7 +287,7 @@ export default {
 
 ## Birden Fazla `v-model` Bağlaması {#multiple-v-model-bindings}
 
-Daha önce [`v-model` argümanları](#v-model-arguments) ile belirli bir prop ve olayı hedefleme konusunda öğrendiğimiz bilgileri kullanarak, tek bir bileşen örneğinde birden fazla `v-model` bağlaması oluşturabiliriz.
+[`v-model` argümanlarında](#v-model-arguments) öğrendiğimiz gibi belirli bir prop'u ve olayı hedefleyebiliriz. Bu sayede tek bir bileşen örneğinde (instance) birden fazla `v-model` bağlaması oluşturabiliriz.
 
 Her `v-model`, bileşende ek seçenek gerekmeden farklı bir prop ile eşitlenir:
 
@@ -378,9 +378,9 @@ export default {
 
 ## `v-model` Değiştiricilerini İşleme {#handling-v-model-modifiers}
 
-Form input bağlamalarını incelerken, `v-model`’in [yerleşik değiştiricilere](/guide/essentials/forms#modifiers) sahip olduğunu görmüştük: `.trim`, `.number` ve `.lazy`. Bazı durumlarda özel input bileşeninizdeki `v-model`’in özel değiştiricileri desteklemesini de isteyebilirsiniz.
+Form girdisi bağlamalarını öğrenirken `v-model`'in [yerleşik değiştiricileri](/guide/essentials/forms#modifiers) (modifier) olduğunu görmüştük: `.trim`, `.number` ve `.lazy`. Bazı durumlarda özel input bileşeninizdeki `v-model`'in özel değiştiricileri desteklemesini de isteyebilirsiniz.
 
-Özel bir değiştirici örneği olan `capitalize` ile `v-model` bağlamasının sağladığı string değerin ilk harfini büyütelim:
+Örnek olarak `capitalize` adlı özel bir değiştirici oluşturalım. Bu değiştirici, `v-model` bağlamasının sağladığı string'in ilk harfini büyük harfe çevirsin:
 
 ```vue-html
 <MyComponent v-model.capitalize="myText" />
@@ -388,7 +388,7 @@ Form input bağlamalarını incelerken, `v-model`’in [yerleşik değiştiricil
 
 <div class="composition-api">
 
-Bileşen `v-model`’ine eklenen değiştiricilere, alt bileşende `defineModel()` dönüş değerini şu şekilde parçalayarak erişebilirsiniz:
+Bileşendeki `v-model`'e eklenen değiştiricilere alt bileşende erişmek için `defineModel()` dönüş değerinde yapı bozumunu (destructure) şöyle kullanabilirsiniz:
 
 ```vue{4}
 <script setup>
@@ -402,7 +402,7 @@ console.log(modifiers) // { capitalize: true }
 </template>
 ```
 
-Değiştiricilere göre değerin nasıl okunup yazılacağını koşullu olarak ayarlamak için `defineModel()`’e `get` ve `set` seçeneklerini iletebilirsiniz. Bu iki seçenek model ref’inin okunması ve yazılması sırasında gelen değeri alır ve dönüştürülmüş bir değer döndürmelidir. `capitalize` değiştiricisini uygulamak için `set` seçeneğini şöyle kullanabilirsiniz:
+Değerin nasıl okunacağını ve yazılacağını değiştiricilere göre koşullu olarak ayarlamak için `defineModel()` makrosuna `get` ve `set` seçeneklerini geçirebiliriz. Bu iki seçenek, model ref'i okunurken veya yazılırken değeri alır ve dönüştürülmüş bir değer döndürmelidir. `set` seçeneğiyle `capitalize` değiştiricisini şöyle uygulayabiliriz:
 
 ```vue{4-6}
 <script setup>
@@ -456,7 +456,7 @@ function emitValue(e) {
 
 <div class="options-api">
 
-Bileşen `v-model`’ine eklenen değiştiriciler `modelModifiers` prop’u üzerinden bileşene iletilir. Aşağıdaki örnekte, varsayılan değeri boş bir nesne olan bir `modelModifiers` prop’u içeren bir bileşen oluşturduk:
+Bileşendeki `v-model`'e eklenen değiştiriciler, bileşene `modelModifiers` prop'u üzerinden sağlanır. Aşağıdaki örnekte, varsayılan değeri boş bir nesne olan `modelModifiers` prop'una sahip bir bileşen oluşturduk:
 
 ```vue{11}
 <script>
@@ -483,9 +483,9 @@ export default {
 </template>
 ```
 
-Bileşenin `modelModifiers` prop’unun `capitalize` içerdiğine ve değerinin `true` olduğuna dikkat edin — bunun nedeni `v-model.capitalize="myText"` bağlamasında ayarlanmış olmasıdır.
+Bileşenin `modelModifiers` prop'unun `capitalize` içerdiğine ve değerinin `true` olduğuna dikkat edin. Bunun nedeni, değiştiricinin `v-model.capitalize="myText"` bağlamasında belirtilmiş olmasıdır.
 
-Prop’umuzu kurduğumuza göre, `modelModifiers` nesnesinin anahtarlarını kontrol edebilir ve yayımlanan değeri değiştiren bir işleyici yazabiliriz. Aşağıdaki kodda, `<input />` öğesi `input` olayı tetiklediğinde string değerin ilk harfini büyüteceğiz.
+Prop'umuz hazır olduğuna göre `modelModifiers` nesnesinin anahtarlarını kontrol edip emit edilen değeri değiştiren bir işleyici yazabiliriz. Aşağıdaki kodda `<input />` elementi her `input` olayı tetiklediğinde string'in ilk harfini büyük harfe çeviriyoruz.
 
 ```vue{13-15}
 <script>
@@ -518,17 +518,17 @@ export default {
 
 </div>
 
-### Argümanlı `v-model` için Değiştiriciler {#modifiers-for-v-model-with-arguments}
+### Argümanlı `v-model` İçin Değiştiriciler {#modifiers-for-v-model-with-arguments}
 
 <div class="options-api">
 
-Hem argüman hem de değiştirici içeren `v-model` bağlamalarında üretilen prop adı `arg + "Modifiers"` olur. Örneğin:
+Hem argüman hem de değiştirici içeren `v-model` bağlamalarında üretilen prop'un adı `arg + "Modifiers"` olur. Örneğin:
 
 ```vue-html
 <MyComponent v-model:title.capitalize="myText" />
 ```
 
-Karşılık gelen bildirimler şöyle olmalıdır:
+Buna karşılık gelen tanımlar şöyle olmalıdır:
 
 ```js
 export default {
@@ -542,7 +542,7 @@ export default {
 
 </div>
 
-Farklı argümanlara sahip birden fazla `v-model` ile değiştirici kullanımına ilişkin bir başka örnek:
+Farklı argümanlara sahip birden fazla `v-model` ile değiştirici kullanımına bir örnek daha:
 
 ```vue-html
 <UserName

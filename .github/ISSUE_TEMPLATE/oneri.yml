@@ -1,0 +1,17 @@
+name: 💡 Öneri
+description: Terimler, çalışma biçimi veya site hakkında bir öneri paylaşın.
+title: "[ÖNERİ]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: oneri
+    attributes:
+      label: 💡 Öneriniz nedir?
+    validations:
+      required: true
+  - type: textarea
+    id: neden
+    attributes:
+      label: 🎯 Ne işe yarar?
+    validations:
+      required: true

@@ -6,7 +6,10 @@ updates:
     directory: '/'
     # Check the npm registry for updates every day (weekdays)
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+    commit-message:
+      prefix: '⬆️ chore'
+      include: 'scope'
     open-pull-requests-limit: 10
     versioning-strategy: lockfile-only
     allow:
@@ -14,3 +17,13 @@ updates:
       - dependency-name: 'vitepress'
       - dependency-name: '@vue/theme'
       - dependency-name: '@vue/repl'
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: '⬆️ chore'
+      include: 'scope'
+    groups:
+      actions:
+        patterns: ['*']

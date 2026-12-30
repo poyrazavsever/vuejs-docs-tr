@@ -1,0 +1,37 @@
+name: PR başlığı
+
+# Başlık commit mesajı olur, bkz. CONTRIBUTING.md "Commit mesajları".
+#
+# Bu depodaki dallarda eksik emojiyi ve etiketleri de ekler. Fork'tan gelen PR'larda token
+# salt okunurdur, orada yalnızca kontrol eder. Emojiyi birleştiren kişi ekler.
+on:
+  pull_request:
+    types: [opened, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: Başlık
+    if: github.event.action != 'edited' || github.event.changes.title
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - run: node .github/scripts/pr-title.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CAN_WRITE: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}

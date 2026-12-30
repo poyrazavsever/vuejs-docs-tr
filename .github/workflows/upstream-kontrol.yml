@@ -1,0 +1,57 @@
+name: Upstream kontrolü
+
+# vuejs/docs ile aradaki farkı haftada bir tek bir issue'da listeler.
+# Eşitleme adımları: CONTRIBUTING.md, "Bakımcılar için".
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Farkı issue'ya yaz
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git fetch --no-tags https://github.com/vuejs/docs.git main:refs/remotes/upstream/main
+          sayi=$(git rev-list --count HEAD..refs/remotes/upstream/main)
+          gh label create sync --color 1D76DB --description "vuejs/docs ile eşitleme" --force
+          issue=$(gh issue list --label sync --state open --json number --jq '.[0].number // empty')
+
+          if [ "$sayi" -eq 0 ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "vuejs/docs ile eşitlendi."
+            fi
+            exit 0
+          fi
+
+          {
+            echo "\`vuejs/docs\` deposunun **$sayi commit** gerisindeyiz. Eşitleme adımları [katkı rehberinde](https://github.com/$GH_REPO/blob/main/.github/CONTRIBUTING.md#bakımcılar-için)."
+            echo
+            echo "### Değişen sayfalar"
+            git diff --name-only HEAD...refs/remotes/upstream/main -- 'src/*.md' | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "### Commit'ler"
+            # PR numaraları bu depodaki issue'lara bağlanmasın diye atılır.
+            git log --no-merges --format='- [`%h`](https://github.com/vuejs/docs/commit/%H) %s' HEAD..refs/remotes/upstream/main \
+              | sed -E 's/ *\(#+[0-9]+\)//g; s/@/@\&#8203;/g' | head -n 150
+          } > govde.md
+
+          baslik="🔄 vuejs/docs eşitlemesi: $sayi commit geride"
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --title "$baslik" --body-file govde.md
+          else
+            gh issue create --title "$baslik" --label sync --body-file govde.md
+          fi

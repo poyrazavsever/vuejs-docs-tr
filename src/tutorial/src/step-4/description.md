@@ -1,12 +1,12 @@
-# Event Listeners {#event-listeners}
+# Olay Dinleyicileri {#event-listeners}
 
-We can listen to DOM events using the `v-on` directive:
+DOM olaylarını `v-on` yönergesiyle (directive) dinleyebiliriz.
 
 ```vue-html
 <button v-on:click="increment">{{ count }}</button>
 ```
 
-Due to its frequent use, `v-on` also has a shorthand syntax:
+Sık kullanıldığı için `v-on`'un kısa yazımı da vardır.
 
 ```vue-html
 <button @click="increment">{{ count }}</button>
@@ -14,7 +14,7 @@ Due to its frequent use, `v-on` also has a shorthand syntax:
 
 <div class="options-api">
 
-Here, `increment` references a function declared using the `methods` option:
+Burada `increment`, `methods` seçeneğiyle tanımlanan bir fonksiyonu gösterir.
 
 <div class="sfc">
 
@@ -27,7 +27,7 @@ export default {
   },
   methods: {
     increment() {
-      // update component state
+      // bileşenin durumunu güncelle
       this.count++
     }
   }
@@ -46,7 +46,7 @@ createApp({
   },
   methods: {
     increment() {
-      // update component state
+      // bileşenin durumunu güncelle
       this.count++
     }
   }
@@ -55,7 +55,7 @@ createApp({
 
 </div>
 
-Inside a method, we can access the component instance using `this`. The component instance exposes the data properties declared by `data`. We can update the component state by mutating these properties.
+Bir metodun içinden `this` ile bileşen örneğine (instance) erişebiliriz. Bileşen örneği, `data` ile tanımlanan veri özelliklerini dışa açar. Bu özellikleri değiştirerek bileşenin durumunu (state) güncelleyebiliriz.
 
 </div>
 
@@ -63,7 +63,7 @@ Inside a method, we can access the component instance using `this`. The componen
 
 <div class="sfc">
 
-Here, `increment` is referencing a function declared in `<script setup>`:
+Burada `increment`, `<script setup>` içinde tanımlanan bir fonksiyonu gösterir.
 
 ```vue{6-9}
 <script setup>
@@ -72,7 +72,7 @@ import { ref } from 'vue'
 const count = ref(0)
 
 function increment() {
-  // update component state
+  // bileşenin durumunu güncelle
   count.value++
 }
 </script>
@@ -82,14 +82,14 @@ function increment() {
 
 <div class="html">
 
-Here, `increment` is referencing a method in the object returned from `setup()`:
+Burada `increment`, `setup()`'ın döndürdüğü nesnedeki bir metodu gösterir.
 
 ```js{$}
 setup() {
   const count = ref(0)
 
   function increment(e) {
-    // update component state
+    // bileşenin durumunu güncelle
     count.value++
   }
 
@@ -102,10 +102,10 @@ setup() {
 
 </div>
 
-Inside the function, we can update the component state by mutating refs.
+Fonksiyonun içinde ref'leri değiştirerek bileşenin durumunu güncelleyebiliriz.
 
 </div>
 
-Event handlers can also use inline expressions, and can simplify common tasks with modifiers. These details are covered in <a target="_blank" href="/guide/essentials/event-handling.html">Guide - Event Handling</a>.
+Olay işleyicilerinde satır içi ifadeler (inline expression) de kullanabilir, değiştiricilerle (modifier) sık yapılan işlemleri sadeleştirebiliriz. Bu ayrıntıları rehberdeki <a target="_blank" href="/guide/essentials/event-handling.html">Olay İşleme</a> sayfasında ele alıyoruz.
 
-Now, try to implement the `increment` <span class="options-api">method</span><span class="composition-api">function</span> yourself and bind it to the button using `v-on`.
+Şimdi `increment` <span class="options-api">metodunu</span><span class="composition-api">fonksiyonunu</span> kendiniz yazmayı ve `v-on` ile düğmeye bağlamayı deneyin.
