@@ -2,39 +2,39 @@
 outline: deep
 ---
 
-# Composition API FAQ {#composition-api-faq}
+# Composition API SSS {#composition-api-faq}
 
 :::tip
-This FAQ assumes prior experience with Vue - in particular, experience with Vue 2 while primarily using Options API.
+Bu sayfada daha önce Vue kullandığınızı, özellikle de Vue 2'de ağırlıklı olarak Options API ile çalıştığınızı varsayıyoruz.
 :::
 
-## What is Composition API? {#what-is-composition-api}
+## Composition API nedir? {#what-is-composition-api}
 
-<VueSchoolLink href="https://vueschool.io/lessons/introduction-to-the-vue-js-3-composition-api" title="Free Composition API Lesson"/>
+<VueSchoolLink href="https://vueschool.io/lessons/introduction-to-the-vue-js-3-composition-api" title="Ücretsiz Composition API Dersi"/>
 
-Composition API is a set of APIs that allows us to author Vue components using imported functions instead of declaring options. It is an umbrella term that covers the following APIs:
+Composition API, Vue bileşenlerini seçenekler tanımlamak yerine içe aktardığımız fonksiyonları kullanarak yazmamızı sağlayan bir API kümesidir. Bu ad aşağıdaki API'leri kapsar:
 
-- [Reactivity API](/api/reactivity-core), e.g. `ref()` and `reactive()`, that allows us to directly create reactive state, computed state, and watchers.
+- [Tepkisellik: Çekirdek](/api/reactivity-core) sayfasındaki `ref()` ve `reactive()` gibi tepkisellik (reactivity) API'leriyle doğrudan tepkisel durum (state), hesaplanan durum ve izleyiciler (watcher) oluşturabiliriz.
 
-- [Lifecycle Hooks](/api/composition-api-lifecycle), e.g. `onMounted()` and `onUnmounted()`, that allow us to programmatically hook into the component lifecycle.
+- [Yaşam Döngüsü Kancaları](/api/composition-api-lifecycle) kapsamında yer alan `onMounted()` ve `onUnmounted()` gibi yaşam döngüsü kancaları (lifecycle hook) ile bileşenin yaşam döngüsüne (lifecycle) kodla bağlanabiliriz.
 
-- [Dependency Injection](/api/composition-api-dependency-injection), i.e. `provide()` and `inject()`, that allow us to leverage Vue's dependency injection system while using Reactivity APIs.
+- [Bağımlılık Enjeksiyonu](/api/composition-api-dependency-injection) fonksiyonları `provide()` ve `inject()`, tepkisellik API'lerini kullanırken Vue'nun bağımlılık enjeksiyonu (dependency injection) sisteminden yararlanmamızı sağlar.
 
-Composition API is a built-in feature of Vue 3 and [Vue 2.7](https://blog.vuejs.org/posts/vue-2-7-naruto.html). For older Vue 2 versions, use the officially maintained [`@vue/composition-api`](https://github.com/vuejs/composition-api) plugin. In Vue 3, it is also primarily used together with the [`<script setup>`](/api/sfc-script-setup) syntax in Single-File Components. Here's a basic example of a component using Composition API:
+Composition API, Vue 3 ve [Vue 2.7](https://blog.vuejs.org/posts/vue-2-7-naruto.html) sürümlerinde yerleşik olarak bulunur. Vue 2'nin daha eski sürümlerinde, bakımı resmî olarak sürdürülen [`@vue/composition-api`](https://github.com/vuejs/composition-api) plugin'ini kullanın. Vue 3'te Composition API ağırlıklı olarak Tek Dosyalı Bileşenlerde (SFC) [`<script setup>`](/api/sfc-script-setup) söz dizimiyle birlikte kullanılır. Aşağıda Composition API kullanan temel bir bileşen örneği yer alır:
 
 ```vue
 <script setup>
 import { ref, onMounted } from 'vue'
 
-// reactive state
+// tepkisel durum
 const count = ref(0)
 
-// functions that mutate state and trigger updates
+// durumu değiştiren ve güncellemeleri tetikleyen fonksiyonlar
 function increment() {
   count.value++
 }
 
-// lifecycle hooks
+// yaşam döngüsü kancaları
 onMounted(() => {
   console.log(`The initial count is ${count.value}.`)
 })
@@ -45,115 +45,115 @@ onMounted(() => {
 </template>
 ```
 
-Despite an API style based on function composition, **Composition API is NOT functional programming**. Composition API is based on Vue's mutable, fine-grained reactivity paradigm, whereas functional programming emphasizes immutability.
+Fonksiyon bileşimine (function composition) dayansa da **Composition API fonksiyonel programlama DEĞİLDİR**. Composition API, Vue'nun tepkisellik modelini temel alır. Bu modelde veriler değiştirilebilir ve Vue değişiklikleri ayrıntılı olarak izler. Fonksiyonel programlama ise değişmezliği (immutability) öne çıkarır.
 
-If you are interested in learning how to use Vue with Composition API, you can set the site-wide API preference to Composition API using the toggle at the top of the left sidebar, and then go through the guide from the beginning.
+Vue'yu Composition API ile kullanmayı öğrenmek istiyorsanız sol kenar çubuğunun üst kısmındaki anahtarla site genelinde geçerli API tercihini Composition API olarak ayarlayabilir, ardından rehberi baştan okuyabilirsiniz.
 
-## Why Composition API? {#why-composition-api}
+## Neden Composition API? {#why-composition-api}
 
-### Better Logic Reuse {#better-logic-reuse}
+### Mantığı Daha Etkili Yeniden Kullanma {#better-logic-reuse}
 
-The primary advantage of Composition API is that it enables clean, efficient logic reuse in the form of [Composable functions](/guide/reusability/composables). It solves [all the drawbacks of mixins](/guide/reusability/composables#vs-mixins), the primary logic reuse mechanism for Options API.
+Composition API'nin başlıca avantajı, [composable'lar](/guide/reusability/composables) sayesinde mantığı düzenli ve verimli biçimde yeniden kullanabilmemizdir. Options API'de mantığı yeniden kullanmanın başlıca aracı olan [mixin'lerin bütün sakıncalarını](/guide/reusability/composables#vs-mixins) giderir.
 
-Composition API's logic reuse capability has given rise to impressive community projects such as [VueUse](https://vueuse.org/), an ever-growing collection of composable utilities. It also serves as a clean mechanism for easily integrating stateful third-party services or libraries into Vue's reactivity system, for example [immutable data](/guide/extras/reactivity-in-depth#immutable-data), [state machines](/guide/extras/reactivity-in-depth#state-machines), and [RxJS](/guide/extras/reactivity-in-depth#rxjs).
+Composition API'nin mantığı yeniden kullanma olanağı sunması, [VueUse](https://vueuse.org/) gibi etkileyici topluluk projelerinin ortaya çıkmasını sağladı. VueUse, sürekli büyüyen bir yardımcı composable koleksiyonudur. Composition API ayrıca durum tutan üçüncü taraf hizmetlerini veya kütüphanelerini az çabayla ve kodun düzenini koruyarak Vue'nun tepkisellik sistemine entegre etmemizi sağlar. [Değişmez veriler](/guide/extras/reactivity-in-depth#immutable-data), [durum makineleri](/guide/extras/reactivity-in-depth#state-machines) ve [RxJS](/guide/extras/reactivity-in-depth#rxjs) buna örnektir.
 
-### More Flexible Code Organization {#more-flexible-code-organization}
+### Daha Esnek Kod Düzeni {#more-flexible-code-organization}
 
-Many users love that we write organized code by default with Options API: everything has its place based on the option it falls under. However, Options API poses serious limitations when a single component's logic grows beyond a certain complexity threshold. This limitation is particularly prominent in components that need to deal with multiple **logical concerns**, which we have witnessed first hand in many production Vue 2 apps.
+Pek çok kullanıcı, Options API ile varsayılan olarak düzenli kod yazabilmemizi sever. Her kod parçasının, ait olduğu seçeneğe göre belirli bir yeri vardır. Ancak tek bir bileşenin mantığı belli bir karmaşıklık düzeyini aştığında Options API ciddi kısıtlamalar getirir. Üretimde çalışan pek çok Vue 2 uygulamasında bizzat gördüğümüz bu kısıtlama, birden fazla **sorumluluğu** olan bileşenlerde özellikle belirgindir.
 
-Take the folder explorer component from Vue CLI's GUI as an example: this component is responsible for the following logical concerns:
+Örnek olarak Vue CLI'ın grafik arayüzündeki klasör gezgini bileşenini ele alalım. Bu bileşenin sorumlulukları şunlardır:
 
-- Tracking current folder state and displaying its content
-- Handling folder navigation (opening, closing, refreshing...)
-- Handling new folder creation
-- Toggling show favorite folders only
-- Toggling show hidden folders
-- Handling current working directory changes
+- Geçerli klasörün durumunu izlemek ve içeriğini göstermek
+- Klasörlerde gezinmeyi yönetmek (açma, kapatma, yenileme...)
+- Yeni klasör oluşturmayı yönetmek
+- Yalnızca favori klasörleri gösterme seçeneğini açıp kapatmak
+- Gizli klasörleri gösterme seçeneğini açıp kapatmak
+- Geçerli çalışma dizini değiştiğinde gereken işlemleri yapmak
 
-The [original version](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L198-L404) of the component was written in Options API. If we give each line of code a color based on the logical concern it is dealing with, this is how it looks:
+Bileşenin [ilk sürümü](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L198-L404) Options API ile yazılmıştı. Her kod satırını ilgili olduğu sorumluluğa göre renklendirirsek ortaya şu görüntü çıkar:
 
-<img alt="folder component before" src="./images/options-api.png" width="129" height="500" style="margin: 1.2em auto">
+<img alt="Klasör bileşeninin önceki hâli" src="./images/options-api.png" width="129" height="500" style="margin: 1.2em auto">
 
-Notice how code dealing with the same logical concern is forced to be split under different options, located in different parts of the file. In a component that is several hundred lines long, understanding and navigating a single logical concern requires constantly scrolling up and down the file, making it much more difficult than it should be. In addition, if we ever intend to extract a logical concern into a reusable utility, it takes quite a bit of work to find and extract the right pieces of code from different parts of the file.
+Aynı sorumluluğa ilişkin kodun dosyanın farklı yerlerindeki seçeneklere dağılmak zorunda kaldığına dikkat edin. Birkaç yüz satırlık bir bileşende tek bir sorumluluğu anlamak ve ilgili kodu takip etmek için dosyayı sürekli yukarı aşağı kaydırmak gerekir. Bu da işi olması gerekenden çok daha zor hâle getirir. Ayrıca bir sorumluluğa ait mantığı yeniden kullanılabilir bir yardımcıya taşımak istersek dosyanın farklı yerlerindeki doğru kod parçalarını bulup çıkarmak epey uğraştırır.
 
-Here's the same component, before and after the [refactor into Composition API](https://gist.github.com/yyx990803/8854f8f6a97631576c14b63c8acd8f2e):
+Aşağıda aynı bileşenin [Composition API ile yeniden düzenleme](https://gist.github.com/yyx990803/8854f8f6a97631576c14b63c8acd8f2e) öncesindeki ve sonrasındaki hâllerini görebilirsiniz:
 
-![folder component after](./images/composition-api-after.png)
+![Klasör bileşeninin sonraki hâli](./images/composition-api-after.png)
 
-Notice how the code related to the same logical concern can now be grouped together: we no longer need to jump between different options blocks while working on a specific logical concern. Moreover, we can now move a group of code into an external file with minimal effort, since we no longer need to shuffle the code around in order to extract them. This reduced friction for refactoring is key to the long-term maintainability in large codebases.
+Aynı sorumluluğa ilişkin kodu artık bir arada tutabildiğimize dikkat edin. Belirli bir sorumluluk üzerinde çalışırken farklı seçenek blokları arasında gidip gelmemiz gerekmez. Üstelik ilgili kod parçalarını bir araya getirmek için artık dosya içinde yerlerini değiştirmemiz gerekmez. Böylece bu kodu çok az çabayla ayrı bir dosyaya taşıyabiliriz. Kodu yeniden düzenlemenin (refactoring) daha az uğraş gerektirmesi, büyük kod tabanlarının bakımını uzun vadede sürdürebilmek açısından belirleyicidir.
 
-### Better Type Inference {#better-type-inference}
+### Daha İyi Tür Çıkarımı {#better-type-inference}
 
-In recent years, more and more frontend developers are adopting [TypeScript](https://www.typescriptlang.org/) as it helps us write more robust code, make changes with more confidence, and provides a great development experience with IDE support. However, the Options API, originally conceived in 2013, was designed without type inference in mind. We had to implement some [absurdly complex type gymnastics](https://github.com/vuejs/core/blob/44b95276f5c086e1d88fa3c686a5f39eb5bb7821/packages/runtime-core/src/componentPublicInstance.ts#L132-L165) to make type inference work with the Options API. Even with all this effort, type inference for Options API can still break down for mixins and dependency injection.
+Son yıllarda giderek daha fazla frontend geliştiricisi [TypeScript](https://www.typescriptlang.org/) kullanıyor. TypeScript daha sağlam kod yazmamıza, daha güvenle değişiklik yapmamıza yardımcı olur ve IDE desteğiyle iyi bir geliştirme deneyimi sunar. Ancak ilk kez 2013'te ortaya çıkan Options API, tür çıkarımı (type inference) gözetilerek tasarlanmadı. Options API'de tür çıkarımının çalışması için [akıl almaz derecede karmaşık tür tanımları](https://github.com/vuejs/core/blob/44b95276f5c086e1d88fa3c686a5f39eb5bb7821/packages/runtime-core/src/componentPublicInstance.ts#L132-L165) yazmak zorunda kaldık. Bütün bu çabaya rağmen, Options API'de mixin'ler ve bağımlılık enjeksiyonu söz konusu olduğunda tür çıkarımı hâlâ aksayabilir.
 
-This had led many developers who wanted to use Vue with TS to lean towards Class API powered by `vue-class-component`. However, a class-based API heavily relies on ES decorators, a language feature that was only a stage 2 proposal when Vue 3 was being developed in 2019. We felt it was too risky to base an official API on an unstable proposal. Since then, the decorators proposal has gone through yet another complete overhaul, and finally reached stage 3 in 2022. In addition, class-based API suffers from logic reuse and organization limitations similar to Options API.
+Bu durum, Vue'yu TypeScript ile kullanmak isteyen pek çok geliştiriciyi `vue-class-component` ile sunulan Class API'ye yöneltmişti. Ancak sınıf tabanlı bir API, büyük ölçüde ES dekoratörlerine (decorator) dayanır. Bu dil özelliği, Vue 3'ün geliştirildiği 2019 yılında henüz ikinci aşamada bir öneriydi. Resmî bir API'yi henüz kararlı hâle gelmemiş bir öneriye dayandırmayı fazla riskli bulduk. O zamandan bu yana dekoratör önerisi bir kez daha baştan aşağı değişti ve 2022'de nihayet üçüncü aşamaya ulaştı. Ayrıca sınıf tabanlı API de mantığı yeniden kullanma ve kodu düzenleme konusunda Options API'dekine benzer kısıtlamalar getirir.
 
-In comparison, Composition API utilizes mostly plain variables and functions, which are naturally type friendly. Code written in Composition API can enjoy full type inference with little need for manual type hints. Most of the time, Composition API code will look largely identical in TypeScript and plain JavaScript. This also makes it possible for plain JavaScript users to benefit from partial type inference.
+Buna karşılık Composition API çoğunlukla tür sistemine doğal olarak uyum sağlayan sıradan değişkenler ve fonksiyonlar kullanır. Composition API ile yazılan kodda tam tür çıkarımından yararlanabilirsiniz. Türleri elle belirtmeniz nadiren gerekir. Çoğu zaman Composition API kodu, TypeScript'te ve sade JavaScript'te büyük ölçüde aynı görünür. Böylece sade JavaScript kullananlar da kısmi tür çıkarımından yararlanabilir.
 
-### Smaller Production Bundle and Less Overhead {#smaller-production-bundle-and-less-overhead}
+### Daha Küçük Üretim Bundle'ı ve Daha Düşük Performans Maliyeti {#smaller-production-bundle-and-less-overhead}
 
-Code written in Composition API and `<script setup>` is also more efficient and minification-friendly than Options API equivalent. This is because the template in a `<script setup>` component is compiled as a function inlined in the same scope of the `<script setup>` code. Unlike property access from `this`, the compiled template code can directly access variables declared inside `<script setup>`, without an instance proxy in between. This also leads to better minification because all the variable names can be safely shortened.
+Composition API ve `<script setup>` ile yazılan kod, Options API ile yazılan eşdeğer koda göre daha verimli çalışır ve kod küçültmeye (minification) daha elverişlidir. Derleyici, `<script setup>` kullanan bir bileşenin şablonunu satır içi bir fonksiyona dönüştürüp `<script setup>` koduyla aynı kapsama yerleştirir. Derlenmiş şablon kodu, `this` üzerinden özelliklere erişmek yerine `<script setup>` içinde tanımlanan değişkenlere araya bir örnek (instance) proxy'si girmeden doğrudan erişebilir. Tüm değişken adları güvenle kısaltılabildiğinden kod daha iyi küçültülebilir.
 
-## Relationship with Options API {#relationship-with-options-api}
+## Options API ile İlişkisi {#relationship-with-options-api}
 
-### Trade-offs {#trade-offs}
+### Ödünleşimler {#trade-offs}
 
-Some users moving from Options API found their Composition API code less organized, and concluded that Composition API is "worse" in terms of code organization. We recommend users with such opinions to look at that problem from a different perspective.
+Options API'den geçiş yapan bazı kullanıcılar, Composition API ile yazdıkları kodu daha dağınık bulup Composition API'nin kod düzeni açısından "daha kötü" olduğu sonucuna vardı. Böyle düşünen kullanıcılara konuya başka bir açıdan bakmalarını öneririz.
 
-It is true that Composition API no longer provides the "guard rails" that guide you to put your code into respective buckets. In return, you get to author component code like how you would write normal JavaScript. This means **you can and should apply any code organization best practices to your Composition API code as you would when writing normal JavaScript**. If you can write well-organized JavaScript, you should also be able to write well-organized Composition API code.
+Composition API'de hangi kodu nereye yazacağınız konusunda size yol gösteren kuralların artık olmadığı doğru. Bunun karşılığında bileşen kodunu sıradan JavaScript yazar gibi yazabilirsiniz. Dolayısıyla **normal JavaScript yazarken kod düzeniyle ilgili benimsediğiniz tüm iyi uygulamaları Composition API kodunuza da aktarabilirsiniz ve aktarmalısınız**. Düzenli JavaScript kodu yazabiliyorsanız düzenli Composition API kodu da yazabilmelisiniz.
 
-Options API does allow you to "think less" when writing component code, which is why many users love it. However, in reducing the mental overhead, it also locks you into the prescribed code organization pattern with no escape hatch, which can make it difficult to refactor or improve code quality in larger scale projects. In this regard, Composition API provides better long term scalability.
+Options API gerçekten de bileşen kodu yazarken "daha az düşünmenizi" sağlar. Birçok kullanıcı onu bu yüzden sever. Ancak zihinsel yükü azaltırken sizi önceden belirlenmiş bir kod düzenine bağlar ve bu düzenin dışına çıkmanıza izin vermez. Bu da daha büyük ölçekli projelerde kodu yeniden düzenlemeyi veya kalitesini artırmayı zorlaştırabilir. Bu açıdan Composition API uzun vadede daha iyi ölçeklenebilirlik (scalability) sunar.
 
-### Does Composition API cover all use cases? {#does-composition-api-cover-all-use-cases}
+### Composition API tüm kullanım senaryolarını kapsar mı? {#does-composition-api-cover-all-use-cases}
 
-Yes in terms of stateful logic. When using Composition API, there are only a few options that may still be needed: `props`, `emits`, `name`, and `inheritAttrs`.
+Durum tutan mantık açısından evet. Composition API kullanırken yalnızca birkaç seçeneğe ihtiyaç duyabilirsiniz: `props`, `emits`, `name` ve `inheritAttrs`.
 
 :::tip
 
-Since 3.3 you can directly use `defineOptions` in `<script setup>` to set the component name or `inheritAttrs` property
+3.3'ten itibaren bileşen adını veya `inheritAttrs` özelliğini ayarlamak için doğrudan `<script setup>` içinde `defineOptions` kullanabilirsiniz.
 
 :::
 
-If you intend to exclusively use Composition API (along with the options listed above), you can shave a few kbs off your production bundle via a [compile-time flag](/api/compile-time-flags) that drops Options API related code from Vue. Note this also affects Vue components in your dependencies.
+Yalnızca Composition API'yi (yukarıda listelenen seçeneklerle birlikte) kullanmayı düşünüyorsanız Options API ile ilgili kodu Vue'dan çıkaran bir [derleme zamanı bayrağıyla](/api/compile-time-flags) üretim bundle'ınızı birkaç kilobayt küçültebilirsiniz. Bunun bağımlılıklarınızda yer alan Vue bileşenlerini de etkilediğini unutmayın.
 
-### Can I use both APIs in the same component? {#can-i-use-both-apis-in-the-same-component}
+### İki API'yi aynı bileşende kullanabilir miyim? {#can-i-use-both-apis-in-the-same-component}
 
-Yes. You can use Composition API via the [`setup()`](/api/composition-api-setup) option in an Options API component.
+Evet. Bir Options API bileşeninde [`setup()`](/api/composition-api-setup) seçeneği üzerinden Composition API'yi kullanabilirsiniz.
 
-However, we only recommend doing so if you have an existing Options API codebase that needs to integrate with new features / external libraries written with Composition API.
+Ancak bunu yalnızca mevcut Options API kod tabanınızı Composition API ile yazılmış yeni özelliklerle veya harici kütüphanelerle entegre etmeniz gerekiyorsa öneririz.
 
-### Will Options API be deprecated? {#will-options-api-be-deprecated}
+### Options API kullanımdan kaldırılacak mı? {#will-options-api-be-deprecated}
 
-No, we do not have any plan to do so. Options API is an integral part of Vue and the reason many developers love it. We also realize that many of the benefits of Composition API only manifest in larger-scale projects, and Options API remains a solid choice for many low-to-medium-complexity scenarios.
+Hayır, böyle bir planımız yok. Options API, Vue'nun ayrılmaz bir parçasıdır ve birçok geliştiricinin Vue'yu sevme nedenidir. Ayrıca Composition API'nin avantajlarının çoğunun yalnızca daha büyük ölçekli projelerde ortaya çıktığının ve Options API'nin düşük veya orta karmaşıklıktaki pek çok senaryo için hâlâ iyi bir seçenek olduğunun farkındayız.
 
-## Relationship with Class API {#relationship-with-class-api}
+## Class API ile İlişkisi {#relationship-with-class-api}
 
-We no longer recommend using Class API with Vue 3, given that Composition API provides great TypeScript integration with additional logic reuse and code organization benefits.
+Artık Vue 3 ile Class API kullanmanızı önermiyoruz. Composition API iyi bir TypeScript entegrasyonu sunmanın yanı sıra mantığı yeniden kullanma ve kodu düzenleme açısından da avantaj sağlar.
 
-## Comparison with React Hooks {#comparison-with-react-hooks}
+## React Hooks ile Karşılaştırma {#comparison-with-react-hooks}
 
-Composition API provides the same level of logic composition capabilities as React Hooks, but with some important differences.
+Composition API, React Hooks ile aynı düzeyde mantık birleştirme olanağı sunar, ancak aralarında bazı önemli farklar vardır.
 
-React Hooks are invoked repeatedly every time a component updates. This creates a number of caveats that can confuse even seasoned React developers. It also leads to performance optimization issues that can severely affect development experience. Here are some examples:
+Bir bileşen her güncellendiğinde React kancaları yeniden çağrılır. Bu yüzden dikkat etmeniz gereken bazı noktalar deneyimli React geliştiricilerinin bile kafasını karıştırabilir. Ayrıca bu durum geliştirme deneyimini ciddi biçimde etkileyebilen performans optimizasyonu sorunlarına yol açar. Birkaç örnek:
 
-- Hooks are call-order sensitive and cannot be conditional.
+- Kancalarda çağrı sırası önemlidir ve kancalar koşula bağlı olarak çağrılamaz.
 
-- Variables declared in a React component can be captured by a hook closure and become "stale" if the developer fails to pass in the correct dependencies array. This leads to React developers relying on ESLint rules to ensure correct dependencies are passed. However, the rule is often not smart enough and over-compensates for correctness, which leads to unnecessary invalidation and headaches when edge cases are encountered.
+- Bir kancanın kapanımı (closure), React bileşeninde tanımlanan değişkenleri yakalayabilir. Geliştirici doğru bağımlılık dizisini vermezse bu değişkenler güncelliğini yitirebilir. Bu nedenle React geliştiricileri doğru bağımlılıkların verildiğinden emin olmak için ESLint kurallarına bel bağlar. Ancak ilgili kural çoğu zaman durumu yeterince iyi değerlendiremez ve doğruluğu sağlamak için gereğinden katı davranır. Bu da sonuçların gereksiz yere geçersiz sayılmasına yol açar ve uç durumlarla karşılaşıldığında geliştiricileri uğraştırır.
 
-- Expensive computations require the use of `useMemo`, which again requires manually passing in the correct dependencies array.
+- Maliyetli hesaplamalar `useMemo` kullanmayı gerektirir. Bunun için de doğru bağımlılık dizisini elle vermek gerekir.
 
-- Event handlers passed to child components cause unnecessary child updates by default, and require explicit `useCallback` as an optimization. This is almost always needed, and again requires a correct dependencies array. Neglecting this leads to over-rendering apps by default and can cause performance issues without realizing it.
+- Alt bileşenlere iletilen olay işleyicileri varsayılan olarak bu bileşenlerde gereksiz güncellemelere yol açar. Bunu önlemek için açıkça `useCallback` kullanmak gerekir. Bu optimizasyon neredeyse her zaman gereklidir ve burada da bağımlılık dizisinin doğru olması gerekir. Bunu ihmal ederseniz uygulamalar varsayılan olarak gereğinden sık render edilir ve farkına varmadan performans sorunlarına yol açabilirsiniz.
 
-- The stale closure problem, combined with Concurrent features, makes it difficult to reason about when a piece of hooks code is run, and makes working with mutable state that should persist across renders (via `useRef`) cumbersome.
+- Güncelliğini yitiren kapanım sorunu, eşzamanlılık özellikleriyle (concurrent features) birleşince kanca içeren bir kod parçasının ne zaman çalışacağını anlamak zorlaşır. Ayrıca render'lar arasında (`useRef` aracılığıyla) korunması gereken değiştirilebilir durumla çalışmak zahmetli hâle gelir.
 
-> Note: some of the above issues that are related to memoization can be resolved by the upcoming [React Compiler](https://react.dev/learn/react-compiler).
+> Not: Yakında çıkacak [React Compiler](https://react.dev/learn/react-compiler), yukarıda sözü edilen memoization sorunlarının bazılarını çözebilir.
 
-In comparison, Vue Composition API:
+Vue'nun Composition API'sinde ise durum şöyle:
 
-- Invokes `setup()` or `<script setup>` code only once. This makes the code align better with the intuitions of idiomatic JavaScript usage as there are no stale closures to worry about. Composition API calls are also not sensitive to call order and can be conditional.
+- Vue, `setup()` veya `<script setup>` kodunu yalnızca bir kez çalıştırır. Kapanımların güncelliğini yitirmesinden endişe etmeniz gerekmediği için kod, JavaScript yazarken alıştığınız şekilde davranır. Ayrıca Composition API çağrılarının sırası önemli değildir ve çağrılar koşula bağlı olabilir.
 
-- Vue's runtime reactivity system automatically collects reactive dependencies used in computed properties and watchers, so there's no need to manually declare dependencies.
+- Vue'nun çalışma zamanındaki tepkisellik sistemi, hesaplanan özelliklerde (computed property) ve izleyicilerde kullanılan tepkisel bağımlılıkları otomatik olarak toplar. Bu yüzden bağımlılıkları elle tanımlamak gerekmez.
 
-- No need to manually cache callback functions to avoid unnecessary child updates. In general, Vue's fine-grained reactivity system ensures child components only update when they need to. Manual child-update optimizations are rarely a concern for Vue developers.
+- Alt bileşenlerde gereksiz güncellemeleri önlemek için callback fonksiyonlarını elle önbelleğe almanız gerekmez. Vue'nun değişiklikleri ayrıntılı olarak izleyen tepkisellik sistemi genel olarak alt bileşenlerin yalnızca gerektiğinde güncellenmesini sağlar. Vue geliştiricilerinin alt bileşen güncellemelerini elle optimize etmesi nadiren gerekir.
 
-We acknowledge the creativity of React Hooks, and it is a major source of inspiration for Composition API. However, the issues mentioned above do exist in its design and we noticed Vue's reactivity model happens to provide a way around them.
+React Hooks'un yaratıcı bir yaklaşım olduğunu kabul ediyoruz. Composition API için de önemli bir ilham kaynağıdır. Ancak yukarıda değindiğimiz sorunlar React Hooks'un tasarımında gerçekten vardır ve Vue'nun tepkisellik modelinin bu sorunlardan kaçınmaya olanak verdiğini fark ettik.

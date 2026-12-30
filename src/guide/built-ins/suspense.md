@@ -4,15 +4,15 @@ outline: deep
 
 # Suspense {#suspense}
 
-:::warning Experimental Feature
-`<Suspense>` is an experimental feature. It is not guaranteed to reach stable status and the API may change before it does.
+:::warning Deneysel Özellik
+`<Suspense>` deneysel bir özelliktir. Kararlı hâle geleceği kesin değildir. Kararlı hâle gelene kadar API değişebilir.
 :::
 
-`<Suspense>` is a built-in component for orchestrating async dependencies in a component tree. It can render a loading state while waiting for multiple nested async dependencies down the component tree to be resolved.
+`<Suspense>`, bir bileşen ağacındaki asenkron bağımlılıkları (async dependency) koordine eden yerleşik bir bileşendir. Ağaçta iç içe yer alan birden fazla asenkron bağımlılığın hazır olmasını beklerken bir yükleme durumu (state) render edebilir.
 
-## Async Dependencies {#async-dependencies}
+## Asenkron Bağımlılıklar {#async-dependencies}
 
-To explain the problem `<Suspense>` is trying to solve and how it interacts with these async dependencies, let's imagine a component hierarchy like the following:
+`<Suspense>`'in hangi sorunu çözmeye çalıştığını ve bu asenkron bağımlılıklarla nasıl etkileşime girdiğini anlamak için aşağıdaki gibi bir bileşen hiyerarşisi düşünelim.
 
 ```
 <Suspense>
@@ -24,19 +24,19 @@ To explain the problem `<Suspense>` is trying to solve and how it interacts with
       └─ <Stats> (async component)
 ```
 
-In the component tree there are multiple nested components whose rendering depends on some async resource to be resolved first. Without `<Suspense>`, each of them will need to handle its own loading / error and loaded states. In the worst case scenario, we may see three loading spinners on the page, with content displayed at different times.
+Bu ağaçta iç içe yer alan birden fazla bileşenin render edilebilmesi için önce bir asenkron kaynağın hazır olması gerekir. `<Suspense>` kullanılmadığında her bileşen yükleme sırasında, bir hata oluştuğunda ve yükleme tamamlandığında kendi durumunu yönetmek zorunda kalır. En kötü durumda sayfada üç ayrı yükleme göstergesinin döndüğünü ve içeriklerin farklı zamanlarda belirdiğini görebiliriz.
 
-The `<Suspense>` component gives us the ability to display top-level loading / error states while we wait on these nested async dependencies to be resolved.
+`<Suspense>` bileşeni, iç içe yer alan bu asenkron bağımlılıkların hazır olmasını beklerken yükleme ve hata durumlarını üst düzeyde göstermemizi sağlar.
 
-There are two types of async dependencies that `<Suspense>` can wait on:
+`<Suspense>` iki tür asenkron bağımlılığı bekleyebilir.
 
-1. Components with an async `setup()` hook. This includes components using `<script setup>` with top-level `await` expressions.
+1. Asenkron bir `setup()` kancası olan bileşenler. `<script setup>` içinde üst düzey `await` ifadeleri kullanan bileşenler de buna dahildir.
 
-2. [Async Components](/guide/components/async).
+2. [Asenkron Bileşenler](/guide/components/async).
 
 ### `async setup()` {#async-setup}
 
-A Composition API component's `setup()` hook can be async:
+Composition API kullanan bir bileşenin `setup()` kancası aşağıdaki gibi asenkron olabilir.
 
 ```js
 export default {
@@ -50,7 +50,7 @@ export default {
 }
 ```
 
-If using `<script setup>`, the presence of top-level `await` expressions automatically makes the component an async dependency:
+`<script setup>` kullanıyorsanız üst düzey `await` ifadeleri bileşeni otomatik olarak asenkron bir bağımlılığa dönüştürür.
 
 ```vue
 <script setup>
@@ -63,53 +63,53 @@ const posts = await res.json()
 </template>
 ```
 
-### Async Components {#async-components}
+### Asenkron Bileşenler {#async-components}
 
-Async components are **"suspensible"** by default. This means that if it has a `<Suspense>` in the parent chain, it will be treated as an async dependency of that `<Suspense>`. In this case, the loading state will be controlled by the `<Suspense>`, and the component's own loading, error, delay and timeout options will be ignored.
+Asenkron bileşenler (async component) varsayılan olarak **Suspense denetimine açıktır** (suspensible). Asenkron bir bileşenin üst bileşenlerinden biri `<Suspense>` ise bileşen bu `<Suspense>`'in asenkron bağımlılığı sayılır. Bu durumda yükleme durumunu `<Suspense>` denetler ve bileşenin kendi yükleme, hata, gecikme ve zaman aşımı seçeneklerini yok sayar.
 
-The async component can opt-out of `Suspense` control and let the component always control its own loading state by specifying `suspensible: false` in its options.
+Asenkron bileşenin seçeneklerinde `suspensible: false` belirterek `Suspense` denetimini devre dışı bırakabilirsiniz. Böylece bileşen yükleme durumunu her zaman kendisi denetler.
 
-## Loading State {#loading-state}
+## Yükleme Durumu {#loading-state}
 
-The `<Suspense>` component has two slots: `#default` and `#fallback`. Both slots only allow for **one** immediate child node. The node in the default slot is shown if possible. If not, the node in the fallback slot will be shown instead.
+`<Suspense>` bileşeninin `#default` ve `#fallback` olmak üzere iki slot'u vardır. Her slot doğrudan bağlı **yalnızca bir** alt düğüm kabul eder. Mümkünse varsayılan slot'taki düğüm gösterilir. Bu mümkün olmadığında yedek slot'taki düğüm gösterilir.
 
 ```vue-html
 <Suspense>
-  <!-- component with nested async dependencies -->
+  <!-- iç içe asenkron bağımlılıkları olan bileşen -->
   <Dashboard />
 
-  <!-- loading state via #fallback slot -->
+  <!-- #fallback slot'u üzerinden yükleme durumu -->
   <template #fallback>
     Loading...
   </template>
 </Suspense>
 ```
 
-On initial render, `<Suspense>` will render its default slot content in memory. If any async dependencies are encountered during the process, it will enter a **pending** state. During the pending state, the fallback content will be displayed. When all encountered async dependencies have been resolved, `<Suspense>` enters a **resolved** state and the resolved default slot content is displayed.
+İlk render sırasında `<Suspense>`, varsayılan slot'un içeriğini bellekte render eder. Bu sırada bir asenkron bağımlılıkla karşılaşırsa **bekleme** (pending) durumuna geçer. Bekleme durumunda yedek içerik gösterilir. Karşılaşılan tüm asenkron bağımlılıklar hazır olduğunda `<Suspense>` **hazır** (resolved) durumuna geçer ve varsayılan slot'un hazır olan içeriği gösterilir.
 
-If no async dependencies were encountered during the initial render, `<Suspense>` will directly go into a resolved state.
+İlk render sırasında hiçbir asenkron bağımlılıkla karşılaşılmazsa `<Suspense>` doğrudan hazır durumuna geçer.
 
-Once in a resolved state, `<Suspense>` will only revert to a pending state if the root node of the `#default` slot is replaced. New async dependencies nested deeper in the tree will **not** cause the `<Suspense>` to revert to a pending state.
+`<Suspense>` hazır durumuna geçtikten sonra yalnızca `#default` slot'unun kök düğümü başka bir düğümle değiştirilirse bekleme durumuna döner. Ağacın daha derinlerinde ortaya çıkan yeni asenkron bağımlılıklar `<Suspense>`'in bekleme durumuna dönmesine **yol açmaz**.
 
-When a revert happens, fallback content will not be immediately displayed. Instead, `<Suspense>` will display the previous `#default` content while waiting for the new content and its async dependencies to be resolved. This behavior can be configured with the `timeout` prop: `<Suspense>` will switch to fallback content if it takes longer than `timeout` milliseconds to render the new default content. A `timeout` value of `0` will cause the fallback content to be displayed immediately when default content is replaced.
+Bekleme durumuna dönüldüğünde yedek içerik hemen gösterilmez. `<Suspense>`, yeni içerik ve onun asenkron bağımlılıkları hazır olana kadar önceki `#default` içeriğini gösterir. Bu davranışı `timeout` prop'uyla ayarlayabilirsiniz. Yeni varsayılan içeriğin render edilmesi `timeout` milisaniyeden uzun sürerse `<Suspense>` yedek içeriğe geçer. `timeout` değeri `0` ise varsayılan içerik değiştirildiği anda yedek içerik gösterilir.
 
-## Events {#events}
+## Olaylar {#events}
 
-The `<Suspense>` component emits 3 events: `pending`, `resolve` and `fallback`. The `pending` event occurs when entering a pending state. The `resolve` event is emitted when new content has finished resolving in the `default` slot. The `fallback` event is fired when the contents of the `fallback` slot are shown.
+`<Suspense>` bileşeni `pending`, `resolve` ve `fallback` olmak üzere üç olay emit eder. `pending` olayı bekleme durumuna geçildiğinde gerçekleşir. `default` slot'undaki yeni içerik hazır olduğunda `resolve` olayı emit edilir. `fallback` slot'unun içeriği gösterildiğinde `fallback` olayı tetiklenir.
 
-The events could be used, for example, to show a loading indicator in front of the old DOM while new components are loading.
+Örneğin yeni bileşenler yüklenirken eski DOM içeriğinin üzerinde bir yükleme göstergesi görüntülemek için bu olayları kullanabilirsiniz.
 
-## Error Handling {#error-handling}
+## Hata Yönetimi {#error-handling}
 
-`<Suspense>` currently does not provide error handling via the component itself - however, you can use the [`errorCaptured`](/api/options-lifecycle#errorcaptured) option or the [`onErrorCaptured()`](/api/composition-api-lifecycle#onerrorcaptured) hook to capture and handle async errors in the parent component of `<Suspense>`.
+`<Suspense>` bileşeni şu anda kendi içinde hata yönetimi sunmaz. Asenkron hataları `<Suspense>`'in üst bileşeninde yakalayıp işlemek için [`errorCaptured`](/api/options-lifecycle#errorcaptured) seçeneğini veya [`onErrorCaptured()`](/api/composition-api-lifecycle#onerrorcaptured) kancasını kullanabilirsiniz.
 
-## Combining with Other Components {#combining-with-other-components}
+## Diğer Bileşenlerle Birlikte Kullanım {#combining-with-other-components}
 
-It is common to want to use `<Suspense>` in combination with the [`<Transition>`](./transition) and [`<KeepAlive>`](./keep-alive) components. The nesting order of these components is important to get them all working correctly.
+`<Suspense>`'i [`<Transition>`](./transition) ve [`<KeepAlive>`](./keep-alive) bileşenleriyle birlikte kullanmak yaygın bir ihtiyaçtır. Hepsinin doğru çalışması için bu bileşenleri hangi sırayla iç içe yerleştirdiğiniz önemlidir.
 
-In addition, these components are often used in conjunction with the `<RouterView>` component from [Vue Router](https://router.vuejs.org/).
+Ayrıca bu bileşenler genellikle [Vue Router'daki](https://router.vuejs.org/) `<RouterView>` bileşeniyle birlikte kullanılır.
 
-The following example shows how to nest these components so that they all behave as expected. For simpler combinations you can remove the components that you don't need:
+Aşağıdaki örnek, hepsinin beklendiği gibi davranması için bu bileşenleri nasıl iç içe yerleştireceğinizi gösterir. Daha sade birleşimlerde ihtiyaç duymadığınız bileşenleri çıkarabilirsiniz.
 
 ```vue-html
 <RouterView v-slot="{ Component }">
@@ -117,10 +117,10 @@ The following example shows how to nest these components so that they all behave
     <Transition mode="out-in">
       <KeepAlive>
         <Suspense>
-          <!-- main content -->
+          <!-- ana içerik -->
           <component :is="Component"></component>
 
-          <!-- loading state -->
+          <!-- yükleme durumu -->
           <template #fallback>
             Loading...
           </template>
@@ -131,13 +131,13 @@ The following example shows how to nest these components so that they all behave
 </RouterView>
 ```
 
-Vue Router has built-in support for [lazily loading components](https://router.vuejs.org/guide/advanced/lazy-loading.html) using dynamic imports. These are distinct from async components and currently they will not trigger `<Suspense>`. However, they can still have async components as descendants and those can trigger `<Suspense>` in the usual way.
+Vue Router, dinamik içe aktarım (dynamic import) yoluyla [bileşenlerin tembel yüklenmesini](https://router.vuejs.org/guide/advanced/lazy-loading.html) yerleşik olarak destekler. Tembel yükleme (lazy loading) uygulanan bileşenler asenkron bileşenlerden farklıdır ve şu anda `<Suspense>`'i tetiklemez. Yine de bu bileşenlerin alt ağacında yer alan asenkron bileşenler `<Suspense>`'i her zamanki gibi tetikleyebilir.
 
-## Nested Suspense {#nested-suspense}
+## İç İçe Suspense {#nested-suspense}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-When we have multiple async components (common for nested or layout-based routes) like this:
+Aşağıdaki gibi birden fazla asenkron bileşenimiz olduğunu düşünelim. Bu, iç içe veya yerleşim tabanlı rotalarda sık görülür.
 
 ```vue-html
 <Suspense>
@@ -147,24 +147,24 @@ When we have multiple async components (common for nested or layout-based routes
 </Suspense>
 ```
 
-`<Suspense>` creates a boundary that will resolve all the async components down the tree, as expected. However, when we change `DynamicAsyncOuter`, `<Suspense>` awaits it correctly, but when we change `DynamicAsyncInner`, the nested `DynamicAsyncInner` renders an empty node until it has been resolved (instead of the previous one or fallback slot).
+`<Suspense>`, beklendiği gibi, kendi alt ağacındaki tüm asenkron bileşenlerin hazır olmasını bekleyen bir sınır (boundary) oluşturur. `DynamicAsyncOuter` değiştiğinde `<Suspense>` bu bileşenin hazır olmasını bekler. `DynamicAsyncInner` değiştiğinde ise içteki bileşen, hazır olana kadar önceki düğümün veya yedek slot'un yerine boş bir düğüm render eder.
 
-In order to solve that, we could have a nested suspense to handle the patch for the nested component, like:
+Bu sorunu çözmek için aşağıdaki gibi ilk Suspense'in içine ikinci bir Suspense yerleştirip alt bileşeni patch etme işini ona bırakabiliriz.
 
 ```vue-html
 <Suspense>
   <component :is="DynamicAsyncOuter">
-    <Suspense suspensible> <!-- this -->
+    <Suspense suspensible> <!-- burası -->
       <component :is="DynamicAsyncInner" />
     </Suspense>
   </component>
 </Suspense>
 ```
 
-If you don't set the `suspensible` prop, the inner `<Suspense>` will be treated like a sync component by the parent `<Suspense>`. That means that it has its own fallback slot and if both `Dynamic` components change at the same time, there might be empty nodes and multiple patching cycles while the child `<Suspense>` is loading its own dependency tree, which might not be desirable. When it's set, all the async dependency handling is given to the parent `<Suspense>` (including the events emitted) and the inner `<Suspense>` serves solely as another boundary for the dependency resolution and patching.
+`suspensible` prop'unu ayarlamazsanız üst `<Suspense>`, içteki `<Suspense>`'i senkron bir bileşen (sync component) gibi ele alır. Bu durumda içteki `<Suspense>`'in kendi yedek slot'u vardır. Her iki `Dynamic` bileşeni aynı anda değişirse alt `<Suspense>` kendi bağımlılık ağacını yüklerken boş düğümler oluşabilir ve birden fazla patch döngüsü yaşanabilir. Bu, istemediğiniz bir davranış olabilir. Prop ayarlandığında üst `<Suspense>` tüm asenkron bağımlılıkların yönetimini üstlenir (emit edilen olaylar da buna dahildir). İçteki `<Suspense>` ise yalnızca bağımlılıkların çözümlenmesi ve patch işlemleri için ayrı bir sınır görevi görür.
 
 ---
 
-**Related**
+**İlgili Bağlantılar**
 
-- [`<Suspense>` API reference](/api/built-in-components#suspense)
+- [`<Suspense>` API referansı](/api/built-in-components#suspense)

@@ -1,50 +1,50 @@
-# Security {#security}
+# Güvenlik {#security}
 
-## Reporting Vulnerabilities {#reporting-vulnerabilities}
+## Güvenlik Açıklarını Bildirme {#reporting-vulnerabilities}
 
-When a vulnerability is reported, it immediately becomes our top concern, with a full-time contributor dropping everything to work on it. To report a vulnerability, please email [security@vuejs.org](mailto:security@vuejs.org).
+Bir güvenlik açığı (vulnerability) bildirildiğinde bu açık hemen en öncelikli konumuz olur. Tam zamanlı çalışan katkıcılarımızdan biri diğer tüm işlerini bırakıp açığı gidermeye odaklanır. Bir güvenlik açığını bildirmek için lütfen [security@vuejs.org](mailto:security@vuejs.org) adresine e-posta gönderin.
 
-While the discovery of new vulnerabilities is rare, we also recommend always using the latest versions of Vue and its official companion libraries to ensure your application remains as secure as possible.
+Yeni güvenlik açıkları nadiren keşfedilse de uygulamanızın olabildiğince güvenli kalması için Vue'nun ve onu tamamlayan resmî kütüphanelerin her zaman en güncel sürümlerini kullanmanızı öneririz.
 
-## Rule No.1: Never Use Non-trusted Templates {#rule-no-1-never-use-non-trusted-templates}
+## Birinci Kural: Güvenilmeyen Şablonları Asla Kullanmayın {#rule-no-1-never-use-non-trusted-templates}
 
-The most fundamental security rule when using Vue is **never use non-trusted content as your component template**. Doing so is equivalent to allowing arbitrary JavaScript execution in your application - and worse, could lead to server breaches if the code is executed during server-side rendering. An example of such usage:
+Vue kullanırken uymanız gereken en temel güvenlik kuralı, **güvenilmeyen içeriği bileşen şablonunuz olarak asla kullanmamaktır**. Böyle bir içerik kullanmak, uygulamanızda herhangi bir JavaScript kodunun çalıştırılmasına izin vermekle eşdeğerdir. Daha da kötüsü, kod sunucu tarafında render etme (SSR) sırasında çalıştırılırsa sunucunun güvenliği ihlal edilebilir. Aşağıdaki örnek böyle bir kullanımı gösterir.
 
 ```js
 Vue.createApp({
-  template: `<div>` + userProvidedString + `</div>` // NEVER DO THIS
+  template: `<div>` + userProvidedString + `</div>` // BUNU ASLA YAPMAYIN
 }).mount('#app')
 ```
 
-Vue templates are compiled into JavaScript, and expressions inside templates will be executed as part of the rendering process. Although the expressions are evaluated against a specific rendering context, due to the complexity of potential global execution environments, it is impractical for a framework like Vue to completely shield you from potential malicious code execution without incurring unrealistic performance overhead. The most straightforward way to avoid this category of problems altogether is to make sure the contents of your Vue templates are always trusted and entirely controlled by you.
+Vue şablonları JavaScript'e derlenir ve şablonlardaki ifadeler render işleminin bir parçası olarak çalıştırılır. İfadeler belirli bir render bağlamında (rendering context) değerlendirilir. Ancak kodun çalışabileceği global ortamlar o kadar karmaşıktır ki Vue gibi bir framework'ün kötü amaçlı kodların çalıştırılmasını tamamen önlemesi pratikte çok yüksek bir performans maliyeti doğurur. Bu tür sorunların tümüyle önüne geçmenin en doğrudan yolu, Vue şablonlarınızın içeriğinin her zaman güvenilir ve bütünüyle sizin kontrolünüzde olmasını sağlamaktır.
 
-## What Vue Does to Protect You {#what-vue-does-to-protect-you}
+## Vue Sizi Nasıl Korur? {#what-vue-does-to-protect-you}
 
-### HTML content {#html-content}
+### HTML İçeriği {#html-content}
 
-Whether using templates or render functions, content is automatically escaped. That means in this template:
+Vue, hem şablonlarda hem de render fonksiyonlarında (render function) içeriği otomatik olarak kaçış dizileriyle kodlar (escaping). Aşağıdaki şablonu ele alalım.
 
 ```vue-html
 <h1>{{ userProvidedString }}</h1>
 ```
 
-if `userProvidedString` contained:
+`userProvidedString` aşağıdaki değeri içeriyorsa
 
 ```js
 '<script>alert("hi")</script>'
 ```
 
-then it would be escaped to the following HTML:
+Vue bu değeri kaçış dizileriyle kodlayarak aşağıdaki HTML'i üretir.
 
 ```vue-html
 &lt;script&gt;alert(&quot;hi&quot;)&lt;/script&gt;
 ```
 
-thus preventing the script injection. This escaping is done using native browser APIs, like `textContent`, so a vulnerability can only exist if the browser itself is vulnerable.
+Böylece betik enjeksiyonu (script injection) engellenir. Vue bu işlem için `textContent` gibi tarayıcının yerleşik API'lerini kullanır. Dolayısıyla burada bir güvenlik açığı ancak tarayıcının kendisinde bir açık varsa ortaya çıkabilir.
 
-### Attribute bindings {#attribute-bindings}
+### Nitelik Bağlamaları {#attribute-bindings}
 
-Similarly, dynamic attribute bindings are also automatically escaped. That means in this template:
+Vue benzer şekilde dinamik nitelik bağlamalarının değerlerini de otomatik olarak kaçış dizileriyle kodlar. Aşağıdaki şablonu ele alalım.
 
 ```vue-html
 <h1 :title="userProvidedString">
@@ -52,37 +52,37 @@ Similarly, dynamic attribute bindings are also automatically escaped. That means
 </h1>
 ```
 
-if `userProvidedString` contained:
+`userProvidedString` aşağıdaki değeri içeriyorsa
 
 ```js
 '" onclick="alert(\'hi\')'
 ```
 
-then it would be escaped to the following HTML:
+Vue bu değeri kaçış dizileriyle kodlayarak aşağıdaki HTML'i üretir.
 
 ```vue-html
 &quot; onclick=&quot;alert('hi')
 ```
 
-thus preventing the close of the `title` attribute to inject new, arbitrary HTML. This escaping is done using native browser APIs, like `setAttribute`, so a vulnerability can only exist if the browser itself is vulnerable.
+Böylece saldırganın `title` niteliğini kapatıp istediği HTML kodunu eklemesi engellenir. Vue bu işlem için `setAttribute` gibi tarayıcının yerleşik API'lerini kullanır. Dolayısıyla burada bir güvenlik açığı ancak tarayıcının kendisinde bir açık varsa ortaya çıkabilir.
 
-## Potential Dangers {#potential-dangers}
+## Olası Tehlikeler {#potential-dangers}
 
-In any web application, allowing unsanitized, user-provided content to be executed as HTML, CSS, or JavaScript is potentially dangerous, so it should be avoided wherever possible. There are times when some risk may be acceptable, though.
+Bir web uygulamasında, kullanıcının sağladığı içeriğin arındırma (sanitization) işleminden geçirilmeden HTML, CSS veya JavaScript olarak çalıştırılmasına izin vermek tehlikeli olabilir. Bu nedenle mümkün olan her durumda bundan kaçınmalısınız. Yine de kimi durumlarda bir miktar risk kabul edilebilir.
 
-For example, services like CodePen and JSFiddle allow user-provided content to be executed, but it's in a context where this is expected and sandboxed to some extent inside iframes. In the cases when an important feature inherently requires some level of vulnerability, it's up to your team to weigh the importance of the feature against the worst-case scenarios the vulnerability enables.
+Örneğin CodePen ve JSFiddle gibi hizmetler, kullanıcıların sağladığı içeriğin çalıştırılmasına izin verir. Bu hizmetlerde içeriğin çalıştırılması beklenir ve içerik bir ölçüde yalıtılmış iframe'lerde (sandboxed iframe) çalıştırılır. Önemli bir özellik doğası gereği bir ölçüde güvenlik açığı yaratıyorsa özelliğin önemini bu açığın yol açabileceği en kötü senaryolarla birlikte değerlendirmek ekibinize düşer.
 
-### HTML Injection {#html-injection}
+### HTML Enjeksiyonu {#html-injection}
 
-As you learned earlier, Vue automatically escapes HTML content, preventing you from accidentally injecting executable HTML into your application. However, **in cases where you know the HTML is safe**, you can explicitly render HTML content:
+Yukarıda gördüğünüz gibi Vue, HTML içeriğini otomatik olarak kaçış dizileriyle kodlayarak uygulamanıza yanlışlıkla çalıştırılabilir HTML enjekte etmenizi engeller. Ancak **HTML'in güvenli olduğunu bildiğiniz durumlarda** HTML içeriğini aşağıdaki yollarla açıkça render edebilirsiniz.
 
-- Using a template:
+- Şablon kullanarak
 
   ```vue-html
   <div v-html="userProvidedHtml"></div>
   ```
 
-- Using a render function:
+- Render fonksiyonu kullanarak
 
   ```js
   h('div', {
@@ -90,19 +90,19 @@ As you learned earlier, Vue automatically escapes HTML content, preventing you f
   })
   ```
 
-- Using a render function with JSX:
+- JSX ile bir render fonksiyonu kullanarak
 
   ```jsx
   <div innerHTML={this.userProvidedHtml}></div>
   ```
 
 :::warning
-User-provided HTML can never be considered 100% safe unless it's in a sandboxed iframe or in a part of the app where only the user who wrote that HTML can ever be exposed to it. Additionally, allowing users to write their own Vue templates brings similar dangers.
+Kullanıcının sağladığı HTML, yalıtılmış bir iframe'de veya uygulamanın yalnızca içeriği yazan kullanıcının o içerikten etkilenebileceği bir bölümünde değilse asla %100 güvenli sayılamaz. Kullanıcıların kendi Vue şablonlarını yazmalarına izin vermek de benzer tehlikeler doğurur.
 :::
 
-### URL Injection {#url-injection}
+### URL Enjeksiyonu {#url-injection}
 
-In a URL like this:
+Aşağıdaki gibi bir URL bağlamasını ele alalım.
 
 ```vue-html
 <a :href="userProvidedUrl">
@@ -110,11 +110,11 @@ In a URL like this:
 </a>
 ```
 
-There's a potential security issue if the URL has not been "sanitized" to prevent JavaScript execution using `javascript:`. There are libraries such as [sanitize-url](https://www.npmjs.com/package/@braintree/sanitize-url) to help with this, but note: if you're ever doing URL sanitization on the frontend, you already have a security issue. **User-provided URLs should always be sanitized by your backend before even being saved to a database.** Then the problem is avoided for _every_ client connecting to your API, including native mobile apps. Also note that even with sanitized URLs, Vue cannot help you guarantee that they lead to safe destinations.
+URL, `javascript:` kullanılarak JavaScript çalıştırılmasını önleyecek biçimde "arındırılmadıysa" bir güvenlik sorunu ortaya çıkabilir. [sanitize-url](https://www.npmjs.com/package/@braintree/sanitize-url) gibi kütüphaneler bu konuda yardımcı olur. Ancak URL'yi frontend'de arındırıyorsanız zaten bir güvenlik sorununuz var demektir. **Backend'iniz, kullanıcıların sağladığı URL'leri veritabanına kaydetmeden önce her zaman arındırmalıdır.** Böylece yerel mobil uygulamalar da dahil olmak üzere API'nize bağlanan _her_ istemci için bu sorun önlenir. Ayrıca Vue'nun, arındırılmış URL'lerin bile güvenli hedeflere yöneldiğini garanti etmenize yardımcı olamayacağını unutmayın.
 
-### Style Injection {#style-injection}
+### Stil Enjeksiyonu {#style-injection}
 
-Looking at this example:
+Aşağıdaki örneği ele alalım.
 
 ```vue-html
 <a
@@ -125,15 +125,15 @@ Looking at this example:
 </a>
 ```
 
-Let's assume that `sanitizedUrl` has been sanitized, so that it's definitely a real URL and not JavaScript. With the `userProvidedStyles`, malicious users could still provide CSS to "click jack", e.g. styling the link into a transparent box over the "Log in" button. Then if `https://user-controlled-website.com/` is built to resemble the login page of your application, they might have just captured a user's real login information.
+`sanitizedUrl` değerinin arındırıldığını, dolayısıyla JavaScript kodu içermediğinden ve gerçek bir URL olduğundan emin olduğumuzu varsayalım. Kötü niyetli kullanıcılar yine de `userProvidedStyles` üzerinden CSS kullanarak tıklama kaçırma (clickjacking) saldırısı düzenleyebilir. Örneğin bağlantıyı "Oturum aç" düğmesinin üzerinde duran saydam bir kutu olarak biçimlendirebilirler. `https://user-controlled-website.com/` uygulamanızın oturum açma sayfasına benzeyecek biçimde hazırlanmışsa bir kullanıcının gerçek oturum açma bilgilerini ele geçirmiş olabilirler.
 
-You may be able to imagine how allowing user-provided content for a `<style>` element would create an even greater vulnerability, giving that user full control over how to style the entire page. That's why Vue prevents rendering of style tags inside templates, such as:
+Kullanıcının bir `<style>` elementinin içeriğini belirlemesine izin verirseniz tüm sayfayı dilediği gibi biçimlendirebilir. Bunun daha da büyük bir güvenlik açığı yaratacağını tahmin edebilirsiniz. Bu nedenle Vue, aşağıdaki gibi stil etiketlerinin şablon içinde render edilmesini engeller.
 
 ```vue-html
 <style>{{ userProvidedStyles }}</style>
 ```
 
-To keep your users fully safe from clickjacking, we recommend only allowing full control over CSS inside a sandboxed iframe. Alternatively, when providing user control through a style binding, we recommend using its [object syntax](/guide/essentials/class-and-style#binding-to-objects-1) and only allowing users to provide values for specific properties it's safe for them to control, like this:
+Kullanıcılarınızı tıklama kaçırma saldırılarından tamamen korumak için CSS üzerinde tam denetimi yalnızca yalıtılmış bir iframe içinde vermenizi öneririz. Kullanıcılara stil bağlamasıyla denetim vermeyi seçerseniz [nesne söz dizimini](/guide/essentials/class-and-style#binding-to-objects-1) kullanmanızı öneririz. Aşağıdaki örnekte olduğu gibi, kullanıcıların yalnızca değiştirmelerinde sakınca olmayan belirli özelliklere değer atamalarına izin vermenizi öneririz.
 
 ```vue-html
 <a
@@ -147,37 +147,37 @@ To keep your users fully safe from clickjacking, we recommend only allowing full
 </a>
 ```
 
-### JavaScript Injection {#javascript-injection}
+### JavaScript Enjeksiyonu {#javascript-injection}
 
-We strongly discourage ever rendering a `<script>` element with Vue, since templates and render functions should never have side effects. However, this isn't the only way to include strings that would be evaluated as JavaScript at runtime.
+Şablonlar ve render fonksiyonları asla yan etki (side effect) oluşturmamalıdır. Bu nedenle Vue ile bir `<script>` elementi render etmekten kesinlikle kaçınmanızı öneririz. Ancak çalışma zamanında JavaScript olarak değerlendirilecek dizeler (string) uygulamaya başka yollarla da dahil edilebilir.
 
-Every HTML element has attributes with values accepting strings of JavaScript, such as `onclick`, `onfocus`, and `onmouseenter`. Binding user-provided JavaScript to any of these event attributes is a potential security risk, so it should be avoided.
+Her HTML elementinin `onclick`, `onfocus` ve `onmouseenter` gibi, değer olarak JavaScript kodu içeren dizeleri kabul eden nitelikleri vardır. Kullanıcının sağladığı JavaScript'i bu olay niteliklerinden herhangi birine bağlamak güvenlik riski doğurabilir. Bu nedenle bundan kaçınmalısınız.
 
 :::warning
-User-provided JavaScript can never be considered 100% safe unless it's in a sandboxed iframe or in a part of the app where only the user who wrote that JavaScript can ever be exposed to it.
+Kullanıcının sağladığı JavaScript, yalıtılmış bir iframe'de veya uygulamanın yalnızca içeriği yazan kullanıcının o içerikten etkilenebileceği bir bölümünde değilse asla %100 güvenli sayılamaz.
 :::
 
-Sometimes we receive vulnerability reports on how it's possible to do cross-site scripting (XSS) in Vue templates. In general, we do not consider such cases to be actual vulnerabilities because there's no practical way to protect developers from the two scenarios that would allow XSS:
+Zaman zaman Vue şablonlarında siteler arası betik çalıştırmanın (XSS) nasıl mümkün olduğunu gösteren güvenlik açığı bildirimleri alıyoruz. Genellikle bu durumları gerçek birer güvenlik açığı olarak değerlendirmiyoruz. Çünkü geliştiricileri XSS'e olanak tanıyan aşağıdaki iki senaryodan korumanın pratik bir yolu yoktur.
 
-1. The developer is explicitly asking Vue to render user-provided, unsanitized content as Vue templates. This is inherently unsafe, and there's no way for Vue to know the origin.
+1. Geliştirici, Vue'dan kullanıcının sağladığı arındırılmamış içeriği bir Vue şablonu olarak render etmesini açıkça ister. Bu, doğası gereği güvenli değildir ve Vue'nun içeriğin kaynağını bilmesinin bir yolu yoktur.
 
-2. The developer is mounting Vue to an entire HTML page which happens to contain server-rendered and user-provided content. This is fundamentally the same problem as \#1, but sometimes devs may do it without realizing it. This can lead to possible vulnerabilities where the attacker provides HTML which is safe as plain HTML but unsafe as a Vue template. The best practice is to **never mount Vue on nodes that may contain server-rendered and user-provided content**.
+2. Geliştirici Vue'yu, kullanıcıların sağladığı ve sunucuda render edilmiş içeriğin de yer aldığı HTML sayfasının tamamına mount eder. Bu, temelde \#1'dekiyle aynı sorundur, ancak geliştiriciler bazen bunu fark etmeden yapabilir. Saldırgan, düz HTML olarak güvenli olsa da Vue şablonu olarak güvenli olmayan bir HTML sağladığında güvenlik açıkları ortaya çıkabilir. En iyi uygulama, **kullanıcıların sağladığı ve sunucuda render edilmiş içerik barındırabilecek düğümlere Vue'yu asla mount etmemektir**.
 
-## Best Practices {#best-practices}
+## En İyi Uygulamalar {#best-practices}
 
-The general rule is that if you allow unsanitized, user-provided content to be executed (as either HTML, JavaScript, or even CSS), you might open yourself up to attacks. This advice actually holds true whether using Vue, another framework, or even no framework.
+Genel kural olarak, kullanıcının sağladığı içeriğin arındırılmadan HTML, JavaScript, hatta CSS olarak çalıştırılmasına izin verirseniz saldırılara açık hâle gelebilirsiniz. Bu tavsiye Vue'yla, başka bir framework'le ve hatta framework kullanmadan geliştirdiğiniz uygulamalar için de geçerlidir.
 
-Beyond the recommendations made above for [Potential Dangers](#potential-dangers), we also recommend familiarizing yourself with these resources:
+[Olası Tehlikeler](#potential-dangers) bölümündeki önerilere ek olarak aşağıdaki kaynakları da incelemenizi öneririz.
 
-- [HTML5 Security Cheat Sheet](https://html5sec.org/)
-- [OWASP's Cross Site Scripting (XSS) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
+- [HTML5 Güvenliği Hızlı Başvuru Kılavuzu](https://html5sec.org/)
+- [OWASP'ın Siteler Arası Betik Çalıştırmayı Önleme Hızlı Başvuru Kılavuzu](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 
-Then use what you learn to also review the source code of your dependencies for potentially dangerous patterns, if any of them include 3rd-party components or otherwise influence what's rendered to the DOM.
+Bağımlılıklarınızdan herhangi biri üçüncü taraf bileşenler içeriyorsa veya DOM'a neyin render edildiğini başka bir biçimde etkiliyorsa öğrendiklerinizden yararlanarak bu bağımlılıkların kaynak kodunda tehlike yaratabilecek örüntüler olup olmadığını da kontrol edin.
 
-## Backend Coordination {#backend-coordination}
+## Backend ile Koordinasyon {#backend-coordination}
 
-HTTP security vulnerabilities, such as cross-site request forgery (CSRF/XSRF) and cross-site script inclusion (XSSI), are primarily addressed on the backend, so they aren't a concern of Vue's. However, it's still a good idea to communicate with your backend team to learn how to best interact with their API, e.g., by submitting CSRF tokens with form submissions.
+Siteler arası istek sahteciliği (CSRF/XSRF) ve siteler arası betik dahil etme (XSSI) gibi HTTP güvenlik açıkları öncelikle backend'de ele alınır. Bu nedenle bu açıklar Vue'nun sorumluluk alanı dışındadır. Yine de backend ekibinizle görüşüp API'leriyle en iyi nasıl etkileşim kuracağınızı öğrenmeniz yerinde olur. Örneğin form gönderirken CSRF belirteçlerini (CSRF token) de gönderebilirsiniz.
 
-## Server-Side Rendering (SSR) {#server-side-rendering-ssr}
+## Sunucu Tarafında Render Etme {#server-side-rendering-ssr}
 
-There are some additional security concerns when using SSR, so make sure to follow the best practices outlined throughout [our SSR documentation](/guide/scaling-up/ssr) to avoid vulnerabilities.
+SSR kullanırken dikkat edilmesi gereken ek güvenlik konuları vardır. Güvenlik açıklarından kaçınmak için [Sunucu Tarafında Render Etme](/guide/scaling-up/ssr) dokümantasyonumuzun çeşitli bölümlerinde açıklanan en iyi uygulamaları izlediğinizden emin olun.

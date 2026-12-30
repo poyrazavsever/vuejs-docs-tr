@@ -1,24 +1,24 @@
-# Async Components {#async-components}
+# Asenkron Bileşenler {#async-components}
 
-## Basic Usage {#basic-usage}
+## Temel Kullanım {#basic-usage}
 
-In large applications, we may need to divide the app into smaller chunks and only load a component from the server when it's needed. To make that possible, Vue has a [`defineAsyncComponent`](/api/general#defineasynccomponent) function:
+Büyük bir uygulamayı daha küçük parçalara (chunk) bölmemiz ve bir bileşeni yalnızca ihtiyaç duyduğumuzda sunucudan yüklememiz gerekebilir. Vue, bunun için asenkron bileşen (async component) tanımlayan [`defineAsyncComponent`](/api/general#defineasynccomponent) fonksiyonunu sunar.
 
 ```js
 import { defineAsyncComponent } from 'vue'
 
 const AsyncComp = defineAsyncComponent(() => {
   return new Promise((resolve, reject) => {
-    // ...load component from server
-    resolve(/* loaded component */)
+    // ...bileşeni sunucudan yükleyin
+    resolve(/* yüklenen bileşen */)
   })
 })
-// ... use `AsyncComp` like a normal component
+// ... `AsyncComp`'u normal bir bileşen gibi kullanın
 ```
 
-As you can see, `defineAsyncComponent` accepts a loader function that returns a Promise. The Promise's `resolve` callback should be called when you have retrieved your component definition from the server. You can also call `reject(reason)` to indicate the load has failed.
+Gördüğünüz gibi, `defineAsyncComponent` bir Promise döndüren yükleyici fonksiyon (loader function) kabul eder. Bileşen tanımını sunucudan aldığınızda Promise'in `resolve` callback'ini çağırmalısınız. Ayrıca yüklemenin başarısız olduğunu belirtmek için `reject(reason)` çağrısını yapabilirsiniz.
 
-[ES module dynamic import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) also returns a Promise, so most of the time we will use it in combination with `defineAsyncComponent`. Bundlers like Vite and webpack also support the syntax (and will use it as bundle split points), so we can use it to import Vue SFCs:
+[ES modüllerini dinamik olarak içe aktarma](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) işlemi de bir Promise döndürür. Bu yüzden çoğu zaman bu işlemi `defineAsyncComponent` ile birlikte kullanırız. Vite ve webpack gibi paketleyiciler (bundler) de bu söz dizimini destekler ve dinamik içe aktarma noktalarında bundle'ı böler. Böylece Vue Tek Dosyalı Bileşenlerini (SFC) bu söz dizimiyle içe aktarabiliriz.
 
 ```js
 import { defineAsyncComponent } from 'vue'
@@ -28,9 +28,9 @@ const AsyncComp = defineAsyncComponent(() =>
 )
 ```
 
-The resulting `AsyncComp` is a wrapper component that only calls the loader function when it is actually rendered on the page. In addition, it will pass along any props and slots to the inner component, so you can use the async wrapper to seamlessly replace the original component while achieving lazy loading.
+Bu şekilde tanımladığımız `AsyncComp` bir sarmalayıcı bileşendir (wrapper component). Yükleyici fonksiyonu yalnızca kendisi sayfada render edildiğinde çağırır. Ayrıca tüm prop'ları ve slot'ları içteki bileşene aktarır. Böylece asıl bileşenin yerine asenkron sarmalayıcıyı sorunsuzca kullanabilir ve tembel yüklemeden (lazy loading) yararlanabilirsiniz.
 
-As with normal components, async components can be [registered globally](/guide/components/registration#global-registration) using `app.component()`:
+Normal bileşenlerde olduğu gibi asenkron bileşenleri de `app.component()` ile [global olarak kaydedebilirsiniz](/guide/components/registration#global-registration).
 
 ```js
 app.component('MyComponent', defineAsyncComponent(() =>
@@ -40,7 +40,7 @@ app.component('MyComponent', defineAsyncComponent(() =>
 
 <div class="options-api">
 
-You can also use `defineAsyncComponent` when [registering a component locally](/guide/components/registration#local-registration):
+Bir bileşeni [yerel olarak kaydederken](/guide/components/registration#local-registration) de `defineAsyncComponent` kullanabilirsiniz.
 
 ```vue
 <script>
@@ -64,7 +64,7 @@ export default {
 
 <div class="composition-api">
 
-They can also be defined directly inside their parent component:
+Asenkron bileşenleri doğrudan üst bileşenlerinin içinde de tanımlayabilirsiniz.
 
 ```vue
 <script setup>
@@ -82,58 +82,58 @@ const AdminPage = defineAsyncComponent(() =>
 
 </div>
 
-## Loading and Error States {#loading-and-error-states}
+## Yükleme ve Hata Durumları {#loading-and-error-states}
 
-Asynchronous operations inevitably involve loading and error states - `defineAsyncComponent()` supports handling these states via advanced options:
+Asenkron işlemlerde yükleme ve hata durumları (state) kaçınılmazdır. `defineAsyncComponent()` gelişmiş seçeneklerle bu durumları ele almanızı sağlar.
 
 ```js
 const AsyncComp = defineAsyncComponent({
-  // the loader function
+  // Yükleyici fonksiyon
   loader: () => import('./Foo.vue'),
 
-  // A component to use while the async component is loading
+  // Asenkron bileşen yüklenirken kullanılacak bileşen
   loadingComponent: LoadingComponent,
-  // Delay before showing the loading component. Default: 200ms.
+  // Yükleme bileşeni gösterilmeden önceki gecikme. Varsayılan değer 200 ms.
   delay: 200,
 
-  // A component to use if the load fails
+  // Yükleme başarısız olursa kullanılacak bileşen
   errorComponent: ErrorComponent,
-  // The error component will be displayed if a timeout is
-  // provided and exceeded. Default: Infinity.
+  // Bir zaman aşımı süresi belirtilir ve bu süre aşılırsa
+  // hata bileşeni gösterilir. Varsayılan değer Infinity.
   timeout: 3000
 })
 ```
 
-If a loading component is provided, it will be displayed first while the inner component is being loaded. There is a default 200ms delay before the loading component is shown - this is because on fast networks, an instant loading state may get replaced too fast and end up looking like a flicker.
+Bir yükleme bileşeni belirtirseniz içteki bileşen yüklenirken önce yükleme bileşeni gösterilir. Vue, yükleme bileşenini göstermeden önce varsayılan olarak 200 ms bekler. Bu gecikme olmazsa hızlı ağlarda yükleme bileşeni göründüğü anda kaybolabilir ve ekran bir anlığına titremiş gibi görünebilir.
 
-If an error component is provided, it will be displayed when the Promise returned by the loader function is rejected. You can also specify a timeout to show the error component when the request is taking too long.
+Bir hata bileşeni belirtirseniz yükleyici fonksiyonun döndürdüğü Promise reddedildiğinde bu bileşen gösterilir. Ayrıca istek çok uzun sürdüğünde hata bileşenini göstermek için bir zaman aşımı süresi (timeout) belirleyebilirsiniz.
 
-## Lazy Hydration <sup class="vt-badge" data-text="3.5+" /> {#lazy-hydration}
+## Tembel Hydration <sup class="vt-badge" data-text="3.5+" /> {#lazy-hydration}
 
-> This section only applies if you are using [Server-Side Rendering](/guide/scaling-up/ssr).
+> Bu bölüm yalnızca [sunucu tarafında render etme](/guide/scaling-up/ssr) (SSR) kullanıyorsanız geçerlidir.
 
-In Vue 3.5+, async components can control when they are hydrated by providing a hydration strategy.
+Vue 3.5 ve sonraki sürümlerde asenkron bileşenler bir hydration stratejisi belirterek ne zaman hydrate edileceklerini kontrol edebilir.
 
-- Vue provides a number of built-in hydration strategies. These built-in strategies need to be individually imported so they can be tree-shaken if not used.
+- Vue birkaç yerleşik hydration stratejisi sunar. Kullanmadığınız stratejilerin tree-shaking ile bundle'dan çıkarılabilmesi için bu yerleşik stratejileri ayrı ayrı içe aktarmanız gerekir.
 
-- The design is intentionally low-level for flexibility. Compiler syntax sugar can potentially be built on top of this in the future either in core or in higher level solutions such as [Vue frameworks](/guide/quick-start#frameworks).
+- Esneklik sağlamak için bilinçli olarak düşük düzeyli bir tasarım tercih edilmiştir. İleride bu tasarım temel alınarak Vue'nun çekirdeğine ya da [Vue framework'leri](/guide/quick-start#frameworks) gibi daha üst düzey çözümlere derleyicinin desteklediği söz dizimi kolaylıkları (syntax sugar) eklenebilir.
 
-### Hydrate on Idle {#hydrate-on-idle}
+### Boşta Kalınca Hydrate Etme {#hydrate-on-idle}
 
-Hydrates via `requestIdleCallback`:
+`requestIdleCallback` aracılığıyla hydrate eder.
 
 ```js
 import { defineAsyncComponent, hydrateOnIdle } from 'vue'
 
 const AsyncComp = defineAsyncComponent({
   loader: () => import('./Comp.vue'),
-  hydrate: hydrateOnIdle(/* optionally pass a max timeout */)
+  hydrate: hydrateOnIdle(/* isteğe bağlı olarak en uzun bekleme süresini belirtin */)
 })
 ```
 
-### Hydrate on Visible {#hydrate-on-visible}
+### Görünür Olunca Hydrate Etme {#hydrate-on-visible}
 
-Hydrate when element(s) become visible via `IntersectionObserver`.
+Elementler görünür olduğunda `IntersectionObserver` aracılığıyla hydrate eder.
 
 ```js
 import { defineAsyncComponent, hydrateOnVisible } from 'vue'
@@ -144,15 +144,15 @@ const AsyncComp = defineAsyncComponent({
 })
 ```
 
-Can optionally pass in an options object value for the observer:
+İsterseniz gözlemciye bir seçenek nesnesi de verebilirsiniz.
 
 ```js
 hydrateOnVisible({ rootMargin: '100px' })
 ```
 
-### Hydrate on Media Query {#hydrate-on-media-query}
+### Medya Sorgusuna Göre Hydrate Etme {#hydrate-on-media-query}
 
-Hydrates when the specified media query matches.
+Belirtilen medya sorgusu (media query) eşleştiğinde hydrate eder.
 
 ```js
 import { defineAsyncComponent, hydrateOnMediaQuery } from 'vue'
@@ -163,9 +163,9 @@ const AsyncComp = defineAsyncComponent({
 })
 ```
 
-### Hydrate on Interaction {#hydrate-on-interaction}
+### Etkileşimde Hydrate Etme {#hydrate-on-interaction}
 
-Hydrates when specified event(s) are triggered on the component element(s). The event that triggered the hydration will also be replayed once hydration is complete.
+Belirttiğiniz olaylardan biri bileşenin herhangi bir elementinde tetiklendiğinde bileşeni hydrate eder. Hydration tamamlandığında bu süreci başlatan olay yeniden tetiklenir.
 
 ```js
 import { defineAsyncComponent, hydrateOnInteraction } from 'vue'
@@ -176,28 +176,28 @@ const AsyncComp = defineAsyncComponent({
 })
 ```
 
-Can also be a list of multiple event types:
+Birden fazla olay türünü liste olarak da verebilirsiniz.
 
 ```js
 hydrateOnInteraction(['wheel', 'mouseover'])
 ```
 
-### Custom Strategy {#custom-strategy}
+### Özel Strateji {#custom-strategy}
 
 ```ts
 import { defineAsyncComponent, type HydrationStrategy } from 'vue'
 
 const myStrategy: HydrationStrategy = (hydrate, forEachElement) => {
-  // forEachElement is a helper to iterate through all the root elements
-  // in the component's non-hydrated DOM, since the root can be a fragment
-  // instead of a single element
+  // Kök, tek bir element yerine bir fragment olabileceğinden
+  // forEachElement, bileşenin henüz hydrate edilmemiş DOM'undaki
+  // tüm kök elementleri dolaşmaya yarayan bir yardımcıdır.
   forEachElement(el => {
     // ...
   })
-  // call `hydrate` when ready
+  // Hazır olduğunuzda `hydrate` fonksiyonunu çağırın
   hydrate()
   return () => {
-    // return a teardown function if needed
+    // Gerekirse bir temizleme fonksiyonu döndürün
   }
 }
 
@@ -207,6 +207,6 @@ const AsyncComp = defineAsyncComponent({
 })
 ```
 
-## Using with Suspense {#using-with-suspense}
+## Suspense ile Kullanım {#using-with-suspense}
 
-Async components can be used with the `<Suspense>` built-in component. The interaction between `<Suspense>` and async components is documented in the [dedicated chapter for `<Suspense>`](/guide/built-ins/suspense).
+Asenkron bileşenleri yerleşik `<Suspense>` bileşeniyle birlikte kullanabilirsiniz. `<Suspense>` ile asenkron bileşenlerin nasıl etkileştiği [`<Suspense>` bölümünde](/guide/built-ins/suspense) açıklanır.

@@ -2,113 +2,113 @@
 outline: deep
 ---
 
-# Fallthrough Attributes {#fallthrough-attributes}
+# Aktarılan Nitelikler {#fallthrough-attributes}
 
-> This page assumes you've already read the [Components Basics](/guide/essentials/component-basics). Read that first if you are new to components.
+> Bu sayfa, [Bileşenlerin Temelleri](/guide/essentials/component-basics) bölümünü okuduğunuzu varsayar. Bileşenlerle yeni tanışıyorsanız önce o bölümü okuyun.
 
-## Attribute Inheritance {#attribute-inheritance}
+## Nitelik Kalıtımı {#attribute-inheritance}
 
-A "fallthrough attribute" is an attribute or `v-on` event listener that is passed to a component, but is not explicitly declared in the receiving component's [props](./props) or [emits](./events#declaring-emitted-events). Common examples of this include `class`, `style`, and `id` attributes.
+Bir bileşene geçirilen ancak o bileşenin [props](./props) veya [emits](./events#declaring-emitted-events) bildirimlerinde açıkça yer almayan niteliklere ya da `v-on` olay dinleyicilerine aktarılan nitelik (fallthrough attribute) denir. `class`, `style` ve `id` nitelikleri sık karşılaşılan örneklerdir.
 
-When a component renders a single root element, fallthrough attributes will be automatically added to the root element's attributes. For example, given a `<MyButton>` component with the following template:
+Bir bileşen tek bir kök element render ettiğinde Vue, aktarılan nitelikleri otomatik olarak kök elementin niteliklerine ekler. Örneğin `<MyButton>` bileşeninin şablonu şöyle olsun:
 
 ```vue-html
-<!-- template of <MyButton> -->
+<!-- <MyButton> bileşeninin şablonu -->
 <button>Click Me</button>
 ```
 
-And a parent using this component with:
+Üst bileşen de bu bileşeni şöyle kullansın:
 
 ```vue-html
 <MyButton class="large" />
 ```
 
-The final rendered DOM would be:
+Bu durumda Vue'nun render ettiği DOM şöyle olur:
 
 ```html
 <button class="large">Click Me</button>
 ```
 
-Here, `<MyButton>` did not declare `class` as an accepted prop. Therefore, `class` is treated as a fallthrough attribute and automatically added to `<MyButton>`'s root element.
+Bu örnekte `<MyButton>`, `class` niteliğini kabul ettiği prop'lar arasında bildirmez. Bu nedenle Vue, `class` niteliğini aktarılan nitelik olarak ele alır ve otomatik olarak `<MyButton>` bileşeninin kök elementine ekler.
 
-### `class` and `style` Merging {#class-and-style-merging}
+### `class` ve `style` Değerlerini Birleştirme {#class-and-style-merging}
 
-If the child component's root element already has existing `class` or `style` attributes, it will be merged with the `class` and `style` values that are inherited from the parent. Suppose we change the template of `<MyButton>` in the previous example to:
+Alt bileşenin kök elementinde `class` veya `style` nitelikleri zaten varsa Vue bunları üst bileşenden devralınan `class` ve `style` değerleriyle birleştirir. Önceki örnekteki `<MyButton>` şablonunu şöyle değiştirdiğimizi varsayalım:
 
 ```vue-html
-<!-- template of <MyButton> -->
+<!-- <MyButton> bileşeninin şablonu -->
 <button class="btn">Click Me</button>
 ```
 
-Then the final rendered DOM would now become:
+Bu değişiklikle Vue'nun render ettiği DOM şöyle olur:
 
 ```html
 <button class="btn large">Click Me</button>
 ```
 
-### `v-on` Listener Inheritance {#v-on-listener-inheritance}
+### `v-on` Dinleyicilerinin Kalıtımı {#v-on-listener-inheritance}
 
-The same rule applies to `v-on` event listeners:
+Aynı kural `v-on` olay dinleyicileri için de geçerlidir:
 
 ```vue-html
 <MyButton @click="onClick" />
 ```
 
-The `click` listener will be added to the root element of `<MyButton>`, i.e. the native `<button>` element. When the native `<button>` is clicked, it will trigger the `onClick` method of the parent component. If the native `<button>` already has a `click` listener bound with `v-on`, then both listeners will trigger.
+Vue, `click` dinleyicisini `<MyButton>` bileşeninin kök elementine, yani tarayıcının kendi `<button>` elementine ekler. Bu `<button>` elementine tıkladığınızda üst bileşenin `onClick` metodu tetiklenir. `<button>` elementinde `v-on` ile bağlanmış bir `click` dinleyicisi zaten varsa iki dinleyici de tetiklenir.
 
-### Nested Component Inheritance {#nested-component-inheritance}
+### İç İçe Bileşenlerde Kalıtım {#nested-component-inheritance}
 
-If a component renders another component as its root node, for example, we refactored `<MyButton>` to render a `<BaseButton>` as its root:
+Bir bileşen kök düğümü olarak başka bir bileşen render edebilir. Örneğin `<MyButton>` bileşenini, kökünde `<BaseButton>` render edecek biçimde yeniden düzenlediğimizi düşünelim:
 
 ```vue-html
-<!-- template of <MyButton/> that simply renders another component -->
+<!-- Yalnızca başka bir bileşeni render eden <MyButton/> şablonu -->
 <BaseButton />
 ```
 
-Then the fallthrough attributes received by `<MyButton>` will be automatically forwarded to `<BaseButton>`.
+Bu durumda Vue, `<MyButton>` bileşenine aktarılan nitelikleri otomatik olarak `<BaseButton>` bileşenine iletir.
 
-Note that:
+Şu noktalara dikkat edin:
 
-1. Forwarded attributes do not include any attributes that are declared as props, or `v-on` listeners of declared events by `<MyButton>` - in other words, the declared props and listeners have been "consumed" by `<MyButton>`.
+1. Vue, `<MyButton>` bileşeninin prop olarak bildirdiği nitelikleri veya bildirdiği olayların `v-on` dinleyicilerini iletmez. Başka bir deyişle, `<MyButton>` bildirilen prop'ları ve dinleyicileri "tüketir".
 
-2. Forwarded attributes may be accepted as props by `<BaseButton>`, if declared by it.
+2. `<BaseButton>`, iletilen nitelikleri kendi prop'ları arasında bildirmişse bunları prop olarak kabul edebilir.
 
-## Disabling Attribute Inheritance {#disabling-attribute-inheritance}
+## Nitelik Kalıtımını Devre Dışı Bırakma {#disabling-attribute-inheritance}
 
-If you do **not** want a component to automatically inherit attributes, you can set `inheritAttrs: false` in the component's options.
+Bir bileşenin nitelikleri otomatik olarak devralmasını **istemiyorsanız** bileşenin seçeneklerinde `inheritAttrs: false` ayarını yapabilirsiniz.
 
 <div class="composition-api">
 
- Since 3.3 you can also use [`defineOptions`](/api/sfc-script-setup#defineoptions) directly in `<script setup>`:
+ 3.3 sürümünden itibaren [`defineOptions`](/api/sfc-script-setup#defineoptions) makrosunu da doğrudan `<script setup>` içinde kullanabilirsiniz:
 
 ```vue
 <script setup>
 defineOptions({
   inheritAttrs: false
 })
-// ...setup logic
+// ...kurulum mantığı
 </script>
 ```
 
 </div>
 
-The common scenario for disabling attribute inheritance is when attributes need to be applied to other elements besides the root node. By setting the `inheritAttrs` option to `false`, you can take full control over where the fallthrough attributes should be applied.
+Nitelik kalıtımını (attribute inheritance) devre dışı bırakmak, genellikle nitelikleri kök düğüm dışındaki elementlere uygulamak gerektiğinde işe yarar. `inheritAttrs` seçeneğini `false` olarak ayarladığınızda, aktarılan niteliklerin nereye uygulanacağını tümüyle siz belirleyebilirsiniz.
 
-These fallthrough attributes can be accessed directly in template expressions as `$attrs`:
+Şablon ifadelerinde aktarılan niteliklere doğrudan `$attrs` üzerinden erişebilirsiniz:
 
 ```vue-html
 <span>Fallthrough attributes: {{ $attrs }}</span>
 ```
 
-The `$attrs` object includes all attributes that are not declared by the component's `props` or `emits` options (e.g., `class`, `style`, `v-on` listeners, etc.).
+`$attrs` nesnesi, bileşenin `props` veya `emits` seçeneklerinde bildirmediği tüm nitelikleri içerir (`class`, `style`, `v-on` dinleyicileri vb.).
 
-Some notes:
+Birkaç not:
 
-- Unlike props, fallthrough attributes preserve their original casing in JavaScript, so an attribute like `foo-bar` needs to be accessed as `$attrs['foo-bar']`.
+- Prop'ların aksine aktarılan nitelikler JavaScript'te özgün büyük ve küçük harf kullanımını korur. Bu nedenle `foo-bar` gibi bir niteliğe `$attrs['foo-bar']` biçiminde erişmeniz gerekir.
 
-- A `v-on` event listener like `@click` will be exposed on the object as a function under `$attrs.onClick`.
+- Vue, `@click` gibi bir `v-on` olay dinleyicisini nesnede `$attrs.onClick` adıyla bir fonksiyon olarak dışa açar.
 
-Using our `<MyButton>` component example from the [previous section](#attribute-inheritance) - sometimes we may need to wrap the actual `<button>` element with an extra `<div>` for styling purposes:
+[Nitelik Kalıtımı](#attribute-inheritance) bölümündeki `<MyButton>` örneğine dönelim. Bazen stil uygulamak için asıl `<button>` elementini ek bir `<div>` ile sarmalamamız gerekebilir:
 
 ```vue-html
 <div class="btn-wrapper">
@@ -116,7 +116,7 @@ Using our `<MyButton>` component example from the [previous section](#attribute-
 </div>
 ```
 
-We want all fallthrough attributes like `class` and `v-on` listeners to be applied to the inner `<button>`, not the outer `<div>`. We can achieve this with `inheritAttrs: false` and `v-bind="$attrs"`:
+Aktarılan tüm nitelikleri (`class` niteliği ve `v-on` dinleyicileri gibi) dıştaki `<div>` yerine içteki `<button>` elementine uygulamak istiyoruz. Bunu `inheritAttrs: false` ve `v-bind="$attrs"` ile yapabiliriz:
 
 ```vue-html{2}
 <div class="btn-wrapper">
@@ -124,17 +124,17 @@ We want all fallthrough attributes like `class` and `v-on` listeners to be appli
 </div>
 ```
 
-Remember that [`v-bind` without an argument](/guide/essentials/template-syntax#dynamically-binding-multiple-attributes) binds all the properties of an object as attributes of the target element.
+[Argümansız `v-bind`](/guide/essentials/template-syntax#dynamically-binding-multiple-attributes) kullanımının, bir nesnenin tüm özelliklerini hedef elemente nitelik olarak bağladığını unutmayın.
 
-## Attribute Inheritance on Multiple Root Nodes {#attribute-inheritance-on-multiple-root-nodes}
+## Birden Çok Kök Düğümde Nitelik Kalıtımı {#attribute-inheritance-on-multiple-root-nodes}
 
-Unlike components with a single root node, components with multiple root nodes do not have an automatic attribute fallthrough behavior. If `$attrs` are not bound explicitly, a runtime warning will be issued.
+Tek kök düğümlü bileşenlerin aksine, birden çok kök düğümü olan bileşenlerde nitelikler otomatik olarak aktarılmaz. `$attrs` nesnesini açıkça bağlamazsanız Vue çalışma zamanında bir uyarı verir.
 
 ```vue-html
 <CustomLayout id="custom-layout" @click="changeValue" />
 ```
 
-If `<CustomLayout>` has the following multi-root template, there will be a warning because Vue cannot be sure where to apply the fallthrough attributes:
+`<CustomLayout>` bileşeninin şablonunda aşağıdaki gibi birden çok kök düğüm varsa Vue, aktarılan nitelikleri nereye uygulayacağını belirleyemediği için uyarı verir:
 
 ```vue-html
 <header>...</header>
@@ -142,7 +142,7 @@ If `<CustomLayout>` has the following multi-root template, there will be a warni
 <footer>...</footer>
 ```
 
-The warning will be suppressed if `$attrs` is explicitly bound:
+`$attrs` nesnesini açıkça bağlarsanız Vue bu uyarıyı göstermez:
 
 ```vue-html{2}
 <header>...</header>
@@ -150,11 +150,11 @@ The warning will be suppressed if `$attrs` is explicitly bound:
 <footer>...</footer>
 ```
 
-## Accessing Fallthrough Attributes in JavaScript {#accessing-fallthrough-attributes-in-javascript}
+## JavaScript'te Aktarılan Niteliklere Erişme {#accessing-fallthrough-attributes-in-javascript}
 
 <div class="composition-api">
 
-If needed, you can access a component's fallthrough attributes in `<script setup>` using the `useAttrs()` API:
+Gerektiğinde bir bileşenin aktarılan niteliklerine `<script setup>` içinde `useAttrs()` API'si ile erişebilirsiniz:
 
 ```vue
 <script setup>
@@ -164,24 +164,24 @@ const attrs = useAttrs()
 </script>
 ```
 
-If not using `<script setup>`, `attrs` will be exposed as a property of the `setup()` context:
+`<script setup>` kullanmıyorsanız Vue, `attrs` nesnesini `setup()` bağlamının bir özelliği olarak dışa açar:
 
 ```js
 export default {
   setup(props, ctx) {
-    // fallthrough attributes are exposed as ctx.attrs
+    // Vue, aktarılan nitelikleri ctx.attrs olarak dışa açar
     console.log(ctx.attrs)
   }
 }
 ```
 
-Note that although the `attrs` object here always reflects the latest fallthrough attributes, it isn't reactive (for performance reasons). You cannot use watchers to observe its changes. If you need reactivity, use a prop. Alternatively, you can use `onUpdated()` to perform side effects with the latest `attrs` on each update.
+Buradaki `attrs` nesnesi aktarılan niteliklerin her zaman en güncel hâlini yansıtır. Ancak performans nedeniyle tepkisel değildir. Bu nesnedeki değişiklikleri izleyici (watcher) ile takip edemezsiniz. Tepkiselliğe (reactivity) ihtiyacınız varsa bir prop kullanın. Alternatif olarak her güncellemede `attrs` nesnesinin güncel değerleriyle yan etki (side effect) oluşturmak için `onUpdated()` kullanabilirsiniz.
 
 </div>
 
 <div class="options-api">
 
-If needed, you can access a component's fallthrough attributes via the `$attrs` instance property:
+Gerektiğinde bir bileşenin aktarılan niteliklerine, bileşen örneğinin (instance) `$attrs` özelliği üzerinden erişebilirsiniz:
 
 ```js
 export default {

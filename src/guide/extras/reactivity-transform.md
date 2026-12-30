@@ -1,20 +1,20 @@
-# Reactivity Transform {#reactivity-transform}
+# Tepkisellik Dönüşümü {#reactivity-transform}
 
-:::danger Removed Experimental Feature
-Reactivity Transform was an experimental feature, and has been removed in the latest 3.4 release. Please read about [the reasoning here](https://github.com/vuejs/rfcs/discussions/369#discussioncomment-5059028).
+:::danger Kaldırılan Deneysel Özellik
+Deneysel bir özellik olan Tepkisellik Dönüşümü (reactivity transform), son sürüm olan 3.4'te kaldırıldı. [Bu kararın gerekçesini](https://github.com/vuejs/rfcs/discussions/369#discussioncomment-5059028) okuyun.
 
-If you still intend to use it, it is now available via the [Vue Macros](https://vue-macros.sxzz.moe/features/reactivity-transform.html) plugin.
+Bu özelliği kullanmaya devam etmek istiyorsanız artık [Vue Macros](https://vue-macros.sxzz.moe/features/reactivity-transform.html) plugin'inde bulabilirsiniz.
 :::
 
-:::tip Composition-API-specific
-Reactivity Transform is a Composition-API-specific feature and requires a build step.
+:::tip Composition API'ye Özel
+Tepkisellik Dönüşümü yalnızca Composition API ile kullanılabilir ve bir derleme adımı (build step) gerektirir.
 :::
 
-## Refs vs. Reactive Variables {#refs-vs-reactive-variables}
+## Ref'ler ve Tepkisel Değişkenler {#refs-vs-reactive-variables}
 
-Ever since the introduction of the Composition API, one of the primary unresolved questions is the use of refs vs. reactive objects. It's easy to lose reactivity when destructuring reactive objects, while it can be cumbersome to use `.value` everywhere when using refs. Also, `.value` is easy to miss if not using a type system.
+Composition API'nin kullanıma sunulmasından bu yana yanıt bekleyen başlıca sorulardan biri, ref'ler ile tepkisel nesneler arasında nasıl seçim yapılacağıdır. Tepkisel nesnelere yapı bozumu (destructure) uygularken tepkiselliği (reactivity) kaybedebilirsiniz. Ref'leri kullanırken de her yerde `.value` yazmak zahmetli olabilir. Ayrıca bir tür sistemi (type system) kullanmıyorsanız `.value` yazmayı unutabilirsiniz.
 
-[Vue Reactivity Transform](https://github.com/vuejs/core/tree/main/packages/reactivity-transform) is a compile-time transform that allows us to write code like this:
+[Vue Tepkisellik Dönüşümü](https://github.com/vuejs/core/tree/main/packages/reactivity-transform), derleme zamanında (compile-time) uygulanan ve aşağıdaki gibi kod yazmamızı sağlayan bir dönüşümdür.
 
 ```vue
 <script setup>
@@ -32,9 +32,9 @@ function increment() {
 </template>
 ```
 
-The `$ref()` method here is a **compile-time macro**: it is not an actual method that will be called at runtime. Instead, the Vue compiler uses it as a hint to treat the resulting `count` variable as a **reactive variable.**
+Buradaki `$ref()` metodu bir **derleme zamanı makrosudur** (compile-time macro). Çalışma zamanında çağrılacak gerçek bir metot değildir. Vue derleyicisine `count` değişkenini bir **tepkisel değişken** (reactive variable) olarak ele alması gerektiğini bildirir.
 
-Reactive variables can be accessed and re-assigned just like normal variables, but these operations are compiled into refs with `.value`. For example, the `<script>` part of the above component is compiled into:
+Tepkisel değişkenlere normal değişkenler gibi erişebilir ve yeniden değer atayabilirsiniz. Derleyici bu işlemleri ref'lerin `.value` özelliğini kullanacak şekilde dönüştürür. Örneğin yukarıdaki bileşenin `<script>` bölümü derlendiğinde şu kod ortaya çıkar.
 
 ```js{5,8}
 import { ref } from 'vue'
@@ -48,7 +48,7 @@ function increment() {
 }
 ```
 
-Every reactivity API that returns refs will have a `$`-prefixed macro equivalent. These APIs include:
+Ref döndüren her tepkisellik API'sinin `$` önekli bir makro karşılığı vardır. Aşağıdaki API'ler bu gruba girer.
 
 - [`ref`](/api/reactivity-core#ref) -> `$ref`
 - [`computed`](/api/reactivity-core#computed) -> `$computed`
@@ -56,7 +56,7 @@ Every reactivity API that returns refs will have a `$`-prefixed macro equivalent
 - [`customRef`](/api/reactivity-advanced#customref) -> `$customRef`
 - [`toRef`](/api/reactivity-utilities#toref) -> `$toRef`
 
-These macros are globally available and do not need to be imported when Reactivity Transform is enabled, but you can optionally import them from `vue/macros` if you want to be more explicit:
+Tepkisellik Dönüşümü etkin olduğunda bu makrolar global olarak kullanılabilir ve içe aktarılmaları gerekmez. Kullanımlarını daha açık hâle getirmek isterseniz makroları `vue/macros` üzerinden içe aktarabilirsiniz.
 
 ```js
 import { $ref } from 'vue/macros'
@@ -64,9 +64,9 @@ import { $ref } from 'vue/macros'
 let count = $ref(0)
 ```
 
-## Destructuring with `$()` {#destructuring-with}
+## `$()` ile Yapı Bozumu {#destructuring-with}
 
-It is common for a composition function to return an object of refs, and use destructuring to retrieve these refs. For this purpose, reactivity transform provides the **`$()`** macro:
+Bileşim fonksiyonlarının (composition function) ref'lerden oluşan bir nesne döndürmesi yaygındır. Bu ref'leri almak için de sıklıkla yapı bozumu kullanılır. Tepkisellik Dönüşümü bu amaçla **`$()`** makrosunu sağlar.
 
 ```js
 import { useMouse } from '@vueuse/core'
@@ -76,7 +76,7 @@ const { x, y } = $(useMouse())
 console.log(x, y)
 ```
 
-Compiled output:
+Derleme çıktısı aşağıdaki gibidir.
 
 ```js
 import { toRef } from 'vue'
@@ -89,13 +89,13 @@ const __temp = useMouse(),
 console.log(x.value, y.value)
 ```
 
-Note that if `x` is already a ref, `toRef(__temp, 'x')` will simply return it as-is and no additional ref will be created. If a destructured value is not a ref (e.g. a function), it will still work - the value will be wrapped in a ref so the rest of the code works as expected.
+`x` zaten bir ref ise `toRef(__temp, 'x')` yeni bir ref oluşturmadan onu olduğu gibi döndürür. Yapı bozumuyla elde edilen değer bir ref değilse, örneğin bir fonksiyonsa, işlem yine çalışır. Kodun geri kalanının beklendiği gibi çalışması için değer bir ref ile sarmalanır.
 
-`$()` destructure works on both reactive objects **and** plain objects containing refs.
+`$()` ile yapı bozumu hem tepkisel nesnelerde **hem de** ref içeren düz nesnelerde (plain object) çalışır.
 
-## Convert Existing Refs to Reactive Variables with `$()` {#convert-existing-refs-to-reactive-variables-with}
+## `$()` ile Mevcut Ref'leri Tepkisel Değişkenlere Dönüştürme {#convert-existing-refs-to-reactive-variables-with}
 
-In some cases we may have wrapped functions that also return refs. However, the Vue compiler won't be able to know ahead of time that a function is going to return a ref. In such cases, the `$()` macro can also be used to convert any existing refs into reactive variables:
+Bazı durumlarda sarmaladığımız fonksiyonlar da ref döndürebilir. Ancak Vue derleyicisi bir fonksiyonun ref döndüreceğini önceden bilemez. Böyle durumlarda `$()` makrosunu mevcut herhangi bir ref'i tepkisel değişkene dönüştürmek için de kullanabilirsiniz.
 
 ```js
 function myCreateRef() {
@@ -105,15 +105,15 @@ function myCreateRef() {
 let count = $(myCreateRef())
 ```
 
-## Reactive Props Destructure {#reactive-props-destructure}
+## Tepkisel Prop'larda Yapı Bozumu {#reactive-props-destructure}
 
-There are two pain points with the current `defineProps()` usage in `<script setup>`:
+`<script setup>` içinde `defineProps()` kullanımında şu anda iki sorun vardır.
 
-1. Similar to `.value`, you need to always access props as `props.x` in order to retain reactivity. This means you cannot destructure `defineProps` because the resulting destructured variables are not reactive and will not update.
+1. `.value` kullanımında olduğu gibi, tepkiselliği korumak için prop'lara her zaman `props.x` biçiminde erişmeniz gerekir. Bu nedenle `defineProps` sonucuna yapı bozumu uygulayamazsınız. Elde edilen değişkenler tepkisel değildir ve güncellenmez.
 
-2. When using the [type-only props declaration](/api/sfc-script-setup#type-only-props-emit-declarations), there is no easy way to declare default values for the props. We introduced the `withDefaults()` API for this exact purpose, but it's still clunky to use.
+2. [Yalnızca tür belirten prop bildirimini](/api/sfc-script-setup#type-only-props-emit-declarations) kullandığınızda prop'ların varsayılan değerlerini belirtmenin pratik bir yolu yoktur. `withDefaults()` API'sini tam da bu amaçla sunduk, ancak kullanımı hâlâ zahmetlidir.
 
-We can address these issues by applying a compile-time transform when `defineProps` is used with destructuring, similar to what we saw earlier with `$()`:
+`defineProps` ile yapı bozumu kullandığımızda bu sorunları derleme zamanında bir dönüşüm uygulayarak çözebiliriz. Bu dönüşüm, daha önce `$()` örneğinde gördüğümüze benzer.
 
 ```html
 <script setup lang="ts">
@@ -125,21 +125,21 @@ We can address these issues by applying a compile-time transform when `definePro
 
   const {
     msg,
-    // default value just works
+    // varsayılan değer doğrudan belirtilebilir
     count = 1,
-    // local aliasing also just works
-    // here we are aliasing `props.foo` to `bar`
+    // yerel takma ad da doğrudan kullanılabilir
+    // burada `props.foo` için `bar` takma adını kullanıyoruz
     foo: bar
   } = defineProps<Props>()
 
   watchEffect(() => {
-    // will log whenever the props change
+    // prop'lar her değiştiğinde konsola yazar
     console.log(msg, count, bar)
   })
 </script>
 ```
 
-The above will be compiled into the following runtime declaration equivalent:
+Derleyici yukarıdaki kodu eşdeğer bir çalışma zamanı bildirimine dönüştürür.
 
 ```js
 export default {
@@ -156,13 +156,13 @@ export default {
 }
 ```
 
-## Retaining Reactivity Across Function Boundaries {#retaining-reactivity-across-function-boundaries}
+## Fonksiyonlar Arasında Tepkiselliği Koruma {#retaining-reactivity-across-function-boundaries}
 
-While reactive variables relieve us from having to use `.value` everywhere, it creates an issue of "reactivity loss" when we pass reactive variables across function boundaries. This can happen in two cases:
+Tepkisel değişkenler her yerde `.value` kullanma gereğini ortadan kaldırır. Ancak bu değişkenleri fonksiyonlar arasında aktarırken iki durumda "tepkisellik kaybı" yaşanabilir.
 
-### Passing into function as argument {#passing-into-function-as-argument}
+### Fonksiyona Argüman Olarak Geçirme {#passing-into-function-as-argument}
 
-Given a function that expects a ref as an argument, e.g.:
+Örneğin argüman olarak bir ref bekleyen şu fonksiyonu ele alalım.
 
 ```ts
 function trackChange(x: Ref<number>) {
@@ -172,17 +172,17 @@ function trackChange(x: Ref<number>) {
 }
 
 let count = $ref(0)
-trackChange(count) // doesn't work!
+trackChange(count) // çalışmaz!
 ```
 
-The above case will not work as expected because it compiles to:
+Yukarıdaki örnek beklendiği gibi çalışmaz çünkü derlendiğinde şu kod ortaya çıkar.
 
 ```ts
 let count = ref(0)
 trackChange(count.value)
 ```
 
-Here `count.value` is passed as a number, whereas `trackChange` expects an actual ref. This can be fixed by wrapping `count` with `$$()` before passing it:
+Burada `trackChange` gerçek bir ref bekler. Ancak `count.value` bir sayı olarak iletilir. `count` değişkenini fonksiyona geçirmeden önce `$$()` ile sarmalayarak bunu düzeltebilirsiniz.
 
 ```diff
 let count = $ref(0)
@@ -190,7 +190,7 @@ let count = $ref(0)
 + trackChange($$(count))
 ```
 
-The above compiles to:
+Derleyici yukarıdaki kodu şu hâle getirir.
 
 ```js
 import { ref } from 'vue'
@@ -199,20 +199,20 @@ let count = ref(0)
 trackChange(count)
 ```
 
-As we can see, `$$()` is a macro that serves as an **escape hint**: reactive variables inside `$$()` will not get `.value` appended.
+Gördüğümüz gibi, `$$()` bir **dönüşümü atlama işareti** (escape hint) görevi gören makrodur. Derleyici, `$$()` içindeki tepkisel değişkenlere `.value` eklemez.
 
-### Returning inside function scope {#returning-inside-function-scope}
+### Fonksiyon Kapsamından Değer Döndürme {#returning-inside-function-scope}
 
-Reactivity can also be lost if reactive variables are used directly in a returned expression:
+Döndürülen bir ifadede tepkisel değişkenleri doğrudan kullanırsanız tepkisellik yine kaybolabilir.
 
 ```ts
 function useMouse() {
   let x = $ref(0)
   let y = $ref(0)
 
-  // listen to mousemove...
+  // mousemove olayını dinle...
 
-  // doesn't work!
+  // çalışmaz!
   return {
     x,
     y
@@ -220,7 +220,7 @@ function useMouse() {
 }
 ```
 
-The above return statement compiles to:
+Yukarıdaki döndürme deyimi derlendiğinde şu kod ortaya çıkar.
 
 ```ts
 return {
@@ -229,18 +229,18 @@ return {
 }
 ```
 
-In order to retain reactivity, we should be returning the actual refs, not the current value at return time.
+Tepkiselliği korumak için ref'lerin o anki değerleri yerine ref'lerin kendilerini döndürmeliyiz.
 
-Again, we can use `$$()` to fix this. In this case, `$$()` can be used directly on the returned object - any reference to reactive variables inside the `$$()` call will retain the reference to their underlying refs:
+Bunu düzeltmek için yine `$$()` kullanabiliriz. Bu durumda `$$()` doğrudan döndürülen nesneye uygulanabilir. `$$()` çağrısı içinde kullandığımız her tepkisel değişken, karşılık geldiği ref'e başvurmaya devam eder.
 
 ```ts
 function useMouse() {
   let x = $ref(0)
   let y = $ref(0)
 
-  // listen to mousemove...
+  // mousemove olayını dinle...
 
-  // fixed
+  // düzeltildi
   return $$({
     x,
     y
@@ -248,9 +248,9 @@ function useMouse() {
 }
 ```
 
-### Using `$$()` on destructured props {#using-on-destructured-props}
+### Yapı Bozumu ile Alınan Prop'larda `$$()` Kullanma {#using-on-destructured-props}
 
-`$$()` works on destructured props since they are reactive variables as well. The compiler will convert it with `toRef` for efficiency:
+Yapı bozumu ile alınan prop'lar da tepkisel değişken olduğu için `$$()` bu prop'larda da çalışır. Derleyici, verimlilik için bu dönüşümde `toRef` kullanır.
 
 ```ts
 const { count } = defineProps<{ count: number }>()
@@ -258,7 +258,7 @@ const { count } = defineProps<{ count: number }>()
 passAsRef($$(count))
 ```
 
-compiles to:
+Örnek derlendiğinde şu kod ortaya çıkar.
 
 ```js
 setup(props) {
@@ -267,31 +267,31 @@ setup(props) {
 }
 ```
 
-## TypeScript Integration <sup class="vt-badge ts" /> {#typescript-integration}
+## TypeScript Entegrasyonu <sup class="vt-badge ts" /> {#typescript-integration}
 
-Vue provides typings for these macros (available globally) and all types will work as expected. There are no incompatibilities with standard TypeScript semantics, so the syntax will work with all existing tooling.
+Vue, global olarak kullanılabilen bu makrolar için tür tanımları (typings) sağlar ve tüm türler beklendiği gibi çalışır. Söz dizimi TypeScript'in standart anlam kurallarıyla uyumlu olduğu için mevcut araçların tümüyle çalışır.
 
-This also means the macros can work in any files where valid JS / TS are allowed - not just inside Vue SFCs.
+Böylece makrolar, Vue'nun Tek Dosyalı Bileşenlerinin (SFC) yanı sıra geçerli JS / TS kodu yazılabilen her dosyada çalışabilir.
 
-Since the macros are available globally, their types need to be explicitly referenced (e.g. in a `env.d.ts` file):
+Makrolar global olarak kullanılabildiği için türlerine açıkça başvurmanız gerekir. Bunu örneğin bir `env.d.ts` dosyasında yapabilirsiniz.
 
 ```ts
 /// <reference types="vue/macros-global" />
 ```
 
-When explicitly importing the macros from `vue/macros`, the type will work without declaring the globals.
+Makroları `vue/macros` üzerinden açıkça içe aktardığınızda, global bildirimler olmadan da türler çalışır.
 
-## Explicit Opt-in {#explicit-opt-in}
+## İsteğe Bağlı Etkinleştirme {#explicit-opt-in}
 
-:::danger No longer supported in core
-The following only applies up to Vue version 3.3 and below. Support has been removed in Vue core 3.4 and above, and `@vitejs/plugin-vue` 5.0 and above. If you intend to continue using the transform, please migrate to [Vue Macros](https://vue-macros.sxzz.moe/features/reactivity-transform.html) instead.
+:::danger Vue Çekirdeği Artık Desteklemiyor
+Aşağıdaki bilgiler yalnızca Vue 3.3 ve önceki sürümler için geçerlidir. Destek, Vue çekirdeğinin 3.4 ve sonraki sürümlerinde ve `@vitejs/plugin-vue`'nun 5.0 ve sonraki sürümlerinde kaldırıldı. Dönüşümü kullanmaya devam etmek istiyorsanız [Vue Macros](https://vue-macros.sxzz.moe/features/reactivity-transform.html) plugin'ine geçin.
 :::
 
 ### Vite {#vite}
 
-- Requires `@vitejs/plugin-vue@>=2.0.0`
-- Applies to SFCs and js(x)/ts(x) files. A fast usage check is performed on files before applying the transform so there should be no performance cost for files not using the macros.
-- Note `reactivityTransform` is now a plugin root-level option instead of nested as `script.refSugar`, since it affects not just SFCs.
+- `@vitejs/plugin-vue@>=2.0.0` gerektirir
+- SFC'lere ve js(x)/ts(x) dosyalarına uygulanır. Dönüşümü uygulamadan önce dosyaların makroları kullanıp kullanmadığı hızla denetlenir. Bu nedenle makroları kullanmayan dosyalar için bir performans maliyeti oluşmaması beklenir.
+- `reactivityTransform` seçeneği SFC'lerin yanı sıra başka dosyaları da etkilediği için artık `script.refSugar` adıyla iç içe tanımlanmaz. Bu seçeneği plugin'in kök düzeyinde tanımlarsınız.
 
 ```js [vite.config.js]
 export default {
@@ -305,8 +305,8 @@ export default {
 
 ### `vue-cli` {#vue-cli}
 
-- Currently only affects SFCs
-- Requires `vue-loader@>=17.0.0`
+- Şu anda yalnızca SFC'leri etkiler
+- `vue-loader@>=17.0.0` gerektirir
 
 ```js [vue.config.js]
 module.exports = {
@@ -324,10 +324,10 @@ module.exports = {
 }
 ```
 
-### Plain `webpack` + `vue-loader` {#plain-webpack-vue-loader}
+### Yalın `webpack` + `vue-loader` {#plain-webpack-vue-loader}
 
-- Currently only affects SFCs
-- Requires `vue-loader@>=17.0.0`
+- Şu anda yalnızca SFC'leri etkiler
+- `vue-loader@>=17.0.0` gerektirir
 
 ```js [webpack.config.js]
 module.exports = {
