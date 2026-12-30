@@ -92,12 +92,12 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 - [ ] src/guide/reusability/composables.md
 - [ ] src/guide/reusability/custom-directives.md
 - [ ] src/guide/reusability/plugins.md
-- [ ] src/guide/scaling-up/sfc.md
-- [ ] src/guide/scaling-up/tooling.md
-- [ ] src/guide/scaling-up/routing.md
-- [ ] src/guide/scaling-up/state-management.md
-- [ ] src/guide/scaling-up/testing.md
-- [ ] src/guide/scaling-up/ssr.md
+- [x] src/guide/scaling-up/sfc.md
+- [x] src/guide/scaling-up/tooling.md
+- [x] src/guide/scaling-up/routing.md
+- [x] src/guide/scaling-up/state-management.md
+- [x] src/guide/scaling-up/testing.md
+- [x] src/guide/scaling-up/ssr.md
 
 ### Faz 4: Built-ins, Best Practices, TypeScript (12 dosya)
 
@@ -108,7 +108,7 @@ Bu dokuman, ceviriyi dosya bazinda sirasiyla ilerletmek icin hazirlanmistir.
 - [ ] src/guide/built-ins/suspense.md
 - [ ] src/guide/best-practices/security.md
 - [ ] src/guide/best-practices/accessibility.md
-- [ ] src/guide/best-practices/performance.md
+- [x] src/guide/best-practices/performance.md
 - [ ] src/guide/best-practices/production-deployment.md
 - [ ] src/guide/typescript/overview.md
 - [ ] src/guide/typescript/composition-api.md
