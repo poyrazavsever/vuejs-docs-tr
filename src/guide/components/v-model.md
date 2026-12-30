@@ -115,6 +115,7 @@ const myRef = ref()
 </template>
 ```
 
+Ayrıca `defineProps` ile `withDefaults` kullanımında olduğu gibi, diziler veya nesneler gibi değiştirilebilir referans türlerinin varsayılan değerleri `defineModel` içinde de bir fonksiyonla sarmalanmalıdır. Böylece istenmeyen değişikliklerin ve dış yan etkilerin önüne geçilir.
 :::
 
 </div>
@@ -524,7 +525,7 @@ export default {
 Hem argüman hem de değiştirici içeren `v-model` bağlamalarında üretilen prop adı `arg + "Modifiers"` olur. Örneğin:
 
 ```vue-html
-<MyComponent v-model:title.capitalize="myText">
+<MyComponent v-model:title.capitalize="myText" />
 ```
 
 Karşılık gelen bildirimler şöyle olmalıdır:

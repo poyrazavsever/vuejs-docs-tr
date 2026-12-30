@@ -583,7 +583,7 @@ Her bileşen örneğinin debounce fonksiyonunu diğerlerinden bağımsız tutmak
 export default {
   created() {
     // artık her örneğin kendine ait bir debounce işleyicisi var
-    this.debouncedClick = _.debounce(this.click, 500)
+    this.debouncedClick = debounce(this.click, 500)
   },
   unmounted() {
     // bileşen kaldırıldığında zamanlayıcıyı
