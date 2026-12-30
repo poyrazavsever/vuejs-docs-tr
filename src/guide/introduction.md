@@ -14,11 +14,11 @@ footer: false
 <div class="vue-mastery-link">
   <a href="https://www.vuemastery.com/courses/" target="_blank">
     <div class="banner-wrapper">
-      <img class="banner" alt="Vue Mastery banner" width="96px" height="56px" src="https://storage.googleapis.com/vue-mastery.appspot.com/flamelink/media/vuemastery-graphical-link-96x56.png" />
+      <img class="banner" alt="Vue Mastery tanıtım görseli" width="96px" height="56px" src="https://storage.googleapis.com/vue-mastery.appspot.com/flamelink/media/vuemastery-graphical-link-96x56.png" />
     </div>
     <p class="description"><span>VueMastery.com</span> üzerindeki video eğitimleriyle Vue'yu öğrenin</p>
     <div class="logo-wrapper">
-        <img alt="Vue Mastery Logo" width="25px" src="https://storage.googleapis.com/vue-mastery.appspot.com/flamelink/media/vue-mastery-logo.png" />
+        <img alt="Vue Mastery logosu" width="25px" src="https://storage.googleapis.com/vue-mastery.appspot.com/flamelink/media/vue-mastery-logo.png" />
     </div>
   </a>
 </div>
@@ -160,7 +160,7 @@ button {
 
 </div>
 
-SFC, Vue'nun belirleyici bir özelliğidir ve kullanım senaryonuz bir derleme kurulumunu gerektiriyor**sa** Vue bileşenleri yazmanın önerilen yoludur. [SFC'nin nasıl ve neden kullanıldığı](/guide/scaling-up/sfc) hakkında kendi bölümünde daha fazla bilgi edinebilirsiniz. Şimdilik tüm derleme araçlarının kurulumunu Vue'nun sizin yerinize yapacağını bilmeniz yeterlidir.
+SFC, Vue'nun ayırt edici özelliklerinden biridir. **Eğer** projeniz bir derleme adımı gerektiriyorsa Vue bileşenlerinizi SFC biçiminde yazmanızı öneririz. [SFC'leri nasıl ve neden kullandığımızı](/guide/scaling-up/sfc) ilgili bölümde daha ayrıntılı anlatıyoruz. Şimdilik Vue'nun tüm derleme araçlarını sizin için kuracağını bilmeniz yeterli.
 
 ## API Stilleri {#api-styles}
 
@@ -254,9 +254,9 @@ Vue'da yeniyseniz genel önerimiz şudur:
 
   - Derleme araçları kullanmıyorsanız veya Vue'yu ağırlıklı olarak aşamalı geliştirme (progressive enhancement) gibi karmaşıklığı düşük senaryolarda kullanmayı planlıyorsanız Options API'yi seçin.
 
-  - Vue ile eksiksiz uygulamalar geliştirmeyi planlıyorsanız Composition API + Tek Dosyalı Bileşenler'i seçin.
+  - Vue ile tam kapsamlı uygulamalar geliştirmeyi planlıyorsanız Composition API'yi Tek Dosyalı Bileşenlerle birlikte kullanın.
 
-Öğrenme aşamasında tek bir stile bağlı kalmanız gerekmez. Dokümantasyonun geri kalanı, uygun olan yerlerde kod örneklerini iki stilde de sunar. Sol kenar çubuğunun üst kısmındaki **API Tercihi anahtarlarını** kullanarak istediğiniz zaman stiller arasında geçiş yapabilirsiniz.
+Öğrenme aşamasında tek bir stile bağlı kalmanız gerekmez. Dokümantasyonun geri kalanı, uygun olan yerlerde kod örneklerini iki stilde de sunar. Sol kenar çubuğunun üst kısmındaki **API Stili** bölümünden istediğiniz zaman iki stil arasında geçiş yapabilirsiniz.
 
 ## Başka Sorularınız mı Var? {#still-got-questions}
 
