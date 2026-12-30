@@ -34,6 +34,7 @@ Sayfaları çeviren herkes, insan ya da yapay zekâ, bu kurallara uyar. İki kur
 ## 4. Bölüme özel kurallar
 
 - **API sayfaları:** kalıp etiketler hep aynıdır: Type → Tür, Details → Ayrıntılar, Example → Örnek, Usage → Kullanım, See also → Ayrıca bakınız, Arguments → Argümanlar, Expects → Beklenen değer, Shorthand → Kısa yazım, Default → Varsayılan. TypeScript tanımları koddur, yalnızca yorumları çevrilir.
+- **Sürüm notları:** "Only available / supported in 3.4+" her yerde "Yalnızca 3.4+ sürümlerinde kullanılabilir / desteklenir" olur.
 - **Tutorial:** yalnızca `description.md` çevrilir. "Try it" gibi yönlendirmeler ekrandaki düğme adlarıyla uyumlu olmalı.
 - **Style guide:** kural adları ve "Bad / Good" → "Kötü / İyi".
 - **Sayfa adları:** sayfa başlığı ve o sayfaya verilen linkler, `.vitepress/config.ts` menüsündeki Türkçe adı kullanır. Link cümlenin içindeyse cümleye uyacak biçimde çekimlenir.
