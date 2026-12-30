@@ -1,16 +1,16 @@
-# Declarative Rendering {#declarative-rendering}
+# Bildirimsel Render Etme {#declarative-rendering}
 
 <div class="sfc">
 
-What you see in the editor is a Vue Single-File Component (SFC). An SFC is a reusable self-contained block of code that encapsulates HTML, CSS and JavaScript that belong together, written inside a `.vue` file.
+Düzenleyicide bir Vue Tek Dosyalı Bileşeni (SFC) görüyorsunuz. SFC, birbiriyle ilişkili HTML, CSS ve JavaScript kodunu bir `.vue` dosyasında kapsülleyen, kendi içinde bir bütün oluşturan ve yeniden kullanılabilen bir kod bloğudur.
 
 </div>
 
-The core feature of Vue is **declarative rendering**: using a template syntax that extends HTML, we can describe how the HTML should look based on JavaScript state. When the state changes, the HTML updates automatically.
+**Bildirimsel (declarative) render etme**, Vue'nun temel özelliğidir. HTML'i genişleten bir şablon söz dizimiyle JavaScript durumuna (state) göre HTML'in nasıl görünmesi gerektiğini tarif edebiliriz. Durum değiştiğinde HTML otomatik olarak güncellenir.
 
 <div class="composition-api">
 
-State that can trigger updates when changed is considered **reactive**. We can declare reactive state using Vue's `reactive()` API. Objects created from `reactive()` are JavaScript [Proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) that work just like normal objects:
+Değiştiğinde güncellemeleri tetikleyebilen durum **tepkisel** kabul edilir. Tepkisel durumu Vue'nun `reactive()` API'siyle tanımlayabiliriz. `reactive()` ile oluşturulan nesneler, sıradan nesneler gibi çalışan JavaScript [proxy'leridir](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy):
 
 ```js
 import { reactive } from 'vue'
@@ -23,7 +23,7 @@ console.log(counter.count) // 0
 counter.count++
 ```
 
-`reactive()` only works on objects (including arrays and built-in types like `Map` and `Set`). `ref()`, on the other hand, can take any value type and create an object that exposes the inner value under a `.value` property:
+`reactive()` yalnızca nesnelerle çalışır. Diziler ve `Map` ile `Set` gibi yerleşik türler de buna dahildir. `ref()` ise her türden değer alabilir ve bu değeri `.value` özelliği üzerinden dışa açan bir nesne oluşturur:
 
 ```js
 import { ref } from 'vue'
@@ -34,17 +34,17 @@ console.log(message.value) // "Hello World!"
 message.value = 'Changed'
 ```
 
-Details on `reactive()` and `ref()` are discussed in <a target="_blank" href="/guide/essentials/reactivity-fundamentals.html">Guide - Reactivity Fundamentals</a>.
+`reactive()` ve `ref()` hakkındaki ayrıntıları rehberin <a target="_blank" href="/guide/essentials/reactivity-fundamentals.html">Tepkiselliğin Temelleri</a> bölümünde bulabilirsiniz.
 
 <div class="sfc">
 
-Reactive state declared in the component's `<script setup>` block can be used directly in the template. This is how we can render dynamic text based on the value of the `counter` object and `message` ref, using mustaches syntax:
+Bileşenin `<script setup>` bloğunda tanımladığımız tepkisel durumu doğrudan şablonda kullanabiliriz. Aşağıdaki örnekte çift süslü parantez (mustache) söz dizimini kullanarak `counter` nesnesinin ve `message` ref'inin değerlerine göre dinamik metin render ediyoruz:
 
 </div>
 
 <div class="html">
 
-The object being passed to `createApp()` is a Vue component. A component's state should be declared inside its `setup()` function, and returned using an object:
+`createApp()` fonksiyonuna aktarılan nesne bir Vue bileşenidir. Bileşenin durumunu `setup()` fonksiyonunda tanımlamalı ve bir nesne içinde döndürmelisiniz:
 
 ```js{2,5}
 setup() {
@@ -57,7 +57,7 @@ setup() {
 }
 ```
 
-Properties in the returned object will be made available in the template. This is how we can render dynamic text based on the value of `message`, using mustaches syntax:
+Döndürülen nesnenin özelliklerini şablonda kullanabiliriz. Aşağıdaki örnekte çift süslü parantez söz dizimini kullanarak `message` değerine göre dinamik metin render ediyoruz:
 
 </div>
 
@@ -66,15 +66,15 @@ Properties in the returned object will be made available in the template. This i
 <p>Count is: {{ counter.count }}</p>
 ```
 
-Notice how we did not need to use `.value` when accessing the `message` ref in templates: it is automatically unwrapped for more succinct usage.
+Şablonlarda `message` ref'ine erişirken `.value` kullanmamız gerekmediğine dikkat edin. Vue, daha kısa bir yazım için ref'i otomatik olarak açar.
 
 </div>
 
 <div class="options-api">
 
-State that can trigger updates when changed are considered **reactive**. In Vue, reactive state is held in components. <span class="html">In the example code, the object being passed to `createApp()` is a component.</span>
+Değiştiğinde güncellemeleri tetikleyebilen durum **tepkisel** kabul edilir. Vue'da tepkisel durum bileşenlerde tutulur. <span class="html">Örnek kodda `createApp()` fonksiyonuna aktarılan nesne bir bileşendir.</span>
 
-We can declare reactive state using the `data` component option, which should be a function that returns an object:
+Tepkisel durumu bileşenin `data` seçeneğiyle tanımlayabiliriz. Bu seçenek, nesne döndüren bir fonksiyon olmalıdır:
 
 <div class="sfc">
 
@@ -103,7 +103,7 @@ createApp({
 
 </div>
 
-The `message` property will be made available in the template. This is how we can render dynamic text based on the value of `message`, using mustaches syntax:
+`message` özelliğini şablonda kullanabiliriz. Aşağıdaki örnekte çift süslü parantez söz dizimini kullanarak `message` değerine göre dinamik metin render ediyoruz:
 
 ```vue-html
 <h1>{{ message }}</h1>
@@ -111,7 +111,7 @@ The `message` property will be made available in the template. This is how we ca
 
 </div>
 
-The content inside the mustaches is not limited to just identifiers or paths - we can use any valid JavaScript expression:
+Çift süslü parantezlerin içeriği tanımlayıcılarla ya da özellik erişim yollarıyla sınırlı değildir. Geçerli herhangi bir JavaScript ifadesi kullanabiliriz:
 
 ```vue-html
 <h1>{{ message.split('').reverse().join('') }}</h1>
@@ -119,12 +119,12 @@ The content inside the mustaches is not limited to just identifiers or paths - w
 
 <div class="composition-api">
 
-Now, try to create some reactive state yourself, and use it to render dynamic text content for the `<h1>` in the template.
+Şimdi kendiniz tepkisel bir durum oluşturup bu durumu kullanarak şablondaki `<h1>` elementinin dinamik metin içeriğini render etmeyi deneyin.
 
 </div>
 
 <div class="options-api">
 
-Now, try to create a data property yourself, and use it as the text content for the `<h1>` in the template.
+Şimdi kendiniz bir veri özelliği oluşturmayı ve bu özelliği şablondaki `<h1>` elementinin metin içeriği olarak kullanmayı deneyin.
 
 </div>

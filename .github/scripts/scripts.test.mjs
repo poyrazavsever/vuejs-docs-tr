@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { karsilastir, oran, uyarilar } from './ceviri.mjs'
+import { kaynakDuzelt, karsilastir, oran, uyarilar } from './ceviri.mjs'
 import { read } from './pr-title.mjs'
 
 const title = (text) => read(text).title
@@ -37,6 +37,13 @@ test('bozulan anchor, link, işaret ve kod bloğunu bulur', () => {
   assert.equal(karsilastir(en, en.replace(' \\*', '')).length, 1)
   assert.equal(karsilastir(en, en.replace('/guide/x', '/rehber/x')).length, 1)
   assert.equal(karsilastir(en, en.replace('note\n```', 'note\n')).length, 1)
+})
+test('bilinen kaynak hatasını düzeltir, düzelmiş kaynağa dokunmaz', () => {
+  const f = 'src/guide/typescript/composition-api.md'
+  const kod = '<script setup lang="ts">\nconst props = defineProps<{ tier: number }>()\n```\n'
+  const dogru = 'a:\n\n```vue\n' + kod
+  assert.equal(kaynakDuzelt(f, 'a:\n\n' + kod), dogru)
+  assert.equal(kaynakDuzelt(f, dogru), dogru)
 })
 test('kodda yorum dışındaki değişikliği bulur', () => {
   const kod = '```js\n// note\nconst a = 1\n```\n'

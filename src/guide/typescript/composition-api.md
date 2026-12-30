@@ -1,16 +1,16 @@
-# TypeScript with Composition API {#typescript-with-composition-api}
+# Composition API ile TS {#typescript-with-composition-api}
 
-<ScrimbaLink href="https://scrimba.com/links/vue-ts-composition-api" title="Free Vue.js TypeScript with Composition API Lesson" type="scrimba">
-  Watch an interactive video lesson on Scrimba
+<ScrimbaLink href="https://scrimba.com/links/vue-ts-composition-api" title="Vue.js Composition API ile ücretsiz TypeScript dersi" type="scrimba">
+  Scrimba'da etkileşimli bir video dersi izleyin
 </ScrimbaLink>
 
-> This page assumes you've already read the overview on [Using Vue with TypeScript](./overview).
+> Bu sayfa, Vue'yu TypeScript ile kullanmayı anlatan [Genel Bakış](./overview) sayfasını daha önce okuduğunuzu varsayar.
 
-## Typing Component Props {#typing-component-props}
+## Bileşen Prop'larına Tür Verme {#typing-component-props}
 
-### Using `<script setup>` {#using-script-setup}
+### `<script setup>` Kullanımı {#using-script-setup}
 
-When using `<script setup>`, the `defineProps()` macro supports inferring the props types based on its argument:
+`<script setup>` kullanırken `defineProps()` makrosu, kendisine aktarılan argümandan prop'ların türlerini çıkarabilir:
 
 ```vue
 <script setup lang="ts">
@@ -24,9 +24,9 @@ props.bar // number | undefined
 </script>
 ```
 
-This is called "runtime declaration", because the argument passed to `defineProps()` will be used as the runtime `props` option.
+`defineProps()` makrosuna aktardığınız argüman çalışma zamanında `props` seçeneği olarak kullanılır. Bu nedenle buna çalışma zamanı bildirimi (runtime declaration) denir.
 
-However, it is usually more straightforward to define props with pure types via a generic type argument:
+Ancak prop'ları yalnızca türlerle tanımlamak için generic bir tür argümanı aktarmak genellikle daha anlaşılır bir yoldur:
 
 ```vue
 <script setup lang="ts">
@@ -37,11 +37,11 @@ const props = defineProps<{
 </script>
 ```
 
-This is called "type-based declaration". The compiler will try to do its best to infer the equivalent runtime options based on the type argument. In this case, our second example compiles into the exact same runtime options as the first example.
+Bu kullanıma türe dayalı bildirim (type-based declaration) denir. Derleyici, tür argümanına bakarak bu bildirime karşılık gelen çalışma zamanı seçeneklerini mümkün olduğunca doğru çıkarmaya çalışır. Bu durumda ikinci örnek derlendiğinde ilk örnekteki çalışma zamanı seçeneklerinin aynısı elde edilir.
 
-You can use either type-based declaration OR runtime declaration, but you cannot use both at the same time.
+Türe dayalı bildirimi veya çalışma zamanı bildirimini kullanabilirsiniz, ancak ikisini aynı anda kullanamazsınız.
 
-We can also move the props types into a separate interface:
+Prop'ların türlerini ayrı bir arayüze de taşıyabiliriz:
 
 ```vue
 <script setup lang="ts">
@@ -54,7 +54,7 @@ const props = defineProps<Props>()
 </script>
 ```
 
-This also works if `Props` is imported from another file such as a relative import, a path alias (e.g., `@/types`), or an external dependency (e.g., `node_modules`). This feature requires TypeScript to be a peer dependency of Vue.
+`Props` arayüzünü göreli bir yol veya yol takma adı (path alias, örneğin `@/types`) kullanarak başka bir dosyadan ya da harici bir bağımlılıktan (örneğin `node_modules`) içe aktardığınızda da bu yaklaşım geçerlidir. Bu özellik, TypeScript'in Vue'nun eş bağımlılığı (peer dependency) olmasını gerektirir.
 
 ```vue
 <script setup lang="ts">
@@ -64,15 +64,15 @@ const props = defineProps<Props>()
 </script>
 ```
 
-#### Syntax Limitations {#syntax-limitations}
+#### Söz Dizimi Sınırlamaları {#syntax-limitations}
 
-In version 3.2 and below, the generic type parameter for `defineProps()` were limited to a type literal or a reference to a local interface.
+3.2 ve önceki sürümlerde `defineProps()`'un generic tür parametresi olarak yalnızca bir tür değişmezi (type literal) veya yerel bir arayüze başvuru kullanılabiliyordu.
 
-This limitation was resolved in 3.3. The latest version of Vue supports referencing imported and a limited set of complex types in the type parameter position. However, because the type to runtime conversion is still AST-based, some complex types that require actual type analysis, e.g. conditional types, are not supported. You can use conditional types for the type of a single prop, but not the entire props object.
+Bu sınırlama 3.3 sürümünde giderildi. Vue'nun son sürümü, tür parametresi konumunda içe aktarılan türlere ve sınırlı sayıda karmaşık türe başvurmayı destekler. Türden çalışma zamanı seçeneklerine dönüşüm hâlâ soyut söz dizimi ağacına (AST) dayandığı için koşullu türler (conditional type) gibi gerçek tür analizi gerektiren bazı karmaşık türler desteklenmez. Tek bir prop'un türünü belirtmek için koşullu tür kullanabilirsiniz, ancak prop nesnesinin tamamı için kullanamazsınız.
 
-### Props Default Values {#props-default-values}
+### Varsayılan Prop Değerleri {#props-default-values}
 
-When using type-based declaration, we lose the ability to declare default values for the props. This can be resolved by using [Reactive Props Destructure](/guide/components/props#reactive-props-destructure) <sup class="vt-badge" data-text="3.5+" />:
+Türe dayalı bildirim kullanırken prop'ların varsayılan değerlerini bildiremeyiz. Bu sorunu [Tepkisel Prop'larda Yapı Bozumu](/guide/components/props#reactive-props-destructure) <sup class="vt-badge" data-text="3.5+" /> ile çözebiliriz:
 
 ```ts
 interface Props {
@@ -83,7 +83,7 @@ interface Props {
 const { msg = 'hello', labels = ['one', 'two'] } = defineProps<Props>()
 ```
 
-In 3.4 and below, Reactive Props Destructure is not enabled by default. An alternative is to use the `withDefaults` compiler macro:
+3.4 ve önceki sürümlerde tepkisel prop'larda yapı bozumu (destructure) varsayılan olarak etkin değildir. Bir diğer seçenek `withDefaults` derleyici makrosunu kullanmaktır:
 
 ```ts
 interface Props {
@@ -97,15 +97,15 @@ const props = withDefaults(defineProps<Props>(), {
 })
 ```
 
-This will be compiled to equivalent runtime props `default` options. In addition, the `withDefaults` helper provides type checks for the default values, and ensures the returned `props` type has the optional flags removed for properties that do have default values declared.
+Derleyici bu bildirimi, prop'lar için çalışma zamanında kullanılan eş değer `default` seçeneklerine dönüştürür. Ayrıca `withDefaults` yardımcısı varsayılan değerlerin türünü denetler ve döndürülen `props` türünde varsayılan değeri bildirilen özelliklerin isteğe bağlılık işaretlerini kaldırır.
 
 :::info
-Note that default values for mutable reference types (like arrays or objects) should be wrapped in functions when using `withDefaults` to avoid accidental modification and external side effects. This ensures each component instance gets its own copy of the default value. This is **not** necessary when using default values with destructure.
+`withDefaults` kullanırken dizi veya nesne gibi değiştirilebilir referans türleri için varsayılan değerleri birer fonksiyonla sarmalamalısınız. Böylece bu değerlerin yanlışlıkla değiştirilmesini ve dışarıda yan etkilere (side effect) yol açmasını önlersiniz. Her bileşen örneği (instance) varsayılan değerin kendi kopyasını alır. Yapı bozumuyla birlikte varsayılan değer kullanırken buna gerek **yoktur**.
 :::
 
-### Without `<script setup>` {#without-script-setup}
+### `<script setup>` Olmadan Kullanım {#without-script-setup}
 
-If not using `<script setup>`, it is necessary to use `defineComponent()` to enable props type inference. The type of the props object passed to `setup()` is inferred from the `props` option.
+`<script setup>` kullanmıyorsanız prop'larda tür çıkarımı (type inference) için `defineComponent()` kullanmanız gerekir. Vue, `setup()`'a aktarılan prop nesnesinin türünü `props` seçeneğinden çıkarır.
 
 ```ts
 import { defineComponent } from 'vue'
@@ -115,14 +115,14 @@ export default defineComponent({
     message: String
   },
   setup(props) {
-    props.message // <-- type: string
+    props.message // <-- tür: string
   }
 })
 ```
 
-### Complex prop types {#complex-prop-types}
+### Karmaşık Prop Türleri {#complex-prop-types}
 
-With type-based declaration, a prop can use a complex type much like any other type:
+Türe dayalı bildirimde bir prop'a diğer türler gibi karmaşık bir tür de verebilirsiniz:
 
 ```vue
 <script setup lang="ts">
@@ -138,7 +138,7 @@ const props = defineProps<{
 </script>
 ```
 
-For runtime declaration, we can use the `PropType` utility type:
+Çalışma zamanı bildiriminde `PropType` yardımcı türünü (utility type) kullanabiliriz:
 
 ```ts
 import type { PropType } from 'vue'
@@ -148,7 +148,7 @@ const props = defineProps({
 })
 ```
 
-This works in much the same way if we're specifying the `props` option directly:
+`props` seçeneğini doğrudan belirttiğimizde de kullanım hemen hemen aynıdır:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -161,36 +161,36 @@ export default defineComponent({
 })
 ```
 
-The `props` option is more commonly used with the Options API, so you'll find more detailed examples in the guide to [TypeScript with Options API](/guide/typescript/options-api#typing-component-props). The techniques shown in those examples also apply to runtime declarations using `defineProps()`.
+`props` seçeneği Options API ile daha sık kullanılır. Bu nedenle daha ayrıntılı örnekleri [Options API ile TS](/guide/typescript/options-api#typing-component-props) rehberinde bulabilirsiniz. Bu örneklerdeki teknikler `defineProps()` ile yapılan çalışma zamanı bildirimlerinde de geçerlidir.
 
-## Typing Component Emits {#typing-component-emits}
+## Bileşen Emit'lerine Tür Verme {#typing-component-emits}
 
-In `<script setup>`, the `emit` function can also be typed using either runtime declaration OR type declaration:
+`<script setup>` içinde `emit` fonksiyonuna da çalışma zamanı bildirimi veya tür bildirimiyle tür verebilirsiniz:
 
 ```vue
 <script setup lang="ts">
-// runtime
+// çalışma zamanı
 const emit = defineEmits(['change', 'update'])
 
-// options based
+// seçeneğe dayalı
 const emit = defineEmits({
   change: (id: number) => {
-    // return `true` or `false` to indicate
-    // validation pass / fail
+    // doğrulamanın sonucunu belirtmek için başarılıysa
+    // `true`, başarısızsa `false` döndürün
   },
   update: (value: string) => {
-    // return `true` or `false` to indicate
-    // validation pass / fail
+    // doğrulamanın sonucunu belirtmek için başarılıysa
+    // `true`, başarısızsa `false` döndürün
   }
 })
 
-// type-based
+// türe dayalı
 const emit = defineEmits<{
   (e: 'change', id: number): void
   (e: 'update', value: string): void
 }>()
 
-// 3.3+: alternative, more succinct syntax
+// 3.3+: alternatif, daha kısa söz dizimi
 const emit = defineEmits<{
   change: [id: number]
   update: [value: string]
@@ -198,14 +198,14 @@ const emit = defineEmits<{
 </script>
 ```
 
-The type argument can be one of the following:
+Tür argümanı aşağıdakilerden biri olabilir:
 
-1. A callable function type, but written as a type literal with [Call Signatures](https://www.typescriptlang.org/docs/handbook/2/functions.html#call-signatures). It will be used as the type of the returned `emit` function.
-2. A type literal where the keys are the event names, and values are array / tuple types representing the additional accepted parameters for the event. The example above is using named tuples so each argument can have an explicit name.
+1. [Çağrı imzaları](https://www.typescriptlang.org/docs/handbook/2/functions.html#call-signatures) içeren bir tür değişmezi biçiminde yazılmış çağrılabilir bir fonksiyon türü. Bu çağrı imzalarını (call signature) içeren tür, döndürülen `emit` fonksiyonunun türü olarak kullanılır.
+2. Anahtarları olay adları olan bir tür değişmezi. Her anahtarın değeri, ilgili olayın kabul ettiği ek parametreleri temsil eden bir dizi veya demet (tuple) türüdür. Yukarıdaki örnekte her argümana açıkça bir ad verebilmek için isimli demetler (named tuple) kullanılır.
 
-As we can see, the type declaration gives us much finer-grained control over the type constraints of emitted events.
+Örnekte de görüldüğü gibi tür bildirimi, emit edilen olayların tür kısıtlarını çok daha ayrıntılı belirlememizi sağlar.
 
-When not using `<script setup>`, `defineComponent()` is able to infer the allowed events for the `emit` function exposed on the setup context:
+`<script setup>` kullanmadığınızda `defineComponent()`, setup bağlamında dışa açılan `emit` fonksiyonunun hangi olaylara izin verdiğini çıkarabilir:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -213,14 +213,14 @@ import { defineComponent } from 'vue'
 export default defineComponent({
   emits: ['change'],
   setup(props, { emit }) {
-    emit('change') // <-- type check / auto-completion
+    emit('change') // <-- tür denetimi / otomatik tamamlama
   }
 })
 ```
 
-## Typing Component Slots {#typing-component-slots}
+## Bileşen Slot'larına Tür Verme {#typing-component-slots}
 
-In `<script setup>`, slots can be typed with the `defineSlots()` macro <sup class="vt-badge" data-text="3.3+" />, which takes a type literal where each key is a slot name and each value is a function receiving that slot's props:
+`<script setup>` içinde slot'lara `defineSlots()` makrosuyla <sup class="vt-badge" data-text="3.3+" /> tür verebilirsiniz. Makro, her anahtarın bir slot adı, her değerin ise o slot'un prop'larını alan bir fonksiyon olduğu bir tür değişmezi alır:
 
 ```vue
 <script setup lang="ts">
@@ -234,12 +234,13 @@ defineSlots<{
 </template>
 ```
 
-While Vue can infer slot types from `<slot>` usage in the template, `defineSlots()` allows you to declare an explicit contract so parent components have better type checking and auto-completion for slot names and slot props. See [defineSlots()](/api/sfc-script-setup#defineslots) for more details.
+Vue, şablondaki `<slot>` kullanımından slot türlerini çıkarabilir. `defineSlots()` ise slot'ların nasıl kullanılacağını açıkça tanımlayan bir sözleşme bildirmenizi sağlar. Böylece üst bileşenlerde slot adları ve slot prop'ları için daha iyi tür denetimi ve otomatik tamamlama elde edersiniz. Ayrıntılar için [defineSlots()](/api/sfc-script-setup#defineslots) bölümüne bakın.
 
-### Forwarding Slots in Recursive Components {#forwarding-slots-in-recursive-components}
+### Özyinelemeli Bileşenlerde Slot'ları Aktarma {#forwarding-slots-in-recursive-components}
 
-A component can forward all of a slot's props to a child component's slot with `<template #default="slotProps"><slot v-bind="slotProps" /></template>`. When that child is the component itself, also known as a [recursive component](/api/sfc-script-setup#recursive-components), TypeScript can't infer the type of `slotProps` and reports `'slotProps' implicitly has type 'any'` unless the slot type is declared explicitly with `defineSlots()`:
+Bir bileşen, `<template #default="slotProps"><slot v-bind="slotProps" /></template>` ile bir slot'un tüm prop'larını alt bileşenin slot'una aktarabilir. Alt bileşen, bileşenin kendisiyse buna [özyinelemeli bileşen](/api/sfc-script-setup#recursive-components) denir. Bu durumda slot'un türünü `defineSlots()` ile açıkça bildirmezseniz TypeScript, `slotProps`'un türünü çıkaramaz ve `'slotProps' implicitly has type 'any'` hatasını verir:
 
+```vue
 <script setup lang="ts">
 const props = defineProps<{ tier: number }>()
 
@@ -263,21 +264,21 @@ defineSlots<{
 ```
 
 
-## Typing `ref()` {#typing-ref}
+## `ref()`'e Tür Verme {#typing-ref}
 
-Refs infer the type from the initial value:
+Ref'in türü başlangıç değerinden çıkarılır:
 
 ```ts
 import { ref } from 'vue'
 
-// inferred type: Ref<number>
+// çıkarılan tür: Ref<number>
 const year = ref(2020)
 
-// => TS Error: Type 'string' is not assignable to type 'number'.
+// => TS hatası: 'string' türü 'number' türüne atanamaz.
 year.value = '2020'
 ```
 
-Sometimes we may need to specify complex types for a ref's inner value. We can do that by using the `Ref` type:
+Bazen bir ref'in tuttuğu değer için karmaşık bir tür belirtmemiz gerekebilir. Bunun için `Ref` türünü kullanabiliriz:
 
 ```ts
 import { ref } from 'vue'
@@ -285,37 +286,37 @@ import type { Ref } from 'vue'
 
 const year: Ref<string | number> = ref('2020')
 
-year.value = 2020 // ok!
+year.value = 2020 // geçerli!
 ```
 
-Or, by passing a generic argument when calling `ref()` to override the default inference:
+Varsayılan tür çıkarımını geçersiz kılmak için `ref()`'i çağırırken generic bir argüman da aktarabiliriz:
 
 ```ts
-// resulting type: Ref<string | number>
+// elde edilen tür: Ref<string | number>
 const year = ref<string | number>('2020')
 
-year.value = 2020 // ok!
+year.value = 2020 // geçerli!
 ```
 
-If you specify a generic type argument but omit the initial value, the resulting type will be a union type that includes `undefined`:
+Generic bir tür argümanı aktarıp başlangıç değeri belirtmezseniz elde edeceğiniz birleşim türü (union type) `undefined` değerini de içerir:
 
 ```ts
-// inferred type: Ref<number | undefined>
+// çıkarılan tür: Ref<number | undefined>
 const n = ref<number>()
 ```
 
-## Typing `reactive()` {#typing-reactive}
+## `reactive()`'e Tür Verme {#typing-reactive}
 
-`reactive()` also implicitly infers the type from its argument:
+`reactive()` de kendisine aktarılan argümandan örtük olarak tür çıkarımı yapar:
 
 ```ts
 import { reactive } from 'vue'
 
-// inferred type: { title: string }
+// çıkarılan tür: { title: string }
 const book = reactive({ title: 'Vue 3 Guide' })
 ```
 
-To explicitly type a `reactive` property, we can use interfaces:
+Bir `reactive` özelliğinin türünü açıkça belirtmek için arayüz kullanabiliriz:
 
 ```ts
 import { reactive } from 'vue'
@@ -329,41 +330,41 @@ const book: Book = reactive({ title: 'Vue 3 Guide' })
 ```
 
 :::tip
-It's not recommended to use the generic argument of `reactive()` because the returned type, which handles nested ref unwrapping, is different from the generic argument type.
+`reactive()`'e generic argüman aktarmanızı önermeyiz. Döndürülen tür, iç içe ref'lerin otomatik olarak açılmasını da hesaba kattığından generic argümanda verilen türden farklıdır.
 :::
 
-## Typing `computed()` {#typing-computed}
+## `computed()`'a Tür Verme {#typing-computed}
 
-`computed()` infers its type based on the getter's return value:
+`computed()` türünü getter'ın dönüş değerinden çıkarır:
 
 ```ts
 import { ref, computed } from 'vue'
 
 const count = ref(0)
 
-// inferred type: ComputedRef<number>
+// çıkarılan tür: ComputedRef<number>
 const double = computed(() => count.value * 2)
 
-// => TS Error: Property 'split' does not exist on type 'number'
+// => TS hatası: 'number' türünde 'split' özelliği yok
 const result = double.value.split('')
 ```
 
-You can also specify an explicit type via a generic argument:
+Generic bir argüman aktararak türü açıkça da belirtebilirsiniz:
 
 ```ts
 const double = computed<number>(() => {
-  // type error if this doesn't return a number
+  // bu fonksiyon sayı döndürmezse tür hatası oluşur
 })
 ```
 
-## Typing Event Handlers {#typing-event-handlers}
+## Olay İşleyicilerine Tür Verme {#typing-event-handlers}
 
-When dealing with native DOM events, it might be useful to type the argument we pass to the handler correctly. Let's take a look at this example:
+Yerleşik DOM olaylarıyla çalışırken işleyiciye aktardığımız argümanın türünü doğru belirtmek yararlı olabilir. Şu örneği inceleyelim:
 
 ```vue
 <script setup lang="ts">
 function handleChange(event) {
-  // `event` implicitly has `any` type
+  // `event` örtük olarak `any` türündedir
   console.log(event.target.value)
 }
 </script>
@@ -373,7 +374,7 @@ function handleChange(event) {
 </template>
 ```
 
-Without type annotation, the `event` argument will implicitly have a type of `any`. This will also result in a TS error if `"strict": true` or `"noImplicitAny": true` are used in `tsconfig.json`. It is therefore recommended to explicitly annotate the argument of event handlers. In addition, you may need to use type assertions when accessing the properties of `event`:
+Tür anotasyonu olmadan `event` argümanı örtük olarak `any` türünü alır. `tsconfig.json` dosyasında `"strict": true` veya `"noImplicitAny": true` kullanırsanız bu durum bir TS hatasına da yol açar. Bu nedenle olay işleyicilerinin argüman türünü açıkça belirtmenizi öneririz. Ayrıca `event`'in özelliklerine erişirken tür iddiası (type assertion) kullanmanız gerekebilir:
 
 ```ts
 function handleChange(event: Event) {
@@ -381,9 +382,9 @@ function handleChange(event: Event) {
 }
 ```
 
-## Typing Provide / Inject {#typing-provide-inject}
+## Provide / Inject'e Tür Verme {#typing-provide-inject}
 
-Provide and inject are usually performed in separate components. To properly type injected values, Vue provides an `InjectionKey` interface, which is a generic type that extends `Symbol`. It can be used to sync the type of the injected value between the provider and the consumer:
+Bir değeri sağlama ve inject etme işlemlerini genellikle ayrı bileşenlerde yaparız. Vue, inject edilen değerlere doğru türü verebilmeniz için `Symbol` türünü genişleten generic `InjectionKey` arayüzünü sunar. Bu arayüz sayesinde inject edilen değerin türünü değeri sağlayan bileşenle kullanan bileşen arasında eşitleyebilirsiniz:
 
 ```ts
 import { provide, inject } from 'vue'
@@ -391,47 +392,47 @@ import type { InjectionKey } from 'vue'
 
 const key = Symbol() as InjectionKey<string>
 
-provide(key, 'foo') // providing non-string value will result in error
+provide(key, 'foo') // dize türünde olmayan bir değer sağlamak hataya yol açar
 
-const foo = inject(key) // type of foo: string | undefined
+const foo = inject(key) // foo'nun türü: string | undefined
 ```
 
-It's recommended to place the injection key in a separate file so that it can be imported in multiple components.
+Birden fazla bileşende içe aktarabilmek için enjeksiyon anahtarını (injection key) ayrı bir dosyaya koymanızı öneririz.
 
-When using string injection keys, the type of the injected value will be `unknown`, and needs to be explicitly declared via a generic type argument:
+Enjeksiyon anahtarı olarak dize kullandığınızda inject edilen değerin türü `unknown` olur. Bu türü generic bir tür argümanıyla açıkça belirtmeniz gerekir:
 
 ```ts
-const foo = inject<string>('foo') // type: string | undefined
+const foo = inject<string>('foo') // tür: string | undefined
 ```
 
-Notice the injected value can still be `undefined`, because there is no guarantee that a provider will provide this value at runtime.
+Çalışma zamanında bu değeri sağlayan bir bileşen bulunmayabilir. Bu nedenle inject edilen değer yine de `undefined` olabilir.
 
-The `undefined` type can be removed by providing a default value:
+Varsayılan değer vererek `undefined` türünü kaldırabilirsiniz:
 
 ```ts
-const foo = inject<string>('foo', 'bar') // type: string
+const foo = inject<string>('foo', 'bar') // tür: string
 ```
 
-If you are sure that the value is always provided, you can also force cast the value:
+Değerin her zaman sağlandığından eminseniz bir tür iddiasıyla TypeScript'in değeri belirttiğiniz türde kabul etmesini de sağlayabilirsiniz:
 
 ```ts
 const foo = inject('foo') as string
 ```
 
-## Typing Template Refs {#typing-template-refs}
+## Şablon Ref'lerine Tür Verme {#typing-template-refs}
 
-With Vue 3.5 and `@vue/language-tools` 2.1 (powering both the IDE language service and `vue-tsc`), the type of refs created by `useTemplateRef()` in SFCs can be **automatically inferred** for static refs based on what element the matching `ref` attribute is used on.
+Tek Dosyalı Bileşenlerde (SFC) `useTemplateRef()` ile oluşturulan statik şablon ref'lerinin (template ref) türü, eşleşen `ref` niteliğinin hangi elementte kullanıldığına göre **otomatik olarak çıkarılabilir**. Bunun için Vue 3.5 ve hem IDE dil hizmetinin hem de `vue-tsc`'nin temelini oluşturan `@vue/language-tools` 2.1 kullanılır.
 
-In cases where auto-inference is not possible, you can still cast the template ref to an explicit type via the generic argument:
+Otomatik tür çıkarımı mümkün olmadığında da generic bir argümanla şablon ref'inin türünü açıkça belirtebilirsiniz:
 
 ```ts
 const el = useTemplateRef<HTMLInputElement>('el')
 ```
 
 <details>
-<summary>Usage before 3.5</summary>
+<summary>3.5 öncesi kullanım</summary>
 
-Template refs should be created with an explicit generic type argument and an initial value of `null`:
+Şablon ref'lerini oluştururken generic tür argümanını açıkça belirtmeli ve başlangıç değeri olarak `null` vermelisiniz:
 
 ```vue
 <script setup lang="ts">
@@ -451,17 +452,17 @@ onMounted(() => {
 
 </details>
 
-To get the right DOM interface you can check pages like [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#technical_summary).
+Doğru DOM arayüzünü bulmak için [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#technical_summary) gibi sayfalara bakabilirsiniz.
 
-Note that for strict type safety, it is necessary to use optional chaining or type guards when accessing `el.value`. This is because the initial ref value is `null` until the component is mounted, and it can also be set to `null` if the referenced element is unmounted by `v-if`.
+Sıkı tür güvenliği (type safety) için `el.value` özelliğine erişirken isteğe bağlı zincirleme (optional chaining) veya tür koruyucusu kullanmanız gerekir. Çünkü ref'in değeri başlangıçta `null` olur ve bileşen mount edilene kadar öyle kalır. Başvurulan element `v-if` nedeniyle unmount edilirse ref'in değeri tekrar `null` olarak ayarlanabilir.
 
-## Typing Component Template Refs {#typing-component-template-refs}
+## Bileşen Şablon Ref'lerine Tür Verme {#typing-component-template-refs}
 
-With Vue 3.5 and `@vue/language-tools` 2.1 (powering both the IDE language service and `vue-tsc`), the type of refs created by `useTemplateRef()` in SFCs can be **automatically inferred** for static refs based on what element or component the matching `ref` attribute is used on.
+Tek Dosyalı Bileşenlerde `useTemplateRef()` ile oluşturulan statik ref'lerin türü, eşleşen `ref` niteliğinin hangi elementte veya bileşende kullanıldığına göre **otomatik olarak çıkarılabilir**. Bunun için Vue 3.5 ve hem IDE dil hizmetinin hem de `vue-tsc`'nin temelini oluşturan `@vue/language-tools` 2.1 kullanılır.
 
-In cases where auto-inference is not possible (e.g. non-SFC usage or dynamic components), you can still cast the template ref to an explicit type via the generic argument.
+Otomatik tür çıkarımı mümkün olmadığında da (örneğin Tek Dosyalı Bileşen kullanmadığınızda veya dinamik bileşen kullandığınızda) generic bir argümanla şablon ref'inin türünü açıkça belirtebilirsiniz.
 
-In order to get the instance type of an imported component, we need to first get its type via `typeof`, then use TypeScript's built-in `InstanceType` utility to extract its instance type:
+İçe aktardığımız bir bileşenin örnek türünü elde etmek için önce `typeof` ile bileşenin türünü almamız gerekir. Ardından TypeScript'in yerleşik `InstanceType` yardımcısıyla bu türden örnek türünü çıkarırız:
 
 ```vue{6,7} [App.vue]
 <script setup lang="ts">
@@ -480,7 +481,7 @@ const compRef = useTemplateRef<FooType | BarType>('comp')
 </template>
 ```
 
-In cases where the exact type of the component isn't available or isn't important, `ComponentPublicInstance` can be used instead. This will only include properties that are shared by all components, such as `$el`:
+Bileşenin tam türüne erişemediğinizde veya bu türün önemi olmadığında `ComponentPublicInstance` kullanabilirsiniz. Bu tür yalnızca `$el` gibi tüm bileşenlerde ortak olan özellikleri içerir:
 
 ```ts
 import { useTemplateRef } from 'vue'
@@ -489,7 +490,7 @@ import type { ComponentPublicInstance } from 'vue'
 const child = useTemplateRef<ComponentPublicInstance>('child')
 ```
 
-In cases where the component referenced is a [generic component](/guide/typescript/overview.html#generic-components), for instance `MyGenericModal`:
+Başvurduğunuz bileşen `MyGenericModal` gibi bir [generic bileşen](/guide/typescript/overview.html#generic-components) olabilir:
 
 ```vue [MyGenericModal.vue]
 <script setup lang="ts" generic="ContentType extends string | number">
@@ -505,7 +506,7 @@ defineExpose({
 </script>
 ```
 
-It needs to be referenced using `ComponentExposed` from the [`vue-component-type-helpers`](https://www.npmjs.com/package/vue-component-type-helpers) library as `InstanceType` won't work.
+`InstanceType` bu kullanımı desteklemediği için bileşene [`vue-component-type-helpers`](https://www.npmjs.com/package/vue-component-type-helpers) kütüphanesindeki `ComponentExposed` türüyle başvurmanız gerekir.
 
 ```vue [App.vue]
 <script setup lang="ts">
@@ -522,11 +523,11 @@ const openModal = () => {
 </script>
 ```
 
-Note that with `@vue/language-tools` 2.1+, static template refs' types can be automatically inferred and the above is only needed in edge cases.
+`@vue/language-tools` 2.1+ ile statik şablon ref'lerinin türleri otomatik olarak çıkarılabilir. Yukarıdaki kullanımın yalnızca uç durumlarda gerekli olduğunu unutmayın.
 
-## Typing Global Custom Directives {#typing-global-custom-directives}
+## Global Özel Yönergelere Tür Verme {#typing-global-custom-directives}
 
-In order to get type hints and type checking for global custom directives declared with `app.directive()`, you can extend `GlobalDirectives`
+`app.directive()` ile bildirdiğiniz global özel yönergeler (directive) için tür ipuçlarından (type hint) ve tür denetiminden yararlanmak istiyorsanız `GlobalDirectives` arayüzünü genişletebilirsiniz.
 
 ```ts [src/directives/highlight.ts]
 import type { Directive } from 'vue'
@@ -535,7 +536,7 @@ export type HighlightDirective = Directive<HTMLElement, string>
 
 declare module 'vue' {
   export interface GlobalDirectives {
-    // prefix with v (v-highlight)
+    // v önekini kullanın (v-highlight)
     vHighlight: HighlightDirective
   }
 }
@@ -549,12 +550,12 @@ export default {
 
 ```ts [main.ts]
 import highlight from './directives/highlight'
-// ...other code
+// ...diğer kodlar
 const app = createApp(App)
 app.directive('highlight', highlight)
 ```
 
-Usage in component
+Bileşen içinde kullanım
 
 ```vue [App.vue]
 <template>

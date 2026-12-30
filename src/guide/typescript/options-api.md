@@ -1,20 +1,20 @@
-# TypeScript with Options API {#typescript-with-options-api}
+# Options API ile TS {#typescript-with-options-api}
 
-> This page assumes you've already read the overview on [Using Vue with TypeScript](./overview).
+> Bu sayfa, Vue'yu TypeScript ile kullanmayı anlatan [Genel Bakış](./overview) sayfasını okuduğunuzu varsayar.
 
 :::tip
-While Vue does support TypeScript usage with Options API, it is recommended to use Vue with TypeScript via Composition API as it offers simpler, more efficient and more robust type inference.
+Vue, Options API ile TypeScript kullanımını desteklese de daha sade, daha verimli ve daha sağlam tür çıkarımı (type inference) sunduğu için Vue'yu TypeScript ile kullanırken Composition API'yi öneririz.
 :::
 
-## Typing Component Props {#typing-component-props}
+## Bileşen Prop'larına Tür Verme {#typing-component-props}
 
-Type inference for props in Options API requires wrapping the component with `defineComponent()`. With it, Vue is able to infer the types for the props based on the `props` option, taking additional options such as `required: true` and `default` into account:
+Options API'de Vue'nun prop türlerini çıkarabilmesi için bileşeni `defineComponent()` ile sarmalamak gerekir. Böylece Vue, prop türlerini `props` seçeneğine göre çıkarırken `required: true` ve `default` gibi ek seçenekleri de hesaba katar:
 
 ```ts
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  // type inference enabled
+  // tür çıkarımı etkin
   props: {
     name: String,
     id: [Number, String],
@@ -22,17 +22,17 @@ export default defineComponent({
     metadata: null
   },
   mounted() {
-    this.name // type: string | undefined
-    this.id // type: number | string | undefined
-    this.msg // type: string
-    this.metadata // type: any
+    this.name // tür: string | undefined
+    this.id // tür: number | string | undefined
+    this.msg // tür: string
+    this.metadata // tür: any
   }
 })
 ```
 
-However, the runtime `props` options only support using constructor functions as a prop's type - there is no way to specify complex types such as objects with nested properties or function call signatures.
+Ancak çalışma zamanında `props` seçeneğindeki tanımlar, prop türü olarak yalnızca yapıcı fonksiyonları destekler. İç içe özellikleri olan nesneler veya fonksiyon çağrı imzaları (call signature) gibi karmaşık türleri bu tanımlarla belirtemezsiniz.
 
-To annotate complex props types, we can use the `PropType` utility type:
+Karmaşık prop türlerini belirtmek için `PropType` yardımcı türünü kullanabiliriz:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -47,27 +47,27 @@ interface Book {
 export default defineComponent({
   props: {
     book: {
-      // provide more specific type to `Object`
+      // `Object` için daha kesin bir tür belirtin
       type: Object as PropType<Book>,
       required: true
     },
-    // can also annotate functions
+    // fonksiyonların türünü de belirtebilirsiniz
     callback: Function as PropType<(id: number) => void>
   },
   mounted() {
     this.book.title // string
     this.book.year // number
 
-    // TS Error: argument of type 'string' is not
-    // assignable to parameter of type 'number'
+    // TS hatası: 'string' türündeki argüman,
+    // 'number' türündeki parametreye atanamaz
     this.callback?.('123')
   }
 })
 ```
 
-### Caveats {#caveats}
+### Dikkat Edilmesi Gereken Noktalar {#caveats}
 
-If your TypeScript version is less than `4.7`, you have to be careful when using function values for `validator` and `default` prop options - make sure to use arrow functions:
+`4.7` öncesi bir TypeScript sürümü kullanıyorsanız `validator` ve `default` prop seçeneklerine fonksiyon değeri verirken dikkat etmeniz gerekir. Ok fonksiyonları kullandığınızdan emin olun:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -82,7 +82,7 @@ export default defineComponent({
   props: {
     bookA: {
       type: Object as PropType<Book>,
-      // Make sure to use arrow functions if your TypeScript version is less than 4.7
+      // TypeScript sürümünüz 4.7'den eskiyse ok fonksiyonları kullandığınızdan emin olun
       default: () => ({
         title: 'Arrow Function Expression'
       }),
@@ -92,11 +92,11 @@ export default defineComponent({
 })
 ```
 
-This prevents TypeScript from having to infer the type of `this` inside these functions, which, unfortunately, can cause the type inference to fail. It was a previous [design limitation](https://github.com/microsoft/TypeScript/issues/38845), and now has been improved in [TypeScript 4.7](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html#improved-function-inference-in-objects-and-methods).
+Böylece TypeScript'in bu fonksiyonlar içinde `this` türünü çıkarması gerekmez. Ne yazık ki `this` türünü çıkarmaya çalışması, tür çıkarımının başarısız olmasına yol açabilir. Önceki sürümlerdeki bu [tasarım kısıtlaması](https://github.com/microsoft/TypeScript/issues/38845), [TypeScript 4.7](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html#improved-function-inference-in-objects-and-methods) ile hafifletildi.
 
-## Typing Component Emits {#typing-component-emits}
+## Bileşen Emit'lerine Tür Verme {#typing-component-emits}
 
-We can declare the expected payload type for an emitted event using the object syntax of the `emits` option. Also, all non-declared emitted events will throw a type error when called:
+`emits` seçeneğinin nesne söz dizimini kullanarak emit edilen bir olayın taşıdığı verinin (payload) beklenen türünü tanımlayabiliriz. Ayrıca tanımlanmamış bir olayı emit etmeye çalıştığınızda tür hatası alırsınız:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -104,25 +104,25 @@ import { defineComponent } from 'vue'
 export default defineComponent({
   emits: {
     addBook(payload: { bookName: string }) {
-      // perform runtime validation
+      // çalışma zamanında doğrulayın
       return payload.bookName.length > 0
     }
   },
   methods: {
     onSubmit() {
       this.$emit('addBook', {
-        bookName: 123 // Type error!
+        bookName: 123 // Tür hatası!
       })
 
-      this.$emit('non-declared-event') // Type error!
+      this.$emit('non-declared-event') // Tür hatası!
     }
   }
 })
 ```
 
-## Typing Computed Properties {#typing-computed-properties}
+## Hesaplanan Özelliklere Tür Verme {#typing-computed-properties}
 
-A computed property infers its type based on its return value:
+Hesaplanan özelliğin (computed property) türü, dönüş değerinden çıkarılır:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -139,12 +139,12 @@ export default defineComponent({
     }
   },
   mounted() {
-    this.greeting // type: string
+    this.greeting // tür: string
   }
 })
 ```
 
-In some cases, you may want to explicitly annotate the type of a computed property to ensure its implementation is correct:
+Bazı durumlarda hesaplanan özelliği doğru tanımladığınızdan emin olmak için türünü açıkça belirtmek isteyebilirsiniz:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -156,12 +156,12 @@ export default defineComponent({
     }
   },
   computed: {
-    // explicitly annotate return type
+    // dönüş türünü açıkça belirtin
     greeting(): string {
       return this.message + '!'
     },
 
-    // annotating a writable computed property
+    // yazılabilir bir hesaplanan özelliğin türünü belirtme
     greetingUppercased: {
       get(): string {
         return this.greeting.toUpperCase()
@@ -174,11 +174,11 @@ export default defineComponent({
 })
 ```
 
-Explicit annotations may also be required in some edge cases where TypeScript fails to infer the type of a computed property due to circular inference loops.
+Tür çıkarımı bir döngüye girdiğinde TypeScript, hesaplanan özelliğin türünü çıkaramayabilir. Böyle uç durumlarda türü açıkça belirtmek de gerekebilir.
 
-## Typing Event Handlers {#typing-event-handlers}
+## Olay İşleyicilerine Tür Verme {#typing-event-handlers}
 
-When dealing with native DOM events, it might be useful to type the argument we pass to the handler correctly. Let's take a look at this example:
+Yerleşik DOM olaylarıyla çalışırken olay işleyicisine verdiğimiz argümanın türünü doğru belirtmek yararlı olabilir. Şu örneğe bakalım:
 
 ```vue
 <script lang="ts">
@@ -187,7 +187,7 @@ import { defineComponent } from 'vue'
 export default defineComponent({
   methods: {
     handleChange(event) {
-      // `event` implicitly has `any` type
+      // `event` örtük olarak `any` türündedir
       console.log(event.target.value)
     }
   }
@@ -199,7 +199,7 @@ export default defineComponent({
 </template>
 ```
 
-Without type annotation, the `event` argument will implicitly have a type of `any`. This will also result in a TS error if `"strict": true` or `"noImplicitAny": true` are used in `tsconfig.json`. It is therefore recommended to explicitly annotate the argument of event handlers. In addition, you may need to use type assertions when accessing the properties of `event`:
+Tür anotasyonu olmadan `event` argümanı örtük olarak `any` türünde olur. `tsconfig.json` dosyasında `"strict": true` veya `"noImplicitAny": true` kullanırsanız bu durum bir TS hatasına da yol açar. Bu nedenle olay işleyicilerinin argüman türünü açıkça belirtmenizi öneririz. Ayrıca `event` özelliklerine erişirken tür iddiası (type assertion) kullanmanız gerekebilir:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -213,9 +213,9 @@ export default defineComponent({
 })
 ```
 
-## Augmenting Global Properties {#augmenting-global-properties}
+## Global Özelliklerin Türlerini Genişletme {#augmenting-global-properties}
 
-Some plugins install globally available properties to all component instances via [`app.config.globalProperties`](/api/application#app-config-globalproperties). For example, we may install `this.$http` for data-fetching or `this.$translate` for internationalization. To make this play well with TypeScript, Vue exposes a `ComponentCustomProperties` interface designed to be augmented via [TypeScript module augmentation](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation):
+Bazı plugin'ler, [`app.config.globalProperties`](/api/application#app-config-globalproperties) aracılığıyla tüm bileşen örneklerine (instance) global özellikler ekler. Örneğin veri çekmek için `this.$http` veya uluslararasılaştırma için `this.$translate` ekleyebiliriz. Vue, bu özelliklerin TypeScript ile uyumlu çalışması için `ComponentCustomProperties` arayüzünü dışa açar. Bu arayüz, TypeScript'in [modül genişletme](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation) özelliğiyle genişletilebilecek şekilde tasarlanmıştır:
 
 ```ts
 import axios from 'axios'
@@ -228,18 +228,18 @@ declare module 'vue' {
 }
 ```
 
-See also:
+Ayrıca bakınız:
 
-- [TypeScript unit tests for component type extensions](https://github.com/vuejs/core/blob/main/packages-private/dts-test/componentTypeExtensions.test-d.tsx)
+- [Bileşen türlerini genişletmeye yönelik TypeScript birim testleri](https://github.com/vuejs/core/blob/main/packages-private/dts-test/componentTypeExtensions.test-d.tsx)
 
-### Type Augmentation Placement {#type-augmentation-placement}
+### Tür Genişletmenin Yeri {#type-augmentation-placement}
 
-We can put this type augmentation in a `.ts` file, or in a project-wide `*.d.ts` file. Either way, make sure it is included in `tsconfig.json`. For library / plugin authors, this file should be specified in the `types` property in `package.json`.
+Tür genişletme bildirimini bir `.ts` dosyasına veya proje genelinde geçerli bir `*.d.ts` dosyasına yazabiliriz. Her iki durumda da dosyanın `tsconfig.json` kapsamına girdiğinden emin olun. Kütüphane veya plugin geliştiriyorsanız bu dosyayı `package.json` içindeki `types` özelliğinde belirtmelisiniz.
 
-In order to take advantage of module augmentation, you will need to ensure the augmentation is placed in a [TypeScript module](https://www.typescriptlang.org/docs/handbook/modules.html). That is to say, the file needs to contain at least one top-level `import` or `export`, even if it is just `export {}`. If the augmentation is placed outside of a module, it will overwrite the original types rather than augmenting them!
+Modül genişletmeden (module augmentation) yararlanabilmek için genişletme bildirimini bir [TypeScript modülü](https://www.typescriptlang.org/docs/handbook/modules.html) içine yazmanız gerekir. Yani dosyada en az bir üst düzey `import` veya `export` bulunmalıdır. Bu, `export {}` bile olabilir. Bildirimi modülün dışına yazarsanız özgün türleri genişletmek yerine üzerlerine yazarsınız!
 
 ```ts
-// Does not work, overwrites the original types.
+// Çalışmaz, özgün türlerin üzerine yazar.
 declare module 'vue' {
   interface ComponentCustomProperties {
     $translate: (key: string) => string
@@ -248,7 +248,7 @@ declare module 'vue' {
 ```
 
 ```ts
-// Works correctly
+// Doğru çalışır
 export {}
 
 declare module 'vue' {
@@ -258,9 +258,9 @@ declare module 'vue' {
 }
 ```
 
-## Augmenting Custom Options {#augmenting-custom-options}
+## Özel Seçeneklerin Türlerini Genişletme {#augmenting-custom-options}
 
-Some plugins, for example `vue-router`, provide support for custom component options such as `beforeRouteEnter`:
+`vue-router` gibi bazı plugin'ler, `beforeRouteEnter` gibi özel bileşen seçeneklerini destekler:
 
 ```ts
 import { defineComponent } from 'vue'
@@ -272,7 +272,7 @@ export default defineComponent({
 })
 ```
 
-Without proper type augmentation, the arguments of this hook will implicitly have `any` type. We can augment the `ComponentCustomOptions` interface to support these custom options:
+Uygun tür genişletmesi yapılmazsa bu kancanın argümanları örtük olarak `any` türünde olur. Bu özel seçenekleri desteklemek için `ComponentCustomOptions` arayüzünü genişletebiliriz:
 
 ```ts
 import { Route } from 'vue-router'
@@ -284,14 +284,14 @@ declare module 'vue' {
 }
 ```
 
-Now the `beforeRouteEnter` option will be properly typed. Note this is just an example - well-typed libraries like `vue-router` should automatically perform these augmentations in their own type definitions.
+Böylece `beforeRouteEnter` seçeneği doğru türü alır. Bu yalnızca bir örnektir. `vue-router` gibi türleri doğru tanımlanmış kütüphaneler, bu genişletmeleri kendi tür tanımlarında otomatik olarak yapmalıdır.
 
-The placement of this augmentation is subject to the [same restrictions](#type-augmentation-placement) as global property augmentations.
+Global özelliklerin türlerini genişletirken geçerli olan [yerleştirme kısıtlamaları](#type-augmentation-placement) bu genişletme için de geçerlidir.
 
-See also:
+Ayrıca bakınız:
 
-- [TypeScript unit tests for component type extensions](https://github.com/vuejs/core/blob/main/packages-private/dts-test/componentTypeExtensions.test-d.tsx)
+- [Bileşen türlerini genişletmeye yönelik TypeScript birim testleri](https://github.com/vuejs/core/blob/main/packages-private/dts-test/componentTypeExtensions.test-d.tsx)
 
-## Typing Global Custom Directives {#typing-global-custom-directives}
+## Global Özel Yönergelere Tür Verme {#typing-global-custom-directives}
 
-See: [Typing Custom Global Directives](/guide/typescript/composition-api#typing-global-custom-directives) <sup class="vt-badge ts" />
+[Global Özel Yönergelere Tür Verme](/guide/typescript/composition-api#typing-global-custom-directives) <sup class="vt-badge ts" /> bölümüne bakın.

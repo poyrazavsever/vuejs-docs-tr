@@ -1,6 +1,6 @@
 ---
 page: true
-title: Vue.js - The Progressive JavaScript Framework
+title: Vue.js - Aşamalı JavaScript Framework'ü
 ---
 
 <script setup>

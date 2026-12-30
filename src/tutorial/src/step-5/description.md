@@ -1,6 +1,6 @@
-# Form Bindings {#form-bindings}
+# Form Bağlamaları {#form-bindings}
 
-Using `v-bind` and `v-on` together, we can create two-way bindings on form input elements:
+`v-bind` ve `v-on`'u birlikte kullanarak formlardaki girdi elementlerinde çift yönlü bağlama (two-way binding) kurabiliriz:
 
 ```vue-html
 <input :value="text" @input="onInput">
@@ -11,8 +11,8 @@ Using `v-bind` and `v-on` together, we can create two-way bindings on form input
 ```js
 methods: {
   onInput(e) {
-    // a v-on handler receives the native DOM event
-    // as the argument.
+    // Bir v-on olay işleyicisi, yerel DOM olayını
+    // argüman olarak alır.
     this.text = e.target.value
   }
 }
@@ -24,24 +24,24 @@ methods: {
 
 ```js
 function onInput(e) {
-  // a v-on handler receives the native DOM event
-  // as the argument.
+  // Bir v-on olay işleyicisi, yerel DOM olayını
+  // argüman olarak alır.
   text.value = e.target.value
 }
 ```
 
 </div>
 
-Try typing in the input box - you should see the text in `<p>` updating as you type.
+Giriş alanına bir şeyler yazmayı deneyin. Yazdıkça `<p>` içindeki metnin güncellendiğini görmelisiniz.
 
-To simplify two-way bindings, Vue provides a directive, `v-model`, which is essentially syntactic sugar for the above:
+Vue, çift yönlü bağlamayı sadeleştirmek için `v-model` yönergesini (directive) sunar. Bu yönerge, özünde yukarıdaki kodu daha kısa yazmanızı sağlayan bir söz dizimi kolaylığıdır:
 
 ```vue-html
 <input v-model="text">
 ```
 
-`v-model` automatically syncs the `<input>`'s value with the bound state, so we no longer need to use an event handler for that.
+`v-model`, `<input>` elementinin değerini bağlı olduğu durumla (state) otomatik olarak eşitler. Böylece bu işlem için artık bir olay işleyicisi kullanmamız gerekmez.
 
-`v-model` works not only on text inputs, but also on other input types such as checkboxes, radio buttons, and select dropdowns. We cover more details in <a target="_blank" href="/guide/essentials/forms.html">Guide - Form Bindings</a>.
+`v-model`, metin giriş alanlarının yanı sıra onay kutuları (checkbox), radyo düğmeleri (radio button) ve seçim listeleri (select) gibi diğer girdi türlerinde de çalışır. Ayrıntıları rehberin <a target="_blank" href="/guide/essentials/forms.html">Form Girdisi Bağlamaları</a> bölümünde ele alıyoruz.
 
-Now, try to refactor the code to use `v-model` instead.
+Şimdi kodu `v-model` kullanacak şekilde yeniden düzenlemeyi deneyin.

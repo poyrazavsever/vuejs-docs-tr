@@ -1,6 +1,6 @@
 # Props {#props}
 
-A child component can accept input from the parent via **props**. First, it needs to declare the props it accepts:
+Bir alt bileşen, **prop'lar** aracılığıyla üst bileşenden veri alabilir. Bunun için önce kabul ettiği prop'ları tanımlaması gerekir:
 
 <div class="composition-api">
 <div class="sfc">
@@ -13,25 +13,25 @@ const props = defineProps({
 </script>
 ```
 
-Note `defineProps()` is a compile-time macro and doesn't need to be imported. Once declared, the `msg` prop can be used in the child component's template. It can also be accessed in JavaScript via the returned object of `defineProps()`.
+`defineProps()` bir derleme zamanı makrosudur (compile-time macro). Bu makroyu içe aktarmanız gerekmez. `msg` prop'unu tanımladıktan sonra alt bileşenin şablonunda kullanabilirsiniz. JavaScript'te de `defineProps()` çağrısının döndürdüğü nesne üzerinden bu prop'a erişebilirsiniz.
 
 </div>
 
 <div class="html">
 
 ```js
-// in child component
+// alt bileşende
 export default {
   props: {
     msg: String
   },
   setup(props) {
-    // access props.msg
+    // props.msg değerine erişin
   }
 }
 ```
 
-Once declared, the `msg` prop is exposed on `this` and can be used in the child component's template. The received props are passed to `setup()` as the first argument.
+Tanımladığınız `msg` prop'u `this` üzerinden dışa açılır ve alt bileşenin şablonunda kullanılabilir. Alınan prop'lar `setup()` fonksiyonuna ilk argüman olarak aktarılır.
 
 </div>
 
@@ -40,7 +40,7 @@ Once declared, the `msg` prop is exposed on `this` and can be used in the child 
 <div class="options-api">
 
 ```js
-// in child component
+// alt bileşende
 export default {
   props: {
     msg: String
@@ -48,11 +48,11 @@ export default {
 }
 ```
 
-Once declared, the `msg` prop is exposed on `this` and can be used in the child component's template.
+Tanımladığınız `msg` prop'u `this` üzerinden dışa açılır ve alt bileşenin şablonunda kullanılabilir.
 
 </div>
 
-The parent can pass the prop to the child just like attributes. To pass a dynamic value, we can also use the `v-bind` syntax:
+Üst bileşen, alt bileşene bir prop'u tıpkı bir nitelik gibi aktarabilir. Dinamik bir değer aktarmak için `v-bind` söz dizimini de kullanabiliriz:
 
 <div class="sfc">
 
@@ -69,4 +69,4 @@ The parent can pass the prop to the child just like attributes. To pass a dynami
 
 </div>
 
-Now try it yourself in the editor.
+Şimdi bunu düzenleyicide kendiniz deneyin.
