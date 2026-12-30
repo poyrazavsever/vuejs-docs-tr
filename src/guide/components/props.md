@@ -401,7 +401,7 @@ Bir prop'u değiştirmenin cazip göründüğü genellikle iki durum vardır:
    ```js
    const props = defineProps(['initialCounter'])
 
-   // sayaç, props.initialCounter değerini yalnızca başlangıç değeri olarak kullanır;
+   // counter, props.initialCounter değerini yalnızca başlangıç değeri olarak kullanır;
    // sonraki prop güncellemeleriyle bağlantılı değildir.
    const counter = ref(props.initialCounter)
    ```
@@ -414,7 +414,7 @@ Bir prop'u değiştirmenin cazip göründüğü genellikle iki durum vardır:
      props: ['initialCounter'],
      data() {
        return {
-         // sayaç, this.initialCounter değerini yalnızca başlangıç değeri olarak kullanır;
+         // counter, this.initialCounter değerini yalnızca başlangıç değeri olarak kullanır;
          // sonraki prop güncellemeleriyle bağlantılı değildir.
          counter: this.initialCounter
        }

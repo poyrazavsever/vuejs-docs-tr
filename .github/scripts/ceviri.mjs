@@ -65,7 +65,7 @@ const desen = (x) =>
     ? kacir(x)
     : x.includes(' ')
       ? `(?<![\\p{L}\\p{N}_$])${kacir(x)}(?![\\p{L}\\p{N}_$])`
-      : `(?<=^\\s*|(?<![=-])>\\s*)${kacir(x)}(?=\\s*(?:<|\\{\\{|$))`
+      : `(?<=^\\s*|(?<![=-])>\\s*)${kacir(x)}(?=\\s*(?:<|\\{\\{|\uE000|$))`
 const ANAHTARLAR = Object.keys(METINLER)
   .sort((a, b) => b.length - a.length)
   .map((x) => [x, new RegExp(desen(x), 'gu')])
