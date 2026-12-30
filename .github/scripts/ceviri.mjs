@@ -17,6 +17,17 @@ const ISTISNALAR = {
   'src/translations/index.md': 'Türkçe çevirinin bağlantısı eklendi'
 }
 
+/** İngilizce asıldaki işaretleme hataları. Karşılaştırmadan önce düzeltilir, kaynakta düzelince etkisiz kalır. */
+const KAYNAK_HATALARI = {
+  // Kod bloğunun açılış satırı unutulmuş
+  'src/guide/typescript/composition-api.md': [
+    '\n\n<script setup lang="ts">\nconst props = defineProps<{ tier: number }>()',
+    '\n\n```vue\n<script setup lang="ts">\nconst props = defineProps<{ tier: number }>()'
+  ]
+}
+export const kaynakDuzelt = (dosya, en) =>
+  KAYNAK_HATALARI[dosya] ? en.replace(...KAYNAK_HATALARI[dosya]) : en
+
 const lf = (text) => text.replaceAll('\r\n', '\n')
 
 /** Kod bloklarını çıkarır. `acik`, kapanmamış blok kaldıysa true olur. */
@@ -137,11 +148,13 @@ export function uyarilar(en, tr, liste) {
 
 /** Çevrilecek metin satırları: en az dört kelimelik düz yazı. */
 const cumleler = (text) =>
-  ayir(text)
+  ayir(lf(text).replace(/^<script[\s\S]*?^<\/script>/gm, ''))
     .metin.map((x) => x.trim())
     .filter((x) => {
       if (/^(<|import |const |\/\/)/.test(x)) return false
-      const sade = x.replace(/`[^`]*`|\]\([^)]*\)|<[^>]*>/g, ' ')
+      // Yalnızca ad taşıyan link satırı (ör. bülten adı) çevrilmez
+      if (/^[-*] \[[^\]]*\]\(http[^)]*\)$/.test(x)) return false
+      const sade = x.replace(/`[^`]*`|\]\([^)]*\)|<[^>]*>|\{#[^}]*\}/g, ' ')
       return (sade.match(/\p{L}{2,}/gu) ?? []).length >= 4
     })
 
@@ -182,7 +195,7 @@ function sayfalar(dosyalar = []) {
     .filter((f) => !dosyalar.length || dosyalar.includes(f))
     .map((f) => ({
       f,
-      en: lf(git('show', `${taban}:${f}`)),
+      en: kaynakDuzelt(f, lf(git('show', `${taban}:${f}`))),
       tr: lf(readFileSync(f, 'utf8'))
     }))
 }

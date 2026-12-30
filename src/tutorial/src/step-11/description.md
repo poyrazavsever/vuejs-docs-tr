@@ -1,8 +1,8 @@
-# Components {#components}
+# Bileşenler {#components}
 
-So far, we've only been working with a single component. Real Vue applications are typically created with nested components.
+Buraya kadar yalnızca tek bir bileşenle çalıştık. Gerçek Vue uygulamaları genellikle iç içe bileşenlerden oluşur.
 
-A parent component can render another component in its template as a child component. To use a child component, we need to first import it:
+Bir üst bileşen, kendi şablonunda başka bir bileşeni alt bileşen olarak render edebilir. Alt bileşeni kullanmak için önce onu içe aktarmamız gerekir:
 
 <div class="composition-api">
 <div class="sfc">
@@ -27,14 +27,14 @@ export default {
 }
 ```
 
-We also need to register the component using the `components` option. Here we are using the object property shorthand to register the `ChildComp` component under the `ChildComp` key.
+Ayrıca bileşeni `components` seçeneğiyle kaydetmemiz gerekir. Burada `ChildComp` bileşenini `ChildComp` anahtarı altında kaydetmek için nesne özelliklerinin kısa yazımını kullanıyoruz.
 
 </div>
 </div>
 
 <div class="sfc">
 
-Then, we can use the component in the template as:
+Ardından bileşeni şablonda şöyle kullanabiliriz:
 
 ```vue-html
 <ChildComp />
@@ -54,9 +54,9 @@ createApp({
 })
 ```
 
-We also need to register the component using the `components` option. Here we are using the object property shorthand to register the `ChildComp` component under the `ChildComp` key.
+Ayrıca bileşeni `components` seçeneğiyle kaydetmemiz gerekir. Burada `ChildComp` bileşenini `ChildComp` anahtarı altında kaydetmek için nesne özelliklerinin kısa yazımını kullanıyoruz.
 
-Because we are writing the template in the DOM, it will be subject to browser's parsing rules, which is case-insensitive for tag names. Therefore, we need to use the kebab-cased name to reference the child component:
+Şablonu DOM içinde yazdığımız için tarayıcı şablonu kendi ayrıştırma kurallarına göre işler. Tarayıcı etiket adlarında büyük ve küçük harf ayrımı yapmaz. Bu nedenle alt bileşene başvururken adını kebab-case biçiminde yazmamız gerekir:
 
 ```vue-html
 <child-comp></child-comp>
@@ -65,4 +65,4 @@ Because we are writing the template in the DOM, it will be subject to browser's 
 </div>
 
 
-Now try it yourself - import the child component and render it in the template.
+Şimdi kendiniz deneyin. Alt bileşeni içe aktarın ve şablonda render edin.

@@ -106,6 +106,6 @@ Fonksiyonun içinde ref'leri değiştirerek bileşenin durumunu güncelleyebilir
 
 </div>
 
-Olay işleyicilerinde ayrıca satır içi ifadeler kullanabilir, sık yaptığımız işlemleri değiştiricilerle (modifier) kolaylaştırabiliriz. Bu ayrıntıları rehberdeki <a target="_blank" href="/guide/essentials/event-handling.html">Olay İşleme</a> sayfasında ele alıyoruz.
+Olay işleyicilerinde ayrıca satır içi ifadeler kullanabilir, sık yaptığımız işlemleri değiştiricilerle (modifier) kolaylaştırabiliriz. Bu ayrıntıları rehberin <a target="_blank" href="/guide/essentials/event-handling.html">Olay İşleme</a> bölümünde ele alıyoruz.
 
 Şimdi `increment` <span class="options-api">metodunu</span><span class="composition-api">fonksiyonunu</span> kendiniz yazmayı ve `v-on` ile düğmeye bağlamayı deneyin.

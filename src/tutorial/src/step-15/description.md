@@ -1,13 +1,13 @@
-# You Did It! {#you-did-it}
+# Başardınız! {#you-did-it}
 
-You have finished the tutorial!
+Eğitimi tamamladınız!
 
-At this point, you should have a good idea of what it's like to work with Vue. However, we covered a lot of things really fast and glossed over the details, so definitely keep learning! As a next step, you can:
+Artık Vue ile çalışmanın nasıl bir şey olduğunu büyük ölçüde kavramış olmalısınız. Ancak pek çok konuyu hızla ele aldık ve ayrıntılara girmedik. Bu yüzden öğrenmeye mutlaka devam edin! Bundan sonra şunları yapabilirsiniz:
 
-- Set up a real Vue project on your machine by following the [Quick Start](/guide/quick-start).
+- [Hızlı Başlangıç](/guide/quick-start) adımlarını izleyerek bilgisayarınızda gerçek bir Vue projesi kurabilirsiniz.
 
-- Go through the [Main Guide](/guide/essentials/application), which covers all the topics we learned so far in greater details, and much more.
+- [Uygulama Oluşturma](/guide/essentials/application) sayfasından başlayarak rehberi okuyabilirsiniz. Rehber, şimdiye kadar öğrendiğimiz tüm konuları daha ayrıntılı ele alır ve çok daha fazlasını kapsar.
 
-- Check out some more practical [Examples](/examples/).
+- [Örnekler](/examples/) sayfasında daha fazla uygulamalı örnek inceleyebilirsiniz.
 
-We can't wait to see what you build next!
+Bundan sonra neler geliştireceğinizi görmek için sabırsızlanıyoruz!

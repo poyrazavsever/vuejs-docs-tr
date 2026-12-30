@@ -1,16 +1,16 @@
-# Emits {#emits}
+# Olay Emit Etme {#emits}
 
-In addition to receiving props, a child component can also emit events to the parent:
+Bir alt bileşen prop almanın yanı sıra üst bileşene olay da emit edebilir:
 
 <div class="composition-api">
 <div class="sfc">
 
 ```vue
 <script setup>
-// declare emitted events
+// Emit edilen olayları bildirin
 const emit = defineEmits(['response'])
 
-// emit with argument
+// Olayı bir argümanla emit edin
 emit('response', 'hello from child')
 </script>
 ```
@@ -21,10 +21,10 @@ emit('response', 'hello from child')
 
 ```js
 export default {
-  // declare emitted events
+  // Emit edilen olayları bildirin
   emits: ['response'],
   setup(props, { emit }) {
-    // emit with argument
+    // Olayı bir argümanla emit edin
     emit('response', 'hello from child')
   }
 }
@@ -38,10 +38,10 @@ export default {
 
 ```js
 export default {
-  // declare emitted events
+  // Emit edilen olayları bildirin
   emits: ['response'],
   created() {
-    // emit with argument
+    // Olayı bir argümanla emit edin
     this.$emit('response', 'hello from child')
   }
 }
@@ -49,9 +49,9 @@ export default {
 
 </div>
 
-The first argument to <span class="options-api">`this.$emit()`</span><span class="composition-api">`emit()`</span> is the event name. Any additional arguments are passed on to the event listener.
+Olay adı, <span class="options-api">`this.$emit()`</span><span class="composition-api">`emit()`</span> çağrısının ilk argümanıdır. Varsa ek argümanlar olay dinleyicisine iletilir.
 
-The parent can listen to child-emitted events using `v-on` - here the handler receives the extra argument from the child emit call and assigns it to local state:
+Üst bileşen, alt bileşenin emit ettiği olayları `v-on` ile dinleyebilir. Bu örnekte olay işleyicisi, alt bileşenin emit çağrısındaki ek argümanı alıp yerel duruma (state) atar:
 
 <div class="sfc">
 
@@ -68,4 +68,4 @@ The parent can listen to child-emitted events using `v-on` - here the handler re
 
 </div>
 
-Now try it yourself in the editor.
+Şimdi bunu düzenleyicide kendiniz deneyin.

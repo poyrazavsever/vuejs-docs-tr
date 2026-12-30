@@ -1,6 +1,6 @@
-# List Rendering {#list-rendering}
+# Liste Render Etme {#list-rendering}
 
-We can use the `v-for` directive to render a list of elements based on a source array:
+`v-for` yönergesini (directive) kullanarak kaynak diziye göre bir element listesi render edebiliriz:
 
 ```vue-html
 <ul>
@@ -10,13 +10,13 @@ We can use the `v-for` directive to render a list of elements based on a source 
 </ul>
 ```
 
-Here `todo` is a local variable representing the array element currently being iterated on. It's only accessible on or inside the `v-for` element, similar to a function scope.
+Burada `todo`, döngüde o anda işlenen dizi elemanını temsil eden yerel bir değişkendir. Bu değişkenin kapsamı bir fonksiyonun kapsamına benzer. Değişkene yalnızca `v-for` yönergesinin kullanıldığı elementte veya bu elementin içinde erişebilirsiniz.
 
-Notice how we are also giving each todo object a unique `id`, and binding it as the <a target="_blank" href="/api/built-in-special-attributes.html#key">special `key` attribute</a> for each `<li>`. The `key` allows Vue to accurately move each `<li>` to match the position of its corresponding object in the array.
+Ayrıca her görev nesnesine benzersiz bir `id` verdiğimize ve bu değeri ilgili `<li>` elementinin <a target="_blank" href="/api/built-in-special-attributes.html#key">özel `key` niteliğine</a> bağladığımıza dikkat edin. `key` sayesinde Vue her `<li>` elementini karşılık geldiği nesnenin dizideki konumuna göre doğru yere taşıyabilir.
 
-There are two ways to update the list:
+Listeyi iki şekilde güncelleyebilirsiniz:
 
-1. Call [mutating methods](https://stackoverflow.com/questions/9009879/which-javascript-array-functions-are-mutating) on the source array:
+1. Kaynak dizi üzerinde [diziyi değiştiren metotları](https://stackoverflow.com/questions/9009879/which-javascript-array-functions-are-mutating) çağırın:
 
    <div class="composition-api">
 
@@ -33,7 +33,7 @@ There are two ways to update the list:
 
    </div>
 
-2. Replace the array with a new one:
+2. Dizinin yerine yeni bir dizi koyun:
 
    <div class="composition-api">
 
@@ -50,6 +50,6 @@ There are two ways to update the list:
 
    </div>
 
-Here we have a simple todo list - try to implement the logic for `addTodo()` and `removeTodo()` methods to make it work!
+Burada basit bir yapılacaklar listemiz var. Listeyi çalışır hâle getirmek için `addTodo()` ve `removeTodo()` metotlarının içini doldurmayı deneyin!
 
-More details on `v-for`: <a target="_blank" href="/guide/essentials/list.html">Guide - List Rendering</a>
+`v-for` hakkındaki ayrıntıları rehberin <a target="_blank" href="/guide/essentials/list.html">Liste Render Etme</a> bölümünde bulabilirsiniz.

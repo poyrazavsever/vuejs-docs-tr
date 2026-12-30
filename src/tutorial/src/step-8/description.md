@@ -1,6 +1,6 @@
-# Computed Property {#computed-property}
+# Hesaplanan Özellikler {#computed-property}
 
-Let's keep building on top of the todo list from the last step. Here, we've already added a toggle functionality to each todo. This is done by adding a `done` property to each todo object, and using `v-model` to bind it to a checkbox:
+Önceki adımda oluşturduğumuz görev listesini geliştirmeye devam edelim. Artık her görevi tamamlandı olarak işaretleyebilir ve bu işareti kaldırabilirsiniz. Bunun için her görev nesnesine bir `done` özelliği ekledik ve bu özelliği `v-model` ile bir onay kutusuna (checkbox) bağladık:
 
 ```vue-html{2}
 <li v-for="todo in todos">
@@ -9,11 +9,11 @@ Let's keep building on top of the todo list from the last step. Here, we've alre
 </li>
 ```
 
-The next improvement we can add is to be able to hide already completed todos. We already have a button that toggles the `hideCompleted` state. But how do we render different list items based on that state?
+Şimdi listeye tamamlanmış görevleri gizleme özelliği ekleyebiliriz. `hideCompleted` durumunu (state) açıp kapatan bir düğmemiz zaten var. Peki bu duruma göre farklı liste elementlerini nasıl render ederiz?
 
 <div class="options-api">
 
-Introducing <a target="_blank" href="/guide/essentials/computed.html">computed property</a>. We can declare a property that is reactively computed from other properties using the `computed` option:
+Sırada <a target="_blank" href="/guide/essentials/computed.html">Hesaplanan Özellikler</a> var. `computed` seçeneğiyle değeri diğer özelliklere göre tepkisel olarak hesaplanan bir özellik tanımlayabiliriz:
 
 <div class="sfc">
 
@@ -22,7 +22,7 @@ export default {
   // ...
   computed: {
     filteredTodos() {
-      // return filtered todos based on `this.hideCompleted`
+      // `this.hideCompleted` değerine göre filtrelenen görevleri döndürün
     }
   }
 }
@@ -36,7 +36,7 @@ createApp({
   // ...
   computed: {
     filteredTodos() {
-      // return filtered todos based on `this.hideCompleted`
+      // `this.hideCompleted` değerine göre filtrelenen görevleri döndürün
     }
   }
 })
@@ -47,7 +47,7 @@ createApp({
 </div>
 <div class="composition-api">
 
-Introducing <a target="_blank" href="/guide/essentials/computed.html">`computed()`</a>. We can create a computed ref that computes its `.value` based on other reactive data sources:
+Sırada <a target="_blank" href="/guide/essentials/computed.html">`computed()`</a> var. Bu fonksiyonla bir hesaplanan ref (computed ref) oluşturabiliriz. Ref, `.value` değerini diğer tepkisel veri kaynaklarına göre hesaplar:
 
 <div class="sfc">
 
@@ -60,8 +60,8 @@ const todos = ref([
 ])
 
 const filteredTodos = computed(() => {
-  // return filtered todos based on
-  // `todos.value` & `hideCompleted.value`
+  // `todos.value` ve `hideCompleted.value` değerlerine göre
+  // filtrelenen görevleri döndürün
 })
 ```
 
@@ -79,8 +79,8 @@ createApp({
     ])
 
     const filteredTodos = computed(() => {
-      // return filtered todos based on
-      // `todos.value` & `hideCompleted.value`
+      // `todos.value` ve `hideCompleted.value` değerlerine göre
+      // filtrelenen görevleri döndürün
     })
 
     return {
@@ -99,6 +99,6 @@ createApp({
 + <li v-for="todo in filteredTodos">
 ```
 
-A computed property tracks other reactive state used in its computation as dependencies. It caches the result and automatically updates it when its dependencies change.
+Hesaplanan özellik (computed property), değerini hesaplarken kullandığı diğer tepkisel durumları bağımlılık olarak izler. Sonucu önbelleğe alır ve bağımlılıkları değiştiğinde otomatik olarak günceller.
 
-Now, try to add the `filteredTodos` computed property and implement its computation logic! If implemented correctly, checking off a todo when hiding completed items should instantly hide it as well.
+Şimdi `filteredTodos` adlı hesaplanan özelliği ekleyip değerini hesaplayan kodu yazmayı deneyin! Kodunuz doğruysa ve tamamlanan görevleri gizleme seçeneği açıksa bir görevi tamamlandı olarak işaretlediğiniz anda o görev de gizlenmelidir.

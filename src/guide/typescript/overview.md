@@ -2,80 +2,80 @@
 outline: deep
 ---
 
-# Using Vue with TypeScript {#using-vue-with-typescript}
+# Genel Bakış {#using-vue-with-typescript}
 
-A type system like TypeScript can detect many common errors via static analysis at build time. This reduces the chance of runtime errors in production, and also allows us to more confidently refactor code in large-scale applications. TypeScript also improves developer ergonomics via type-based auto-completion in IDEs.
+TypeScript gibi bir tür sistemi, sık karşılaşılan pek çok hatayı derleme sırasında statik analizle (static analysis) saptayabilir. Böylece üretim ortamında çalışma zamanı hatalarıyla karşılaşma olasılığı azalır ve büyük ölçekli uygulamalarda kodu daha güvenle yeniden düzenleyebiliriz. TypeScript ayrıca IDE'lerde tür bilgisine dayalı otomatik tamamlama sunarak geliştiricilerin işini kolaylaştırır.
 
-Vue is written in TypeScript itself and provides first-class TypeScript support. All official Vue packages come with bundled type declarations that should work out-of-the-box.
+Vue'nun kendisi TypeScript ile yazılmıştır ve birinci sınıf TypeScript desteği sunar. Tüm resmî Vue paketleri, hazır olarak çalışması beklenen tür bildirimlerini içerir.
 
-## Project Setup {#project-setup}
+## Proje Kurulumu {#project-setup}
 
-[`create-vue`](https://github.com/vuejs/create-vue), the official project scaffolding tool, offers the options to scaffold a [Vite](https://vite.dev/)-powered, TypeScript-ready Vue project.
+Resmî proje iskeleti oluşturma aracı [`create-vue`](https://github.com/vuejs/create-vue), [Vite](https://vite.dev/) tabanlı ve TypeScript kullanmaya hazır bir Vue projesi oluşturmak için seçenekler sunar.
 
-### Overview {#overview}
+### Genel Bakış {#overview}
 
-With a Vite-based setup, the dev server and the bundler are transpilation-only and do not perform any type-checking. This ensures the Vite dev server stays blazing fast even when using TypeScript.
+Vite tabanlı bir kurulumda geliştirme sunucusu ve paketleyici (bundler) yalnızca kaynaktan kaynağa derleme (transpilation) yapar. Tür denetimi yapmazlar. Böylece Vite geliştirme sunucusu TypeScript kullandığınızda bile son derece hızlı çalışır.
 
-- During development, we recommend relying on a good [IDE setup](#ide-support) for instant feedback on type errors.
+- Geliştirme sırasında tür hatalarını anında görmek için [IDE'nizi iyi yapılandırmanızı](#ide-support) öneririz.
 
-- If using SFCs, use the [`vue-tsc`](https://github.com/vuejs/language-tools/tree/master/packages/tsc) utility for command line type checking and type declaration generation. `vue-tsc` is a wrapper around `tsc`, TypeScript's own command line interface. It works largely the same as `tsc` except that it supports Vue SFCs in addition to TypeScript files. You can run `vue-tsc` in watch mode in parallel to the Vite dev server, or use a Vite plugin like [vite-plugin-checker](https://vite-plugin-checker.netlify.app/) which runs the checks in a separate worker thread.
+- Tek Dosyalı Bileşen (SFC) kullanıyorsanız komut satırından tür denetimi yapmak ve tür bildirimleri üretmek için [`vue-tsc`](https://github.com/vuejs/language-tools/tree/master/packages/tsc) yardımcı aracını kullanın. `vue-tsc`, TypeScript'in kendi komut satırı arayüzü olan `tsc` için bir sarmalayıcıdır. Büyük ölçüde `tsc` gibi çalışır ve TypeScript dosyalarının yanı sıra Vue SFC'lerini de destekler. `vue-tsc`'yi izleme modunda (watch mode) Vite geliştirme sunucusuyla paralel çalıştırabilir veya denetimleri ayrı bir iş parçacığında (worker thread) yürüten [vite-plugin-checker](https://vite-plugin-checker.netlify.app/) gibi bir Vite plugin'i kullanabilirsiniz.
 
-- Vue CLI also provides TypeScript support, but is no longer recommended. See [notes below](#note-on-vue-cli-and-ts-loader).
+- Vue CLI da TypeScript desteği sunar ancak artık bu aracı önermiyoruz. [Aşağıdaki notlara](#note-on-vue-cli-and-ts-loader) bakın.
 
-### IDE Support {#ide-support}
+### IDE Desteği {#ide-support}
 
-- [Visual Studio Code](https://code.visualstudio.com/) (VS Code) is strongly recommended for its great out-of-the-box support for TypeScript.
+- [Visual Studio Code](https://code.visualstudio.com/) (VS Code), TypeScript için hazır olarak güçlü destek sunar. Bu nedenle VS Code'u özellikle öneririz.
 
-  - [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (previously Volar) is the official VS Code extension that provides TypeScript support inside Vue SFCs, along with many other great features.
+  - [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (önceki adıyla Volar), Vue SFC'lerinde TypeScript desteğinin yanı sıra pek çok yararlı özellik sunan resmî VS Code eklentisidir.
 
     :::tip
-    Vue - Official extension replaces [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur), our previous official VS Code extension for Vue 2. If you have Vetur currently installed, make sure to disable it in Vue 3 projects.
+    Vue - Official eklentisi, Vue 2 için sunduğumuz önceki resmî VS Code eklentisi [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur)'un yerini alır. Vetur yüklüyse Vue 3 projelerinde devre dışı bıraktığınızdan emin olun.
     :::
 
-- [WebStorm](https://www.jetbrains.com/webstorm/) also provides out-of-the-box support for both TypeScript and Vue. Other JetBrains IDEs support them too, either out of the box or via [a free plugin](https://plugins.jetbrains.com/plugin/9442-vue-js). As of version 2023.2, WebStorm and the Vue Plugin come with built-in support for the Vue Language Server. You can set the Vue service to use Volar integration on all TypeScript versions, under Settings > Languages & Frameworks > TypeScript > Vue. By default, Volar will be used for TypeScript versions 5.0 and higher.
+- [WebStorm](https://www.jetbrains.com/webstorm/) da hem TypeScript hem Vue desteğini hazır olarak sunar. Diğer JetBrains IDE'leri de ikisini hazır olarak veya [ücretsiz bir eklenti](https://plugins.jetbrains.com/plugin/9442-vue-js) aracılığıyla destekler. 2023.2 sürümünden itibaren WebStorm ve Vue eklentisi, Vue Dil Sunucusu (Vue Language Server) için yerleşik destek sunar. Settings > Languages & Frameworks > TypeScript > Vue altında Vue hizmetini tüm TypeScript sürümlerinde Volar entegrasyonunu kullanacak şekilde ayarlayabilirsiniz. Varsayılan olarak TypeScript 5.0 ve üzeri sürümlerde Volar kullanılır.
 
-### Configuring `tsconfig.json` {#configuring-tsconfig-json}
+### `tsconfig.json` Dosyasını Yapılandırma {#configuring-tsconfig-json}
 
-Projects scaffolded via `create-vue` include pre-configured `tsconfig.json`. The base config is abstracted in the [`@vue/tsconfig`](https://github.com/vuejs/tsconfig) package. Inside the project, we use [Project References](https://www.typescriptlang.org/docs/handbook/project-references.html) to ensure correct types for code running in different environments (e.g. app code and test code should have different global variables).
+`create-vue` ile oluşturulan projeler, önceden yapılandırılmış bir `tsconfig.json` dosyası içerir. Temel yapılandırma projeden ayrılarak [`@vue/tsconfig`](https://github.com/vuejs/tsconfig) paketinde tutulur. Proje içinde farklı ortamlarda çalışan kodun doğru türleri kullanmasını sağlamak için [Proje Başvuruları](https://www.typescriptlang.org/docs/handbook/project-references.html) özelliğini kullanırız. Örneğin, uygulama kodu ve test kodu farklı global değişkenlere sahip olmalıdır.
 
-When configuring `tsconfig.json` manually, some notable options include:
+`tsconfig.json` dosyasını elle yapılandırırken şu seçeneklere dikkat edin:
 
-- [`compilerOptions.isolatedModules`](https://www.typescriptlang.org/tsconfig#isolatedModules) is set to `true` because Vite uses [esbuild](https://esbuild.github.io/) for transpiling TypeScript and is subject to single-file transpile limitations. [`compilerOptions.verbatimModuleSyntax`](https://www.typescriptlang.org/tsconfig#verbatimModuleSyntax) is [a superset of `isolatedModules`](https://github.com/microsoft/TypeScript/issues/53601) and is a good choice, too - it's what [`@vue/tsconfig`](https://github.com/vuejs/tsconfig) uses.
+- Vite, TypeScript'i kaynaktan kaynağa derlemek için [esbuild](https://esbuild.github.io/) kullanır ve dosyaları tek tek derlemenin getirdiği kısıtlamalara tabidir. Bu nedenle [`compilerOptions.isolatedModules`](https://www.typescriptlang.org/tsconfig#isolatedModules) seçeneği `true` olarak ayarlanır. [`compilerOptions.verbatimModuleSyntax`](https://www.typescriptlang.org/tsconfig#verbatimModuleSyntax), [`isolatedModules` seçeneğinin bir üst kümesidir](https://github.com/microsoft/TypeScript/issues/53601) ve o da iyi bir seçimdir. [`@vue/tsconfig`](https://github.com/vuejs/tsconfig) bu seçeneği kullanır.
 
-- If you're using Options API, you need to set [`compilerOptions.strict`](https://www.typescriptlang.org/tsconfig#strict) to `true` (or at least enable [`compilerOptions.noImplicitThis`](https://www.typescriptlang.org/tsconfig#noImplicitThis), which is a part of the `strict` flag) to leverage type checking of `this` in component options. Otherwise `this` will be treated as `any`.
+- Options API kullanıyorsanız bileşen seçeneklerinde `this` için tür denetiminden yararlanmak üzere [`compilerOptions.strict`](https://www.typescriptlang.org/tsconfig#strict) seçeneğini `true` olarak ayarlamanız veya en azından `strict` bayrağının bir parçası olan [`compilerOptions.noImplicitThis`](https://www.typescriptlang.org/tsconfig#noImplicitThis) seçeneğini etkinleştirmeniz gerekir. Aksi hâlde `this`, `any` türünde kabul edilir.
 
-- If you have configured resolver aliases in your build tool, for example the `@/*` alias configured by default in a `create-vue` project, you need to also configure it for TypeScript via [`compilerOptions.paths`](https://www.typescriptlang.org/tsconfig#paths).
+- Derleme aracınızda modülleri çözümlemek için takma adlar (resolver alias) tanımladıysanız bunları [`compilerOptions.paths`](https://www.typescriptlang.org/tsconfig#paths) üzerinden TypeScript için de tanımlamanız gerekir. `create-vue` ile oluşturulan projelerde varsayılan olarak tanımlanan `@/*` takma adı buna bir örnektir.
 
-- If you intend to use TSX with Vue, set [`compilerOptions.jsx`](https://www.typescriptlang.org/tsconfig#jsx) to `"preserve"`, and set [`compilerOptions.jsxImportSource`](https://www.typescriptlang.org/tsconfig#jsxImportSource) to `"vue"`.
+- Vue ile TSX kullanmayı düşünüyorsanız [`compilerOptions.jsx`](https://www.typescriptlang.org/tsconfig#jsx) seçeneğini `"preserve"`, [`compilerOptions.jsxImportSource`](https://www.typescriptlang.org/tsconfig#jsxImportSource) seçeneğini `"vue"` olarak ayarlayın.
 
-See also:
+Ayrıca bakınız:
 
-- [Official TypeScript compiler options docs](https://www.typescriptlang.org/docs/handbook/compiler-options.html)
-- [esbuild TypeScript compilation caveats](https://esbuild.github.io/content-types/#typescript-caveats)
+- [TypeScript derleyici seçeneklerinin resmî belgeleri](https://www.typescriptlang.org/docs/handbook/compiler-options.html)
+- [esbuild ile TypeScript derlerken dikkat edilmesi gereken noktalar](https://esbuild.github.io/content-types/#typescript-caveats)
 
-### Note on Vue CLI and `ts-loader` {#note-on-vue-cli-and-ts-loader}
+### Vue CLI ve `ts-loader` Hakkında Not {#note-on-vue-cli-and-ts-loader}
 
-In webpack-based setups such as Vue CLI, it is common to perform type checking as part of the module transform pipeline, for example with `ts-loader`. This, however, isn't a clean solution because the type system needs knowledge of the entire module graph to perform type checks. Individual module's transform step simply is not the right place for the task. It leads to the following problems:
+Vue CLI gibi webpack tabanlı kurulumlarda tür denetimini modül dönüştürme sürecinin bir parçası olarak yapmak yaygındır. Örneğin bunun için `ts-loader` kullanılır. Ancak bu iyi bir çözüm değildir çünkü tür denetimi için tür sisteminin modül grafiğinin (module graph) tamamını bilmesi gerekir. Tek tek modüllerin dönüştürüldüğü aşama tür denetimi için uygun değildir. Bu aşamada yapılan tür denetimi şu sorunlara yol açar:
 
-- `ts-loader` can only type check post-transform code. This doesn't align with the errors we see in IDEs or from `vue-tsc`, which map directly back to the source code.
+- `ts-loader` yalnızca dönüştürülmüş kodda tür denetimi yapabilir. Bu yüzden bildirdiği hatalar, IDE'lerin veya `vue-tsc`'nin doğrudan kaynak kodda gösterdiği hatalarla örtüşmez.
 
-- Type checking can be slow. When it is performed in the same thread / process with code transformations, it significantly affects the build speed of the entire application.
+- Tür denetimi yavaş olabilir. Kod dönüştürmeleriyle aynı iş parçacığında veya süreçte çalıştığında tüm uygulamanın derleme hızını önemli ölçüde etkiler.
 
-- We already have type checking running right in our IDE in a separate process, so the cost of dev experience slow down simply isn't a good trade-off.
+- IDE'miz zaten ayrı bir süreçte tür denetimi yapar. Bu yüzden aynı denetimi derleme sırasında tekrarlamak uğruna geliştirme sürecini yavaşlatmaya değmez.
 
-If you are currently using Vue 3 + TypeScript via Vue CLI, we strongly recommend migrating over to Vite. We are also working on CLI options to enable transpile-only TS support, so that you can switch to `vue-tsc` for type checking.
+Şu anda Vue 3 ve TypeScript'i Vue CLI üzerinden kullanıyorsanız Vite'a geçmenizi özellikle öneririz. TypeScript kodunu tür denetimi yapmadan yalnızca kaynaktan kaynağa derlemenizi sağlayacak CLI seçenekleri üzerinde de çalışıyoruz. Böylece tür denetimi için `vue-tsc`'ye geçebileceksiniz.
 
-## General Usage Notes {#general-usage-notes}
+## Genel Kullanım Notları {#general-usage-notes}
 
 ### `defineComponent()` {#definecomponent}
 
-To let TypeScript properly infer types inside component options, we need to define components with [`defineComponent()`](/api/general#definecomponent):
+TypeScript'in bileşen seçeneklerinde doğru tür çıkarımı (type inference) yapabilmesi için bileşenleri [`defineComponent()`](/api/general#definecomponent) ile tanımlamamız gerekir:
 
 ```ts
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  // type inference enabled
+  // tür çıkarımı etkin
   props: {
     name: String,
     msg: { type: String, required: true }
@@ -86,41 +86,41 @@ export default defineComponent({
     }
   },
   mounted() {
-    this.name // type: string | undefined
-    this.msg // type: string
-    this.count // type: number
+    this.name // tür: string | undefined
+    this.msg // tür: string
+    this.count // tür: number
   }
 })
 ```
 
-`defineComponent()` also supports inferring the props passed to `setup()` when using Composition API without `<script setup>`:
+Composition API'yi `<script setup>` olmadan kullandığınızda `defineComponent()`, `setup()`'a aktarılan prop'ların türlerini de çıkarabilir:
 
 ```ts
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  // type inference enabled
+  // tür çıkarımı etkin
   props: {
     message: String
   },
   setup(props) {
-    props.message // type: string | undefined
+    props.message // tür: string | undefined
   }
 })
 ```
 
-See also:
+Ayrıca bakınız:
 
-- [Note on webpack Treeshaking](/api/general#note-on-webpack-treeshaking)
-- [type tests for `defineComponent`](https://github.com/vuejs/core/blob/main/packages-private/dts-test/defineComponent.test-d.tsx)
+- [webpack ve Tree-shaking Hakkında Not](/api/general#note-on-webpack-treeshaking)
+- [`defineComponent` için tür testleri](https://github.com/vuejs/core/blob/main/packages-private/dts-test/defineComponent.test-d.tsx)
 
 :::tip
-`defineComponent()` also enables type inference for components defined in plain JavaScript.
+`defineComponent()`, düz JavaScript ile tanımlanan bileşenlerde de tür çıkarımı sağlar.
 :::
 
-### Usage in Single-File Components {#usage-in-single-file-components}
+### Tek Dosyalı Bileşenlerde Kullanım {#usage-in-single-file-components}
 
-To use TypeScript in SFCs, add the `lang="ts"` attribute to `<script>` tags. When `lang="ts"` is present, all template expressions also enjoy stricter type checking.
+SFC'lerde TypeScript kullanmak için `<script>` etiketlerine `lang="ts"` niteliğini ekleyin. `lang="ts"` kullanıldığında tüm şablon ifadeleri de daha sıkı tür denetiminden geçer.
 
 ```vue
 <script lang="ts">
@@ -136,32 +136,32 @@ export default defineComponent({
 </script>
 
 <template>
-  <!-- type checking and auto-completion enabled -->
+  <!-- tür denetimi ve otomatik tamamlama etkin -->
   {{ count.toFixed(2) }}
 </template>
 ```
 
-`lang="ts"` can also be used with `<script setup>`:
+`lang="ts"` niteliğini `<script setup>` ile de kullanabilirsiniz:
 
 ```vue
 <script setup lang="ts">
-// TypeScript enabled
+// TypeScript etkin
 import { ref } from 'vue'
 
 const count = ref(1)
 </script>
 
 <template>
-  <!-- type checking and auto-completion enabled -->
+  <!-- tür denetimi ve otomatik tamamlama etkin -->
   {{ count.toFixed(2) }}
 </template>
 ```
 
-### TypeScript in Templates {#typescript-in-templates}
+### Şablonlarda TypeScript {#typescript-in-templates}
 
-The `<template>` also supports TypeScript in binding expressions when `<script lang="ts">` or `<script setup lang="ts">` is used. This is useful in cases where you need to perform type casting in template expressions.
+`<script lang="ts">` veya `<script setup lang="ts">` kullandığınızda `<template>`, bağlama ifadelerinde de TypeScript'i destekler. Bu destek, şablon ifadelerinde tür dönüştürme (type casting) yapmanız gerektiğinde işe yarar.
 
-Here's a contrived example:
+Bunu göstermek için kurgulanmış bir örnek:
 
 ```vue
 <script setup lang="ts">
@@ -169,12 +169,12 @@ let x: string | number = 1
 </script>
 
 <template>
-  <!-- error because x could be a string -->
+  <!-- x bir dize olabileceği için hata verir -->
   {{ x.toFixed(2) }}
 </template>
 ```
 
-This can be worked around with an inline type cast:
+Bu hatayı satır içi tür dönüştürmeyle aşabilirsiniz:
 
 ```vue{6}
 <script setup lang="ts">
@@ -187,21 +187,21 @@ let x: string | number = 1
 ```
 
 :::tip
-If using Vue CLI or a webpack-based setup, TypeScript in template expressions requires `vue-loader@^16.8.0`.
+Vue CLI veya webpack tabanlı bir kurulum kullanıyorsanız şablon ifadelerinde TypeScript kullanmak için `vue-loader@^16.8.0` gerekir.
 :::
 
-### Usage with TSX {#usage-with-tsx}
+### TSX ile Kullanım {#usage-with-tsx}
 
-Vue also supports authoring components with JSX / TSX. Details are covered in the [Render Function & JSX](/guide/extras/render-function.html#jsx-tsx) guide.
+Vue, JSX veya TSX ile bileşen yazmayı da destekler. Ayrıntılar [Render Fonksiyonları ve JSX](/guide/extras/render-function.html#jsx-tsx) rehberinde yer alır.
 
-## Generic Components {#generic-components}
+## Generic Bileşenler {#generic-components}
 
-Generic components are supported in two cases:
+Vue, generic bileşenleri iki durumda destekler:
 
-- In SFCs: [`<script setup>` with the `generic` attribute](/api/sfc-script-setup.html#generics)
-- Render function / JSX components: [`defineComponent()`'s function signature](/api/general.html#function-signature)
+- SFC'lerde [`generic` niteliğine sahip `<script setup>`](/api/sfc-script-setup.html#generics) ile
+- Render fonksiyonu (render function) veya JSX kullanan bileşenlerde [`defineComponent()`'in fonksiyon imzası](/api/general.html#function-signature) ile
 
-## API-Specific Recipes {#api-specific-recipes}
+## API'ye Özgü Kullanım Örnekleri {#api-specific-recipes}
 
-- [TS with Composition API](./composition-api)
-- [TS with Options API](./options-api)
+- [Composition API ile TS](./composition-api)
+- [Options API ile TS](./options-api)

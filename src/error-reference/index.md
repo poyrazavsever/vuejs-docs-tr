@@ -9,22 +9,22 @@ onMounted(() => {
 })
 </script>
 
-# Production Error Code Reference {#error-reference}
+# Üretim Hata Kodu Referansı {#error-reference}
 
-## Runtime Errors {#runtime-errors}
+## Çalışma Zamanı Hataları {#runtime-errors}
 
-In production builds, the 3rd argument passed to the following error handler APIs will be a short code instead of the full information string:
+Üretim derlemelerinde, aşağıdaki hata işleyici API'lerine aktarılan 3. argüman tam bilgi metni yerine kısa bir kod olur:
 
 - [`app.config.errorHandler`](/api/application#app-config-errorhandler)
 - [`onErrorCaptured`](/api/composition-api-lifecycle#onerrorcaptured) (Composition API)
 - [`errorCaptured`](/api/options-lifecycle#errorcaptured) (Options API)
 
-The following table maps the codes to their original full information strings.
+Aşağıdaki tablo, kodların hangi tam bilgi metnine karşılık geldiğini gösterir.
 
 <ErrorsTable kind="runtime" :errors="data.runtime" :highlight="highlight" />
 
-## Compiler Errors {#compiler-errors}
+## Derleyici Hataları {#compiler-errors}
 
-The following table provides a mapping of the production compiler error codes to their original messages.
+Aşağıdaki tablo, üretimdeki derleyici hata kodlarının hangi özgün mesaja karşılık geldiğini gösterir.
 
 <ErrorsTable kind="compiler" :errors="data.compiler" :highlight="highlight" />

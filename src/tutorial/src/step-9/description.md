@@ -1,8 +1,8 @@
-# Lifecycle and Template Refs {#lifecycle-and-template-refs}
+# Yaşam Döngüsü ve Şablon Ref'leri {#lifecycle-and-template-refs}
 
-So far, Vue has been handling all the DOM updates for us, thanks to reactivity and declarative rendering. However, inevitably there will be cases where we need to manually work with the DOM.
+Şimdiye kadar Vue, tepkisellik (reactivity) ve bildirimsel (declarative) render etme sayesinde tüm DOM güncellemelerini bizim yerimize yaptı. Ancak er ya da geç DOM üzerinde kendimiz işlem yapmak zorunda kalacağız.
 
-We can request a **template ref** - i.e. a reference to an element in the template - using the <a target="_blank" href="/api/built-in-special-attributes.html#ref">special `ref` attribute</a>:
+<a target="_blank" href="/api/built-in-special-attributes.html#ref">Özel `ref` niteliğini</a> kullanarak bir **şablon ref'i** (template ref), yani şablondaki bir elementin referansını isteyebiliriz:
 
 ```vue-html
 <p ref="pElementRef">hello</p>
@@ -10,7 +10,7 @@ We can request a **template ref** - i.e. a reference to an element in the templa
 
 <div class="composition-api">
 
-To access the ref, we need to declare<span class="html"> and expose</span> a ref with matching name:
+Şablon ref'ine erişmek için aynı adı taşıyan bir ref tanımlamamız<span class="html"> ve bu ref'i dışa açmamız</span> gerekir:
 
 <div class="sfc">
 
@@ -33,9 +33,9 @@ setup() {
 
 </div>
 
-Notice the ref is initialized with `null` value. This is because the element doesn't exist yet when <span class="sfc">`<script setup>`</span><span class="html">`setup()`</span> is executed. The template ref is only accessible after the component is **mounted**.
+Ref'in başlangıç değerinin `null` olduğuna dikkat edin. Bunun nedeni, <span class="sfc">`<script setup>`</span><span class="html">`setup()`</span> çalıştığında elementin henüz var olmamasıdır. Şablon ref'ine yalnızca bileşen **mount edildikten** sonra erişilebilir.
 
-To run code after mount, we can use the `onMounted()` function:
+Bileşen mount edildikten sonra kod çalıştırmak için `onMounted()` fonksiyonunu kullanabiliriz:
 
 <div class="sfc">
 
@@ -43,7 +43,7 @@ To run code after mount, we can use the `onMounted()` function:
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  // component is now mounted.
+  // bileşen artık mount edildi.
 })
 ```
 
@@ -56,7 +56,7 @@ import { onMounted } from 'vue'
 createApp({
   setup() {
     onMounted(() => {
-      // component is now mounted.
+      // bileşen artık mount edildi.
     })
   }
 })
@@ -67,16 +67,16 @@ createApp({
 
 <div class="options-api">
 
-The element will be exposed on `this.$refs` as `this.$refs.pElementRef`. However, you can only access it after the component is **mounted**.
+Element, `this.$refs` nesnesinde `this.$refs.pElementRef` olarak dışa açılır. Ancak elemente yalnızca bileşen **mount edildikten** sonra erişebilirsiniz.
 
-To run code after mount, we can use the `mounted` option:
+Bileşen mount edildikten sonra kod çalıştırmak için `mounted` seçeneğini kullanabiliriz:
 
 <div class="sfc">
 
 ```js
 export default {
   mounted() {
-    // component is now mounted.
+    // bileşen artık mount edildi.
   }
 }
 ```
@@ -87,7 +87,7 @@ export default {
 ```js
 createApp({
   mounted() {
-    // component is now mounted.
+    // bileşen artık mount edildi.
   }
 })
 ```
@@ -95,6 +95,6 @@ createApp({
 </div>
 </div>
 
-This is called a **lifecycle hook** - it allows us to register a callback to be called at certain times of the component's lifecycle. There are other hooks such as <span class="options-api">`created` and `updated`</span><span class="composition-api">`onUpdated` and `onUnmounted`</span>. Check out the <a target="_blank" href="/guide/essentials/lifecycle.html#lifecycle-diagram">Lifecycle Diagram</a> for more details.
+Buna **yaşam döngüsü kancası** (lifecycle hook) denir. Bu kanca, bileşenin yaşam döngüsünün belirli anlarında çağrılacak bir callback kaydetmemizi sağlar. <span class="options-api">`created` ve `updated`</span><span class="composition-api">`onUpdated` ve `onUnmounted`</span> gibi başka kancalar da vardır. Ayrıntıları rehberin <a target="_blank" href="/guide/essentials/lifecycle.html#lifecycle-diagram">Yaşam Döngüsü Diyagramı</a> bölümünde bulabilirsiniz.
 
-Now, try to add <span class="options-api">a `mounted`</span><span class="composition-api">an `onMounted`</span> hook, access the `<p>` via <span class="options-api">`this.$refs.pElementRef`</span><span class="composition-api">`pElementRef.value`</span>, and perform some direct DOM operations on it (e.g. changing its `textContent`).
+Şimdi bir <span class="options-api">`mounted`</span><span class="composition-api">`onMounted`</span> kancası eklemeyi, <span class="options-api">`this.$refs.pElementRef`</span><span class="composition-api">`pElementRef.value`</span> üzerinden `<p>` elementine erişmeyi ve bu element üzerinde doğrudan DOM işlemleri yapmayı deneyin (`textContent` değerini değiştirmek gibi).

@@ -1,6 +1,6 @@
-# Slots {#slots}
+# Slot'lar {#slots}
 
-In addition to passing data via props, the parent component can also pass down template fragments to the child via **slots**:
+Üst bileşen, alt bileşene prop'larla veri aktarabildiği gibi **slot'larla** şablon parçaları da aktarabilir:
 
 <div class="sfc">
 
@@ -21,12 +21,12 @@ In addition to passing data via props, the parent component can also pass down t
 
 </div>
 
-In the child component, it can render the slot content from the parent using the `<slot>` element as outlet:
+Alt bileşen, `<slot>` elementini slot çıkış noktası (slot outlet) olarak kullanıp üst bileşenden gelen slot içeriğini render edebilir:
 
 <div class="sfc">
 
 ```vue-html
-<!-- in child template -->
+<!-- alt bileşenin şablonunda -->
 <slot/>
 ```
 
@@ -34,16 +34,16 @@ In the child component, it can render the slot content from the parent using the
 <div class="html">
 
 ```vue-html
-<!-- in child template -->
+<!-- alt bileşenin şablonunda -->
 <slot></slot>
 ```
 
 </div>
 
-Content inside the `<slot>` outlet will be treated as "fallback" content: it will be displayed if the parent did not pass down any slot content:
+`<slot>` etiketleri arasına yazılanlar "yedek içerik" olarak kullanılır. Üst bileşen herhangi bir slot içeriği aktarmadığında bu içerik gösterilir:
 
 ```vue-html
 <slot>Fallback content</slot>
 ```
 
-Currently we are not passing any slot content to `<ChildComp>`, so you should see the fallback content. Let's provide some slot content to the child while making use of the parent's `msg` state.
+Şu anda `<ChildComp>` bileşenine herhangi bir slot içeriği aktarmıyoruz, bu yüzden yedek içeriği görmeniz gerekir. Üst bileşenin `msg` durumunu (state) kullanarak alt bileşene slot içeriği sağlayalım.
