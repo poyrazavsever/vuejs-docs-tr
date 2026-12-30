@@ -759,7 +759,7 @@ const finalPrice = computed(() => basePrice.value - discount.value)
 
 **Boş olmayan HTML nitelik değerleri her zaman tırnak içinde olmalıdır (tek veya çift, JS'te hangisi kullanılmıyorsa).**
 
-HTML'de boşluk içermeyen nitelik değerlerinin tırnak içinde olması gerekmez. Ancak bu alışkanlık çoğu zaman boşluklardan _kaçınmaya_ yol açar ve nitelik değerlerini daha az okunabilir kılar.
+HTML'de boşluk içermeyen nitelik değerlerinin tırnak içinde olması gerekmez. Ancak tırnak kullanmamak çoğu zaman boşluklardan _kaçınmaya_ yol açar ve nitelik değerlerini daha az okunabilir kılar.
 
 <div class="style-example style-example-bad">
 <h3>Kötü</h3>

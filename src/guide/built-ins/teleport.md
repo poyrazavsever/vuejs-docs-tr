@@ -148,7 +148,7 @@ const open = ref(false)
 Animasyonlu modal pencereler oluşturmak için `<Teleport>` ile [`<Transition>`](./transition) bileşenlerini birlikte kullanabilirsiniz. [Örneği inceleyin](/examples/#modal).
 
 :::tip
-`<Teleport>` bileşeni mount edildiğinde `to` hedefinin zaten DOM'da bulunması gerekir. İdeal olarak hedef, Vue uygulamasının tamamının dışında kalan bir element olmalıdır. Vue'nun render ettiği başka bir elementi hedefliyorsanız o elementin `<Teleport>` bileşeninden önce mount edildiğinden emin olmanız gerekir. Sunucu tarafında render etme (SSR) kullanıyorsanız [SSR Sırasında Teleport Kullanımı](/guide/scaling-up/ssr#teleports) bölümüne bakın.
+`<Teleport>` bileşeni mount edildiğinde `to` hedefinin zaten DOM'da bulunması gerekir. İdeal olarak hedef, Vue uygulamasının tamamının dışında kalan bir element olmalıdır. Vue'nun render ettiği başka bir elementi hedefliyorsanız o elementin `<Teleport>` bileşeninden önce mount edildiğinden emin olmanız gerekir. Sunucu tarafında render etme (SSR) kullanıyorsanız [Teleport'lar](/guide/scaling-up/ssr#teleports) bölümüne bakın.
 :::
 
 ## Bileşenlerle Kullanım {#using-with-components}
@@ -211,4 +211,4 @@ Hedef elementin Teleport ile aynı mount veya güncelleme turunda (tick) render 
 **İlgili Bağlantılar**
 
 - [`<Teleport>` API referansı](/api/built-in-components#teleport)
-- [SSR Sırasında Teleport Kullanımı](/guide/scaling-up/ssr#teleports)
+- SSR rehberinde [Teleport'lar](/guide/scaling-up/ssr#teleports)

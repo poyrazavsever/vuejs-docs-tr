@@ -8,8 +8,8 @@
   </div>
   <ul v-show="isOpen" v-if="isFolder">
     <!--
-      Bir bileşen (component), "name" özelliğini (SFC kullanılıyorsa dosya adından çıkarılır) kullanarak
-      kendi kendini özyinelemeli (recursive) bir şekilde ekrana basabilir (render).
+      Bir bileşen, "name" seçeneğini kullanarak kendini özyinelemeli
+      olarak render edebilir (SFC kullanılıyorsa ad, dosya adından çıkarılır)
     -->
     <TreeItem
       class="item"

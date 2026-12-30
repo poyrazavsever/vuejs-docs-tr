@@ -1,2 +1,1 @@
-Kendi kendini özyinelemeli (recursive) olarak ekrana basan (render) iç içe geçmiş bir ağaç (tree) bileşeni.
-Bir öğenin üzerine çift tıklayarak onu bir klasöre dönüştürebilirsiniz.
+Kendini özyinelemeli olarak render eden, iç içe bir ağaç bileşeni. Bir öğeye çift tıklayarak onu klasöre dönüştürebilirsiniz.

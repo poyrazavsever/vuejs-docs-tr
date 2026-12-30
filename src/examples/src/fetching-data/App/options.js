@@ -8,12 +8,12 @@ export default {
   }),
 
   created() {
-    // bileşen oluşturulduğunda (init) veriyi çekiyoruz
+    // başlangıçta veriyi çek
     this.fetchData()
   },
 
   watch: {
-    // currentBranch her değiştiğinde veriyi yeniden çekiyoruz
+    // currentBranch her değiştiğinde veriyi yeniden çek
     currentBranch: 'fetchData'
   },
 

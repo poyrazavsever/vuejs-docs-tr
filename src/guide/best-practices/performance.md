@@ -41,13 +41,13 @@ Sayfa yükleme performansını optimize etmenin framework'ten bağımsız birço
 
 ### Doğru Mimariyi Seçmek {#choosing-the-right-architecture}
 
-Kullanım senaryonuz sayfa yükleme performansına duyarlıysa, uygulamayı tamamen istemci tarafında çalışan bir SPA olarak dağıtmaktan kaçının. Sunucunuzun, kullanıcıların görmek istediği içeriği içeren HTML'i doğrudan göndermesi gerekir. Tamamen istemci tarafında gerçekleştirilen render işlemi, içeriğe ulaşma süresini (time-to-content) olumsuz etkiler. Bu durum, [Sunucu Tarafında Render Etme (SSR)](/guide/extras/ways-of-using-vue#fullstack-ssr) veya [Statik Site Üretimi (SSG)](/guide/extras/ways-of-using-vue#jamstack-ssg) ile iyileştirilebilir. Vue ile SSR kullanımını öğrenmek için [SSR rehberine](/guide/scaling-up/ssr) bakın. Uygulamanızın yoğun etkileşim gereksinimleri yoksa, geleneksel bir backend sunucusu ile HTML'i render edip, ardından istemci tarafında Vue ile zenginleştirme yaklaşımını da tercih edebilirsiniz.
+Kullanım senaryonuz sayfa yükleme performansına duyarlıysa, uygulamayı tamamen istemci tarafında çalışan bir SPA olarak dağıtmaktan kaçının. Sunucunuzun, kullanıcıların görmek istediği içeriği içeren HTML'i doğrudan göndermesi gerekir. Tamamen istemci tarafında gerçekleştirilen render işlemi, içeriğe erişim süresini (time-to-content) olumsuz etkiler. Bu durum, [Sunucu Tarafında Render Etme (SSR)](/guide/extras/ways-of-using-vue#fullstack-ssr) veya [Statik Site Üretimi (SSG)](/guide/extras/ways-of-using-vue#jamstack-ssg) ile iyileştirilebilir. Vue ile SSR kullanımını öğrenmek için [SSR rehberine](/guide/scaling-up/ssr) bakın. Uygulamanızın yoğun etkileşim gereksinimleri yoksa, geleneksel bir backend sunucusu ile HTML'i render edip, ardından istemci tarafında Vue ile zenginleştirme yaklaşımını da tercih edebilirsiniz.
 
 Ana uygulamanız bir SPA olmak zorundaysa ama pazarlama sayfaları da içeriyorsa (açılış, hakkımızda, blog), bunları ayrı dağıtın! Pazarlama sayfalarınız ideal olarak SSG kullanılarak minimum JS içeren statik HTML olarak dağıtılmalıdır.
 
 ### Bundle Boyutu ve Tree-shaking {#bundle-size-and-tree-shaking}
 
-Sayfa yükleme performansını iyileştirmenin en etkili yollarından biri daha küçük JavaScript bundle'ları yayınlamaktır. Vue kullanırken bundle boyutunu azaltmanın birkaç yolu:
+Sayfa yükleme performansını iyileştirmenin en etkili yollarından biri daha küçük JavaScript bundle'ları yayımlamaktır. Vue kullanırken bundle boyutunu azaltmanın birkaç yolu:
 
 - Mümkünse bir derleme adımı (build step) kullanın.
 
@@ -83,8 +83,8 @@ Tembel yükleme, ilk sayfa yüklemesinden hemen sonra ihtiyaç duyulmayan özell
 import { defineAsyncComponent } from 'vue'
 
 // Foo.vue ve bağımlılıkları için ayrı bir parça oluşturulur.
-// asenkron bileşen sayfada render edildiğinde
-// yalnızca o anda talep üzerine indirilir.
+// Bu parça yalnızca asenkron bileşen sayfada
+// render edildiğinde, talep üzerine indirilir.
 const Foo = defineAsyncComponent(() => import('./Foo.vue'))
 ```
 
@@ -103,7 +103,7 @@ Vue'da bir alt bileşen, yalnızca aldığı prop'lardan en az biri değiştiği
   :active-id="activeId" />
 ```
 
-`<ListItem>` bileşeninin içinde, o anda aktif olan öğenin kendisi olup olmadığını belirlemek için `id` ve `activeId` prop'larını kullanır. Bu çalışır ama sorun şudur: `activeId` her değiştiğinde listedeki **her** `<ListItem>` güncellenmek zorunda kalır!
+`<ListItem>` bileşeni, o anda aktif olan öğenin kendisi olup olmadığını belirlemek için `id` ve `activeId` prop'larını kullanır. Bu çalışır ama sorun şudur: `activeId` her değiştiğinde listedeki **her** `<ListItem>` güncellenmek zorunda kalır!
 
 İdeal olarak yalnızca aktif durumu değişen öğeler güncellenmelidir. Bunu, aktif durum hesaplamasını üst bileşene taşıyıp `<ListItem>`'ın doğrudan bir `active` prop'u kabul etmesini sağlayarak başarabiliriz:
 
@@ -114,7 +114,7 @@ Vue'da bir alt bileşen, yalnızca aldığı prop'lardan en az biri değiştiği
   :active="item.id === activeId" />
 ```
 
-Artık çoğu bileşen için `active` prop'u, `activeId` değiştiğinde aynı kalır; bu yüzden güncellenmelerine gerek kalmaz. Genel olarak amaç, alt bileşenlere geçirilen prop'ları olabildiğince kararlı tutmaktır.
+Artık çoğu bileşen için `active` prop'u, `activeId` değiştiğinde aynı kalır; bu yüzden güncellenmelerine gerek kalmaz. Genel olarak amaç, alt bileşenlere aktarılan prop'ları olabildiğince kararlı tutmaktır.
 
 ### `v-once` {#v-once}
 

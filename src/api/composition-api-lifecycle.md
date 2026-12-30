@@ -204,10 +204,10 @@ Alt ağaçtaki bir bileşenden yayılan bir hata yakalandığında çağrılacak
   - Özel yönerge kancaları
   - Geçiş kancaları
 
-  Kanca üç argüman alır: hata, hatayı tetikleyen bileşen örneği ve hata kaynağının türünü belirten bir bilgi metni.
+  Kanca üç argüman alır: hata, hatayı tetikleyen bileşen örneği ve hata kaynağının türünü belirten bir dize.
 
   :::tip
-  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Hata Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
+  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Üretim Hata Kodu Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
   :::
 
   Kullanıcıya bir hata durumu göstermek için `onErrorCaptured()` içinde bileşenin durumunu değiştirebilirsiniz. Ancak bileşen hata durumundayken hataya neden olan içeriği yeniden render etmemelidir. Aksi hâlde bileşen sonsuz bir render döngüsüne girer.
@@ -218,11 +218,11 @@ Alt ağaçtaki bir bileşenden yayılan bir hata yakalandığında çağrılacak
 
   - Uygulama düzeyinde [`app.config.errorHandler`](/api/application#app-config-errorhandler) tanımlıysa varsayılan olarak tüm hatalar bu işleyiciye de gönderilir. Böylece tüm hataları bir analiz hizmetine tek bir yerden bildirebilirsiniz.
 
-  - Bir bileşenin kalıtım zincirinde veya üst bileşen zincirinde birden fazla `errorCaptured` kancası varsa aynı hata için hepsi aşağıdan yukarıya doğru sırayla çağrılır. Bu, yerel DOM olaylarındaki yukarı yayılma (bubbling) mekanizmasına benzer.
+  - Bir bileşenin kalıtım zincirinde veya üst bileşen zincirinde birden fazla `errorCaptured` kancası varsa aynı hata için hepsi aşağıdan yukarıya doğru sırayla çağrılır. Bu, native DOM olaylarındaki yukarı yayılma (bubbling) mekanizmasına benzer.
 
   - `errorCaptured` kancasının kendisi hata fırlatırsa hem bu hata hem de yakalanan asıl hata `app.config.errorHandler` işleyicisine gönderilir.
 
-  - Bir `errorCaptured` kancası, hatanın daha fazla yayılmasını önlemek için `false` döndürebilir. Bu, “Bu hata ele alındı ve yok sayılmalı.” anlamına gelir. Böylece bu hata için başka hiçbir `errorCaptured` kancası veya `app.config.errorHandler` işleyicisi çağrılmaz.
+  - Bir `errorCaptured` kancası, hatanın daha fazla yayılmasını önlemek için `false` döndürebilir. Bu, "Bu hata ele alındı ve yok sayılmalı" anlamına gelir. Böylece bu hata için başka hiçbir `errorCaptured` kancası veya `app.config.errorHandler` işleyicisi çağrılmaz.
 
 ## onRenderTracked() <sup class="vt-badge dev-only" /> {#onrendertracked}
 

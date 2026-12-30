@@ -8,7 +8,7 @@ outline: deep
 
 ## Nitelik Kalıtımı {#attribute-inheritance}
 
-Bir bileşene geçirilen ancak o bileşenin [props](./props) veya [emits](./events#declaring-emitted-events) bildirimlerinde açıkça yer almayan niteliklere ya da `v-on` olay dinleyicilerine aktarılan nitelik (fallthrough attribute) denir. `class`, `style` ve `id` nitelikleri sık karşılaşılan örneklerdir.
+Bir bileşene verilen ancak o bileşenin [props](./props) veya [emits](./events#declaring-emitted-events) bildirimlerinde açıkça yer almayan niteliklere ya da `v-on` olay dinleyicilerine aktarılan nitelik (fallthrough attribute) denir. `class`, `style` ve `id` nitelikleri sık karşılaşılan örneklerdir.
 
 Bir bileşen tek bir kök element render ettiğinde Vue, aktarılan nitelikleri otomatik olarak kök elementin niteliklerine ekler. Örneğin `<MyButton>` bileşeninin şablonu şöyle olsun:
 
@@ -175,7 +175,7 @@ export default {
 }
 ```
 
-Buradaki `attrs` nesnesi aktarılan niteliklerin her zaman en güncel hâlini yansıtır. Ancak performans nedeniyle tepkisel değildir. Bu nesnedeki değişiklikleri izleyici (watcher) ile takip edemezsiniz. Tepkiselliğe (reactivity) ihtiyacınız varsa bir prop kullanın. Alternatif olarak her güncellemede `attrs` nesnesinin güncel değerleriyle yan etki (side effect) oluşturmak için `onUpdated()` kullanabilirsiniz.
+Buradaki `attrs` nesnesi aktarılan niteliklerin her zaman en güncel hâlini yansıtır. Ancak performans nedeniyle tepkisel değildir. Bu nesnedeki değişiklikleri izleyici (watcher) ile takip edemezsiniz. Tepkiselliğe (reactivity) ihtiyacınız varsa bir prop kullanın. Alternatif olarak her güncellemede `attrs` nesnesinin güncel değerleriyle bir yan etki (side effect) çalıştırmak için `onUpdated()` kullanabilirsiniz.
 
 </div>
 

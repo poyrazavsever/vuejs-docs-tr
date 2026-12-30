@@ -30,7 +30,7 @@ Vue, [MIT Lisansı](https://opensource.org/licenses/MIT) altında yayımlanan ö
 
 ## Vue hangi tarayıcıları destekliyor? {#what-browsers-does-vue-support}
 
-Vue'nun en son sürümü (3.x) yalnızca [yerel ES2016 desteği olan tarayıcıları](https://caniuse.com/es2016) destekler. IE11 bunların dışındadır. Vue 3.x, eski tarayıcılarda polyfill ile sağlanamayan ES2016 özelliklerini kullanır. Bu nedenle eski tarayıcıları desteklemeniz gerekiyorsa bunun yerine Vue 2.x kullanmanız gerekir.
+Vue'nun en son sürümü (3.x) yalnızca [native ES2016 desteği olan tarayıcıları](https://caniuse.com/es2016) destekler. IE11 bunların dışındadır. Vue 3.x, eski tarayıcılarda polyfill ile sağlanamayan ES2016 özelliklerini kullanır. Bu nedenle eski tarayıcıları desteklemeniz gerekiyorsa bunun yerine Vue 2.x kullanmanız gerekir.
 
 ## Vue güvenilir mi? {#is-vue-reliable}
 
@@ -50,7 +50,7 @@ Vue'nun çalışma zamanı performansını otomatik olarak nasıl optimize etti�
 
 ## Vue hafif mi? {#is-vue-lightweight}
 
-Bir derleme aracı (build tool) kullandığınızda kullanmadığınız Vue API'lerinin birçoğu ["tree-shaking"](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking) ile bundle'dan çıkarılabilir. Örneğin yerleşik `<Transition>` bileşenini kullanmazsanız bu bileşen üretim bundle'ına dahil edilmez.
+Derleme aracıyla (build tool) çalıştığınızda, kullanmadığınız Vue API'lerinin birçoğu ["tree-shaking"](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking) ile bundle'dan çıkarılabilir. Örneğin yerleşik `<Transition>` bileşenini kullanmazsanız bu bileşen üretim bundle'ına dahil edilmez.
 
 Yalnızca en temel API'leri kullanan bir "Merhaba Dünya" Vue uygulamasının başlangıç boyutu, kod küçültme (minification) ve Brotli sıkıştırmasından sonra **16kb** civarındadır. Uygulamanın gerçek boyutu, framework'ün isteğe bağlı özelliklerinden kaçını kullandığınıza bağlıdır. Pek olası olmasa da bir uygulama Vue'nun sunduğu tüm özellikleri kullanırsa toplam çalışma zamanı boyutu **27kb** civarındadır.
 
@@ -94,7 +94,7 @@ Vue geliştirildiğinde tarayıcılar henüz Web Bileşenlerini (Web Components)
 
 Web Bileşenleri belirtimleri, custom element tanımlamaya odaklandığı için görece düşük düzeylidir. Vue bir framework olarak DOM'u verimli biçimde render etme, tepkisel durum yönetimi (state management), geliştirme araçları, istemci tarafında yönlendirme ve sunucu tarafında render etme (SSR) gibi daha üst düzey konuları da ele alır.
 
-Vue ayrıca yerel custom element'leri kullanmayı ve bileşenleri yerel custom element olarak dışa aktarmayı tam olarak destekler. Daha fazla ayrıntı için [Vue ve Web Bileşenleri](/guide/extras/web-components) rehberine göz atın.
+Vue ayrıca native custom element'leri kullanmayı ve bileşenleri native custom element olarak dışa aktarmayı tam olarak destekler. Daha fazla ayrıntı için [Vue ve Web Bileşenleri](/guide/extras/web-components) rehberine göz atın.
 
 <!-- ## TODO How does Vue compare to React? -->
 

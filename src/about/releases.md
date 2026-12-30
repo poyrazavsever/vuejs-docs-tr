@@ -64,7 +64,7 @@ En son ön sürümleri `npx install-vue@alpha`, `npx install-vue@beta` veya `npx
 
 ## Kullanımdan Kaldırmalar {#deprecations}
 
-Zaman zaman minör sürümlerde, yeni ve daha iyi alternatifleri olan özellikleri “kullanımdan kaldırılacak” olarak işaretleyebiliriz. Bu özellikler çalışmaya devam eder ve işaretlendikten sonraki ilk majör sürümde kaldırılır.
+Zaman zaman minör sürümlerde, yeni ve daha iyi alternatifleri olan özellikleri "kullanımdan kaldırılacak" olarak işaretleyebiliriz. Bu özellikler çalışmaya devam eder ve işaretlendikten sonraki ilk majör sürümde kaldırılır.
 
 ## RFC'ler {#rfcs}
 

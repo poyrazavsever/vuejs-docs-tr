@@ -14,7 +14,7 @@ DOM olaylarını dinlemek ve tetiklendiklerinde JavaScript çalıştırmak için
 
 İşleyici değeri aşağıdakilerden biri olabilir:
 
-1. **Satır içi işleyiciler:** Olay tetiklendiğinde çalıştırılacak satır içi JavaScript (yerel `onclick` niteliğine benzer).
+1. **Satır içi işleyiciler:** Olay tetiklendiğinde çalıştırılacak satır içi JavaScript (native `onclick` niteliğine benzer).
 
 2. **Metot işleyicileri:** Bileşende tanımlı bir metoda işaret eden özellik adı veya yolu.
 
@@ -70,7 +70,7 @@ const name = ref('Vue.js')
 
 function greet(event) {
   alert(`Hello ${name.value}!`)
-  // `event`, yerel DOM olayıdır
+  // `event`, native DOM olayıdır
   if (event) {
     alert(event.target.tagName)
   }
@@ -90,7 +90,7 @@ methods: {
   greet(event) {
     // metotların içindeki `this`, o anda etkin olan örneği işaret eder
     alert(`Hello ${this.name}!`)
-    // `event`, yerel DOM olayıdır
+    // `event`, native DOM olayıdır
     if (event) {
       alert(event.target.tagName)
     }
@@ -116,7 +116,7 @@ methods: {
 
 </div>
 
-Metot işleyicisi, kendisini tetikleyen yerel DOM Event nesnesini otomatik olarak alır. Yukarıdaki örnekte olayı gönderen elemente `event.target` üzerinden erişebiliyoruz.
+Metot işleyicisi, kendisini tetikleyen native DOM Event nesnesini otomatik olarak alır. Yukarıdaki örnekte olayı gönderen elemente `event.target` üzerinden erişebiliyoruz.
 
 <div class="composition-api">
 
@@ -135,7 +135,7 @@ Ayrıca bakınız: [Olay İşleyicilerine Tür Verme](/guide/typescript/options-
 
 ## Satır İçi İşleyicilerde Metot Çağırma {#calling-methods-in-inline-handlers}
 
-Doğrudan bir metot adına bağlamak yerine, satır içi işleyicide metot da çağırabiliriz. Böylece metoda yerel olay yerine kendi argümanlarımızı geçirebiliriz:
+Doğrudan bir metot adına bağlamak yerine, satır içi işleyicide metot da çağırabiliriz. Böylece metoda native olay yerine kendi argümanlarımızı aktarabiliriz:
 
 <div class="composition-api">
 
@@ -176,7 +176,7 @@ methods: {
 
 ## Satır İçi İşleyicilerde Olay Argümanına Erişim {#accessing-event-argument-in-inline-handlers}
 
-Bazen satır içi işleyicide özgün DOM olayına da erişmemiz gerekir. Olayı özel `$event` değişkeniyle bir metoda geçirebilir veya satır içi bir ok fonksiyonu kullanabilirsiniz:
+Bazen satır içi işleyicide özgün DOM olayına da erişmemiz gerekir. Olayı özel `$event` değişkeniyle bir metoda aktarabilir veya satır içi bir ok fonksiyonu kullanabilirsiniz:
 
 ```vue-html
 <!-- özel $event değişkenini kullanarak -->
@@ -194,7 +194,7 @@ Bazen satır içi işleyicide özgün DOM olayına da erişmemiz gerekir. Olayı
 
 ```js
 function warn(message, event) {
-  // artık yerel olaya erişebiliyoruz
+  // artık native olaya erişebiliyoruz
   if (event) {
     event.preventDefault()
   }
@@ -208,7 +208,7 @@ function warn(message, event) {
 ```js
 methods: {
   warn(message, event) {
-    // artık yerel olaya erişebiliyoruz
+    // artık native olaya erişebiliyoruz
     if (event) {
       event.preventDefault()
     }
@@ -254,7 +254,7 @@ Vue bu sorunu çözmek için `v-on` ile kullanılan **olay değiştiricileri** s
 Değiştiricileri kullanırken sıra önemlidir, çünkü ilgili kod aynı sırayla üretilir. Bu nedenle `@click.prevent.self`, **elementin kendisinde ve alt elementlerinde tıklamanın varsayılan davranışını** engeller. `@click.self.prevent` ise yalnızca elementin kendisinde tıklamanın varsayılan davranışını engeller.
 :::
 
-`.capture`, `.once` ve `.passive` değiştiricileri, [yerel `addEventListener` metodunun seçeneklerine](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#options) karşılık gelir:
+`.capture`, `.once` ve `.passive` değiştiricileri, [native `addEventListener` metodunun seçeneklerine](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#options) karşılık gelir:
 
 ```vue-html
 <!-- olay dinleyicisini eklerken capture modunu kullanır -->
@@ -318,7 +318,7 @@ Fare veya klavye olay dinleyicilerini yalnızca ilgili değiştirici tuş basıl
 - `.meta`
 
 ::: tip Not
-Macintosh klavyelerinde meta, command tuşudur (⌘). Windows klavyelerinde meta, Windows tuşudur (⊞). Sun Microsystems klavyelerinde meta, içi dolu bir elmasla (◆) işaretlenir. Bazı klavyelerde, özellikle MIT ve Lisp makinesi klavyeleri ile Knight klavyesi ve space-cadet klavyesi gibi ardıllarında meta tuşunun üzerinde “META” yazar. Symbolics klavyelerinde ise “META” veya “Meta” yazar.
+Macintosh klavyelerinde meta, command tuşudur (⌘). Windows klavyelerinde meta, Windows tuşudur (⊞). Sun Microsystems klavyelerinde meta, içi dolu bir elmasla (◆) işaretlenir. Bazı klavyelerde, özellikle MIT ve Lisp makinesi klavyeleri ile Knight klavyesi ve space-cadet klavyesi gibi ardıllarında meta tuşunun üzerinde "META" yazar. Symbolics klavyelerinde ise "META" veya "Meta" yazar.
 :::
 
 Örneğin:
@@ -340,7 +340,7 @@ Değiştirici tuşların normal tuşlardan farklı olduğunu unutmayın. `keyup`
 `.exact` değiştiricisi, bir olayı tetiklemek için gereken sistem değiştiricilerinin tam kombinasyonunu belirlemenizi sağlar.
 
 ```vue-html
-<!-- Alt veya Shift tuşuna da basılı olsa bile tetiklenir -->
+<!-- Alt veya Shift tuşu da basılı olsa bile tetiklenir -->
 <button @click.ctrl="onClick">A</button>
 
 <!-- yalnızca Ctrl basılıyken ve başka hiçbir tuş basılı değilken tetiklenir -->

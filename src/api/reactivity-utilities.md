@@ -1,4 +1,4 @@
-# Tepkisellik API'si: Yardımcılar {#reactivity-api-utilities}
+# Tepkisellik: Yardımcılar {#reactivity-api-utilities}
 
 ## isRef() {#isref}
 
@@ -43,7 +43,7 @@ Argüman bir ref ise iç değerini, değilse argümanın kendisini döndürür. 
 
 Değerleri / ref'leri / getter'ları ref'lere normalleştirmek için kullanılabilir (3.3+).
 
-Kaynak tepkisel nesnedeki bir özellik için ref oluşturmak amacıyla da kullanılabilir. Oluşturulan ref, kaynak özelliğiyle eşitlenir: kaynak özelliği değiştirmek ref'i günceller, ref'i değiştirmek de kaynak özelliği günceller.
+Tepkisel bir kaynak nesnenin herhangi bir özelliği için ref oluşturmakta da kullanılabilir. Oluşturulan ref, kaynak özelliğiyle eşitlenir: kaynak özelliği değiştirmek ref'i günceller, ref'i değiştirmek de kaynak özelliği günceller.
 
 - **Tür**
 
@@ -79,7 +79,7 @@ Kaynak tepkisel nesnedeki bir özellik için ref oluşturmak amacıyla da kullan
   toRef(() => props.foo)
 
   // fonksiyon olmayan değerlerden normal ref'ler oluşturur
-  // ref(1) ile eşdeğerdir
+  // ref(1) ile eş değerdir
   toRef(1)
   ```
 
@@ -91,14 +91,14 @@ Kaynak tepkisel nesnedeki bir özellik için ref oluşturmak amacıyla da kullan
     bar: 2
   })
 
-  // orijinal özellikle eşitlenen çift yönlü bir ref
+  // özgün özellikle eşitlenen çift yönlü bir ref
   const fooRef = toRef(state, 'foo')
 
-  // ref'i değiştirmek orijinali günceller
+  // ref'i değiştirmek özgüni günceller
   fooRef.value++
   console.log(state.foo) // 2
 
-  // orijinali değiştirmek de ref'i günceller
+  // özgüni değiştirmek de ref'i günceller
   state.foo++
   console.log(fooRef.value) // 3
   ```
@@ -111,7 +111,7 @@ Kaynak tepkisel nesnedeki bir özellik için ref oluşturmak amacıyla da kullan
 
   Yukarıdaki ref, `state.foo` ile **eşitlenmez** çünkü `ref()` düz bir sayı değeri alır.
 
-  `toRef()`, bir prop'un ref'ini bir composable fonksiyona geçirmek istediğinizde kullanışlıdır:
+  `toRef()`, bir prop'un ref'ini bir composable fonksiyona aktarmak istediğinizde kullanışlıdır:
 
   ```vue
   <script setup>
@@ -120,7 +120,7 @@ Kaynak tepkisel nesnedeki bir özellik için ref oluşturmak amacıyla da kullan
   const props = defineProps(/* ... */)
 
   // `props.foo` değerini bir ref'e dönüştür, ardından
-  // bir composable'a geçir
+  // bir composable'a aktar
   useSomeFeature(toRef(props, 'foo'))
 
   // getter söz dizimi, 3.3+ sürümlerinde önerilir
@@ -128,7 +128,7 @@ Kaynak tepkisel nesnedeki bir özellik için ref oluşturmak amacıyla da kullan
   </script>
   ```
 
-  `toRef` bileşen prop'larıyla kullanıldığında, prop'ları değiştirmeye ilişkin olağan kısıtlamalar geçerliliğini korur. Ref'e yeni bir değer atamaya çalışmak, prop'u doğrudan değiştirmeye çalışmakla eşdeğerdir ve buna izin verilmez. Bu durumda `toRef` yerine `get` ve `set` ile [`computed`](./reactivity-core#computed) kullanmayı düşünebilirsiniz. Daha fazla bilgi için [bileşenlerde `v-model` kullanma](/guide/components/v-model) rehberine bakın.
+  `toRef` bileşen prop'larıyla kullanıldığında, prop'ları değiştirmeye ilişkin olağan kısıtlamalar geçerliliğini korur. Ref'e yeni bir değer atamaya çalışmak, prop'u doğrudan değiştirmeye çalışmakla eş değerdir ve buna izin verilmez. Bu durumda `toRef` yerine `get` ve `set` ile [`computed`](./reactivity-core#computed) kullanmayı düşünebilirsiniz. Daha fazla bilgi için [Bileşende `v-model`](/guide/components/v-model) rehberine bakın.
 
   Nesne özelliği imzası kullanıldığında `toRef()`, kaynak özellik o anda mevcut olmasa bile kullanılabilir bir ref döndürür. Bu, [`toRefs`](#torefs) fonksiyonunun kapsamadığı isteğe bağlı özelliklerle çalışmayı mümkün kılar.
 
@@ -173,7 +173,7 @@ Değerleri / ref'leri / getter'ları değerlere normalleştirir. [unref()](#unre
 
 ## toRefs() {#torefs}
 
-Tepkisel bir nesneyi düz bir nesneye dönüştürür. Ortaya çıkan nesnenin her özelliği, orijinal nesnedeki karşılık gelen özelliğe işaret eden bir ref'tir. Her bir ref [`toRef()`](#toref) ile oluşturulur.
+Tepkisel bir nesneyi düz bir nesneye dönüştürür. Ortaya çıkan nesnenin her özelliği, özgün nesnede kendisine karşılık gelen özelliği gösteren bir ref'tir. Her bir ref [`toRef()`](#toref) ile oluşturulur.
 
 - **Tür**
 
@@ -203,7 +203,7 @@ Tepkisel bir nesneyi düz bir nesneye dönüştürür. Ortaya çıkan nesnenin h
   }
   */
 
-  // Ref ile orijinal özellik birbirine "bağlıdır"
+  // Ref ile özgün özellik birbirine "bağlıdır"
   state.foo++
   console.log(stateAsRefs.foo.value) // 2
 

@@ -1,6 +1,6 @@
 # Sınıf ve Stil Bağlamaları {#class-and-style-bindings}
 
-Veri bağlamada yaygın bir ihtiyaç, bir elementin sınıf listesini ve satır içi stillerini yönetmektir. Hem `class` hem de `style` birer nitelik olduğu için, tıpkı diğer niteliklerde olduğu gibi bunlara da dinamik olarak string değeri atamak için `v-bind` kullanabiliriz. Ancak bu değerleri string birleştirerek oluşturmaya çalışmak zahmetli ve hataya açık olabilir. Bu nedenle Vue, `v-bind` yönergesi (directive) `class` ve `style` ile kullanıldığında özel iyileştirmeler sağlar. İfadeler string'lerin yanı sıra nesne veya dizi de döndürebilir.
+Veri bağlamada yaygın bir ihtiyaç, bir elementin sınıf listesini ve satır içi stillerini yönetmektir. Hem `class` hem de `style` birer nitelik olduğu için, tıpkı diğer niteliklerde olduğu gibi bunlara da dinamik olarak dize değeri atamak için `v-bind` kullanabiliriz. Ancak bu değerleri dizeleri birleştirerek oluşturmaya çalışmak zahmetli ve hataya açık olabilir. Bu nedenle Vue, `v-bind` yönergesi (directive) `class` ve `style` ile kullanıldığında özel iyileştirmeler sağlar. İfadeler dizelerin yanı sıra nesne veya dizi de döndürebilir.
 
 ## HTML Sınıflarını Bağlama {#binding-html-classes}
 
@@ -14,13 +14,13 @@ Veri bağlamada yaygın bir ihtiyaç, bir elementin sınıf listesini ve satır 
 
 ### Nesnelere Bağlama {#binding-to-objects}
 
-Sınıfları dinamik olarak açıp kapatmak için `:class`'a (`v-bind:class` için kısa yazım) bir nesne geçirebiliriz:
+Sınıfları dinamik olarak açıp kapatmak için `:class`'a (`v-bind:class` için kısa yazım) bir nesne aktarabiliriz:
 
 ```vue-html
 <div :class="{ active: isActive }"></div>
 ```
 
-Yukarıdaki söz dizimi, `active` sınıfının bulunup bulunmayacağının, `isActive` veri özelliğinin [doğru değerli](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) (truthy) olup olmamasına göre belirleneceği anlamına gelir.
+Yukarıdaki söz diziminde `active` sınıfının eklenip eklenmeyeceğini, `isActive` veri özelliğinin [doğru değerli](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) (truthy) olup olmaması belirler.
 
 Nesneye daha fazla alan ekleyerek birden fazla sınıfın açılıp kapanmasını sağlayabilirsiniz. Ayrıca `:class` yönergesi, düz `class` niteliğiyle bir arada bulunabilir. Durumumuz (state) şöyle olsun:
 
@@ -194,7 +194,7 @@ Ancak birden fazla koşullu sınıfınız olduğunda bu yazım biraz uzayabilir.
 
 ### Bileşenlerle Kullanımı {#with-components}
 
-> Bu bölüm [Bileşenler](/guide/essentials/component-basics) hakkında bilgi sahibi olduğunuzu varsayar. Dilerseniz bu bölümü atlayıp daha sonra geri dönebilirsiniz.
+> Bu bölüm, [Bileşenlerin Temelleri](/guide/essentials/component-basics) sayfasındaki konuları bildiğinizi varsayar. Dilerseniz bu bölümü atlayıp daha sonra geri dönebilirsiniz.
 
 Tek kök elementi olan bir bileşende `class` niteliğini kullandığınızda bu sınıflar bileşenin kök elementine eklenir ve elementte zaten bulunan sınıflarla birleştirilir.
 
@@ -249,7 +249,7 @@ Bu, şu çıktıyı üretir:
 <span>This is a child component</span>
 ```
 
-Bileşenlerde nitelik kalıtımı hakkında daha fazla bilgiyi [Aktarılan Nitelikler](/guide/components/attrs) (fallthrough attributes) bölümünde bulabilirsiniz.
+Bileşenlerde nitelik kalıtımı hakkında daha fazla bilgiyi [Aktarılan Nitelikler](/guide/components/attrs) (fallthrough attribute) bölümünde bulabilirsiniz.
 
 ## Satır İçi Stilleri Bağlama {#binding-inline-styles}
 
@@ -357,4 +357,4 @@ Bir stil özelliğine birden fazla (ön ekli) değerden oluşan bir dizi sağlay
 <div :style="{ display: ['-webkit-box', '-ms-flexbox', 'flex'] }"></div>
 ```
 
-Bu, dizideki değerlerden yalnızca tarayıcının desteklediği sonuncusunu render eder. Bu örnekte, flexbox'ın ön eksiz sürümünü destekleyen tarayıcılar için `display: flex` render edilir.
+Vue, dizideki değerlerden yalnızca tarayıcının desteklediği sonuncuyu render eder. Bu örnekte, flexbox'ın ön eksiz sürümünü destekleyen tarayıcılar için `display: flex` render edilir.

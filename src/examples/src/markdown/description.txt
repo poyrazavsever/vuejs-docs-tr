@@ -1,1 +1,1 @@
-Basit bir markdown editörü.
+Basit bir Markdown düzenleyicisi.

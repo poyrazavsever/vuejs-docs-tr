@@ -70,7 +70,7 @@
   // `createApp` bir uygulama örneği döndürür
   export { render, createApp }
 
-  // Vue'nun çekirdek API'lerini yeniden dışa aktar
+  // Vue'nun çekirdek API'lerini yeniden dışa aktarın
   export * from '@vue/runtime-core'
   ```
 

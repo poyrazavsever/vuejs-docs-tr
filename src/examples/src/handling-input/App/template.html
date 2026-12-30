@@ -1,21 +1,21 @@
 <!--
-  Şablonların (templates) içinde .value kullanmamıza gerek olmadığına
-  dikkat edin; çünkü ref'ler buralarda otomatik olarak çözülür ("unwrap" edilir).
+  Şablonlarda .value yazmamıza gerek olmadığına dikkat edin,
+  çünkü ref'ler şablonlarda otomatik olarak açılır.
 -->
 <h1>{{ message }}</h1>
 
 <!--
-  Bir metoda/fonksiyona bağlama işlemi.
-  Buradaki @click yazımı aslında v-on:click için kullandığımız bir kısaltmadır.
+  Bir metoda/fonksiyona bağlama.
+  @click söz dizimi, v-on:click için kısa yazımdır.
 -->
 <button @click="reverseMessage">Mesajı Tersine Çevir</button>
 
-<!-- Aynı zamanda satır içi (inline) bir ifade de çalıştırabiliriz -->
+<!-- Satır içi bir ifade de olabilir -->
 <button @click="message += '!'">Sonuna "!" Ekle</button>
 
 <!--
-  Vue ayrıca, e.preventDefault() ve e.stopPropagation()
-  gibi sıkça ihtiyaç duyulan işlemler için bize belirleyiciler (modifiers) de sunar.
+  Vue, e.preventDefault() ve e.stopPropagation()
+  gibi sık yapılan işlemler için değiştiriciler de sunar.
 -->
 <a href="https://vuejs.org" @click.prevent="notify">
   A link with e.preventDefault()

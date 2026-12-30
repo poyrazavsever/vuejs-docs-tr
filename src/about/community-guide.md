@@ -70,7 +70,7 @@ Forumda ve sohbette soru yanıtlayıp kaynak paylaşmanın dışında, bilginizi
 
 Umarım şu anda bu cümleyi tercih ettiğiniz dilde okuyorsunuzdur. Öyle değilse bu metni tercih ettiğiniz dile çevirmemize yardımcı olmak ister misiniz?
 
-Nasıl katkıda bulunabileceğinizle ilgili ayrıntılar için [Çeviriye Yardım Edin!](/translations/) sayfasına bakın.
+Nasıl katkıda bulunabileceğinizle ilgili ayrıntılar için [Çeviriler](/translations/) sayfasına bakın.
 
 ### Topluluk Lideri Olun {#become-a-community-leader}
 

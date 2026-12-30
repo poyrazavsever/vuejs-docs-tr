@@ -16,11 +16,11 @@ const app = createApp({
 
 `createApp` fonksiyonuna verdiğimiz nesne aslında bir bileşendir. Her uygulama, alt bileşen olarak başka bileşenler içerebilen bir "kök bileşen" gerektirir.
 
-Tek Dosyalı Bileşenler (Single-File Components) kullanıyorsanız kök bileşeni genellikle başka bir dosyadan içe aktarırız:
+Tek Dosyalı Bileşenler (Single-File Component) kullanırken kök bileşeni genellikle başka bir dosyadan içe aktarırız:
 
 ```js
 import { createApp } from 'vue'
-// Kök bileşen olan App'i tek dosyalı bir bileşenden içe aktarın.
+// Kök bileşen olan App'i bir Tek Dosyalı Bileşenden içe aktarın.
 import App from './App.vue'
 
 const app = createApp(App)
@@ -55,7 +55,7 @@ app.mount('#app')
 
 Uygulamanın kök bileşeninin içeriği, kapsayıcı elementin içinde render edilir. Kapsayıcı elementin kendisi uygulamanın bir parçası sayılmaz.
 
-`.mount()` metodu her zaman tüm uygulama yapılandırmaları ve varlık kayıtları tamamlandıktan sonra çağrılmalıdır. Ayrıca varlık kayıt metotlarından farklı olarak bu metodun uygulama örneğini değil, kök bileşen örneğini döndürdüğünü unutmayın.
+`.mount()` metodu her zaman tüm uygulama yapılandırmaları ve varlık (asset) kayıtları tamamlandıktan sonra çağrılmalıdır. Ayrıca varlık kayıt metotlarından farklı olarak bu metodun uygulama örneğini değil, kök bileşen örneğini döndürdüğünü unutmayın.
 
 ### DOM İçi Kök Bileşen Şablonu {#in-dom-root-component-template}
 

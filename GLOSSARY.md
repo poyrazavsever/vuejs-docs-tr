@@ -102,6 +102,7 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 | render | render etmek | |
 | router / routing | router / yönlendirme | |
 | slot | slot | "Yuva" yazılmaz |
+| native | native | "native DOM olayı", "native HTML elementi". "Yerel" yalnızca "local" karşılığıdır |
 | SSR / SSG / SPA | SSR / SSG / SPA | Açılımı ilk geçişte Türkçe verilir: "sunucu tarafında render etme (SSR)" |
 | store | store | |
 | Suspense, Teleport, Transition, KeepAlive | aynı | Yerleşik bileşen adlarıdır, çevrilmez |
@@ -164,6 +165,10 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 | expose | dışa açmak |
 | fallback content | yedek içerik |
 | global / local | global / yerel |
+| equivalent | eş değer |
+| prefix | ön ek |
+| official | resmî |
+| original | özgün |
 | in-DOM template | DOM içi şablon |
 | nested | iç içe |
 | opt-in / opt-out | isteğe bağlı etkinleştirme / devre dışı bırakma |

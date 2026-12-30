@@ -2,7 +2,7 @@
 
 Vue eğitimine hoş geldiniz!
 
-Bu eğitimin amacı, Vue ile çalışmanın nasıl bir his olduğunu doğrudan tarayıcıda, hızlıca deneyimletmektir. Kapsamlı olmayı hedeflemez ve ilerlemeden önce her şeyi anlamanız gerekmez. Yine de tamamladıktan sonra her konuyu daha ayrıntılı ele alan <a target="_blank" href="/guide/introduction.html">Rehber</a>'i de mutlaka okuyun.
+Bu eğitimin amacı, Vue ile çalışmanın nasıl bir his olduğunu doğrudan tarayıcıda, kısa sürede göstermektir. Kapsamlı olmayı hedeflemez ve ilerlemeden önce her şeyi anlamanız gerekmez. Yine de tamamladıktan sonra her konuyu daha ayrıntılı ele alan <a target="_blank" href="/guide/introduction.html">Rehber</a>'i de mutlaka okuyun.
 
 ## Ön Koşullar {#prerequisites}
 

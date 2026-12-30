@@ -1,4 +1,4 @@
 export default {
-  // component options
-  // declare some reactive state here.
+  // bileşen seçenekleri
+  // burada tepkisel bir durum tanımlayın.
 }

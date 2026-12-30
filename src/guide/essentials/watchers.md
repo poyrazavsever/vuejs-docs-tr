@@ -490,7 +490,7 @@ Argüman olarak verilen `onCleanup`, izleyici örneğine (instance) bağlıdır.
 
 ## Callback'lerin Çalışma Zamanlaması {#callback-flush-timing}
 
-Tepkisel durumu değiştirdiğinizde hem Vue bileşenlerinin güncellenmesini hem de oluşturduğunuz izleyicilerin callback'lerini tetikleyebilirsiniz.
+Tepkisel durumda yaptığınız bir değişiklik, hem Vue bileşenlerinin güncellenmesini hem de oluşturduğunuz izleyicilerin callback'lerini tetikleyebilir.
 
 Bileşen güncellemelerinde olduğu gibi Vue, yinelenen çağrıları önlemek için oluşturduğunuz izleyicilerin callback'lerini toplu olarak işler (batching). Örneğin izlediğimiz bir dizinin sonuna senkron olarak bin öğe eklersek izleyicinin bin kez çalışmasını muhtemelen istemeyiz.
 
@@ -498,7 +498,7 @@ Varsayılan olarak bir izleyicinin callback'i, varsa üst bileşen güncellemele
 
 ### Güncelleme Sonrası İzleyiciler {#post-watchers}
 
-Vue, izleyicinin bağlı olduğu bileşenin DOM'unu güncelledikten **sonra** izleyicinin callback'i içinden bu DOM'a erişmek istiyorsanız `flush: 'post'` seçeneğini belirtmeniz gerekir:
+İzleyicinin callback'inde, bağlı olduğu bileşenin DOM'una Vue bu DOM'u güncelledikten **sonra** erişmek istiyorsanız `flush: 'post'` seçeneğini belirtmeniz gerekir:
 
 <div class="options-api">
 

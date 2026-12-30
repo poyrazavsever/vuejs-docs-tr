@@ -1,2 +1,1 @@
-Burada, dışarıdan bir prop alan ve onu ekrana basan olası en basit bileşen (component) örneğini görebilirsiniz.
-Bileşenler hakkında daha detaylı bilgiyi kılavuzdan öğrenebilirsiniz!
+Burada bir prop alıp onu render eden, olabilecek en basit bileşeni görüyorsunuz. Bileşenler hakkında daha fazla bilgiyi rehberde bulabilirsiniz!

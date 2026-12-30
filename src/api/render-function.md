@@ -24,19 +24,19 @@ Sanal DOM düğümleri (vnode) oluşturur.
   type Slots = { [name: string]: Slot }
   ```
 
-  > Türler, okunabilirlik için sadeleştirilmiştir.
+  > Türler okunabilirlik için sadeleştirilmiştir.
 
 - **Ayrıntılar**
 
-  İlk argüman olarak yerel elementler için bir dize (string), Vue bileşenleri içinse bileşen tanımını verebilirsiniz. İkinci argüman aktarılacak prop'lar, üçüncü argüman ise alt öğelerdir.
+  İlk argüman olarak native elementler için bir dize (string), Vue bileşenleri içinse bileşen tanımını verebilirsiniz. İkinci argüman aktarılacak prop'lar, üçüncü argüman ise alt düğümlerdir.
 
-  Bir bileşen için sanal düğüm oluştururken alt öğeleri slot fonksiyonları olarak aktarmanız gerekir. Bileşen yalnızca varsayılan slot'u bekliyorsa tek bir slot fonksiyonu aktarabilirsiniz. Aksi hâlde slot'ları, slot fonksiyonlarından oluşan bir nesne olarak aktarmanız gerekir.
+  Bir bileşen için sanal düğüm oluştururken alt düğümleri slot fonksiyonları olarak aktarmanız gerekir. Bileşen yalnızca varsayılan slot'u bekliyorsa tek bir slot fonksiyonu aktarabilirsiniz. Aksi hâlde slot'ları, slot fonksiyonlarından oluşan bir nesne olarak aktarmanız gerekir.
 
-  Alt öğeleri bir slot nesnesi olarak vermiyorsanız kullanım kolaylığı için props argümanını atlayabilirsiniz.
+  Alt düğümleri bir slot nesnesi olarak vermiyorsanız kullanım kolaylığı için props argümanını atlayabilirsiniz.
 
 - **Örnek**
 
-  Yerel elementler oluşturma:
+  Native elementler oluşturma:
 
   ```js
   import { h } from 'vue'
@@ -56,14 +56,14 @@ Sanal DOM düğümleri (vnode) oluşturur.
   // olay dinleyicileri onXxx biçiminde aktarılmalıdır
   h('div', { onClick: () => {} })
 
-  // alt öğeler argümanı bir dize olabilir
+  // alt düğümler argümanı bir dize olabilir
   h('div', { id: 'foo' }, 'hello')
 
   // prop yoksa props argümanı atlanabilir
   h('div', 'hello')
   h('div', [h('span', 'hello')])
 
-  // alt öğe dizisi hem sanal düğümler hem de dizeler içerebilir
+  // alt düğüm dizisi hem sanal düğümler hem de dizeler içerebilir
   h('div', ['hello', h('span', 'hello')])
   ```
 
@@ -168,7 +168,7 @@ Bir sanal düğümü klonlar.
 
 ## isVNode() {#isvnode}
 
-Bir değerin sanal düğüm olup olmadığını denetler.
+Bir değerin sanal düğüm olup olmadığını kontrol eder.
 
 - **Tür**
 

@@ -99,14 +99,14 @@ Vue, frontend geliştirmede ihtiyaç duyulan yaygın özelliklerin çoğunu kaps
 
 - Derleme adımı (build step) olmadan statik HTML'i zenginleştirmek
 - Herhangi bir sayfaya Web Bileşenleri olarak gömmek
-- Tek Sayfalı Uygulama (SPA)
+- Tek Sayfalık Uygulama (SPA)
 - Fullstack / Sunucu Tarafında Render Etme (SSR)
 - Jamstack / Statik Site Üretimi (SSG)
 - Masaüstünü, mobili, WebGL'i ve hatta terminali hedeflemek
 
 Bu kavramlar gözünüzü korkutuyorsa endişelenmeyin! Eğitim ve rehber yalnızca temel HTML ve JavaScript bilgisi gerektirir. Bunların hiçbirinde uzman olmadan da anlatılanları takip edebilirsiniz.
 
-Vue'yu kullandığınız teknolojilerle en iyi nasıl bir araya getireceğinizi araştıran deneyimli bir geliştiriciyseniz veya bu terimlerin ne anlama geldiğini merak ediyorsanız, bunları [Vue Kullanım Yolları](/guide/extras/ways-of-using-vue) sayfasında daha ayrıntılı ele alıyoruz.
+Vue'yu kullandığınız teknolojilerle en iyi nasıl bir araya getireceğinizi araştıran deneyimli bir geliştiriciyseniz veya bu terimlerin ne anlama geldiğini merak ediyorsanız [Vue Kullanım Yolları](/guide/extras/ways-of-using-vue) sayfasına göz atın. Orada bu kavramları daha ayrıntılı ele alıyoruz.
 
 Bu esnekliğe rağmen Vue'nun nasıl çalıştığına dair temel bilgi, tüm bu kullanım senaryolarında ortaktır. Şu an yeni başlıyor olsanız bile yol boyunca edindiğiniz bilgiler, ileride daha iddialı hedeflere yöneldiğinizde de işinize yarar. Deneyimliyseniz çözmeye çalıştığınız problemlere göre Vue'dan en uygun şekilde yararlanabilir, aynı üretkenliği koruyabilirsiniz. Vue'ya "Aşamalı Framework" dememizin nedeni budur: sizinle birlikte büyüyebilen ve ihtiyaçlarınıza uyum sağlayabilen bir framework'tür.
 
@@ -248,11 +248,11 @@ Composition API'nin merkezinde ise tepkisel durum değişkenlerini doğrudan fon
 
 Vue'da yeniyseniz genel önerimiz şudur:
 
-- Öğrenme amacıyla, size anlaması daha kolay gelen stili seçin. Temel kavramların çoğu iki stilde de ortaktır. Diğer stili daha sonra istediğiniz zaman öğrenebilirsiniz.
+- Öğrenme aşamasında size daha anlaşılır gelen stili seçin. Temel kavramların çoğu iki stilde de ortaktır. Diğer stili daha sonra istediğiniz zaman öğrenebilirsiniz.
 
 - Üretimde kullanım için:
 
-  - Derleme araçları kullanmıyorsanız veya Vue'yu ağırlıklı olarak aşamalı geliştirme gibi karmaşıklığı düşük senaryolarda kullanmayı planlıyorsanız Options API'yi seçin.
+  - Derleme araçları kullanmıyorsanız veya Vue'yu ağırlıklı olarak aşamalı geliştirme (progressive enhancement) gibi karmaşıklığı düşük senaryolarda kullanmayı planlıyorsanız Options API'yi seçin.
 
   - Vue ile eksiksiz uygulamalar geliştirmeyi planlıyorsanız Composition API + Tek Dosyalı Bileşenler'i seçin.
 

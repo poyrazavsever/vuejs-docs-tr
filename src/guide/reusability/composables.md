@@ -85,7 +85,7 @@ const { x, y } = useMouse()
 
 [Playground'da Deneyin](https://play.vuejs.org/#eNqNkj1rwzAQhv/KocUOGKVzSAIdurVjoQUvJj4XlfgkJNmxMfrvPcmJkkKHLrbu69H7SlrEszFyHFDsxN6drDIeHPrBHGtSvdHWwwKDwzfNHwjQWd1DIbd9jOW3K2qq6aTJxb6pgpl7Dnmg3NS0365YBnLgsTfnxiNHACvUaKe80gTKQeN3sDAIQqjignEhIvKYqMRta1acFVrsKtDEQPLYxuU7cV8Msmg2mdTilIa6gU5p27tYWKKq1c3ENphaPrGFW25+yMXsHWFaFlfiiOSvFIBJjs15QJ5JeWmaL/xYS/Mfpc9YYrPxl52ULOpwhIuiVl9k07Yvsf9VOY+EtizSWfR6xKK6itgkvQ/+fyNs6v4XJXIsPwVL+WprCiL8AEUxw5s=)
 
-Gördüğünüz gibi temel mantık aynı kalır. Mantığı ayrı bir fonksiyona taşıyıp dışa açmak istediğimiz durumu döndürdük. Tıpkı bileşenlerde olduğu gibi composable'larda da [Composition API fonksiyonlarının](/api/#composition-api) tümünü kullanabilirsiniz. Artık `useMouse()` ile fare konumunu istediğiniz bileşende izleyebilirsiniz.
+Gördüğünüz gibi temel mantık aynı kaldı. Mantığı ayrı bir fonksiyona taşıyıp dışa açmak istediğimiz durumu döndürdük. Tıpkı bileşenlerde olduğu gibi composable'larda da [Composition API fonksiyonlarının](/api/#composition-api) tümünü kullanabilirsiniz. Artık `useMouse()` ile fare konumunu istediğiniz bileşende izleyebilirsiniz.
 
 Composable'ların daha ilginç yanı, onları iç içe de kullanabilmenizdir. Bir composable içinden bir ya da birden çok composable çağırabilirsiniz. Böylece bir uygulamanın tamamını bileşenlerden oluşturduğumuz gibi karmaşık mantığı da küçük, birbirinden yalıtılmış parçalardan oluşturabiliriz. Bu deseni mümkün kılan API'lerin bütününe bu yüzden Composition API adını verdik.
 
@@ -358,7 +358,7 @@ Vue 2'den gelen kullanıcılar, bileşen mantığını yeniden kullanılabilir p
 
 2. **Ad alanı çakışmaları**: Farklı kişilerin yazdığı mixin'ler aynı özellik anahtarlarını kaydedip ad alanı (namespace) çakışmalarına yol açabilir. Farklı composable'lardan gelen anahtarlar çakıştığında yapı bozumu ile elde ettiğiniz değişkenleri yeniden adlandırabilirsiniz.
 
-3. **Mixin'ler arasında örtük iletişim**: Birbirleriyle etkileşime girmesi gereken mixin'ler ortak özellik anahtarlarına dayanmak zorundadır. Bu da aralarında örtük bir bağımlılık oluşturur. Composable'larda ise normal fonksiyonlarda olduğu gibi bir composable'ın döndürdüğü değerleri bir başkasına argüman olarak geçirebilirsiniz.
+3. **Mixin'ler arasında örtük iletişim**: Birbirleriyle etkileşime girmesi gereken mixin'ler ortak özellik anahtarlarına dayanmak zorundadır. Bu da aralarında örtük bir bağımlılık oluşturur. Composable'larda ise normal fonksiyonlarda olduğu gibi bir composable'ın döndürdüğü değerleri bir başkasına argüman olarak aktarabilirsiniz.
 
 Bu nedenlerle Vue 3'te mixin kullanmayı artık önermiyoruz. Mixin desteğini yalnızca sürüm geçişini kolaylaştırmak ve kullanıcıların alışkanlıklarını gözetmek için sürdürüyoruz.
 
@@ -370,7 +370,7 @@ Composable'ların render etmeyen bileşenlere göre en önemli avantajı, ek bil
 
 Yalnızca mantığı yeniden kullanacaksanız composable, hem mantığı hem de görsel düzeni yeniden kullanacaksanız bileşen kullanmanızı öneririz.
 
-### React Kancalarıyla Karşılaştırma {#vs-react-hooks}
+### React Hook'larıyla Karşılaştırma {#vs-react-hooks}
 
 React ile deneyiminiz varsa bu yaklaşımın özel React Hook'larına çok benzediğini fark edebilirsiniz. Composition API'yi tasarlarken kısmen React Hook'larından esinlendik. Vue composable'ları mantığı birleştirme olanakları açısından gerçekten de React Hook'larına benzer. Ancak Vue composable'ları, Vue'nun tek tek bağımlılıkları takip eden tepkisellik sistemine dayanır. Bu sistem ile React Hook'larının çalışma modeli arasında temel bir fark vardır. Bu konuyu [Composition API SSS](/guide/extras/composition-api-faq#comparison-with-react-hooks) bölümünde daha ayrıntılı ele alıyoruz.
 

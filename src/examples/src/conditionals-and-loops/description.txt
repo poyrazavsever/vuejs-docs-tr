@@ -1,1 +1,1 @@
-v-if ve v-for yönergelerini (directives) kullanarak, içerikleri belirli koşullara bağlı olarak ya da bir döngü içerisinde ekrana basabiliriz.
+v-if ve v-for yönergelerini (directive) kullanarak içeriği koşula bağlı olarak veya bir döngüyle render edebiliriz.

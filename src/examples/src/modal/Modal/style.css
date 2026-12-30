@@ -34,12 +34,12 @@
 }
 
 /*
- * Aşağıdaki stiller, Vue.js tarafından görünürlükleri değiştirildiğinde
- * transition="modal" niteliğine (attribute) sahip elementlere
+ * Aşağıdaki stiller, transition="modal" niteliğine sahip
+ * elementlere, Vue.js görünürlüklerini değiştirdiğinde
  * otomatik olarak uygulanır.
  *
- * Bu stilleri düzenleyerek modal geçiş (transition) animasyonları üzerinde
- * kolayca denemeler yapabilirsiniz.
+ * Bu stilleri düzenleyerek modal geçişi üzerinde
+ * denemeler yapabilirsiniz.
  */
 
 .modal-enter-from {

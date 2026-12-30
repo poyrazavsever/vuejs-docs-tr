@@ -11,7 +11,7 @@
 ```js
 methods: {
   onInput(e) {
-    // Bir v-on olay işleyicisi, yerel DOM olayını
+    // Bir v-on olay işleyicisi, native DOM olayını
     // argüman olarak alır.
     this.text = e.target.value
   }
@@ -24,7 +24,7 @@ methods: {
 
 ```js
 function onInput(e) {
-  // Bir v-on olay işleyicisi, yerel DOM olayını
+  // Bir v-on olay işleyicisi, native DOM olayını
   // argüman olarak alır.
   text.value = e.target.value
 }

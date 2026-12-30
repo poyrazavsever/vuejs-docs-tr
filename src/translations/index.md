@@ -32,4 +32,4 @@ aside: false
 
 Vue dokümantasyonu yakın zamanda kapsamlı bir revizyondan geçti. Bu nedenle diğer dillerdeki çevirilerin bir kısmı henüz eksik veya yapım aşamasında.
 
-Daha fazla çeviri için topluluk katkılarını memnuniyetle karşılıyoruz. Çeviri çalışmaları GitHub'daki [vuejs-translations](https://github.com/vuejs-translations/) organizasyonu altında yönetilmekte. Katkıda bulunmak istiyorsanız [Çeviri Yönergeleri](https://github.com/vuejs-translations/guidelines/blob/main/README.md) sayfasına göz atabilirsiniz.
+Daha fazla çeviri için topluluk katkılarını memnuniyetle karşılıyoruz. Çeviri çalışmaları GitHub'daki [vuejs-translations](https://github.com/vuejs-translations/) organizasyonu altında yönetiliyor. Katkıda bulunmak istiyorsanız [Çeviri Yönergeleri](https://github.com/vuejs-translations/guidelines/blob/main/README.md) sayfasına göz atabilirsiniz.

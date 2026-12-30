@@ -71,7 +71,7 @@ Yerleşik DOM olaylarının aksine, bileşenlerin emit ettiği olaylar üst elem
 
 ## Olay Argümanları {#event-arguments}
 
-Bazen bir olayla birlikte belirli bir değer emit etmek faydalıdır. Örneğin metnin ne kadar büyütüleceğini `<BlogPost>` bileşeninin belirlemesini isteyebiliriz. Bu durumda değeri `$emit` metoduna ek argüman olarak geçirebiliriz:
+Bazen bir olayla birlikte belirli bir değer emit etmek faydalıdır. Örneğin metnin ne kadar büyütüleceğini `<BlogPost>` bileşeninin belirlemesini isteyebiliriz. Bu durumda değeri `$emit` metoduna ek argüman olarak aktarabiliriz:
 
 ```vue-html
 <button @click="$emit('increaseBy', 1)">
@@ -91,7 +91,7 @@ Olay işleyicisi bir metotsa şöyle yazabiliriz:
 <MyButton @increase-by="increaseCount" />
 ```
 
-Bu durumda değer, metodun ilk parametresi olarak geçirilir:
+Bu durumda değer, metodun ilk parametresi olarak aktarılır:
 
 <div class="options-api">
 
@@ -115,7 +115,7 @@ function increaseCount(n) {
 </div>
 
 :::tip
-`$emit()` metoduna olay adından sonra geçirilen tüm ek argümanlar dinleyiciye iletilir. Örneğin `$emit('foo', 1, 2, 3)` çağrısında dinleyici fonksiyon üç argüman alır.
+`$emit()` metoduna olay adından sonra aktarılan tüm ek argümanlar dinleyiciye iletilir. Örneğin `$emit('foo', 1, 2, 3)` çağrısında dinleyici fonksiyon üç argüman alır.
 :::
 
 ## Emit Edilen Olayları Bildirme {#declaring-emitted-events}
@@ -130,7 +130,7 @@ defineEmits(['inFocus', 'submit'])
 </script>
 ```
 
-`<template>` içinde kullandığımız `$emit` metoduna bileşenin `<script setup>` bölümünden erişilemez. Ancak `defineEmits()`, bunun yerine kullanabileceğimiz eşdeğer bir fonksiyon döndürür:
+`<template>` içinde kullandığımız `$emit` metoduna bileşenin `<script setup>` bölümünden erişilemez. Ancak `defineEmits()`, bunun yerine kullanabileceğimiz eş değer bir fonksiyon döndürür:
 
 ```vue
 <script setup>
@@ -233,7 +233,7 @@ Zorunlu olmasa da bir bileşenin nasıl çalışması gerektiğini daha iyi belg
 
 Prop'ların tür doğrulamasına benzer şekilde, emit edilen bir olay da dizi söz dizimi yerine nesne söz dizimiyle tanımlanmışsa doğrulanabilir.
 
-Doğrulama eklemek için olaya bir fonksiyon atanır. Bu fonksiyon, <span class="options-api">`this.$emit`</span><span class="composition-api">`emit`</span> çağrısına geçirilen argümanları alır ve olayın geçerli olup olmadığını belirten bir boolean döndürür.
+Doğrulama eklemek için olaya bir fonksiyon atanır. Bu fonksiyon, <span class="options-api">`this.$emit`</span><span class="composition-api">`emit`</span> çağrısına aktarılan argümanları alır ve olayın geçerli olup olmadığını belirten bir boolean döndürür.
 
 <div class="composition-api">
 

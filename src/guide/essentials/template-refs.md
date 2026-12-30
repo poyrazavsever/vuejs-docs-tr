@@ -6,7 +6,7 @@ Vue'nun bildirimsel (declarative) render modeli, doğrudan DOM işlemlerinin bü
 <input ref="input">
 ```
 
-`ref`, `v-for` bölümünde ele alınan `key` niteliğine benzer özel bir niteliktir. Belirli bir DOM elementine veya alt bileşen örneğine (instance), mount edildikten sonra doğrudan referans almamızı sağlar. Bu, örneğin bir bileşen mount edildiğinde bir input'a programatik olarak odaklanmak veya bir element üzerinde üçüncü taraf bir kütüphaneyi başlatmak istediğinizde faydalı olabilir.
+`ref`, `v-for` bölümünde ele alınan `key` niteliğine benzer özel bir niteliktir. Belirli bir DOM elementine veya alt bileşen örneğine (instance), mount edildikten sonra doğrudan referans almamızı sağlar. Bu, örneğin bir bileşen mount edildiğinde bir girdi elementine kodla odaklanmak veya bir element üzerinde üçüncü taraf bir kütüphaneyi başlatmak istediğinizde faydalı olabilir.
 
 ## Ref'lere Erişim {#accessing-the-refs}
 
@@ -115,7 +115,7 @@ Ayrıca bakınız: [Şablon Ref'lerine Tür Verme](/guide/typescript/composition
 
 ## Bileşen Üzerinde Ref {#ref-on-component}
 
-> Bu bölüm, [Bileşenler](/guide/essentials/component-basics) hakkında bilgi sahibi olduğunuzu varsayar. İsterseniz bu bölümü şimdilik atlayıp daha sonra geri dönebilirsiniz.
+> Bu bölüm, [Bileşenlerin Temelleri](/guide/essentials/component-basics) sayfasındaki konuları bildiğinizi varsayar. İsterseniz bu bölümü şimdilik atlayıp daha sonra geri dönebilirsiniz.
 
 `ref`, bir alt bileşen üzerinde de kullanılabilir. Bu durumda referans, bileşen örneğine ait olur:
 
@@ -184,11 +184,11 @@ export default {
 
 </div>
 
-<span class="composition-api">Alt bileşen Options API kullanıyorsa veya `<script setup>` kullanmıyorsa, referans verilen örnek</span><span class="options-api">Referans verilen örnek</span> alt bileşenin `this` değeriyle aynı olacaktır. Bu da üst bileşenin, alt bileşenin tüm özellik ve metotlarına tam erişimi olacağı anlamına gelir. Böyle olunca üst ve alt bileşen arasında birbirine sıkı sıkıya bağlı uygulama ayrıntıları ortaya çıkması kolaylaşır. Bu nedenle bileşen ref'leri yalnızca gerçekten gerektiğinde kullanılmalıdır. Çoğu durumda üst / alt bileşen etkileşimlerini önce standart props ve emit arayüzleriyle kurmayı denemelisiniz.
+<span class="composition-api">Alt bileşen Options API kullanıyorsa veya `<script setup>` kullanmıyorsa, referans verilen örnek</span><span class="options-api">Referans verilen örnek</span> alt bileşenin `this` değeriyle aynıdır. Bu da üst bileşenin, alt bileşenin tüm özellik ve metotlarına tam erişimi olduğu anlamına gelir. Bu durum, üst ve alt bileşenin uygulama ayrıntılarının birbirine sıkı sıkıya bağımlı hâle gelmesini kolaylaştırır. Bu nedenle bileşen ref'leri yalnızca gerçekten gerektiğinde kullanılmalıdır. Çoğu durumda üst / alt bileşen etkileşimlerini önce standart prop ve emit arayüzleriyle kurmayı denemelisiniz.
 
 <div class="composition-api">
 
-Buradaki istisna, `<script setup>` kullanan bileşenlerin **varsayılan olarak dışarıya kapalı** olmasıdır: `<script setup>` kullanan bir alt bileşene referans veren üst bileşen, alt bileşen `defineExpose` makrosunu kullanarak genel bir arayüz sunmayı seçmediği sürece hiçbir şeye erişemez:
+Buradaki istisna, `<script setup>` kullanan bileşenlerin **varsayılan olarak dışarıya kapalı** olmasıdır: `<script setup>` kullanan bir alt bileşene referans veren üst bileşen, alt bileşen `defineExpose` makrosunu kullanarak dışa açık bir arayüz sunmayı seçmediği sürece hiçbir şeye erişemez:
 
 ```vue
 <script setup>
@@ -197,7 +197,7 @@ import { ref } from 'vue'
 const a = 1
 const b = ref(2)
 
-// defineExpose gibi derleyici makrolarının import edilmesi gerekmez
+// defineExpose gibi derleyici makrolarının içe aktarılması gerekmez
 defineExpose({
   a,
   b
@@ -339,10 +339,10 @@ Ref dizisinin, kaynak diziyle aynı sırayı garanti **etmediğini** unutmayın.
 
 ## Fonksiyon Ref'leri {#function-refs}
 
-Bir string anahtar yerine `ref` niteliği bir fonksiyona da bağlanabilir. Bu fonksiyon her bileşen güncellemesinde çağrılır ve element referansını nerede saklayacağınız konusunda tam esneklik sağlar. Fonksiyon, ilk argüman olarak element referansını alır:
+Dize türünde bir anahtar yerine `ref` niteliği bir fonksiyona da bağlanabilir. Bu fonksiyon her bileşen güncellemesinde çağrılır ve element referansını nerede saklayacağınız konusunda tam esneklik sağlar. Fonksiyon, ilk argüman olarak element referansını alır:
 
 ```vue-html
 <input :ref="(el) => { /* assign el to a property or ref */ }">
 ```
 
-Burada, ref adı olarak bir string yerine fonksiyon geçirebilmek için dinamik `:ref` bağlaması kullandığımıza dikkat edin. Element unmount edildiğinde argüman `null` olur. Elbette satır içi bir fonksiyon yerine bir metot da kullanabilirsiniz.
+Burada, ref adını içeren bir dize yerine fonksiyon aktarabilmek için dinamik `:ref` bağlaması kullandığımıza dikkat edin. Element unmount edildiğinde argüman `null` olur. Elbette satır içi bir fonksiyon yerine bir metot da kullanabilirsiniz.

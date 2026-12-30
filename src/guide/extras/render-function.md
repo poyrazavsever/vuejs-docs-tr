@@ -21,7 +21,7 @@ const vnode = h(
   'div', // tür
   { id: 'foo', class: 'bar' }, // prop'lar
   [
-    /* alt öğeler */
+    /* alt düğümler */
   ]
 )
 ```
@@ -40,7 +40,7 @@ h('div', { id: 'foo' })
 h('div', { class: 'bar', innerHTML: 'hello' })
 
 // `.prop` ve `.attr` gibi prop değiştiricileri sırasıyla
-// `.` ve `^` önekleriyle eklenebilir
+// `.` ve `^` ön ekleriyle eklenebilir
 h('div', { '.name': 'some-name', '^width': '100' })
 
 // class ve style, şablonlarda olduğu gibi
@@ -50,14 +50,14 @@ h('div', { class: [foo, { bar }], style: { color: 'red' } })
 // olay dinleyicileri onXxx biçiminde verilmelidir
 h('div', { onClick: () => {} })
 
-// alt öğeler argümanı bir dize olabilir
+// alt düğümler argümanı bir dize olabilir
 h('div', { id: 'foo' }, 'hello')
 
 // prop yoksa bu argüman atlanabilir
 h('div', 'hello')
 h('div', [h('span', 'hello')])
 
-// alt öğe dizisi hem sanal düğümler hem de dizeler içerebilir
+// alt düğüm dizisi hem sanal düğümler hem de dizeler içerebilir
 h('div', ['hello', h('span', 'hello')])
 ```
 
@@ -262,7 +262,7 @@ Hem `create-vue` hem de Vue CLI, JSX desteği önceden yapılandırılmış proj
 JSX'i ilk kez React kullanıma sundu. Ancak JSX'in çalışma zamanında nasıl davranacağı önceden tanımlanmamıştır ve JSX farklı çıktılara derlenebilir. Daha önce JSX ile çalıştıysanız **Vue'nun JSX dönüşümünün (JSX transform) React'inkinden farklı olduğunu** göz önünde bulundurun. Bu yüzden React'in JSX dönüşümünü Vue uygulamalarında kullanamazsınız. Vue ile React'in JSX kullanımı arasındaki başlıca farklardan bazıları aşağıdadır:
 
 - `class` ve `for` gibi HTML niteliklerini prop olarak kullanabilirsiniz. `className` veya `htmlFor` kullanmanız gerekmez.
-- Bileşenlere alt öğe (yani slot) aktarma [farklı şekilde çalışır](#passing-slots).
+- Bileşenlere alt düğüm (yani slot) aktarma [farklı şekilde çalışır](#passing-slots).
 
 Vue'nun tür tanımı, TSX kullanırken tür çıkarımı (type inference) da sağlar. TSX kullanırken `tsconfig.json` dosyasında `"jsx": "preserve"` ayarını belirttiğinizden emin olun. Böylece TypeScript, JSX söz dizimini olduğu gibi bırakır ve Vue'nun JSX dönüşümü bu söz dizimini işleyebilir.
 
@@ -301,7 +301,7 @@ Aşağıdaki örnekler, şablon özelliklerinin karşılıklarını render fonks
 </div>
 ```
 
-Eşdeğer render fonksiyonu / JSX:
+Eş değer render fonksiyonu / JSX:
 
 <div class="composition-api">
 
@@ -338,7 +338,7 @@ h('div', [this.ok ? h('div', 'yes') : h('span', 'no')])
 </ul>
 ```
 
-Eşdeğer render fonksiyonu / JSX:
+Eş değer render fonksiyonu / JSX:
 
 <div class="composition-api">
 
@@ -493,7 +493,7 @@ function render() {
 }
 ```
 
-Bir bileşen adıyla kaydedilmişse ve doğrudan içe aktarılamıyorsa (örneğin bileşeni bir kütüphane global olarak kaydetmişse) [`resolveComponent()`](/api/render-function#resolvecomponent) yardımcı fonksiyonunu kullanarak bileşeni kod içinde çözümleyebilirsiniz.
+Bir bileşen, adıyla kaydedilmişse ve doğrudan içe aktarılamıyorsa (örneğin bileşeni bir kütüphane global olarak kaydetmişse) [`resolveComponent()`](/api/render-function#resolvecomponent) yardımcı fonksiyonunu kullanarak bileşeni kod içinde çözümleyebilirsiniz.
 
 ### Slot'ları Render Etme {#rendering-slots}
 
@@ -572,7 +572,7 @@ JSX karşılığı:
 
 ### Slot'ları Aktarma {#passing-slots}
 
-Bileşenlere alt öğe aktarmak, elementlere alt öğe aktarmaktan biraz farklıdır. Dizi yerine bir slot fonksiyonu veya slot fonksiyonlarından oluşan bir nesne vermeniz gerekir. Slot fonksiyonları, normal bir render fonksiyonunun döndürebileceği her şeyi döndürebilir. Alt bileşen slot'lara eriştiğinde Vue, bu fonksiyonların dönüş değerlerini her zaman sanal düğüm dizilerine dönüştürür.
+Bileşenlere alt düğüm aktarmak, elementlere alt düğüm aktarmaktan biraz farklıdır. Dizi yerine bir slot fonksiyonu veya slot fonksiyonlarından oluşan bir nesne vermeniz gerekir. Slot fonksiyonları, normal bir render fonksiyonunun döndürebileceği her şeyi döndürebilir. Alt bileşen slot'lara eriştiğinde Vue, bu fonksiyonların dönüş değerlerini her zaman sanal düğüm dizilerine dönüştürür.
 
 ```js
 // tek bir varsayılan slot
@@ -727,7 +727,7 @@ const vnode = withDirectives(h('div'), [
 ])
 ```
 
-Yönerge adıyla kaydedilmişse ve doğrudan içe aktarılamıyorsa [`resolveDirective`](/api/render-function#resolvedirective) yardımcı fonksiyonuyla yönergeyi çözümleyebilirsiniz.
+Yönerge, adıyla kaydedilmişse ve doğrudan içe aktarılamıyorsa [`resolveDirective`](/api/render-function#resolvedirective) yardımcı fonksiyonuyla yönergeyi çözümleyebilirsiniz.
 
 ### Şablon Ref'leri {#template-refs}
 
@@ -784,7 +784,7 @@ export default {
 
 ## Fonksiyonel Bileşenler {#functional-components}
 
-Fonksiyonel bileşenler (functional component), kendine ait durumu olmayan alternatif bir bileşen türüdür. Saf fonksiyonlar (pure function) gibi çalışır, prop'ları alıp sanal düğümler döndürürler. Vue, bunları bileşen örneği oluşturmadan (dolayısıyla `this` olmadan) ve olağan bileşen yaşam döngüsü kancalarını (lifecycle hook) kullanmadan render eder.
+Fonksiyonel bileşenler (functional component), kendine ait durumu olmayan alternatif bir bileşen türüdür. Saf fonksiyonlar (pure function) gibi çalışır, prop'ları alıp sanal düğümler döndürür. Vue, bunları bileşen örneği oluşturmadan (dolayısıyla `this` olmadan) ve olağan bileşen yaşam döngüsü kancalarını (lifecycle hook) kullanmadan render eder.
 
 Fonksiyonel bir bileşen oluşturmak için seçenek nesnesi yerine normal bir fonksiyon kullanırsınız. Bu fonksiyon, bileşenin `render` fonksiyonu görevini görür.
 

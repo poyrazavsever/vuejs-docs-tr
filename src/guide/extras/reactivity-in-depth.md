@@ -102,7 +102,7 @@ function ref(value) {
 Buradaki ve aşağıdaki kod parçaları temel kavramları olabildiğince yalın biçimde açıklamayı amaçlar. Bu yüzden birçok ayrıntı ve uç durum kapsam dışında kalır.
 :::
 
-Bu işleyiş, Tepkiselliğin Temelleri bölümünde ele aldığımız [tepkisel nesnelerin bazı sınırlamalarını](/guide/essentials/reactivity-fundamentals#limitations-of-reactive) açıklar:
+Bu işleyiş, Tepkiselliğin Temelleri bölümünde ele aldığımız bazı [`reactive()` sınırlamalarını](/guide/essentials/reactivity-fundamentals#limitations-of-reactive) açıklar:
 
 - Tepkisel bir nesnenin özelliğini doğrudan veya yapı bozumu (destructure) yoluyla yerel bir değişkene atadığınızda, o değişkene erişmek veya değer atamak tepkisel değildir. Çünkü bu işlemler artık kaynak nesnedeki proxy'nin get / set tuzaklarını (proxy trap) tetiklemez. Bu bağın kopması yalnızca değişken bağlamasını etkiler. Değişken, nesne gibi ilkel olmayan bir değeri (non-primitive value) gösteriyorsa nesneyi değiştirmek hâlâ tepkisel bir işlemdir.
 
@@ -384,7 +384,7 @@ Vue'nun tepkisellik sistemini harici bir durum yönetimi çözümüyle birleşti
 
 Geri alma ve yineleme özelliği geliştiriyorsanız muhtemelen kullanıcı her düzenleme yaptığında uygulama durumunun anlık görüntüsünü (snapshot) almak istersiniz. Ancak Vue'nun tepkisellik sistemi değiştirilebilir (mutable) duruma dayanır. Durum ağacı (state tree) büyükse bu sistem söz konusu iş için pek uygun değildir. Her güncellemede durum nesnesinin tamamını serileştirmek (serialize), hem işlemci hem de bellek kullanımı açısından maliyetli olabilir.
 
-[Değişmez veri yapıları](https://en.wikipedia.org/wiki/Persistent_data_structure) bu sorunu durum nesnelerini hiç değiştirmeden çözer. Oluşturdukları yeni nesneler, değişmeyen kısımları eski nesnelerle paylaşır. JavaScript'te değişmez veri (immutable data) kullanmanın farklı yolları vardır. Vue ile [Immer](https://immerjs.github.io/immer/) kullanmanızı öneririz. Böylece değişmez verilerle çalışırken doğrudan değişiklik yapmaya dayalı, kullanımı daha rahat söz dizimini koruyabilirsiniz.
+[Değişmez veri yapıları](https://en.wikipedia.org/wiki/Persistent_data_structure) bu sorunu durum nesnelerini hiç değiştirmeden çözer. Oluşturdukları yeni nesneler, değişmeyen kısımları eski nesnelerle paylaşır. JavaScript'te değişmez veri (immutable data) kullanmanın farklı yolları vardır. Vue ile [Immer](https://immerjs.github.io/immer/) kullanmanızı öneririz. Immer, değişmez verilerle çalışırken veriyi doğrudan değiştiriyormuş gibi yazdığınız, kullanımı daha rahat söz dizimini korumanızı sağlar.
 
 Immer'i Vue ile basit bir composable aracılığıyla birleştirebiliriz:
 
@@ -406,7 +406,7 @@ export function useImmer(baseState) {
 
 ### Durum Makineleri {#state-machines}
 
-[Durum makinesi](https://en.wikipedia.org/wiki/Finite-state_machine), bir uygulamanın bulunabileceği tüm durumları ve bu durumlar arasındaki tüm olası geçişleri tanımlayan bir modeldir. Basit bileşenlerde durum makinesi (state machine) kullanmak gereksiz karmaşıklığa yol açabilir. Karmaşık durum akışlarını ise daha sağlam ve yönetilebilir kılmaya yardımcı olabilir.
+[Durum makinesi](https://en.wikipedia.org/wiki/Finite-state_machine), bir uygulamanın bulunabileceği tüm durumları ve bu durumlar arasındaki tüm olası geçişleri tanımlayan bir modeldir. Basit bileşenlerde durum makinesi (state machine) kullanmak gereksiz karmaşıklığa yol açabilir. Öte yandan durum makineleri, karmaşık durum akışlarını daha sağlam ve yönetilebilir kılmaya yardımcı olabilir.
 
 [XState](https://xstate.js.org/), JavaScript'teki en popüler durum makinesi gerçeklemelerinden (implementation) biridir. Aşağıdaki composable, XState ile entegrasyonu sağlar:
 
@@ -443,7 +443,7 @@ Başka birçok framework, Vue'nun Composition API'sindeki ref'lere benzer tepkis
 
 Temelde sinyaller de Vue ref'leriyle aynı türden tepkisellik yapı taşlarıdır. Bir sinyal, değerine erişildiğinde bağımlılık takibi (dependency tracking) yapan, değeri değiştirildiğinde ise yan etkileri tetikleyen bir değer kapsayıcısıdır. Tepkisellik yapı taşlarına dayanan bu paradigma frontend dünyasında pek yeni sayılmaz. Kökeni on yılı aşkın süre önce ortaya çıkan [Knockout gözlemlenebilirleri](https://knockoutjs.com/documentation/observables.html) ve [Meteor Tracker](https://docs.meteor.com/api/tracker.html) gibi uygulamalara dayanır. Vue'nun Options API'si ve React için durum yönetimi kütüphanesi olan [MobX](https://mobx.js.org/) de aynı ilkelere dayanır, ancak yapı taşlarını nesne özelliklerinin arkasında gizler.
 
-Sinyaller bugün genellikle güncellemelerin tek tek bağımlılıklara yapılan abonelikler (fine-grained subscription) üzerinden gerçekleştiği render modeliyle birlikte ele alınır. Yine de bu tür abonelikler bir yapının sinyal sayılması için şart değildir. Vue, sanal DOM kullandığından şu anda [benzer optimizasyonları derleyiciler yardımıyla gerçekleştirir](/guide/extras/rendering-mechanism#compiler-informed-virtual-dom). Bunun yanında, Solid'den esinlenen ve [Vapor Mode](https://github.com/vuejs/core-vapor) adını verdiğimiz yeni bir derleme stratejisini de araştırıyoruz. Bu strateji sanal DOM'a dayanmaz ve Vue'nun yerleşik tepkisellik sisteminden daha çok yararlanır.
+Sinyaller bugün genellikle belirli bir render modeliyle birlikte ele alınır. Bu modelde güncellemeler, tek tek bağımlılıklara yapılan abonelikler (fine-grained subscription) üzerinden gerçekleşir. Yine de bu tür abonelikler bir yapının sinyal sayılması için şart değildir. Vue, sanal DOM kullandığından şu anda [benzer optimizasyonları derleyiciler yardımıyla gerçekleştirir](/guide/extras/rendering-mechanism#compiler-informed-virtual-dom). Bunun yanında, Solid'den esinlenen ve [Vapor Mode](https://github.com/vuejs/core-vapor) adını verdiğimiz yeni bir derleme stratejisini de araştırıyoruz. Bu strateji sanal DOM'a dayanmaz ve Vue'nun yerleşik tepkisellik sisteminden daha çok yararlanır.
 
 ### API Tasarımında Ödünleşimler {#api-design-trade-offs}
 

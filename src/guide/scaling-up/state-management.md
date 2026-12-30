@@ -10,16 +10,16 @@ Teknik olarak her Vue bileşen örneği (instance), kendi tepkisel durumunu (sta
 <script setup>
 import { ref } from 'vue'
 
-// state
+// durum
 const count = ref(0)
 
-// actions
+// eylemler
 function increment() {
   count.value++
 }
 </script>
 
-<!-- view -->
+<!-- görünüm -->
 <template>{{ count }}</template>
 ```
 
@@ -29,13 +29,13 @@ function increment() {
 ```vue
 <script>
 export default {
-  // state
+  // durum
   data() {
     return {
       count: 0
     }
   },
-  // actions
+  // eylemler
   methods: {
     increment() {
       this.count++
@@ -44,17 +44,17 @@ export default {
 }
 </script>
 
-<!-- view -->
+<!-- görünüm -->
 <template>{{ count }}</template>
 ```
 
 </div>
 
-Aşağıdaki parçalardan oluşan kendi kendine yeten bir birimdir:
+Bu bileşen, aşağıdaki parçalardan oluşan, kendi kendine yeten bir birimdir:
 
 - **Durum**, uygulamamızı yöneten tek doğruluk kaynağıdır;
 - **Görünüm (view)**, **durumun** bildirimsel (declarative) bir yansımasıdır;
-- **Eylemler (actions)**, **görünümden** gelen kullanıcı girdilerine tepki olarak durumun değişebileceği olası yollardır.
+- **Eylemler (actions)**, **görünümden** gelen kullanıcı girdilerine tepki olarak durumun hangi yollarla değişebileceğini belirler.
 
 Bu, "tek yönlü veri akışı" kavramının basit bir temsilidir:
 
@@ -69,7 +69,7 @@ Ancak **ortak bir durumu paylaşan birden fazla bileşen** olduğunda bu sadelik
 
 Birinci senaryo için olası bir geçici çözüm, paylaşılan durumu ortak bir üst bileşene "yukarı taşımak" ve ardından prop olarak aşağı aktarmaktır. Ancak bu, derin hiyerarşilere sahip bileşen ağaçlarında hızla zahmetli hâle gelir ve [Prop Drilling](/guide/components/provide-inject#prop-drilling) olarak bilinen başka bir soruna yol açar.
 
-İkinci senaryoda ise sıklıkla şablon ref'leri (template ref) aracılığıyla doğrudan üst/alt bileşen örneklerine erişme veya emit edilen olaylarla durumun birden fazla kopyasını değiştirip senkronize etmeye çalışma gibi çözümlere başvururuz. Bu kalıpların ikisi de kırılgandır ve hızla bakımı zor bir koda yol açar.
+İkinci senaryoda ise sıklıkla şablon ref'leri (template ref) aracılığıyla üst/alt bileşen örneklerine doğrudan erişiriz veya durumun birden fazla kopyasını emit edilen olaylarla değiştirip senkronize etmeye çalışırız. Bu kalıpların ikisi de kırılgandır ve hızla bakımı zor bir koda yol açar.
 
 Daha sade ve doğrudan bir çözüm, paylaşılan durumu bileşenlerin dışına çıkarıp global bir singleton içinde yönetmektir. Böylece bileşen ağacımız büyük bir "görünüm" hâline gelir ve ağaçta nerede olursa olsun herhangi bir bileşen duruma erişebilir veya eylemleri tetikleyebilir!
 
@@ -146,7 +146,7 @@ export default {
 
 </div>
 
-Artık `store` nesnesi her değiştirildiğinde hem `<ComponentA>` hem de `<ComponentB>` görünümlerini otomatik olarak günceller; artık tek bir doğruluk kaynağımız var.
+Artık `store` nesnesi her değiştirildiğinde hem `<ComponentA>` hem de `<ComponentB>` görünümlerini otomatik olarak günceller. Böylece tek bir doğruluk kaynağımız olur.
 
 Ancak bu aynı zamanda `store`'u içe aktaran herhangi bir bileşenin onu istediği gibi değiştirebileceği anlamına da gelir:
 
@@ -158,7 +158,7 @@ Ancak bu aynı zamanda `store`'u içe aktaran herhangi bir bileşenin onu istedi
 </template>
 ```
 
-Bu basit durumlarda işe yarasa da, herhangi bir bileşen tarafından gelişigüzel değiştirilebilen global durum uzun vadede çok sürdürülebilir olmayacaktır. Durumu değiştiren mantığın, durumun kendisi gibi merkezi olduğundan emin olmak için store üzerinde eylemlerin niyetini ifade eden adlara sahip metotlar tanımlanması önerilir:
+Bu, basit durumlarda işe yarasa da herhangi bir bileşenin gelişigüzel değiştirebildiği global durum uzun vadede pek sürdürülebilir olmaz. Durumu değiştiren mantığı da durumun kendisi gibi tek yerde toplamak için store üzerinde, eylemin amacını anlatan adlara sahip metotlar tanımlamanızı öneririz:
 
 ```js{5-7} [store.js]
 import { reactive } from 'vue'
@@ -191,7 +191,7 @@ export const store = reactive({
 </div>
 
 :::tip
-Tıklama işleyicisinin `store.increment()` çağrısını parantezlerle kullandığına dikkat edin; bu, metot bir bileşen metodu olmadığı için onu doğru `this` bağlamıyla çağırmak adına gereklidir.
+Tıklama işleyicisinde `store.increment()` metodunun parantezlerle çağrıldığına dikkat edin. Bu bir bileşen metodu olmadığı için doğru `this` bağlamıyla çağrılması ancak böyle sağlanır.
 :::
 
 Burada store olarak tek bir tepkisel nesne kullanıyor olsak da, `ref()` veya `computed()` gibi diğer [Tepkisellik API'leri](/api/reactivity-core) ile oluşturulan tepkisel durumu da paylaşabilir, hatta global durumu bir [Composable](/guide/reusability/composables) içinden döndürebilirsiniz:
@@ -199,11 +199,11 @@ Burada store olarak tek bir tepkisel nesne kullanıyor olsak da, `ref()` veya `c
 ```js
 import { ref } from 'vue'
 
-// global state, created in module scope
+// global durum, modül kapsamında oluşturulur
 const globalCount = ref(1)
 
 export function useCount() {
-  // local state, created per-component
+  // yerel durum, her bileşen için ayrı oluşturulur
   const localCount = ref(1)
 
   return {
@@ -217,7 +217,7 @@ Vue'nun tepkisellik (reactivity) sisteminin bileşen modelinden ayrılmış olma
 
 ## SSR ile İlgili Dikkat Edilmesi Gerekenler {#ssr-considerations}
 
-[Sunucu tarafında render etmeden (SSR)](./ssr) yararlanan bir uygulama geliştiriyorsanız, yukarıdaki kalıp store'un birden fazla istek arasında paylaşılan bir singleton olması nedeniyle sorunlara yol açabilir. Bu konu SSR rehberinde [daha ayrıntılı](./ssr#cross-request-state-pollution) olarak ele alınır.
+[Sunucu tarafında render etmeden (SSR)](./ssr) yararlanan bir uygulama geliştiriyorsanız, yukarıdaki kalıp sorunlara yol açabilir çünkü store, birden fazla istek arasında paylaşılan bir singleton'dır. Bu konu SSR rehberinde [daha ayrıntılı](./ssr#cross-request-state-pollution) olarak ele alınır.
 
 ## Pinia {#pinia}
 
@@ -230,8 +230,8 @@ Kendi yazdığımız durum yönetimi (state management) çözümü basit senaryo
 
 [Pinia](https://pinia.vuejs.org), yukarıdakilerin tümünü uygulayan bir durum yönetimi kütüphanesidir. Vue çekirdek ekibi tarafından sürdürülür ve hem Vue 2 hem de Vue 3 ile çalışır.
 
-Mevcut kullanıcılar, Vue'nun önceki resmi durum yönetimi kütüphanesi olan [Vuex'e](https://vuex.vuejs.org/) aşina olabilir. Pinia ekosistemde aynı rolü üstlendiği için Vuex artık bakım modundadır. Hâlâ çalışır, ancak artık yeni özellikler almayacaktır. Yeni uygulamalar için Pinia kullanılması önerilir.
+Mevcut kullanıcılar, Vue'nun önceki resmî durum yönetimi kütüphanesi olan [Vuex'e](https://vuex.vuejs.org/) aşina olabilir. Pinia ekosistemde aynı rolü üstlendiği için Vuex artık bakım modundadır. Hâlâ çalışır, ancak artık yeni özellikler almayacaktır. Yeni uygulamalar için Pinia kullanılması önerilir.
 
-Pinia, Vuex'in bir sonraki sürümünün nasıl görünebileceğini araştıran bir çalışma olarak başladı ve Vuex 5 için çekirdek ekip tartışmalarındaki birçok fikri içine aldı. Sonunda Pinia'nın Vuex 5'te istediğimiz şeylerin çoğunu zaten uyguladığını fark ettik ve bunun yerine onu yeni öneri hâline getirmeye karar verdik.
+Pinia, Vuex'in bir sonraki sürümünün nasıl görünebileceğini araştıran bir çalışma olarak başladı ve çekirdek ekibin Vuex 5 tartışmalarından birçok fikri içine aldı. Sonunda Pinia'nın Vuex 5'te istediğimiz şeylerin çoğunu zaten uyguladığını fark ettik ve Vuex 5 yerine Pinia'yı önermeye karar verdik.
 
 Vuex ile karşılaştırıldığında Pinia, daha az kod kalabalığı gerektiren, daha sade bir API sunar, Composition API tarzı API'ler sağlar ve en önemlisi TypeScript ile kullanıldığında güçlü tür çıkarımı (type inference) desteğine sahiptir.

@@ -131,7 +131,7 @@ Aşağıdaki örnek, hepsinin beklendiği gibi davranması için bu bileşenleri
 </RouterView>
 ```
 
-Vue Router, dinamik içe aktarım (dynamic import) yoluyla [bileşenlerin tembel yüklenmesini](https://router.vuejs.org/guide/advanced/lazy-loading.html) yerleşik olarak destekler. Tembel yükleme (lazy loading) uygulanan bileşenler asenkron bileşenlerden farklıdır ve şu anda `<Suspense>`'i tetiklemez. Yine de bu bileşenlerin alt ağacında yer alan asenkron bileşenler `<Suspense>`'i her zamanki gibi tetikleyebilir.
+Vue Router, dinamik içe aktarma (dynamic import) yoluyla [bileşenlerin tembel yüklenmesini](https://router.vuejs.org/guide/advanced/lazy-loading.html) yerleşik olarak destekler. Tembel yükleme (lazy loading) uygulanan bileşenler asenkron bileşenlerden farklıdır ve şu anda `<Suspense>`'i tetiklemez. Yine de bu bileşenlerin alt ağacında yer alan asenkron bileşenler `<Suspense>`'i her zamanki gibi tetikleyebilir.
 
 ## İç İçe Suspense {#nested-suspense}
 
@@ -161,7 +161,7 @@ Bu sorunu çözmek için aşağıdaki gibi ilk Suspense'in içine ikinci bir Sus
 </Suspense>
 ```
 
-`suspensible` prop'unu ayarlamazsanız üst `<Suspense>`, içteki `<Suspense>`'i senkron bir bileşen (sync component) gibi ele alır. Bu durumda içteki `<Suspense>`'in kendi yedek slot'u vardır. Her iki `Dynamic` bileşeni aynı anda değişirse alt `<Suspense>` kendi bağımlılık ağacını yüklerken boş düğümler oluşabilir ve birden fazla patch döngüsü yaşanabilir. Bu, istemediğiniz bir davranış olabilir. Prop ayarlandığında üst `<Suspense>` tüm asenkron bağımlılıkların yönetimini üstlenir (emit edilen olaylar da buna dahildir). İçteki `<Suspense>` ise yalnızca bağımlılıkların çözümlenmesi ve patch işlemleri için ayrı bir sınır görevi görür.
+`suspensible` prop'unu ayarlamazsanız üst `<Suspense>`, içteki `<Suspense>`'i senkron bir bileşen (sync component) gibi ele alır. Bu durumda içteki `<Suspense>`'in kendi yedek slot'u vardır. Her iki `Dynamic` bileşeni aynı anda değişirse içteki `<Suspense>` kendi bağımlılık ağacını yüklerken boş düğümler oluşabilir ve birden fazla patch döngüsü yaşanabilir. Bu, istemediğiniz bir davranış olabilir. Prop ayarlandığında üst `<Suspense>` tüm asenkron bağımlılıkların yönetimini üstlenir (emit edilen olaylar da buna dahildir). İçteki `<Suspense>` ise yalnızca bağımlılıkların çözümlenmesi ve patch işlemleri için ayrı bir sınır görevi görür.
 
 ---
 

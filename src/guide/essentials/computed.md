@@ -95,7 +95,7 @@ Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık.
 
 Uygulamanın `data` seçeneğindeki `books` dizisinin değerini değiştirmeyi deneyin. `publishedBooksMessage` değerinin de buna göre değiştiğini göreceksiniz.
 
-Şablonlarda, normal özelliklerde olduğu gibi hesaplanan özelliklere de veri bağlayabilirsiniz. Vue, `this.publishedBooksMessage` özelliğinin `this.author.books` değerine bağlı olduğunu bilir. Bu yüzden `this.author.books` değiştiğinde `this.publishedBooksMessage` özelliğine bağlı tüm bağlamaları günceller.
+Hesaplanan özellikleri de şablonlardaki veri bağlamalarında normal özellikler gibi kullanabilirsiniz. Vue, `this.publishedBooksMessage` özelliğinin `this.author.books` değerine bağlı olduğunu bilir. Bu yüzden `this.author.books` değiştiğinde `this.publishedBooksMessage` özelliğine bağlı tüm bağlamaları günceller.
 
 Ayrıca [Hesaplanan Özelliklere Tür Verme](/guide/typescript/options-api#typing-computed-properties) <sup class="vt-badge ts" /> bölümüne bakın.
 
@@ -196,7 +196,7 @@ const now = computed(() => Date.now())
 
 İfadede bir metot çağırırsanız bileşen her yeniden render edildiğinde fonksiyon **mutlaka** çalışır.
 
-Önbelleğe almaya neden ihtiyaç duyarız? `list` adlı bir hesaplanan özelliğimiz olduğunu ve bu özelliği hesaplamanın maliyetli olduğunu düşünün. Değerini bulmak için çok büyük bir dizinin tüm elemanlarını dolaşmamız ve çok sayıda hesaplama yapmamız gerekir. `list` özelliğine bağlı başka hesaplanan özelliklerimiz de olabilir. Önbelleğe alma olmasaydı `list` özelliğinin getter'ını gerekenden çok daha fazla çalıştırırdık! Sonucu önbelleğe almak istemiyorsanız bir metot çağırın.
+Önbelleğe almaya neden ihtiyaç duyarız? `list` adlı bir hesaplanan özelliğimiz olduğunu ve bu özelliği hesaplamanın maliyetli olduğunu düşünün. Değerini bulmak için çok büyük bir dizinin tüm öğelerini dolaşmamız ve çok sayıda hesaplama yapmamız gerekir. `list` özelliğine bağlı başka hesaplanan özelliklerimiz de olabilir. Önbelleğe alma olmasaydı `list` özelliğinin getter'ını gerekenden çok daha fazla çalıştırırdık! Sonucu önbelleğe almak istemiyorsanız bir metot çağırın.
 
 ## Yazılabilir Hesaplanan Özellikler {#writable-computed}
 

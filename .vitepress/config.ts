@@ -64,7 +64,7 @@ const nav: ThemeConfig['nav'] = [
         ]
       },
       {
-        text: 'Resmi Kütüphaneler',
+        text: 'Resmî Kütüphaneler',
         items: [
           { text: 'Vue Router', link: 'https://router.vuejs.org/' },
           { text: 'Pinia', link: 'https://pinia.vuejs.org/' },
@@ -408,7 +408,7 @@ export const sidebar: ThemeConfig['sidebar'] = {
         { text: 'Yönergeler', link: '/api/built-in-directives' },
         { text: 'Bileşenler', link: '/api/built-in-components' },
         {
-          text: 'Özel Elementler',
+          text: 'Custom Elements',
           link: '/api/built-in-special-elements'
         },
         {

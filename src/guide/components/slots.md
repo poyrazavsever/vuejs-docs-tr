@@ -483,7 +483,7 @@ Varsayılan slot'u bir `<template>` etiketiyle açıkça belirttiğinizde `messa
 
 ### Süslü Liste Örneği {#fancy-list-example}
 
-Kapsamlı slot'ların hangi kullanım senaryolarında işe yaradığını merak ediyor olabilirsiniz. Örneğin, bir öğe listesi render eden `<FancyList>` bileşenini düşünün. Bu bileşen, uzak bir kaynaktan veri yükleme ve bu verileri liste halinde gösterme mantığını, hatta sayfalama (pagination) veya sonsuz kaydırma (infinite scrolling) gibi gelişmiş özellikleri kapsülleyebilir. Yine de her öğenin nasıl görüneceği konusunda esneklik sağlamak ve öğelerin stilini `<FancyList>` bileşenini kullanan üst bileşene bırakmak istiyoruz. Dolayısıyla hedeflediğimiz kullanım şöyle olabilir:
+Kapsamlı slot'ların hangi kullanım senaryolarında işe yaradığını merak ediyor olabilirsiniz. Örneğin, bir öğe listesi render eden `<FancyList>` bileşenini düşünün. Bu bileşen, uzak bir kaynaktan veri yükleme ve bu verileri liste hâlinde gösterme mantığını, hatta sayfalama (pagination) veya sonsuz kaydırma (infinite scrolling) gibi gelişmiş özellikleri kapsülleyebilir. Yine de her öğenin nasıl görüneceği konusunda esneklik sağlamak ve öğelerin stilini `<FancyList>` bileşenini kullanan üst bileşene bırakmak istiyoruz. Dolayısıyla hedeflediğimiz kullanım şöyle olabilir:
 
 ```vue-html
 <FancyList :api-url="url" :per-page="10">

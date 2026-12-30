@@ -80,7 +80,7 @@ Aşağıda aynı bileşenin [Composition API ile yeniden düzenleme](https://gis
 
 ![Klasör bileşeninin sonraki hâli](./images/composition-api-after.png)
 
-Aynı sorumluluğa ilişkin kodu artık bir arada tutabildiğimize dikkat edin. Belirli bir sorumluluk üzerinde çalışırken farklı seçenek blokları arasında gidip gelmemiz gerekmez. Üstelik ilgili kod parçalarını bir araya getirmek için artık dosya içinde yerlerini değiştirmemiz gerekmez. Böylece bu kodu çok az çabayla ayrı bir dosyaya taşıyabiliriz. Kodu yeniden düzenlemenin (refactoring) daha az uğraş gerektirmesi, büyük kod tabanlarının bakımını uzun vadede sürdürebilmek açısından belirleyicidir.
+Aynı sorumluluğa ilişkin kodu artık bir arada tutabildiğimize dikkat edin. Belirli bir sorumluluk üzerinde çalışırken farklı seçenek blokları arasında gidip gelmemiz gerekmez. Üstelik bir grup kodu çok az çabayla ayrı bir dosyaya taşıyabiliriz, çünkü bunun için önce dosyanın farklı yerlerindeki parçaları toplamamız gerekmez. Kodu yeniden düzenlemenin (refactoring) daha az uğraş gerektirmesi, büyük kod tabanlarının bakımını uzun vadede sürdürebilmek açısından belirleyicidir.
 
 ### Daha İyi Tür Çıkarımı {#better-type-inference}
 
@@ -92,7 +92,7 @@ Buna karşılık Composition API çoğunlukla tür sistemine doğal olarak uyum 
 
 ### Daha Küçük Üretim Bundle'ı ve Daha Düşük Performans Maliyeti {#smaller-production-bundle-and-less-overhead}
 
-Composition API ve `<script setup>` ile yazılan kod, Options API ile yazılan eşdeğer koda göre daha verimli çalışır ve kod küçültmeye (minification) daha elverişlidir. Derleyici, `<script setup>` kullanan bir bileşenin şablonunu satır içi bir fonksiyona dönüştürüp `<script setup>` koduyla aynı kapsama yerleştirir. Derlenmiş şablon kodu, `this` üzerinden özelliklere erişmek yerine `<script setup>` içinde tanımlanan değişkenlere araya bir örnek (instance) proxy'si girmeden doğrudan erişebilir. Tüm değişken adları güvenle kısaltılabildiğinden kod daha iyi küçültülebilir.
+Composition API ve `<script setup>` ile yazılan kod, Options API ile yazılan eş değer koda göre daha verimli çalışır ve kod küçültmeye (minification) daha elverişlidir. Derleyici, `<script setup>` kullanan bir bileşenin şablonunu satır içi bir fonksiyona dönüştürüp `<script setup>` koduyla aynı kapsama yerleştirir. Derlenmiş şablon kodu, `this` üzerinden özelliklere erişmek yerine `<script setup>` içinde tanımlanan değişkenlere araya bir örnek (instance) proxy'si girmeden doğrudan erişebilir. Tüm değişken adları güvenle kısaltılabildiğinden kod daha iyi küçültülebilir.
 
 ## Options API ile İlişkisi {#relationship-with-options-api}
 
@@ -130,7 +130,7 @@ Hayır, böyle bir planımız yok. Options API, Vue'nun ayrılmaz bir parçasıd
 
 Artık Vue 3 ile Class API kullanmanızı önermiyoruz. Composition API iyi bir TypeScript entegrasyonu sunmanın yanı sıra mantığı yeniden kullanma ve kodu düzenleme açısından da avantaj sağlar.
 
-## React Hooks ile Karşılaştırma {#comparison-with-react-hooks}
+## React Hook'ları ile Karşılaştırma {#comparison-with-react-hooks}
 
 Composition API, React Hooks ile aynı düzeyde mantık birleştirme olanağı sunar, ancak aralarında bazı önemli farklar vardır.
 
@@ -144,7 +144,7 @@ Bir bileşen her güncellendiğinde React Hook'ları yeniden çağrılır. Bu y�
 
 - Alt bileşenlere iletilen olay işleyicileri varsayılan olarak bu bileşenlerde gereksiz güncellemelere yol açar. Bunu önlemek için açıkça `useCallback` kullanmak gerekir. Bu optimizasyon neredeyse her zaman gereklidir ve burada da bağımlılık dizisinin doğru olması gerekir. Bunu ihmal ederseniz uygulamalar varsayılan olarak gereğinden sık render edilir ve farkına varmadan performans sorunlarına yol açabilirsiniz.
 
-- Güncelliğini yitiren kapanım sorunu, eşzamanlılık özellikleriyle (concurrent features) birleşince kanca içeren bir kod parçasının ne zaman çalışacağını anlamak zorlaşır. Ayrıca render'lar arasında (`useRef` aracılığıyla) korunması gereken değiştirilebilir durumla çalışmak zahmetli hâle gelir.
+- Güncelliğini yitiren kapanım sorunu eşzamanlılık özellikleriyle (concurrent features) birleşince, kanca içeren bir kod parçasının ne zaman çalışacağını anlamak zorlaşır. Ayrıca render'lar arasında (`useRef` aracılığıyla) korunması gereken değiştirilebilir durumla çalışmak zahmetli hâle gelir.
 
 > Not: Yakında çıkacak [React Compiler](https://react.dev/learn/react-compiler), yukarıda sözü edilen memoization sorunlarının bazılarını çözebilir.
 

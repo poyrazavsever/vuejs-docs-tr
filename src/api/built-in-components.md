@@ -158,9 +158,9 @@ Bir listedeki **birden fazla** elemente veya bileşene geçiş efektleri sağlar
 
   `<TransitionGroup>` varsayılan olarak sarmalayıcı bir DOM elementi render etmez, ancak `tag` prop'uyla bir sarmalayıcı tanımlanabilir.
 
-  Animasyonların düzgün çalışması için `<transition-group>` içindeki her alt öğeye [**benzersiz bir key verilmesi**](/guide/essentials/list#maintaining-state-with-key) gerektiğini unutmayın.
+  Animasyonların düzgün çalışması için `<transition-group>` içindeki her alt elemente [**benzersiz bir key verilmesi**](/guide/essentials/list#maintaining-state-with-key) gerektiğini unutmayın.
 
-  `<TransitionGroup>`, CSS transform ile hareket geçişlerini (move transition) destekler. Bir güncellemeden sonra alt öğenin ekrandaki konumu değişmişse Vue bu öğeye hareket için bir CSS sınıfı uygular. Bu sınıfın adı `name` niteliğinden otomatik olarak üretilir veya `move-class` prop'uyla belirlenir. Hareket sınıfı uygulandığında CSS `transform` özelliği geçişe uygunsa element [FLIP tekniğiyle](https://aerotwist.com/blog/flip-your-animations/) akıcı bir animasyonla yeni konumuna taşınır.
+  `<TransitionGroup>`, CSS transform ile hareket geçişlerini (move transition) destekler. Bir güncellemeden sonra alt elementin ekrandaki konumu değişmişse Vue bu elemente hareket için bir CSS sınıfı uygular. Bu sınıfın adı `name` niteliğinden otomatik olarak üretilir veya `move-class` prop'uyla belirlenir. Hareket sınıfı uygulandığında CSS `transform` özelliğine geçiş uygulanabiliyorsa element, [FLIP tekniği](https://aerotwist.com/blog/flip-your-animations/) kullanılarak akıcı bir animasyonla yeni konumuna taşınır.
 
 - **Örnek**
 
@@ -205,7 +205,7 @@ Sarmaladığı bileşenler arasında dinamik olarak geçiş yapıldığında bu 
 
   `<KeepAlive>`, dinamik bir bileşeni sardığında etkin olmayan bileşen örneklerini (instance) yok etmeden önbelleğe alır.
 
-  `<KeepAlive>`'ın doğrudan alt öğesi olarak aynı anda yalnızca bir etkin bileşen örneği bulunabilir.
+  `<KeepAlive>`'ın doğrudan alt bileşeni olarak aynı anda yalnızca bir etkin bileşen örneği bulunabilir.
 
   `<KeepAlive>` içindeki bir bileşen etkinleştirildiğinde `activated`, devre dışı bırakıldığında ise `deactivated` yaşam döngüsü kancası (lifecycle hook) çağrılır. Bu kancalar, bu durumlarda çağrılmayan `mounted` ve `unmounted` kancalarının yerini alır. Bu davranış hem `<KeepAlive>`'ın doğrudan alt bileşeni hem de onun altındaki tüm bileşenler için geçerlidir.
 

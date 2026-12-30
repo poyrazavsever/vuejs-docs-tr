@@ -12,7 +12,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
 
 - **Ayrıntılar**
 
-  `provide()` iki argüman alır: string veya symbol olabilen anahtar ve inject edilecek değer.
+  `provide()` iki argüman alır: dize veya symbol olabilen anahtar ve inject edilecek değer.
 
   TypeScript kullanırken anahtar, `InjectionKey` türüne dönüştürülmüş bir symbol olabilir. `InjectionKey`, Vue'nun sağladığı ve `Symbol`'ü genişleten bir yardımcı türdür. `provide()` ile `inject()` arasındaki değer türünü eşitlemek için kullanılabilir.
 
@@ -54,7 +54,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
   // varsayılan değerle
   function inject<T>(key: InjectionKey<T> | string, defaultValue: T): T
 
-  // üretici fonksiyonla
+  // fabrika fonksiyonuyla
   function inject<T>(
     key: InjectionKey<T> | string,
     defaultValue: () => T,
@@ -68,7 +68,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
 
   İkinci argüman isteğe bağlıdır ve eşleşen bir değer bulunamadığında kullanılacak varsayılan değerdir.
 
-  İkinci argüman, oluşturulması maliyetli değerler döndüren bir üretici fonksiyon (factory function) da olabilir. Bu durumda fonksiyonun değerin kendisi olarak değil, üretici olarak kullanılması gerektiğini belirtmek için üçüncü argüman olarak `true` geçirilmelidir.
+  İkinci argüman, oluşturulması maliyetli değerler döndüren bir fabrika fonksiyonu (factory function) da olabilir. Bu durumda fonksiyonun, değerin kendisi olarak değil, değeri üreten fonksiyon olarak kullanılması gerektiğini belirtmek için üçüncü argüman olarak `true` aktarılmalıdır.
 
   Yaşam döngüsü kancası kaydeden API'lere benzer şekilde `inject()` de bileşenin `setup()` aşamasında senkron olarak çağrılmalıdır.
 
@@ -83,22 +83,22 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
   import { inject } from 'vue'
   import { countSymbol } from './injectionSymbols'
 
-  // varsayılan değer olmadan statik değeri inject et
+  // varsayılan değer olmadan statik değeri inject etme
   const path = inject('path')
 
-  // tepkisel değeri inject et
+  // tepkisel değeri inject etme
   const count = inject('count')
 
-  // Symbol anahtarlarıyla inject et
+  // Symbol anahtarlarıyla inject etme
   const count2 = inject(countSymbol)
 
-  // varsayılan değerle inject et
+  // varsayılan değerle inject etme
   const bar = inject('path', '/default-path')
 
-  // varsayılan değeri fonksiyon olacak şekilde inject et
+  // varsayılan değeri fonksiyon olacak şekilde inject etme
   const fn = inject('function', () => {})
 
-  // varsayılan değeri üretici fonksiyonla vererek inject et
+  // varsayılan değeri fabrika fonksiyonuyla vererek inject etme
   const baz = inject('factory', () => new ExpensiveObject(), true)
   </script>
   ```
@@ -111,7 +111,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
 
 - Yalnızca 3.3+ sürümlerinde desteklenir
 
-[inject()](#inject) yanlış yerde (örneğin `setup()` dışında) çağrıldığına dair bir uyarı vermeden kullanılabiliyorsa `true` döndürür. Bu metot, son kullanıcıya uyarı göstermeden dahili olarak `inject()` kullanmak isteyen kütüphaneler için tasarlanmıştır.
+[inject()](#inject), yanlış yerde (örneğin `setup()` dışında) çağrıldığına dair bir uyarıya yol açmadan kullanılabiliyorsa `true` döndürür. Bu metot, son kullanıcıya uyarı göstermeden dahili olarak `inject()` kullanmak isteyen kütüphaneler için tasarlanmıştır.
 
 - **Tür**
 

@@ -1,1 +1,1 @@
-Yeniden kullanılabilir (reusable) bir tablo (grid) bileşeninin nasıl oluşturulacağına ve dış veriyle (external data) nasıl kullanılacağına dair bir örnek.
+Yeniden kullanılabilir bir tablo (grid) bileşeni oluşturma ve bu bileşeni dış veriyle kullanma örneği.

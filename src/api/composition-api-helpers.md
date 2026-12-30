@@ -12,7 +12,7 @@
 
 ## useSlots() {#useslots}
 
-[Setup bağlamındaki](/api/composition-api-setup#setup-context) `slots` nesnesini döndürür. Üst bileşenin ilettiği slot'lar bu nesnede fonksiyon olarak yer alır. Bu fonksiyonları çağırdığınızda sanal DOM düğümleri döner. `useSlots()`, setup bağlamı nesnesinin bulunmadığı `<script setup>` içinde kullanılmak üzere tasarlanmıştır.
+[Setup bağlamındaki](/api/composition-api-setup#setup-context) `slots` nesnesini döndürür. Üst bileşenin aktardığı slot'lar bu nesnede fonksiyon olarak yer alır. Bu fonksiyonları çağırdığınızda sanal DOM düğümleri döner. `useSlots()`, setup bağlamı nesnesinin bulunmadığı `<script setup>` içinde kullanılmak üzere tasarlanmıştır.
 
 TypeScript kullanıyorsanız bunun yerine [`defineSlots()`](/api/sfc-script-setup#defineslots) kullanmayı tercih etmelisiniz.
 

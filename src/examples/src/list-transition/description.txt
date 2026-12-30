@@ -1,2 +1,2 @@
-Yerleşik (built-in) <TransitionGroup> bileşeni kullanılarak yapılan FLIP liste geçiş (transition) animasyonları.
+Yerleşik <TransitionGroup> bileşeniyle yapılan FLIP liste geçişleri.
 https://aerotwist.com/blog/flip-your-animations/

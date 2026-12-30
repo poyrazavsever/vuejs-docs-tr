@@ -16,7 +16,7 @@ Sunucuda render edilen bir Vue.js uygulaması, kodun büyük kısmı hem sunucud
 
 İstemci tarafı Tek Sayfalık Uygulamaya (SPA) kıyasla SSR'nin başlıca avantajları şunlardır:
 
-- **İçeriğe daha kısa sürede erişim (time-to-content)**: Bu avantaj, yavaş internet bağlantısı veya yavaş cihazlarda daha belirgin hale gelir. Sunucuda render edilen işaretlemenin gösterilmesi için tüm JavaScript'in indirilip çalıştırılmasını beklemek gerekmez; kullanıcı tam render edilmiş sayfayı daha erken görür. Ayrıca ilk ziyaret için veri çekme işlemi sunucu tarafında yapılır; sunucunun veritabanına bağlantısı büyük olasılıkla istemcininkinden daha hızlıdır. Bu durum genellikle [Core Web Vitals](https://web.dev/vitals/) metriklerini iyileştirir, kullanıcı deneyimini artırır ve içeriğe erişim süresinin dönüşüm oranıyla doğrudan ilişkili olduğu uygulamalar için kritik olabilir.
+- **İçeriğe daha kısa sürede erişim (time-to-content)**: Bu avantaj, yavaş internet bağlantısı veya yavaş cihazlarda daha belirgin hâle gelir. Sunucuda render edilen işaretlemenin gösterilmesi için tüm JavaScript'in indirilip çalıştırılmasını beklemek gerekmez; kullanıcı tam render edilmiş sayfayı daha erken görür. Ayrıca ilk ziyaret için veri çekme işlemi sunucu tarafında yapılır; sunucunun veritabanına bağlantısı büyük olasılıkla istemcininkinden daha hızlıdır. Bu durum genellikle [Core Web Vitals](https://web.dev/vitals/) metriklerini ve kullanıcı deneyimini iyileştirir. İçeriğe erişim süresinin dönüşüm oranıyla doğrudan ilişkili olduğu uygulamalarda kritik önem taşıyabilir.
 
 - **Birleşik zihinsel model**: Bir backend şablon sistemi ile bir frontend framework'ü arasında gidip gelmek yerine, tüm uygulamanızı geliştirirken aynı dili ve aynı bildirimsel (declarative), bileşen odaklı zihinsel modeli kullanırsınız.
 
@@ -32,7 +32,7 @@ SSR kullanırken göz önünde bulundurulması gereken bazı ödünleşimler de 
 
 - Daha karmaşık derleme kurulumu ve dağıtım gereksinimleri. Herhangi bir statik dosya sunucusuna dağıtılabilen tamamen statik bir SPA'nın aksine, sunucuda render edilen bir uygulama Node.js sunucusunun çalışabileceği bir ortam gerektirir.
 
-- Daha fazla sunucu yükü. Tam bir uygulamayı Node.js üzerinde render etmek, yalnızca statik dosya sunmaktan daha fazla CPU gerektirecektir; yüksek trafik bekliyorsanız buna uygun sunucu yüküne hazırlıklı olun ve önbellek (caching) stratejilerini akıllıca kullanın.
+- Daha fazla sunucu yükü. Tam bir uygulamayı Node.js üzerinde render etmek, yalnızca statik dosya sunmaktan daha fazla CPU gerektirecektir; yüksek trafik bekliyorsanız buna uygun sunucu yüküne hazırlıklı olun ve önbelleğe alma (caching) stratejilerini akıllıca kullanın.
 
 Uygulamanız için SSR'yi kullanmadan önce sormanız gereken ilk soru, gerçekten ihtiyacınız olup olmadığıdır. Bu büyük ölçüde içeriğe erişim süresinin uygulamanız için ne kadar önemli olduğuna bağlıdır. Örneğin, ilk yüklemede birkaç yüz milisaniye ekstra sürenin önemli olmadığı dahili bir panel geliştiriyorsanız SSR gereğinden fazla bir çözüm olur. Ancak içeriğe erişim süresinin kesinlikle kritik olduğu durumlarda SSR, en iyi ilk yükleme performansını elde etmenize yardımcı olabilir.
 
@@ -40,7 +40,7 @@ Uygulamanız için SSR'yi kullanmadan önce sormanız gereken ilk soru, gerçekt
 
 **Statik Site Üretimi (SSG)**, ön render (pre-rendering) olarak da bilinir ve hızlı web siteleri oluşturmak için sıkça kullanılan bir başka tekniktir. Bir sayfayı sunucuda render etmek için gereken veri her kullanıcı için aynıysa, sayfayı her istek geldiğinde yeniden render etmek yerine, derleme (build) sürecinde bir kere ve önceden render edebiliriz. Ön render edilen sayfalar statik HTML dosyaları olarak üretilir ve sunulur.
 
-SSG, SSR uygulamalarıyla aynı performans özelliklerini korur: mükemmel bir içeriğe erişim süresi sağlar. Aynı zamanda çıktı statik HTML ve statik dosyalardan oluştuğu için SSR uygulamalarına kıyasla daha ucuz ve daha kolay dağıtılır. Buradaki anahtar kelime **statik**: SSG yalnızca statik veri sağlayan sayfalara uygulanabilir; yani derleme zamanında bilinen ve istekler arasında değişmeyen veriler. Veri her değiştiğinde yeni bir dağıtım yapmak gerekir.
+SSG, SSR uygulamalarıyla aynı performans özelliklerini korur: mükemmel bir içeriğe erişim süresi sağlar. Aynı zamanda çıktı statik HTML ve statik dosyalardan oluştuğu için SSR uygulamalarına kıyasla daha ucuz ve daha kolay dağıtılır. Buradaki anahtar kelime **statik**: SSG yalnızca statik veri sunan, yani verileri derleme zamanında bilinen ve istekler arasında değişmeyen sayfalara uygulanabilir. Veri her değiştiğinde yeni bir dağıtım yapmak gerekir.
 
 SSR'yi yalnızca birkaç pazarlama sayfasının (örn. `/`, `/about`, `/contact` vb.) SEO'sunu iyileştirmek için araştırıyorsanız, büyük ihtimalle ihtiyacınız olan SSR değil SSG'dir. SSG; dokümantasyon siteleri veya bloglar gibi içerik odaklı web siteleri için de oldukça uygundur. Nitekim şu an okuduğunuz bu site, Vue tabanlı bir statik site üreticisi olan [VitePress](https://vitepress.dev/) kullanılarak statik olarak üretilmiştir.
 
@@ -132,7 +132,7 @@ Son olarak `node server.js` komutunu çalıştırın ve `http://localhost:3000` 
 
 Düğmeye tıkladığınızda sayının değişmediğini fark edeceksiniz. Tarayıcıda Vue'yu yüklemediğimiz için HTML istemcide tamamen statiktir.
 
-İstemci tarafı uygulamasını etkileşimli hale getirmek için Vue'nun **hydration** adımını gerçekleştirmesi gerekir. Hydration sırasında Vue, sunucuda çalıştırılan uygulamanın aynısını oluşturur, her bileşeni kontrol etmesi gereken DOM düğümleriyle eşler ve DOM olay dinleyicilerini ekler.
+İstemci tarafı uygulamasını etkileşimli hâle getirmek için Vue'nun **hydration** adımını gerçekleştirmesi gerekir. Hydration sırasında Vue, sunucuda çalıştırılan uygulamanın aynısını oluşturur, her bileşeni kontrol etmesi gereken DOM düğümleriyle eşler ve DOM olay dinleyicilerini ekler.
 
 Bir uygulamayı hydration modunda mount etmek için `createApp()` yerine [`createSSRApp()`](/api/application#createssrapp) kullanmamız gerekir:
 
@@ -210,7 +210,7 @@ Ayrıca istemci dosyalarını tarayıcıda yükleyebilmek için şunları da yap
   Vue bileşenleri SSR için kullanıldığında farklı şekilde derlenir — daha verimli render performansı için şablonlar, sanal DOM render fonksiyonları (render function) yerine dize birleştirmelerine (string concatenation) derlenir.
   :::
 
-- Sunucu istek işleyicisinde HTML'i doğru istemci tarafı varlık linkleri ve en uygun kaynak ipuçlarıyla (resource hints) render etmek. SSR ve SSG modu arasında geçiş yapmamız veya hatta aynı uygulamada ikisini bir arada kullanmamız da gerekebilir.
+- Sunucu istek işleyicisinde HTML'i doğru istemci tarafı varlık bağlantıları ve en uygun kaynak ipuçlarıyla (resource hints) render etmek. SSR ve SSG modu arasında geçiş yapmamız veya hatta aynı uygulamada ikisini bir arada kullanmamız da gerekebilir.
 
 - Yönlendirme, veri çekme ve durum yönetimi (state management) store'larını evrensel bir şekilde yönetmek.
 
@@ -226,25 +226,25 @@ SSR sırasında her istek URL'si uygulamamızın istenen bir durumuna (state) ka
 
 ### Bileşen Yaşam Döngüsü Kancaları {#component-lifecycle-hooks}
 
-Dinamik güncellemeler olmadığı için <span class="options-api">`mounted`</span><span class="composition-api">`onMounted`</span> veya <span class="options-api">`updated`</span><span class="composition-api">`onUpdated`</span> gibi yaşam döngüsü kancaları SSR sırasında **çağrılmaz**; yalnızca istemcide çalıştırılır.<span class="options-api"> SSR sırasında çağrılan tek kancalar `beforeCreate` ve `created`'dir.</span>
+Dinamik güncellemeler olmadığı için <span class="options-api">`mounted`</span><span class="composition-api">`onMounted`</span> veya <span class="options-api">`updated`</span><span class="composition-api">`onUpdated`</span> gibi yaşam döngüsü kancaları SSR sırasında **çağrılmaz**; yalnızca istemcide çalıştırılır.<span class="options-api"> SSR sırasında yalnızca `beforeCreate` ve `created` kancaları çağrılır.</span>
 
-<span class="options-api">`beforeCreate` ve `created`</span><span class="composition-api">`setup()` veya `<script setup>` kök kapsamında</span> temizlik gerektiren yan etkiler (side effect) üreten kodlardan kaçınmalısınız. Bu tür yan etkilerin bir örneği, `setInterval` ile zamanlayıcı kurmaktır. Yalnızca istemcide çalışan kodda bir zamanlayıcı kurup ardından <span class="options-api">`beforeUnmount`</span><span class="composition-api">`onBeforeUnmount`</span> veya <span class="options-api">`unmounted`</span><span class="composition-api">`onUnmounted`</span> içinde sonlandırabiliriz. Ancak unmount kancaları SSR sırasında asla çağrılmayacağı için zamanlayıcılar sonsuza kadar kalır. Bundan kaçınmak için yan etki kodunuzu <span class="options-api">`mounted`</span><span class="composition-api">`onMounted`</span> içine taşıyın.
+<span class="options-api">`beforeCreate` ve `created` içinde</span><span class="composition-api">`setup()` veya `<script setup>` kök kapsamında</span> temizlik gerektiren yan etkiler (side effect) üreten kodlardan kaçınmalısınız. Bu tür yan etkilerin bir örneği, `setInterval` ile zamanlayıcı kurmaktır. Yalnızca istemcide çalışan kodda bir zamanlayıcı kurup ardından <span class="options-api">`beforeUnmount`</span><span class="composition-api">`onBeforeUnmount`</span> veya <span class="options-api">`unmounted`</span><span class="composition-api">`onUnmounted`</span> içinde sonlandırabiliriz. Ancak unmount kancaları SSR sırasında asla çağrılmayacağı için zamanlayıcılar sonsuza kadar kalır. Bundan kaçınmak için yan etki kodunuzu <span class="options-api">`mounted`</span><span class="composition-api">`onMounted`</span> içine taşıyın.
 
 ### Platforma Özel API'lere Erişim {#access-to-platform-specific-apis}
 
-Evrensel kod, platforma özel API'lere erişimi varsayamaz; bu nedenle kodunuz doğrudan `window` veya `document` gibi yalnızca tarayıcıya ait globalleri kullanıyorsa, Node.js'te çalıştırıldığında hata verir; tersi de geçerlidir.
+Evrensel kod, platforma özel API'lerin her ortamda bulunduğunu varsayamaz. Kodunuz `window` veya `document` gibi yalnızca tarayıcıda bulunan global değişkenleri doğrudan kullanıyorsa Node.js'te çalıştırıldığında hata verir. Tersi de geçerlidir.
 
 Sunucu ve istemci arasında paylaşılan ancak farklı platform API'leri olan görevler için, platforma özel kodları evrensel bir API içinde sarmalamanız veya bunu sizin için yapan kütüphaneleri kullanmanız önerilir. Örneğin, hem sunucuda hem istemcide aynı fetch API'sini kullanmak için [`node-fetch`](https://github.com/node-fetch/node-fetch) kullanabilirsiniz.
 
 Yalnızca tarayıcıya özgü API'ler için yaygın yaklaşım, onları <span class="options-api">`mounted`</span><span class="composition-api">`onMounted`</span> gibi yalnızca istemci tarafında çalışan yaşam döngüsü kancaları içinde tembel (lazy) olarak kullanmaktır.
 
-Üçüncü taraf bir kütüphane evrensel kullanımı düşünülerek yazılmamışsa, onu sunucuda render edilen bir uygulamaya entegre etmek zor olabilir. Bazı globalleri taklit ederek (mock) _belki_ çalışmasını sağlayabilirsiniz ama bu eğreti bir çözüm olur ve diğer kütüphanelerin ortam tespit kodlarını etkileyebilir.
+Üçüncü taraf bir kütüphane evrensel kullanım düşünülerek yazılmamışsa, onu sunucuda render edilen bir uygulamaya entegre etmek zor olabilir. Bazı global değişkenleri taklit ederek (mock) _belki_ çalışmasını sağlayabilirsiniz ama bu eğreti bir çözüm olur ve diğer kütüphanelerin ortam tespit kodlarını etkileyebilir.
 
 ### İstekler Arası Durum Kirlenmesi {#cross-request-state-pollution}
 
 Durum Yönetimi bölümünde [Tepkisellik API'leri ile basit bir durum yönetimi deseni](state-management#simple-state-management-with-reactivity-api) tanıtmıştık. SSR bağlamında bu desen bazı ek düzenlemeler gerektirir.
 
-Bu desen, paylaşılan durumu bir JavaScript modülünün kök kapsamında tanımlar. Bu da onları **singleton** yapar; yani uygulamamızın tüm yaşam döngüsü (lifecycle) boyunca tepkisel nesnenin yalnızca bir örneği bulunur. Uygulamamızdaki modüller her tarayıcı sayfa ziyaretinde baştan başlatıldığı için bu, saf bir istemci tarafı Vue uygulamasında beklendiği gibi çalışır.
+Bu desen, paylaşılan durumu bir JavaScript modülünün kök kapsamında tanımlar. Bu da durumu bir **singleton** yapar; yani uygulamamızın tüm yaşam döngüsü (lifecycle) boyunca tepkisel nesnenin yalnızca bir örneği bulunur. Yalnızca istemci tarafında çalışan bir Vue uygulamasında bu beklendiği gibi çalışır çünkü uygulamamızdaki modüller, tarayıcıda sayfa her ziyaret edildiğinde baştan başlatılır.
 
 Ancak SSR bağlamında uygulama modülleri genellikle sunucu açılışında yalnızca bir kez başlatılır. Aynı modül örnekleri birden fazla sunucu isteği arasında yeniden kullanılır; singleton durum nesneleri de öyle. Paylaşılan singleton durumunu bir kullanıcıya özgü verilerle değiştirirsek, bu yanlışlıkla başka bir kullanıcının isteğine sızabilir. Buna **istekler arası durum kirlenmesi (cross-request state pollution)** diyoruz.
 
@@ -275,7 +275,7 @@ Pinia gibi Durum Yönetimi kütüphaneleri bu göz önünde bulundurularak tasar
 
 Önceden render edilmiş HTML'in DOM yapısı istemci tarafı uygulamasının beklenen çıktısıyla eşleşmezse, hydration uyuşmazlığı (mismatch) hatası oluşur. Hydration uyuşmazlığı en yaygın olarak şu nedenlerden kaynaklanır:
 
-1. Şablon geçersiz bir HTML iç içe yapısı içeriyor ve render edilen HTML tarayıcının yerel HTML ayrıştırma davranışı tarafından "düzeltildi". Örneğin yaygın bir tuzak, [`<div>`'in `<p>` içine yerleştirilememesidir](https://stackoverflow.com/questions/8397852/why-cant-the-p-tag-contain-a-div-tag-inside-it):
+1. Şablondaki elementler HTML kurallarına aykırı biçimde iç içe yerleştirilmiştir ve tarayıcı, HTML'i ayrıştırırken bu yapıyı "düzeltmiştir". Örneğin yaygın bir tuzak, [`<div>`'in `<p>` içine yerleştirilememesidir](https://stackoverflow.com/questions/8397852/why-cant-the-p-tag-contain-a-div-tag-inside-it):
 
    ```html
    <p><div>hi</div></p>
@@ -289,13 +289,13 @@ Pinia gibi Durum Yönetimi kütüphaneleri bu göz önünde bulundurularak tasar
    <p></p>
    ```
 
-2. Render sırasında kullanılan veri rastgele üretilmiş değerler içeriyor. Aynı uygulama iki kez çalıştırılacağı için — biri sunucuda, biri istemcide — rastgele değerlerin iki çalıştırma arasında aynı olacağının garantisi yoktur. Rastgele değerlerin neden olduğu uyuşmazlıklardan kaçınmanın iki yolu vardır:
+2. Render sırasında kullanılan veri rastgele üretilmiş değerler içeriyordur. Aynı uygulama iki kez çalıştırılacağı için — biri sunucuda, biri istemcide — rastgele değerlerin iki çalıştırma arasında aynı olacağının garantisi yoktur. Rastgele değerlerin neden olduğu uyuşmazlıklardan kaçınmanın iki yolu vardır:
 
    1. Rastgele değerlere bağlı kısmı yalnızca istemcide render etmek için `v-if` + `onMounted` kullanın. Framework'ünüz de bunu kolaylaştıracak yerleşik özellikler sunabilir; örneğin VitePress'teki `<ClientOnly>` bileşeni.
 
    2. Tohum (seed) ile üretmeyi destekleyen bir rastgele sayı üreteci kütüphanesi kullanın ve sunucu ile istemci çalıştırmalarının aynı tohumu kullandığından emin olun (örn. tohumu serileştirilmiş duruma dahil edip istemcide geri okuyarak).
 
-3. Sunucu ile istemci farklı zaman dilimlerinde. Bazen bir zaman damgasını kullanıcının yerel saatine çevirmek isteyebiliriz. Ancak uygulama sunucuda çalışırken geçerli olan zaman dilimi ile istemcide çalışırken geçerli olan her zaman aynı değildir ve sunucuda kullanıcının zaman dilimini güvenilir biçimde bilemeyebiliriz. Bu gibi durumlarda yerel saat dönüşümü de yalnızca istemcide yapılacak bir işlem olarak gerçekleştirilmelidir.
+3. Sunucu ile istemci farklı zaman dilimlerindedir. Bazen bir zaman damgasını kullanıcının yerel saatine çevirmek isteyebiliriz. Ancak uygulama sunucuda çalışırken geçerli olan zaman dilimi ile istemcide çalışırken geçerli olan her zaman aynı değildir ve sunucuda kullanıcının zaman dilimini güvenilir biçimde bilemeyebiliriz. Bu gibi durumlarda yerel saat dönüşümü de yalnızca istemcide yapılmalıdır.
 
 Vue bir hydration uyuşmazlığıyla karşılaştığında sorunu otomatik olarak gidermeye ve önceden render edilen DOM'u istemci tarafı durumuyla eşleşecek şekilde ayarlamaya çalışır. Yanlış düğümlerin atılıp yeni düğümlerin mount edilmesi nedeniyle bir miktar render performansı kaybı yaşanır ama çoğu durumda uygulama beklendiği gibi çalışmaya devam eder. Yine de hydration uyuşmazlıklarını geliştirme aşamasında ortadan kaldırmak en iyisidir.
 
@@ -329,7 +329,7 @@ const myDirective = {
 
 Teleport'lar SSR sırasında özel işlem gerektirir. Render edilen uygulama Teleport içeriyorsa, ışınlanan içerik render edilen dizenin bir parçası olmaz. Daha kolay bir çözüm, Teleport'u mount sırasında koşullu olarak render etmektir.
 
-Işınlanan içeriği hydrate etmeniz gerekiyorsa, bunlar ssr bağlam nesnesinin `teleports` özelliği altında sunulur:
+Işınlanan içeriği hydrate etmeniz gerekiyorsa, bu içeriğe SSR bağlam nesnesinin `teleports` özelliğinden erişebilirsiniz:
 
 ```js
 const ctx = {}
@@ -338,10 +338,10 @@ const html = await renderToString(app, ctx)
 console.log(ctx.teleports) // { '#teleported': 'teleported content' }
 ```
 
-Teleport işaretlemesini, ana uygulama işaretlemesini enjekte etmeniz gerektiği gibi, son sayfa HTML'inizde doğru konuma enjekte etmeniz gerekir.
+Ana uygulamanın işaretlemesinde olduğu gibi, Teleport işaretlemesini de son sayfa HTML'inizde doğru konuma enjekte etmeniz gerekir.
 
 :::tip
-Teleport'ları SSR ile birlikte kullanırken `body`'yi hedeflemekten kaçının — genellikle `<body>` sunucuda render edilen başka içerikler de barındırır; bu da Teleport'ların hydration için doğru başlangıç konumunu belirlemesini imkânsız hale getirir.
+Teleport'ları SSR ile birlikte kullanırken `body`'yi hedeflemekten kaçının — genellikle `<body>` sunucuda render edilen başka içerikler de barındırır; bu da Teleport'ların hydration için doğru başlangıç konumunu belirlemesini imkânsız hâle getirir.
 
 Bunun yerine yalnızca ışınlanan içeriği barındıran özel bir kapsayıcıyı, örneğin `<div id="teleported"></div>`, tercih edin.
 :::

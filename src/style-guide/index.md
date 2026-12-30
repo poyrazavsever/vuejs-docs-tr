@@ -28,9 +28,9 @@ Bu kuralların çoğu projede okunabilirliği ve/veya geliştirici deneyimini iy
 
 Eşit derecede iyi birden fazla seçenek olduğunda, tutarlılığı sağlamak için bunlardan herhangi biri seçilebilir. Bu kurallarda kabul edilebilir her seçeneği açıklıyor ve varsayılan bir tercih öneriyoruz. Yani tutarlı olduğunuz ve iyi bir nedeniniz bulunduğu sürece kendi kod tabanınızda farklı bir tercih yapabilirsiniz. Ama lütfen gerçekten iyi bir nedeniniz olsun! Topluluk standardına uyum sağladığınızda:
 
-1. Topluluğun yazdığı kodlarla karşılaştıkça bunların çoğunu daha rahat okuyup anlamaya alışırsınız
+1. Toplulukta karşılaştığınız kodların çoğunu zamanla daha rahat okuyup anlarsınız
 2. Topluluğun paylaştığı kod örneklerinin çoğunu değiştirmeden kopyalayıp yapıştırabilirsiniz
-3. İşe yeni başlayanların en azından Vue'da tercih ettiğiniz kodlama stiline zaten alışkın olduklarını sık sık görürsünüz
+3. Yeni işe alınanların, en azından Vue söz konusu olduğunda, tercih ettiğiniz kodlama stiline çoğu zaman zaten alışkın olduğunu görürsünüz
 
 - [C - Önerilen kategorisindeki tüm kuralları görün](./rules-recommended)
 

@@ -10,7 +10,7 @@ Vue bir şablonu nasıl gerçek DOM düğümlerine dönüştürür? Bu DOM düğ
 
 Vue'nun render sisteminin temelini oluşturan "sanal DOM" terimini muhtemelen duymuşsunuzdur.
 
-Sanal DOM (VDOM), bir programlama kavramıdır. Bu yaklaşımda kullanıcı arayüzünün ideal, yani “sanal” bir temsili bellekte tutulur ve “gerçek” DOM ile eşleşmesi sağlanır. Bu kavrama [React](https://react.dev/) öncülük etti. Vue dahil pek çok başka framework de bu kavramı benimseyip farklı biçimlerde uyguladı.
+Sanal DOM (VDOM), bir programlama kavramıdır. Bu yaklaşımda kullanıcı arayüzünün ideal, yani "sanal" bir temsili bellekte tutulur ve "gerçek" DOM ile eşleşmesi sağlanır. Bu kavrama [React](https://react.dev/) öncülük etti. Vue dahil pek çok başka framework de bu kavramı benimseyip farklı biçimlerde uyguladı.
 
 Sanal DOM, belirli bir teknolojiden çok bir kalıp olduğu için standart kabul edilen tek bir uygulaması yoktur. Bu fikri basit bir örnekle gösterebiliriz:
 

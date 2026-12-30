@@ -21,7 +21,7 @@ export default {
   setup() {
     const count = ref(0)
 
-    // şablonun ve diğer Options API kancalarının kullanımına aç
+    // şablonun ve diğer Options API kancalarının kullanımına açın
     return {
       count
     }
@@ -46,7 +46,7 @@ export default {
 
 ## Prop'lara Erişme {#accessing-props}
 
-`setup` fonksiyonunun ilk argümanı `props` nesnesidir. Standart bir bileşende olduğu gibi `setup` fonksiyonu içinde de `props` tepkiseldir ve yeni prop'lar iletildiğinde güncellenir.
+`setup` fonksiyonunun ilk argümanı `props` nesnesidir. Standart bir bileşende olduğu gibi `setup` fonksiyonu içinde de `props` tepkiseldir ve yeni prop'lar aktarıldığında güncellenir.
 
 ```js
 export default {
@@ -61,19 +61,19 @@ export default {
 
 `props` nesnesine yapı bozumu (destructure) uygularsanız elde edilen değişkenlerin tepkiselliğini (reactivity) kaybedeceğini unutmayın. Bu nedenle prop'lara her zaman `props.xxx` biçiminde erişmeniz önerilir.
 
-Prop'lara gerçekten yapı bozumu uygulamanız veya bir prop'u tepkiselliğini koruyarak harici bir fonksiyona vermeniz gerekiyorsa bunu [toRefs()](./reactivity-utilities#torefs) ve [toRef()](/api/reactivity-utilities#toref) yardımcı API'leriyle yapabilirsiniz:
+Prop'lara gerçekten yapı bozumu uygulamanız veya bir prop'u tepkiselliğini koruyarak harici bir fonksiyona aktarmanız gerekiyorsa bunu [toRefs()](./reactivity-utilities#torefs) ve [toRef()](/api/reactivity-utilities#toref) yardımcı API'leriyle yapabilirsiniz:
 
 ```js
 import { toRefs, toRef } from 'vue'
 
 export default {
   setup(props) {
-    // `props`'u ref'lerden oluşan bir nesneye dönüştür, ardından yapı bozumu uygula
+    // `props`'u ref'lerden oluşan bir nesneye dönüştürün, ardından yapı bozumu uygulayın
     const { title } = toRefs(props)
     // `title`, `props.title` değerini takip eden bir ref'tir
     console.log(title.value)
 
-    // VEYA `props` üzerindeki tek bir özelliği ref'e dönüştür
+    // VEYA `props` üzerindeki tek bir özelliği ref'e dönüştürün
     const title = toRef(props, 'title')
   }
 }
@@ -81,7 +81,7 @@ export default {
 
 ## Setup Bağlamı {#setup-context}
 
-`setup` fonksiyonuna verilen ikinci argüman bir **setup bağlamı (setup context)** nesnesidir. Bağlam nesnesi, `setup` içinde yararlı olabilecek diğer değerleri dışa açar:
+`setup` fonksiyonuna aktarılan ikinci argüman bir **setup bağlamı (setup context)** nesnesidir. Bağlam nesnesi, `setup` içinde yararlı olabilecek diğer değerleri dışa açar:
 
 ```js
 export default {
@@ -120,13 +120,13 @@ export default {
 ```js{5,10}
 export default {
   setup(props, { expose }) {
-    // örneği "kapalı" hâle getir,
-    // yani hiçbir özelliği üst bileşenin kullanımına açma
+    // örneği "kapalı" hâle getirin,
+    // yani hiçbir özelliği üst bileşenin kullanımına açmayın
     expose()
 
     const publicCount = ref(0)
     const privateCount = ref(0)
-    // yerel durumun yalnızca seçtiğin kısmını dışa aç
+    // yerel durumun yalnızca seçtiğiniz kısmını dışa açın
     expose({ count: publicCount })
   }
 }

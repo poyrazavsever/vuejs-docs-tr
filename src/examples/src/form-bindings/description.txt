@@ -1,1 +1,1 @@
-v-model yönergesini (directive) kullanarak durum (state) ve form girdileri arasında iki yönlü bağlamalar (two-way bindings) oluşturabiliriz.
+v-model yönergesini (directive) kullanarak durum (state) ile form girdileri arasında iki yönlü bağlama oluşturabiliriz.

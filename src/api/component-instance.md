@@ -217,9 +217,9 @@ Bileşenin aktarılan niteliklerini (fallthrough attribute) içeren nesne.
   İkinci argüman callback fonksiyonudur. Callback, izlenen kaynağın yeni ve eski değerini alır.
 
   - **`immediate`**: callback'i izleyici oluşturulur oluşturulmaz tetikler. İlk çağrıda eski değer `undefined` olur.
-  - **`deep`**: kaynak bir nesneyse nesnenin derinlemesine taranmasını sağlar. Böylece iç içe özellikler değiştiğinde de callback tetiklenir. Bkz. [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
-  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bkz. [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
-  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bkz. [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
+  - **`deep`**: kaynak bir nesneyse nesnenin derinlemesine taranmasını sağlar. Böylece iç içe özellikler değiştiğinde de callback tetiklenir. Bakınız: [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
+  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bakınız: [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
+  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bakınız: [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
 
 - **Örnek**
 
@@ -288,7 +288,7 @@ Geçerli örnekte özel bir olay tetikler. Ek argümanlar dinleyicinin callback 
 
 - **Ayrıca bakınız**
 
-  - [Bileşen - Olaylar](/guide/components/events)
+  - [Bileşen Olayları](/guide/components/events)
   - [`emits` seçeneği](./options-state#emits)
 
 ## $forceUpdate() {#forceupdate}

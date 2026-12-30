@@ -26,9 +26,9 @@ Bir sonraki DOM güncellemesinin uygulanmasını beklemek için kullanılan bir 
 
 - **Ayrıntılar**
 
-  Vue'da tepkisel durumu (state) değiştirdiğinizde ortaya çıkan DOM güncellemeleri senkron olarak uygulanmaz. Vue bunun yerine güncellemeleri "next tick"e kadar arabellekte tutar. Böylece kaç durum değişikliği yaparsanız yapın her bileşen yalnızca bir kez güncellenir.
+  Vue'da tepkisel durumu (state) değiştirdiğinizde ortaya çıkan DOM güncellemeleri senkron olarak uygulanmaz. Vue bunun yerine güncellemeleri bir sonraki "tick"e kadar arabellekte tutar. Böylece kaç durum değişikliği yaparsanız yapın her bileşen yalnızca bir kez güncellenir.
 
-  `nextTick()`, DOM güncellemelerinin tamamlanmasını beklemek için durum değişikliğinden hemen sonra kullanılabilir. Argüman olarak bir callback geçirebilir veya döndürülen Promise'i `await` ile bekleyebilirsiniz.
+  `nextTick()`, DOM güncellemelerinin tamamlanmasını beklemek için durum değişikliğinden hemen sonra kullanılabilir. Argüman olarak bir callback aktarabilir veya döndürülen Promise'i `await` ile bekleyebilirsiniz.
 
 - **Örnek**
 
@@ -119,9 +119,9 @@ Tür çıkarımı (type inference) desteğiyle Vue bileşeni tanımlamaya yaraya
 
   İlk argüman olarak bir bileşen seçenekleri nesnesi beklenir. Fonksiyon yalnızca tür çıkarımı için vardır ve çalışma zamanında esasen hiçbir işlem yapmaz. Bu nedenle dönüş değeri aynı seçenekler nesnesidir.
 
-  Dönüş türünün biraz özel olduğuna dikkat edin: Bu, örnek (instance) türü, seçeneklerden çıkarılan bileşen örneği türü olan bir yapıcı fonksiyon türüdür. Döndürülen tür TSX'te etiket olarak kullanıldığında tür çıkarımı için bundan yararlanılır.
+  Dönüş türünün biraz özel olduğuna dikkat edin: Bu tür bir yapıcı fonksiyon türüdür. Yapıcı fonksiyonun örnek (instance) türü ise seçeneklerden çıkarılan bileşen örneği türüdür. Döndürülen tür TSX'te etiket olarak kullanıldığında tür çıkarımı için bundan yararlanılır.
 
-  Bir bileşenin örnek türünü (seçeneklerindeki `this` türüne eşdeğerdir) `defineComponent()` fonksiyonunun dönüş türünden şöyle elde edebilirsiniz:
+  Bir bileşenin örnek türünü (seçeneklerindeki `this` türüne eş değerdir) `defineComponent()` fonksiyonunun dönüş türünden şöyle elde edebilirsiniz:
 
   ```ts
   const Foo = defineComponent(/* ... */)
@@ -150,7 +150,7 @@ Tür çıkarımı (type inference) desteğiyle Vue bileşeni tanımlamaya yaraya
         return h('div', count.value)
       }
     },
-    // ek seçenekler, örn. props ve emits bildirimi
+    // ek seçenekler, ör. props ve emits bildirimi
     {
       props: {
         /* ... */
@@ -159,7 +159,7 @@ Tür çıkarımı (type inference) desteğiyle Vue bileşeni tanımlamaya yaraya
   )
   ```
 
-  Bu imzanın başlıca kullanım senaryosu TypeScript'tir (özellikle de TSX) çünkü generic'leri destekler:
+  Bu imzanın başlıca kullanım senaryosu TypeScript'tir (özellikle de TSX), çünkü generic'leri destekler:
 
   ```tsx
   const Comp = defineComponent(
@@ -191,13 +191,13 @@ Tür çıkarımı (type inference) desteğiyle Vue bileşeni tanımlamaya yaraya
   export default /*#__PURE__*/ defineComponent(/* ... */)
   ```
 
-  Vite kullanıyorsanız buna gerek yoktur. Çünkü Vite'ın üretim için arka planda kullandığı paketleyici (bundler) olan Rollup, `defineComponent()` çağrısının gerçekte yan etkisiz olduğunu elle eklenen anotasyonlara gerek kalmadan belirleyecek kadar akıllıdır.
+  Vite kullanıyorsanız buna gerek yoktur. Vite'ın üretim için arka planda kullandığı paketleyici (bundler) olan Rollup, `defineComponent()` çağrısının gerçekte yan etkisiz olduğunu elle eklenen anotasyonlara gerek kalmadan belirleyecek kadar akıllıdır.
 
 - **Ayrıca bakınız** [Rehber - Vue'yu TypeScript ile Kullanma](/guide/typescript/overview#general-usage-notes)
 
 ## defineAsyncComponent() {#defineasynccomponent}
 
-Yalnızca render edildiğinde lazy load edilen bir asenkron bileşen (async component) tanımlar. Argüman bir yükleyici fonksiyon veya yükleme davranışını daha ayrıntılı kontrol etmek için bir seçenekler nesnesi olabilir.
+Yalnızca render edildiğinde tembel yüklenen (lazy loading) bir asenkron bileşen (async component) tanımlar. Argüman bir yükleyici fonksiyon veya yükleme davranışını daha ayrıntılı kontrol etmek için bir seçenekler nesnesi olabilir.
 
 - **Tür**
 
