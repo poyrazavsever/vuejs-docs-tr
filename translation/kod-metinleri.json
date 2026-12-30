@@ -345,7 +345,6 @@
     "This input capitalizes everything you enter:": "Bu alan, yazdığınız her şeyi büyük harfe çevirir:",
     "E.g. Feed the cat": "Örn. Kediyi besle",
     "Use Vue with Immer": "Vue ile Immer kullan",
-    "// counter": "// sayaç",
     "// It won't work!": "// Çalışmaz!",
     "count: {{": "sayaç: {{",
     "Message to grand child:": "Torun bileşene mesaj:",

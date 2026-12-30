@@ -55,6 +55,7 @@ test('ekrana yazılan metni çevirir, koda dokunmaz', () => {
   assert.equal(kodCevir('<button @click="save">Save</button>'), '<button @click="save">Kaydet</button>')
   assert.equal(kodCevir("const Save = 'Save'"), "const Save = 'Save'")
   assert.equal(kodCevir("ref('Hello World!')"), "ref('Merhaba Dünya!')")
+  assert.equal(kodCevir('  Submit <!-- fallback content -->'), '  Gönder <!-- yedek içerik -->')
   const f = 'src/guide/best-practices/accessibility.md'
   assert.equal(kodCevir('<b>Name:</b>', f), '<b>Name:</b>')
   assert.equal(kodCevir(kodCevir('<b>Name:</b>')), '<b>Ad:</b>')
