@@ -112,6 +112,32 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 
 | İngilizce | Türkçe |
 | :--- | :--- |
+| typing X (başlık ve link) | X'e Tür Verme |
+| type augmentation | tür genişletme |
+| synchronous / asynchronous | senkron / asenkron |
+| compile-time flag | derleme zamanı bayrağı |
+| compiler macro | derleyici makrosu |
+| syntactic sugar | söz dizimi kolaylığı |
+| effect / reactive effect | etki / tepkisel etki |
+| effect scope | etki kapsamı |
+| flush timing | çalışma zamanlaması |
+| cleanup | temizleme |
+| unwrap (ref) | otomatik açmak |
+| scheduler | zamanlayıcı |
+| hydration mismatch | hydration uyuşmazlığı |
+| Compiler-Informed Virtual DOM | Derleyici Bilgisine Dayalı Sanal DOM |
+| truthy / falsy | doğru değerli / yanlış değerli |
+| statement | deyim |
+| whitespace | boşluk karakteri |
+| casing | isimlendirme stili |
+| string template | dize şablonu |
+| self-closing | kendiliğinden kapanan |
+| factory function | fabrika fonksiyonu |
+| custom block | özel blok |
+| pseudo-class | sözde sınıf |
+| top-level | üst düzey |
+| minor / major / patch | minör / majör / yama |
+| Details / See also / Guide (API etiketleri) | Ayrıntılar / Ayrıca bakınız / Rehber |
 | caveat | dikkat edilmesi gereken nokta |
 | arrow function | ok fonksiyonu |
 | call stack | çağrı yığını |
