@@ -1,20 +1,20 @@
 # Provide / Inject {#provide-inject}
 
-> This page assumes you've already read the [Components Basics](/guide/essentials/component-basics). Read that first if you are new to components.
+> Bu sayfa, [Bileşenlerin Temelleri](/guide/essentials/component-basics) sayfasını okuduğunuzu varsayar. Bileşenlerle yeni tanışıyorsanız önce o sayfayı okuyun.
 
 ## Prop Drilling {#prop-drilling}
 
-Usually, when we need to pass data from the parent to a child component, we use [props](/guide/components/props). However, imagine the case where we have a large component tree, and a deeply nested component needs something from a distant ancestor component. With only props, we would have to pass the same prop across the entire parent chain:
+Üst bileşenden bir alt bileşene veri aktarmamız gerektiğinde genellikle [prop'ları](/guide/components/props) kullanırız. Büyük bir bileşen ağacının derinlerinde yer alan bir bileşenin, kendisinden çok daha yukarıdaki bir üst bileşenin verisine ihtiyaç duyduğunu düşünün. Yalnızca prop'ları kullanırsak aynı prop'u zincirdeki tüm bileşenler üzerinden aktarmamız gerekir.
 
-![Diagram showing props being passed through multiple levels of components just to reach a deeply nested child](./images/prop-drilling.png)
+![Prop'ların sırf bileşen ağacının derinlerindeki bir alt bileşene ulaşması için birden çok katmandan geçirildiğini gösteren diyagram](./images/prop-drilling.png)
 
 <!-- https://www.figma.com/file/yNDTtReM2xVgjcGVRzChss/prop-drilling -->
 
-Notice although the `<Footer>` component may not care about these props at all, it still needs to declare and pass them along just so `<DeepChild>` can access them. If there is a longer parent chain, more components would be affected along the way. This is called "props drilling" and definitely isn't fun to deal with.
+`<Footer>` bileşeninin bu prop'lara hiç ihtiyacı olmayabilir. Yine de `<DeepChild>` onlara erişebilsin diye bu prop'ları tanımlayıp aktarması gerekir. Üst bileşen zinciri uzadıkça bu aktarıma aradaki daha fazla bileşen katılır. Prop'ları bu şekilde katman katman aktarmaya "prop drilling" denir. Bununla uğraşmak gerçekten zahmetlidir.
 
-We can solve props drilling with `provide` and `inject`. A parent component can serve as a **dependency provider** for all its descendants. Any component in the descendant tree, regardless of how deep it is, can **inject** dependencies provided by components up in its parent chain.
+Bu sorunu `provide` ve `inject` ile çözebiliriz. Bir üst bileşen, kendi alt ağacındaki tüm bileşenler için **bağımlılık sağlayıcısı** (dependency provider) olabilir. Alt ağaçtaki herhangi bir bileşen, derinliği ne olursa olsun, üst bileşen zincirindeki bileşenlerin sağladığı bağımlılıkları **inject edebilir**.
 
-![Diagram showing the provide/inject mechanism where a parent component provides a dependency that can be directly injected by a deeply nested child, bypassing intermediate components](./images/provide-inject.png)
+![Provide / inject mekanizmasını gösteren diyagramda ağacın derinlerindeki bir alt bileşen, üst bileşenin sağladığı bağımlılığı aradaki bileşenlere gerek kalmadan doğrudan inject edebilir](./images/provide-inject.png)
 
 <!-- https://www.figma.com/file/PbTJ9oXis5KUawEOWdy2cE/provide-inject -->
 
@@ -22,31 +22,31 @@ We can solve props drilling with `provide` and `inject`. A parent component can 
 
 <div class="composition-api">
 
-To provide data to a component's descendants, use the [`provide()`](/api/composition-api-dependency-injection#provide) function:
+Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide()`](/api/composition-api-dependency-injection#provide) fonksiyonunu kullanın.
 
 ```vue
 <script setup>
 import { provide } from 'vue'
 
-provide(/* key */ 'message', /* value */ 'hello!')
+provide(/* anahtar */ 'message', /* değer */ 'hello!')
 </script>
 ```
 
-If not using `<script setup>`, make sure `provide()` is called synchronously inside `setup()`:
+`<script setup>` kullanmıyorsanız `provide()` fonksiyonunu `setup()` içinde senkron olarak çağırdığınızdan emin olun.
 
 ```js
 import { provide } from 'vue'
 
 export default {
   setup() {
-    provide(/* key */ 'message', /* value */ 'hello!')
+    provide(/* anahtar */ 'message', /* değer */ 'hello!')
   }
 }
 ```
 
-The `provide()` function accepts two arguments. The first argument is called the **injection key**, which can be a string or a `Symbol`. The injection key is used by descendant components to lookup the desired value to inject. A single component can call `provide()` multiple times with different injection keys to provide different values.
+`provide()` fonksiyonu iki argüman alır. İlk argümana **enjeksiyon anahtarı** (injection key) denir. Bu anahtar bir dize veya `Symbol` olabilir. Alt ağaçtaki bileşenler, inject etmek istedikleri değeri bu anahtarla bulur. Bir bileşen farklı değerler sağlamak için `provide()` fonksiyonunu farklı enjeksiyon anahtarlarıyla birden çok kez çağırabilir.
 
-The second argument is the provided value. The value can be of any type, including reactive state such as refs:
+İkinci argüman, sağlanan değerdir. Bu değer herhangi bir türde olabilir. Ref'ler gibi tepkisel durum (state) değerleri de sağlayabilirsiniz.
 
 ```js
 import { ref, provide } from 'vue'
@@ -55,13 +55,13 @@ const count = ref(0)
 provide('key', count)
 ```
 
-Providing reactive values allows the descendant components using the provided value to establish a reactive connection to the provider component.
+Tepkisel bir değer sağladığınızda alt ağaçta bu değeri kullanan bileşenler, değeri sağlayan bileşenle tepkisel bir bağ kurabilir.
 
 </div>
 
 <div class="options-api">
 
-To provide data to a component's descendants, use the [`provide`](/api/options-composition#provide) option:
+Bir bileşenin alt ağacındaki bileşenlere veri sağlamak için [`provide`](/api/options-composition#provide) seçeneğini kullanın.
 
 ```js
 export default {
@@ -71,9 +71,9 @@ export default {
 }
 ```
 
-For each property in the `provide` object, the key is used by child components to locate the correct value to inject, while the value is what ends up being injected.
+Alt bileşenler, `provide` nesnesindeki her özelliğin anahtarını kullanarak inject edecekleri değeri bulur ve o özelliğin değerini inject eder.
 
-If we need to provide per-instance state, for example data declared via the `data()`, then `provide` must use a function value:
+Her bileşen örneğine (instance) özgü bir durum sağlamamız gerekiyorsa `provide` bir fonksiyon olmalıdır. `data()` ile tanımlanan veriler buna örnektir.
 
 ```js{7-12}
 export default {
@@ -83,7 +83,7 @@ export default {
     }
   },
   provide() {
-    // use function syntax so that we can access `this`
+    // `this` değerine erişebilmek için fonksiyon söz dizimini kullanın
     return {
       message: this.message
     }
@@ -91,29 +91,29 @@ export default {
 }
 ```
 
-However, do note this does **not** make the injection reactive. We will discuss [making injections reactive](#working-with-reactivity) below.
+Bu işlemin inject edilen değeri tepkisel hâle **getirmediğine** dikkat edin. Aşağıda [inject edilen değerleri nasıl tepkisel hâle getireceğimizi](#working-with-reactivity) ele alacağız.
 
 </div>
 
-## App-level Provide {#app-level-provide}
+## Uygulama Düzeyinde Provide {#app-level-provide}
 
-In addition to providing data in a component, we can also provide at the app level:
+Bir bileşen içinde veri sağlayabildiğimiz gibi uygulama düzeyinde de veri sağlayabiliriz.
 
 ```js
 import { createApp } from 'vue'
 
 const app = createApp({})
 
-app.provide(/* key */ 'message', /* value */ 'hello!')
+app.provide(/* anahtar */ 'message', /* değer */ 'hello!')
 ```
 
-App-level provides are available to all components rendered in the app. This is especially useful when writing [plugins](/guide/reusability/plugins), as plugins typically wouldn't be able to provide values using components.
+Uygulama düzeyinde sağlanan değerlere uygulamada render edilen tüm bileşenler erişebilir. Bu, özellikle [plugin](/guide/reusability/plugins) yazarken işe yarar çünkü plugin'ler genellikle bileşenler üzerinden değer sağlayamaz.
 
 ## Inject {#inject}
 
 <div class="composition-api">
 
-To inject data provided by an ancestor component, use the [`inject()`](/api/composition-api-dependency-injection#inject) function:
+Üst bileşen zincirindeki bir bileşenin sağladığı veriyi inject etmek için [`inject()`](/api/composition-api-dependency-injection#inject) fonksiyonunu kullanın.
 
 ```vue
 <script setup>
@@ -123,13 +123,13 @@ const message = inject('message')
 </script>
 ```
 
-If multiple parents provide data with the same key, inject will resolve to the value from the closest parent in component's parent chain.
+Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar arasından en yakın olanın sağladığı değeri kullanır.
 
-If the provided value is a ref, it will be injected as-is and will **not** be automatically unwrapped. This allows the injector component to retain the reactivity connection to the provider component.
+Sağlanan değer bir ref ise olduğu gibi inject edilir ve otomatik olarak **açılmaz**. Böylece değeri inject eden bileşen, değeri sağlayan bileşenle arasındaki tepkisellik (reactivity) bağını korur.
 
-[Full provide + inject Example with Reactivity](https://play.vuejs.org/#eNqFUUFugzAQ/MrKF1IpxfeIVKp66Kk/8MWFDXYFtmUbpArx967BhURRU9/WOzO7MzuxV+fKcUB2YlWovXYRAsbBvQije2d9hAk8Xo7gvB11gzDDxdseCuIUG+ZN6a7JjZIvVRIlgDCcw+d3pmvTglz1okJ499I0C3qB1dJQT9YRooVaSdNiACWdQ5OICj2WwtTWhAg9hiBbhHNSOxQKu84WT8LkNQ9FBhTHXyg1K75aJHNUROxdJyNSBVBp44YI43NvG+zOgmWWYGt7dcipqPhGZEe2ef07wN3lltD+lWN6tNkV/37+rdKjK2rzhRTt7f3u41xhe37/xJZGAL2PLECXa9NKdD/a6QTTtGnP88LgiXJtYv4BaLHhvg==)
+[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqFUUFugzAQ/MrKF1IpxfeIVKp66Kk/8MWFDXYFtmUbpArx967BhURRU9/WOzO7MzuxV+fKcUB2YlWovXYRAsbBvQije2d9hAk8Xo7gvB11gzDDxdseCuIUG+ZN6a7JjZIvVRIlgDCcw+d3pmvTglz1okJ499I0C3qB1dJQT9YRooVaSdNiACWdQ5OICj2WwtTWhAg9hiBbhHNSOxQKu84WT8LkNQ9FBhTHXyg1K75aJHNUROxdJyNSBVBp44YI43NvG+zOgmWWYGt7dcipqPhGZEe2ef07wN3lltD+lWN6tNkV/37+rdKjK2rzhRTt7f3u41xhe37/xJZGAL2PLECXa9NKdD/a6QTTtGnP88LgiXJtYv4BaLHhvg==)
 
-Again, if not using `<script setup>`, `inject()` should only be called synchronously inside `setup()`:
+`<script setup>` kullanmıyorsanız aynı kural burada da geçerlidir. `inject()` fonksiyonunu yalnızca `setup()` içinde senkron olarak çağırmalısınız.
 
 ```js
 import { inject } from 'vue'
@@ -146,76 +146,76 @@ export default {
 
 <div class="options-api">
 
-To inject data provided by an ancestor component, use the [`inject`](/api/options-composition#inject) option:
+Üst bileşen zincirindeki bir bileşenin sağladığı veriyi inject etmek için [`inject`](/api/options-composition#inject) seçeneğini kullanın.
 
 ```js
 export default {
   inject: ['message'],
   created() {
-    console.log(this.message) // injected value
+    console.log(this.message) // inject edilen değer
   }
 }
 ```
 
-Injections are resolved **before** the component's own state, so you can access injected properties in `data()`:
+Vue, inject edilen değerleri bileşenin kendi durumundan **önce** çözümler. Böylece inject edilen özelliklere `data()` içinde erişebilirsiniz.
 
 ```js
 export default {
   inject: ['message'],
   data() {
     return {
-      // initial data based on injected value
+      // başlangıç verisini inject edilen değerden al
       fullMessage: this.message
     }
   }
 }
 ```
 
-If multiple parents provide data with the same key, inject will resolve to the value from the closest parent in component's parent chain.
+Birden çok üst bileşen aynı anahtarla veri sağlıyorsa inject, bunlar arasından en yakın olanın sağladığı değeri kullanır.
 
-[Full provide + inject example](https://play.vuejs.org/#eNqNkcFqwzAQRH9l0EUthOhuRKH00FO/oO7B2JtERZaEvA4F43+vZCdOTAIJCImRdpi32kG8h7A99iQKobs6msBvpTNt8JHxcTC2wS76FnKrJpVLZelKR39TSUO7qreMoXRA7ZPPkeOuwHByj5v8EqI/moZeXudCIBL30Z0V0FLXVXsqIA9krU8R+XbMR9rS0mqhS4KpDbZiSgrQc5JKQqvlRWzEQnyvuc9YuWbd4eXq+TZn0IvzOeKr8FvsNcaK/R6Ocb9Uc4FvefpE+fMwP0wH8DU7wB77nIo6x6a2hvNEME5D0CpbrjnHf+8excI=)
+[Eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNkcFqwzAQRH9l0EUthOhuRKH00FO/oO7B2JtERZaEvA4F43+vZCdOTAIJCImRdpi32kG8h7A99iQKobs6msBvpTNt8JHxcTC2wS76FnKrJpVLZelKR39TSUO7qreMoXRA7ZPPkeOuwHByj5v8EqI/moZeXudCIBL30Z0V0FLXVXsqIA9krU8R+XbMR9rS0mqhS4KpDbZiSgrQc5JKQqvlRWzEQnyvuc9YuWbd4eXq+TZn0IvzOeKr8FvsNcaK/R6Ocb9Uc4FvefpE+fMwP0wH8DU7wB77nIo6x6a2hvNEME5D0CpbrjnHf+8excI=)
 
-### Injection Aliasing \* {#injection-aliasing}
+### Inject Edilen Özelliklere Takma Ad Verme \* {#injection-aliasing}
 
-When using the array syntax for `inject`, the injected properties are exposed on the component instance using the same key. In the example above, the property was provided under the key `"message"`, and injected as `this.message`. The local key is the same as the injection key.
+`inject` için dizi söz dizimini kullandığınızda Vue, inject edilen özellikleri bileşen örneğinde aynı anahtarla dışa açar. Yukarıdaki örnekte `"message"` anahtarıyla sağlanan özellik `this.message` olarak inject edilir. Yerel anahtar ile enjeksiyon anahtarı aynıdır.
 
-If we want to inject the property using a different local key, we need to use the object syntax for the `inject` option:
+Özelliği farklı bir yerel anahtarla inject etmek istiyorsak `inject` seçeneğini nesne söz dizimiyle yazmamız gerekir.
 
 ```js
 export default {
   inject: {
-    /* local key */ localMessage: {
-      from: /* injection key */ 'message'
+    /* yerel anahtar */ localMessage: {
+      from: /* enjeksiyon anahtarı */ 'message'
     }
   }
 }
 ```
 
-Here, the component will locate a property provided with the key `"message"`, and then expose it as `this.localMessage`.
+Bu örnekte bileşen, `"message"` anahtarıyla sağlanan özelliği bulur ve `this.localMessage` olarak dışa açar.
 
 </div>
 
-### Injection Default Values {#injection-default-values}
+### Inject Edilen Özellikler İçin Varsayılan Değerler {#injection-default-values}
 
-By default, `inject` assumes that the injected key is provided somewhere in the parent chain. In the case where the key is not provided, there will be a runtime warning.
+`inject` varsayılan olarak üst bileşenlerden birinin belirtilen anahtarla bir değer sağlamasını bekler. Bu anahtarla bir değer sağlanmamışsa çalışma zamanında bir uyarı verilir.
 
-If we want to make an injected property work with optional providers, we need to declare a default value, similar to props:
+Inject edilen bir özelliğin, sağlayıcı bileşen olmadan da çalışmasını istiyorsak prop'larda olduğu gibi varsayılan bir değer tanımlamamız gerekir.
 
 <div class="composition-api">
 
 ```js
-// `value` will be "default value"
-// if no data matching "message" was provided
+// "message" anahtarına karşılık gelen veri sağlanmadıysa
+// `value`, "default value" olur
 const value = inject('message', 'default value')
 ```
 
-In some cases, the default value may need to be created by calling a function or instantiating a new class. To avoid unnecessary computation or side effects in case the optional value is not used, we can use a factory function for creating the default value:
+Bazı durumlarda varsayılan değeri oluşturmak için bir fonksiyon çağırmak veya bir sınıfın yeni bir örneğini oluşturmak gerekebilir. İsteğe bağlı değer kullanılmadığında gereksiz hesaplamalardan veya yan etkilerden (side effect) kaçınmak için varsayılan değeri bir fabrika fonksiyonuyla (factory function) oluşturabiliriz.
 
 ```js
 const value = inject('key', () => new ExpensiveClass(), true)
 ```
 
-The third parameter indicates the default value should be treated as a factory function.
+Üçüncü parametre, varsayılan değerin bir fabrika fonksiyonu olarak ele alınması gerektiğini belirtir.
 
 </div>
 
@@ -223,16 +223,16 @@ The third parameter indicates the default value should be treated as a factory f
 
 ```js
 export default {
-  // object syntax is required
-  // when declaring default values for injections
+  // Inject edilen değerler için varsayılan değer tanımlarken
+  // nesne söz dizimi kullanmak gerekir
   inject: {
     message: {
-      from: 'message', // this is optional if using the same key for injection
+      from: 'message', // Yerel anahtar enjeksiyon anahtarıyla aynıysa bu özellik isteğe bağlıdır
       default: 'default value'
     },
     user: {
-      // use a factory function for non-primitive values that are expensive
-      // to create, or ones that should be unique per component instance.
+      // İlkel olmayan bir değeri oluşturmak maliyetliyse veya değer her bileşen
+      // örneğine özgü olmalıysa fabrika fonksiyonu kullanın.
       default: () => ({ name: 'John' })
     }
   }
@@ -241,16 +241,16 @@ export default {
 
 </div>
 
-## Working with Reactivity {#working-with-reactivity}
+## Tepkisellikle Çalışma {#working-with-reactivity}
 
 <div class="composition-api">
 
-When using reactive provide / inject values, **it is recommended to keep any mutations to reactive state inside of the _provider_ whenever possible**. This ensures that the provided state and its possible mutations are co-located in the same component, making it easier to maintain in the future.
+Provide / inject ile tepkisel değerler kullanırken **mümkün olduğunda tepkisel durumu yalnızca değeri _sağlayan bileşen_ içinde değiştirmenizi öneririz**. Böylece sağlanan durum ve bu durumu değiştiren kod aynı bileşende kalır. Bu da ileride bakımı kolaylaştırır.
 
-There may be times when we need to update the data from an injector component. In such cases, we recommend providing a function that is responsible for mutating the state:
+Bazen veriyi inject eden bileşenin bu veriyi güncellemesi gerekebilir. Böyle durumlarda, durumu değiştiren bir fonksiyon sağlamanızı öneririz.
 
 ```vue{7-9,13}
-<!-- inside provider component -->
+<!-- değeri sağlayan bileşenin içinde -->
 <script setup>
 import { provide, ref } from 'vue'
 
@@ -268,7 +268,7 @@ provide('location', {
 ```
 
 ```vue{5}
-<!-- in injector component -->
+<!-- değeri inject eden bileşenin içinde -->
 <script setup>
 import { inject } from 'vue'
 
@@ -280,7 +280,7 @@ const { location, updateLocation } = inject('location')
 </template>
 ```
 
-Finally, you can wrap the provided value with [`readonly()`](/api/reactivity-core#readonly) if you want to ensure that the data passed through `provide` cannot be mutated by the injector component.
+Son olarak, inject eden bileşenin `provide` ile aktarılan veriyi değiştirmesini önlemek istiyorsanız sağladığınız değeri [`readonly()`](/api/reactivity-core#readonly) ile sarmalayabilirsiniz.
 
 ```vue
 <script setup>
@@ -295,7 +295,7 @@ provide('read-only-count', readonly(count))
 
 <div class="options-api">
 
-In order to make injections reactively linked to the provider, we need to provide a computed property using the [computed()](/api/reactivity-core#computed) function:
+Inject edilen değerlerle bu değerleri sağlayan bileşen arasında tepkisel bir bağ kurmak için [computed()](/api/reactivity-core#computed) fonksiyonunu kullanarak hesaplanan özellik (computed property) sağlamamız gerekir.
 
 ```js{12}
 import { computed } from 'vue'
@@ -308,24 +308,24 @@ export default {
   },
   provide() {
     return {
-      // explicitly provide a computed property
+      // hesaplanan özelliği açıkça sağlayın
       message: computed(() => this.message)
     }
   }
 }
 ```
 
-[Full provide + inject Example with Reactivity](https://play.vuejs.org/#eNqNUctqwzAQ/JVFFyeQxnfjBEoPPfULqh6EtYlV9EKWTcH43ytZtmPTQA0CsdqZ2dlRT16tPXctkoKUTeWE9VeqhbLGeXirheRwc0ZBds7HKkKzBdBDZZRtPXIYJlzqU40/I4LjjbUyIKmGEWw0at8UgZrUh1PscObZ4ZhQAA596/RcAShsGnbHArIapTRBP74O8Up060wnOO5QmP0eAvZyBV+L5jw1j2tZqsMp8yWRUHhUVjKPoQIohQ460L0ow1FeKJlEKEnttFweijJfiORElhCf5f3umObb0B9PU/I7kk17PJj7FloN/2t7a2Pj/Zkdob+x8gV8ZlMs2de/8+14AXwkBngD9zgVqjg2rNXPvwjD+EdlHilrn8MvtvD1+Q==)
+[Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNUctqwzAQ/JVFFyeQxnfjBEoPPfULqh6EtYlV9EKWTcH43ytZtmPTQA0CsdqZ2dlRT16tPXctkoKUTeWE9VeqhbLGeXirheRwc0ZBds7HKkKzBdBDZZRtPXIYJlzqU40/I4LjjbUyIKmGEWw0at8UgZrUh1PscObZ4ZhQAA596/RcAShsGnbHArIapTRBP74O8Up060wnOO5QmP0eAvZyBV+L5jw1j2tZqsMp8yWRUHhUVjKPoQIohQ460L0ow1FeKJlEKEnttFweijJfiORElhCf5f3umObb0B9PU/I7kk17PJj7FloN/2t7a2Pj/Zkdob+x8gV8ZlMs2de/8+14AXwkBngD9zgVqjg2rNXPvwjD+EdlHilrn8MvtvD1+Q==)
 
-The `computed()` function is typically used in Composition API components, but can also be used to complement certain use cases in Options API. You can learn more about its usage by reading the [Reactivity Fundamentals](/guide/essentials/reactivity-fundamentals) and [Computed Properties](/guide/essentials/computed) with the API Preference set to Composition API.
+`computed()` fonksiyonu genellikle Composition API bileşenlerinde kullanılır. Options API'de de bazı kullanım senaryolarını tamamlamak için kullanılabilir. Kullanımı hakkında daha fazla bilgi için API Tercihi'ni Composition API olarak ayarlayıp [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ve [Hesaplanan Özellikler](/guide/essentials/computed) sayfalarını okuyabilirsiniz.
 
 </div>
 
-## Working with Symbol Keys {#working-with-symbol-keys}
+## Symbol Anahtarlarıyla Çalışma {#working-with-symbol-keys}
 
-So far, we have been using string injection keys in the examples. If you are working in a large application with many dependency providers, or you are authoring components that are going to be used by other developers, it is best to use [Symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol) injection keys to avoid potential collisions.
+Buraya kadarki örneklerde enjeksiyon anahtarı olarak dize kullandık. Çok sayıda bağımlılık sağlayıcısı olan büyük bir uygulama üzerinde çalışıyorsanız veya başka geliştiricilerin kullanacağı bileşenler yazıyorsanız olası anahtar çakışmalarını önlemek için enjeksiyon anahtarı olarak [Symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol) kullanmak en iyi yaklaşımdır.
 
-It's recommended to export the Symbols in a dedicated file:
+Symbol değerlerini bu iş için ayrılmış bir dosyadan dışa aktarmanızı öneririz.
 
 ```js [keys.js]
 export const myInjectionKey = Symbol()
@@ -334,38 +334,38 @@ export const myInjectionKey = Symbol()
 <div class="composition-api">
 
 ```js
-// in provider component
+// değeri sağlayan bileşende
 import { provide } from 'vue'
 import { myInjectionKey } from './keys.js'
 
 provide(myInjectionKey, {
-  /* data to provide */
+  /* sağlanacak veri */
 })
 ```
 
 ```js
-// in injector component
+// değeri inject eden bileşende
 import { inject } from 'vue'
 import { myInjectionKey } from './keys.js'
 
 const injected = inject(myInjectionKey)
 ```
 
-See also: [Typing Provide / Inject](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Provide / Inject'e Tür Verme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
 
 </div>
 
 <div class="options-api">
 
 ```js
-// in provider component
+// değeri sağlayan bileşende
 import { myInjectionKey } from './keys.js'
 
 export default {
   provide() {
     return {
       [myInjectionKey]: {
-        /* data to provide */
+        /* sağlanacak veri */
       }
     }
   }
@@ -373,7 +373,7 @@ export default {
 ```
 
 ```js
-// in injector component
+// değeri inject eden bileşende
 import { myInjectionKey } from './keys.js'
 
 export default {
