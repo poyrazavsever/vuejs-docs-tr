@@ -1,62 +1,62 @@
-# Priority A Rules: Essential {#priority-a-rules-essential}
+# A - Zorunlu {#priority-a-rules-essential}
 
-These rules help prevent errors, so learn and abide by them at all costs. Exceptions may exist, but should be very rare and only be made by those with expert knowledge of both JavaScript and Vue.
+Bu kurallar hataları önlemeye yardımcı olur. Bu nedenle kuralları öğrenin ve ne olursa olsun uygulayın. İstisnalar olabilir, ancak çok nadir olmalıdır. Yalnızca hem JavaScript hem de Vue konusunda uzman kişiler istisna yapmalıdır.
 
-## Use multi-word component names {#use-multi-word-component-names}
+## Birden fazla kelimeden oluşan bileşen adları kullanın {#use-multi-word-component-names}
 
-User component names should always be multi-word, except for root `App` components. This [prevents conflicts](https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name) with existing and future HTML elements, since all HTML elements are a single word.
+Kök `App` bileşenleri dışında, tanımladığınız bileşenlerin adları her zaman birden fazla kelimeden oluşmalıdır. Tüm HTML elementlerinin adları tek kelimeden oluştuğu için bu kural, bileşen adlarının mevcut ve gelecekteki HTML elementlerinin adlarıyla [çakışmasını önler](https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name).
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
-<!-- in pre-compiled templates -->
+<!-- önceden derlenmiş şablonlarda -->
 <Item />
 
-<!-- in in-DOM templates -->
+<!-- DOM içi şablonlarda -->
 <item></item>
 ```
 
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
-<!-- in pre-compiled templates -->
+<!-- önceden derlenmiş şablonlarda -->
 <TodoItem />
 
-<!-- in in-DOM templates -->
+<!-- DOM içi şablonlarda -->
 <todo-item></todo-item>
 ```
 
 </div>
 
-## Use detailed prop definitions {#use-detailed-prop-definitions}
+## Ayrıntılı prop tanımları kullanın {#use-detailed-prop-definitions}
 
-In committed code, prop definitions should always be as detailed as possible, specifying at least type(s).
+Commit ettiğiniz kodda prop'ları her zaman olabildiğince ayrıntılı tanımlamalı, en azından her prop'un alabileceği türleri belirtmelisiniz.
 
-::: details Detailed Explanation
-Detailed [prop definitions](/guide/components/props#prop-validation) have two advantages:
+::: details Ayrıntılı Açıklama
+Ayrıntılı [prop tanımlarının](/guide/components/props#prop-validation) iki avantajı vardır:
 
-- They document the API of the component, so that it's easy to see how the component is meant to be used.
-- In development, Vue will warn you if a component is ever provided incorrectly formatted props, helping you catch potential sources of error.
+- Bileşenin API'sini belgeleyerek bileşenin nasıl kullanılması gerektiğini açıkça gösterirler.
+- Geliştirme sırasında bir bileşene yanlış biçimlendirilmiş prop'lar verilirse Vue sizi uyarır ve olası hata kaynaklarını yakalamanıza yardımcı olur.
   :::
 
 <div class="options-api">
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```js
-// This is only OK when prototyping
+// Bu yalnızca prototip geliştirirken uygundur
 props: ['status']
 ```
 
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```js
 props: {
@@ -65,7 +65,7 @@ props: {
 ```
 
 ```js
-// Even better!
+// Daha da iyi!
 props: {
   status: {
     type: String,
@@ -90,17 +90,17 @@ props: {
 <div class="composition-api">
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```js
-// This is only OK when prototyping
+// Bu yalnızca prototip geliştirirken uygundur
 const props = defineProps(['status'])
 ```
 
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```js
 const props = defineProps({
@@ -109,7 +109,7 @@ const props = defineProps({
 ```
 
 ```js
-// Even better!
+// Daha da iyi!
 
 const props = defineProps({
   status: {
@@ -129,12 +129,12 @@ const props = defineProps({
 
 </div>
 
-## Use keyed `v-for` {#use-keyed-v-for}
+## `v-for`'u `key` ile kullanın {#use-keyed-v-for}
 
-`key` with `v-for` is _always_ required on components, in order to maintain internal component state down the subtree. Even for elements though, it's a good practice to maintain predictable behavior, such as [object constancy](https://bost.ocks.org/mike/constancy/) in animations.
+Alt ağaçtaki bileşenlerin iç durumunu (state) korumak için bileşenlerde `v-for` ile birlikte _her zaman_ `key` kullanmak gerekir. Elementlerin de öngörülebilir biçimde davranması için `key` kullanmak iyi bir uygulamadır. Örneğin animasyonlarda [nesne sürekliliğini](https://bost.ocks.org/mike/constancy/) (object constancy) korumaya yardımcı olur.
 
-::: details Detailed Explanation
-Let's say you have a list of todos:
+::: details Ayrıntılı Açıklama
+Bir yapılacaklar listeniz olduğunu varsayalım:
 
 <div class="options-api">
 
@@ -174,15 +174,15 @@ const todos = ref([
 
 </div>
 
-Then you sort them alphabetically. When updating the DOM, Vue will optimize rendering to perform the cheapest DOM mutations possible. That might mean deleting the first todo element, then adding it again at the end of the list.
+Şimdi de listedeki işleri alfabetik olarak sıraladığınızı düşünün. Vue, DOM'u güncellerken değişikliklerin maliyetini en aza indirmek için render işlemini optimize eder. Bunun için listedeki ilk işi temsil eden elementi silip listenin sonuna yeniden ekleyebilir.
 
-The problem is, there are cases where it's important not to delete elements that will remain in the DOM. For example, you may want to use `<transition-group>` to animate list sorting, or maintain focus if the rendered element is an `<input>`. In these cases, adding a unique key for each item (e.g. `:key="todo.id"`) will tell Vue how to behave more predictably.
+Ancak bazen DOM'da kalacak elementlerin silinmemesi önemlidir. Örneğin liste sıralanırken öğelerin yer değiştirmesini animasyonla göstermek için `<transition-group>` kullanmak veya render edilen element bir `<input>` ise odağı korumak isteyebilirsiniz. Bu durumlarda her öğeye benzersiz bir key ekleyerek (örneğin `:key="todo.id"`) Vue'nun daha öngörülebilir davranmasını sağlayabilirsiniz.
 
-In our experience, it's better to _always_ add a unique key, so that you and your team simply never have to worry about these edge cases. Then in the rare, performance-critical scenarios where object constancy isn't necessary, you can make a conscious exception.
+Deneyimlerimize göre _her zaman_ benzersiz bir key eklemek daha iyidir. Böylece siz ve ekibiniz bu uç durumları hiç düşünmek zorunda kalmazsınız. Nesne sürekliliğinin gerekmediği ve performansın kritik olduğu nadir durumlarda ise bilinçli olarak istisna yapabilirsiniz.
 :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <ul>
@@ -195,7 +195,7 @@ In our experience, it's better to _always_ add a unique key, so that you and you
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <ul>
@@ -210,18 +210,18 @@ In our experience, it's better to _always_ add a unique key, so that you and you
 
 </div>
 
-## Avoid `v-if` with `v-for` {#avoid-v-if-with-v-for}
+## `v-if`'i `v-for` ile birlikte kullanmaktan kaçının {#avoid-v-if-with-v-for}
 
-**Never use `v-if` on the same element as `v-for`.**
+**`v-if`'i asla `v-for` ile aynı elementte kullanmayın.**
 
-There are two common cases where this can be tempting:
+Bunun cazip gelebileceği iki yaygın durum vardır:
 
-- To filter items in a list (e.g. `v-for="user in users" v-if="user.isActive"`). In these cases, replace `users` with a new computed property that returns your filtered list (e.g. `activeUsers`).
+- Bir listedeki öğeleri filtrelemek (örneğin `v-for="user in users" v-if="user.isActive"`). Bu durumlarda `users` yerine, filtrelenmiş listenizi döndüren yeni bir hesaplanan özellik (computed property) kullanın (örneğin `activeUsers`).
 
-- To avoid rendering a list if it should be hidden (e.g. `v-for="user in users" v-if="shouldShowUsers"`). In these cases, move the `v-if` to a container element (e.g. `ul`, `ol`).
+- Gizlenmesi gereken bir listeyi render etmekten kaçınmak (örneğin `v-for="user in users" v-if="shouldShowUsers"`). Bu durumlarda `v-if`'i kapsayıcı bir elemente (örneğin `ul`, `ol`) taşıyın.
 
-::: details Detailed Explanation
-When Vue processes directives, `v-if` has a higher priority than `v-for`, so that this template:
+::: details Ayrıntılı Açıklama
+Vue, yönergeleri (directive) işlerken `v-if`'e `v-for`'dan daha yüksek öncelik verir. Bu nedenle aşağıdaki şablon hata verir:
 
 ```vue-html
 <ul>
@@ -235,9 +235,9 @@ When Vue processes directives, `v-if` has a higher priority than `v-for`, so tha
 </ul>
 ```
 
-Will throw an error, because the `v-if` directive will be evaluated first and the iteration variable `user` does not exist at this moment.
+Vue önce `v-if` yönergesini değerlendirir ve o sırada `user` adlı yineleme değişkeni (iteration variable) henüz tanımlı değildir.
 
-This could be fixed by iterating over a computed property instead, like this:
+Sorunu çözmek için aşağıdaki gibi bir hesaplanan özelliğin döndürdüğü liste üzerinde yineleme yapabilirsiniz:
 
 <div class="options-api">
 
@@ -272,7 +272,7 @@ const activeUsers = computed(() => {
 </ul>
 ```
 
-Alternatively, we can use a `<template>` tag with `v-for` to wrap the `<li>` element:
+Alternatif olarak, `<li>` elementini sarmalamak için `v-for` içeren bir `<template>` etiketi kullanabiliriz:
 
 ```vue-html
 <ul>
@@ -287,7 +287,7 @@ Alternatively, we can use a `<template>` tag with `v-for` to wrap the `<li>` ele
 :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <ul>
@@ -304,7 +304,7 @@ Alternatively, we can use a `<template>` tag with `v-for` to wrap the `<li>` ele
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <ul>
@@ -329,24 +329,24 @@ Alternatively, we can use a `<template>` tag with `v-for` to wrap the `<li>` ele
 
 </div>
 
-## Use component-scoped styling {#use-component-scoped-styling}
+## Stillerin kapsamını bileşenle sınırlayın {#use-component-scoped-styling}
 
-For applications, styles in a top-level `App` component and in layout components may be global, but all other components should always be scoped.
+Uygulamalarda üst düzey `App` bileşenindeki ve düzen bileşenlerindeki (layout component) stiller global olabilir. Diğer tüm bileşenlerde ise stillerin kapsamını her zaman ilgili bileşenle sınırlamalısınız.
 
-This is only relevant for [Single-File Components](/guide/scaling-up/sfc). It does _not_ require that the [`scoped` attribute](/api/sfc-css-features#scoped-css) be used. Scoping could be through [CSS modules](/api/sfc-css-features#css-modules), a class-based strategy such as [BEM](https://getbem.com/), or another library/convention.
+Bu kural yalnızca [Tek Dosyalı Bileşenler](/guide/scaling-up/sfc) (SFC) için geçerlidir. [`scoped` niteliğini](/api/sfc-css-features#scoped-css) kullanmanız _gerekmez_. Stillerin kapsamını [CSS modülleriyle](/api/sfc-css-features#css-modules), [BEM](https://getbem.com/) gibi sınıf tabanlı bir stratejiyle ya da başka bir kütüphane veya kuralla sınırlayabilirsiniz.
 
-**Component libraries, however, should prefer a class-based strategy instead of using the `scoped` attribute.**
+**Ancak bileşen kütüphaneleri, `scoped` niteliğini kullanmak yerine sınıf tabanlı bir stratejiyi tercih etmelidir.**
 
-This makes overriding internal styles easier, with human-readable class names that don't have too high specificity, but are still very unlikely to result in a conflict.
+Bu yaklaşım, bileşenin kendi stillerini geçersiz kılmayı kolaylaştırır. Sınıf adları okunaklıdır ve seçicilerin özgüllüğü (specificity) çok yüksek değildir. Buna rağmen adların çakışma olasılığı çok düşüktür.
 
-::: details Detailed Explanation
-If you are developing a large project, working with other developers, or sometimes include 3rd-party HTML/CSS (e.g. from Auth0), consistent scoping will ensure that your styles only apply to the components they are meant for.
+::: details Ayrıntılı Açıklama
+Büyük bir proje geliştiriyorsanız, başka geliştiricilerle çalışıyorsanız veya zaman zaman üçüncü taraflardan (örneğin Auth0'dan) aldığınız HTML/CSS kodunu projenize ekliyorsanız stillerin kapsamını tutarlı bir şekilde sınırlamak, stillerinizin yalnızca hedeflediğiniz bileşenlere uygulanmasını sağlar.
 
-Beyond the `scoped` attribute, using unique class names can help ensure that 3rd-party CSS does not apply to your own HTML. For example, many projects use the `button`, `btn`, or `icon` class names, so even if not using a strategy such as BEM, adding an app-specific and/or component-specific prefix (e.g. `ButtonClose-icon`) can provide some protection.
+`scoped` niteliğine ek olarak benzersiz sınıf adları kullanmak, üçüncü tarafların CSS kurallarının kendi HTML kodunuza uygulanmasını önlemeye yardımcı olabilir. Örneğin birçok proje `button`, `btn` veya `icon` sınıf adlarını kullanır. Bu nedenle BEM gibi bir strateji kullanmasanız bile uygulamaya, bileşene ya da her ikisine özgü bir ön ek kullanmak (örneğin `ButtonClose-icon`) bir ölçüde koruma sağlayabilir.
 :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <template>
@@ -363,14 +363,14 @@ Beyond the `scoped` attribute, using unique class names can help ensure that 3rd
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <template>
   <button class="button button-close">×</button>
 </template>
 
-<!-- Using the `scoped` attribute -->
+<!-- `scoped` niteliğini kullanarak -->
 <style scoped>
 .button {
   border: none;
@@ -388,7 +388,7 @@ Beyond the `scoped` attribute, using unique class names can help ensure that 3rd
   <button :class="[$style.button, $style.buttonClose]">×</button>
 </template>
 
-<!-- Using CSS modules -->
+<!-- CSS modüllerini kullanarak -->
 <style module>
 .button {
   border: none;
@@ -406,7 +406,7 @@ Beyond the `scoped` attribute, using unique class names can help ensure that 3rd
   <button class="c-Button c-Button--close">×</button>
 </template>
 
-<!-- Using the BEM convention -->
+<!-- BEM kuralını kullanarak -->
 <style>
 .c-Button {
   border: none;

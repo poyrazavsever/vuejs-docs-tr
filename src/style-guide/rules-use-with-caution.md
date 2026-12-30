@@ -1,21 +1,21 @@
-# Priority D Rules: Use with Caution {#priority-d-rules-use-with-caution}
+# D - Dikkatli Kullanılacak {#priority-d-rules-use-with-caution}
 
-Some features of Vue exist to accommodate rare edge cases or smoother migrations from a legacy code base. When overused however, they can make your code more difficult to maintain or even become a source of bugs. These rules shine a light on potentially risky features, describing when and why they should be avoided.
+Vue'nun bazı özellikleri, nadir görülen uç durumları desteklemek veya eski bir kod tabanından geçişi kolaylaştırmak için tasarlanmıştır. Ancak aşırı kullanıldıklarında kodunuzun bakımını zorlaştırabilir, hatta hata kaynağı hâline gelebilirler. Bu kurallar riskli olabilecek özelliklere ışık tutar, bunlardan ne zaman ve neden kaçınılması gerektiğini açıklar.
 
-## Element selectors with `scoped` {#element-selectors-with-scoped}
+## `scoped` ile element seçicileri {#element-selectors-with-scoped}
 
-**Element selectors should be avoided with `scoped`.**
+**`scoped` ile element seçicilerini (element selector) kullanmaktan kaçınmalısınız.**
 
-Prefer class selectors over element selectors in `scoped` styles, because large numbers of element selectors are slow.
+`scoped` stillerde element seçicileri yerine sınıf seçicilerini (class selector) tercih edin. Çok sayıda element seçicisi kullanmak performansı düşürür.
 
-::: details Detailed Explanation
-To scope styles, Vue adds a unique attribute to component elements, such as `data-v-f3f3eg9`. Then selectors are modified so that only matching elements with this attribute are selected (e.g. `button[data-v-f3f3eg9]`).
+::: details Ayrıntılı Açıklama
+Vue, stillerin kapsamını bileşenle sınırlamak için bileşenin elementlerine `data-v-f3f3eg9` gibi benzersiz bir nitelik ekler. Ardından seçicileri, yalnızca bu niteliğe de sahip olan elementlerle eşleşecek şekilde değiştirir (örneğin `button[data-v-f3f3eg9]`).
 
-The problem is that large numbers of element-attribute selectors (e.g. `button[data-v-f3f3eg9]`) will be considerably slower than class-attribute selectors (e.g. `.btn-close[data-v-f3f3eg9]`), so class selectors should be preferred whenever possible.
+Çok sayıda seçici kullandığınızda nitelik seçicisiyle birleştirilen element seçicileri (örneğin `button[data-v-f3f3eg9]`), aynı şekilde birleştirilen sınıf seçicilerinden (örneğin `.btn-close[data-v-f3f3eg9]`) çok daha yavaş çalışır. Bu nedenle mümkün olduğunda sınıf seçicilerini tercih etmelisiniz.
 :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <template>
@@ -32,7 +32,7 @@ button {
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <template>
@@ -48,18 +48,18 @@ button {
 
 </div>
 
-## Implicit parent-child communication {#implicit-parent-child-communication}
+## Üst ve alt bileşen arasında örtük iletişim {#implicit-parent-child-communication}
 
-**Props and events should be preferred for parent-child component communication, instead of `this.$parent` or mutating props.**
+**Üst ve alt bileşen arasındaki iletişimde `this.$parent` kullanmak veya prop'ları değiştirmek yerine prop'ları ve olayları tercih etmelisiniz.**
 
-An ideal Vue application is props down, events up. Sticking to this convention makes your components much easier to understand. However, there are edge cases where prop mutation or `this.$parent` can simplify two components that are already deeply coupled.
+İdeal bir Vue uygulamasında prop'lar aşağı, olaylar yukarı akar. Bu kurala bağlı kalmak bileşenlerinizi çok daha anlaşılır kılar. Ancak bazı uç durumlarda bir prop'u değiştirmek veya `this.$parent` kullanmak, zaten birbirine sıkı sıkıya bağlı iki bileşeni sadeleştirebilir.
 
-The problem is, there are also many _simple_ cases where these patterns may offer convenience. Beware: do not be seduced into trading simplicity (being able to understand the flow of your state) for short-term convenience (writing less code).
+Sorun şu ki bu yaklaşımlar birçok _basit_ durumda da kolaylık sağlayabilir. Dikkatli olun. Kısa vadede daha az kod yazmak cazip gelse de bunun uğruna sadelikten, yani durumun (state) akışını anlayabilmekten vazgeçmeyin.
 
 <div class="options-api">
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```js
 app.component('TodoItem', {
@@ -105,7 +105,7 @@ app.component('TodoItem', {
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```js
 app.component('TodoItem', {
@@ -156,7 +156,7 @@ app.component('TodoItem', {
 <div class="composition-api">
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue
 <script setup>
@@ -183,8 +183,8 @@ const props = defineProps({
 })
 
 function renameTodo() {
-  // Mutates the parent's reactive object via the prop
-  // In other words, the child is reaching into and changing parent-owned state.
+  // Üst bileşenin tepkisel nesnesini prop üzerinden değiştirir
+  // Yani alt bileşen, üst bileşene ait duruma erişip onu değiştirir.
   props.todo.text = 'renamed by child'
 }
 </script>
@@ -200,7 +200,7 @@ function renameTodo() {
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue
 <script setup>
@@ -231,7 +231,7 @@ const props = defineProps({
 const emit = defineEmits(['update:todo'])
 
 function renameTodo() {
-  // Emit a new object — the parent owns the update.
+  // Yeni bir nesne emit edin, güncelleme üst bileşenin sorumluluğundadır.
   emit('update:todo', { ...props.todo, text: 'renamed by parent' })
 }
 </script>

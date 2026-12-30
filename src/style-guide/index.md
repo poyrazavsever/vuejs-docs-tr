@@ -2,40 +2,40 @@
 outline: deep
 ---
 
-# Style Guide {#style-guide}
+# Stil Rehberi {#style-guide}
 
-This is the official style guide for Vue-specific code. If you use Vue in a project, it's a great reference to avoid errors, bikeshedding, and anti-patterns. However, we don't believe that any style guide is ideal for all teams or projects, so mindful deviations are encouraged based on past experience, the surrounding tech stack, and personal values.
+Bu, Vue'ya özgü kodlar için resmî stil rehberidir. Bir projede Vue kullanıyorsanız bu rehber hatalardan, önemsiz ayrıntılarla ilgili gereksiz tartışmalardan ve anti-pattern'lerden kaçınmak için çok iyi bir başvuru kaynağıdır. Ancak tek bir stil rehberinin tüm ekipler veya projeler için ideal olabileceğine inanmıyoruz. Bu nedenle geçmiş deneyimlerinizi, kullandığınız diğer teknolojileri ve kişisel değerlerinizi göz önünde bulundurarak yeri geldiğinde rehberdeki önerilerin dışına bilinçli olarak çıkmanızı teşvik ederiz.
 
-For the most part, we also avoid suggestions about JavaScript or HTML in general. We don't mind whether you use semicolons or trailing commas. We don't mind whether your HTML uses single-quotes or double-quotes for attribute values. Some exceptions will exist however, where we've found that a particular pattern is helpful in the context of Vue.
+JavaScript veya HTML hakkında genel önerilerde bulunmaktan da çoğunlukla kaçınırız. Noktalı virgül kullanıp kullanmamanız ya da son öğeden sonra virgül (trailing comma) koyup koymamanız bizim için fark etmez. HTML'de nitelik değerleri için tek tırnak mı çift tırnak mı kullandığınız da fark etmez. Ancak belirli bir kalıbın Vue'da yararlı olduğunu gördüğümüz durumlarda bu yaklaşımın dışına çıkarız.
 
-Finally, we've split rules into four categories:
+Son olarak, kuralları dört kategoriye ayırdık:
 
-## Rule Categories {#rule-categories}
+## Kural Kategorileri {#rule-categories}
 
-### Priority A: Essential (Error Prevention) {#priority-a-essential-error-prevention}
+### Öncelik A: Zorunlu (Hata Önleme) {#priority-a-essential-error-prevention}
 
-These rules help prevent errors, so learn and abide by them at all costs. Exceptions may exist, but should be very rare and only be made by those with expert knowledge of both JavaScript and Vue.
+Bu kurallar hataları önlemeye yardımcı olur. Bu nedenle kuralları öğrenin ve ne olursa olsun onlara uyun. İstisnalar olabilir, ancak bunlar çok nadir olmalıdır. Yalnızca hem JavaScript hem de Vue konusunda uzman kişiler istisna yapmalıdır.
 
-- [See all priority A rules](./rules-essential)
+- [A - Zorunlu kategorisindeki tüm kuralları görün](./rules-essential)
 
-### Priority B: Strongly Recommended {#priority-b-strongly-recommended}
+### Öncelik B: Şiddetle Önerilen {#priority-b-strongly-recommended}
 
-These rules have been found to improve readability and/or developer experience in most projects. Your code will still run if you violate them, but violations should be rare and well-justified.
+Bu kuralların çoğu projede okunabilirliği ve/veya geliştirici deneyimini iyileştirdiği görülmüştür. Bunları ihlal etseniz de kodunuz çalışır, ancak ihlaller nadir olmalı ve sağlam bir gerekçeye dayanmalıdır.
 
-- [See all priority B rules](./rules-strongly-recommended)
+- [B - Şiddetle Önerilen kategorisindeki tüm kuralları görün](./rules-strongly-recommended)
 
-### Priority C: Recommended {#priority-c-recommended}
+### Öncelik C: Önerilen {#priority-c-recommended}
 
-Where multiple, equally good options exist, an arbitrary choice can be made to ensure consistency. In these rules, we describe each acceptable option and suggest a default choice. That means you can feel free to make a different choice in your own codebase, as long as you're consistent and have a good reason. Please do have a good reason though! By adapting to the community standard, you will:
+Eşit derecede iyi birden fazla seçenek olduğunda, tutarlılığı sağlamak için bunlardan herhangi biri seçilebilir. Bu kurallarda kabul edilebilir her seçeneği açıklıyor ve varsayılan bir tercih öneriyoruz. Yani tutarlı olduğunuz ve iyi bir nedeniniz bulunduğu sürece kendi kod tabanınızda farklı bir tercih yapabilirsiniz. Ama lütfen gerçekten iyi bir nedeniniz olsun! Topluluk standardına uyum sağladığınızda:
 
-1. Train your brain to more easily parse most of the community code you encounter
-2. Be able to copy and paste most community code examples without modification
-3. Often find new hires are already accustomed to your preferred coding style, at least in regards to Vue
+1. Topluluğun yazdığı kodlarla karşılaştıkça bunların çoğunu daha rahat okuyup anlamaya alışırsınız
+2. Topluluğun paylaştığı kod örneklerinin çoğunu değiştirmeden kopyalayıp yapıştırabilirsiniz
+3. İşe yeni başlayanların en azından Vue'da tercih ettiğiniz kodlama stiline zaten alışkın olduklarını sık sık görürsünüz
 
-- [See all priority C rules](./rules-recommended)
+- [C - Önerilen kategorisindeki tüm kuralları görün](./rules-recommended)
 
-### Priority D: Use with Caution {#priority-d-use-with-caution}
+### Öncelik D: Dikkatli Kullanılacak {#priority-d-use-with-caution}
 
-Some features of Vue exist to accommodate rare edge cases or smoother migrations from a legacy code base. When overused however, they can make your code more difficult to maintain or even become a source of bugs. These rules shine a light on potentially risky features, describing when and why they should be avoided.
+Vue'nun bazı özellikleri, nadiren karşılaşılan uç durumları ele almak veya eski bir kod tabanından geçişi kolaylaştırmak için vardır. Ancak aşırı kullanıldıklarında kodunuzun bakımını zorlaştırabilir, hatta hata kaynağı hâline gelebilirler. Bu kurallar riskli olabilecek özelliklere dikkat çeker ve bunları kullanmaktan ne zaman ve neden kaçınmanız gerektiğini açıklar.
 
-- [See all priority D rules](./rules-use-with-caution)
+- [D - Dikkatli Kullanılacak kategorisindeki tüm kuralları görün](./rules-use-with-caution)
