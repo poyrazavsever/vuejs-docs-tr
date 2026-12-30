@@ -194,9 +194,9 @@ Elemente bir olay dinleyicisi ekler.
 
   Olay türü argümanla belirtilir. İfade bir metot adı veya satır içi bir deyim olabilir. Değiştirici (modifier) varsa ifade yazılmayabilir.
 
-  Normal bir elementte kullanıldığında yalnızca [**yerel DOM olaylarını**](https://developer.mozilla.org/en-US/docs/Web/Events) dinler. Custom element bileşeninde kullanıldığında o alt bileşenin emit ettiği **özel olayları** dinler.
+  Normal bir elementte kullanıldığında yalnızca [**native DOM olaylarını**](https://developer.mozilla.org/en-US/docs/Web/Events) dinler. Custom element bileşeninde kullanıldığında o alt bileşenin emit ettiği **özel olayları** dinler.
 
-  Yerel DOM olayları dinlenirken metot, tek argüman olarak yerel olayı alır. Satır içi deyim kullanılıyorsa deyim özel `$event` özelliğine erişebilir: `v-on:click="handle('ok', $event)"`.
+  Native DOM olayları dinlenirken metot, tek argüman olarak native olayı alır. Satır içi deyim kullanılıyorsa deyim özel `$event` özelliğine erişebilir: `v-on:click="handle('ok', $event)"`.
 
   `v-on` ile argüman vermeden olay ve dinleyici çiftlerinden oluşan bir nesneyi de bağlayabilirsiniz. Nesne söz diziminin hiçbir değiştiriciyi desteklemediğini unutmayın.
 
@@ -251,7 +251,7 @@ Elemente bir olay dinleyicisi ekler.
 
 - **Ayrıca bakınız**
   - [Olay İşleme](/guide/essentials/event-handling)
-  - [Bileşenler - Özel Olaylar](/guide/essentials/component-basics#listening-to-events)
+  - [Bileşenler - Olayları Dinleme](/guide/essentials/component-basics#listening-to-events)
 
 ## v-bind {#v-bind}
 
@@ -299,7 +299,7 @@ Bir veya daha fazla niteliği ya da bir bileşen prop'unu dinamik olarak bir ifa
   <!-- dinamik nitelik adının kısa yazımı -->
   <button :[key]="value"></button>
 
-  <!-- satır içinde dizeleri birleştirerek -->
+  <!-- satır içinde dize birleştirme -->
   <img :src="'/path/to/images/' + fileName" />
 
   <!-- sınıf bağlama -->
@@ -317,7 +317,7 @@ Bir veya daha fazla niteliği ya da bir bileşen prop'unu dinamik olarak bir ifa
   <!-- prop bağlama. "prop", alt bileşende bildirilmelidir. -->
   <MyComponent :prop="someThing" />
 
-  <!-- üst ve alt bileşenin ortak prop'larını alt bileşene geçirme -->
+  <!-- üst ve alt bileşenin ortak prop'larını alt bileşene aktarma -->
   <MyComponent v-bind="$props" />
 
   <!-- XLink -->
@@ -343,7 +343,7 @@ Bir veya daha fazla niteliği ya da bir bileşen prop'unu dinamik olarak bir ifa
 
 - **Ayrıca bakınız**
   - [Sınıf ve Stil Bağlamaları](/guide/essentials/class-and-style)
-  - [Bileşenler - Prop Geçirmenin Ayrıntıları](/guide/components/props#prop-passing-details)
+  - [Bileşenler - Prop Aktarmanın Ayrıntıları](/guide/components/props#prop-passing-details)
 
 ## v-model {#v-model}
 
@@ -361,13 +361,13 @@ Bir form girdisi elementinde veya bileşende çift yönlü bağlama (two-way bin
 - **Değiştiriciler**
 
   - [`.lazy`](/guide/essentials/forms#lazy) - `input` yerine `change` olaylarını dinler
-  - [`.number`](/guide/essentials/forms#number) - geçerli bir girdi dizesini (string) sayıya dönüştürür
+  - [`.number`](/guide/essentials/forms#number) - geçerli bir girdi dizesini sayıya dönüştürür
   - [`.trim`](/guide/essentials/forms#trim) - girdinin başındaki ve sonundaki boşlukları kırpar
 
 - **Ayrıca bakınız**
 
   - [Form Girdisi Bağlamaları](/guide/essentials/forms)
-  - [Bileşen Olayları - `v-model` ile Kullanım](/guide/components/v-model)
+  - [Bileşende v-model](/guide/components/v-model)
 
 ## v-slot {#v-slot}
 
@@ -375,7 +375,7 @@ Bir form girdisi elementinde veya bileşende çift yönlü bağlama (two-way bin
 
 - **Kısa yazım:** `#`
 
-- **Beklenen değer:** Fonksiyon argümanı olarak kullanılabilen bir JavaScript ifadesi. Yapı bozumu (destructure) da desteklenir. İfade isteğe bağlıdır ve yalnızca slot'a prop geçirilmesi bekleniyorsa gerekir.
+- **Beklenen değer:** Fonksiyon argümanı olarak kullanılabilen bir JavaScript ifadesi. Yapı bozumu (destructure) da desteklenir. İfade isteğe bağlıdır ve yalnızca slot'a prop aktarılması bekleniyorsa gerekir.
 
 - **Argüman:** slot adı (isteğe bağlıdır, varsayılanı `default`)
 
@@ -422,7 +422,7 @@ Bir form girdisi elementinde veya bileşende çift yönlü bağlama (two-way bin
 
 ## v-pre {#v-pre}
 
-Bu elementin ve tüm alt öğelerinin derlenmesini atlar.
+Bu elementin ve tüm alt elementlerinin derlenmesini atlar.
 
 - **İfade beklemez**
 
@@ -444,12 +444,12 @@ Elementi ve bileşeni yalnızca bir kez render eder, sonraki güncellemeleri atl
 
 - **Ayrıntılar**
 
-  Sonraki yeniden render işlemlerinde element/bileşen ve tüm alt öğeleri statik içerik olarak değerlendirilip atlanır. Bu, güncelleme performansını iyileştirmek için kullanılabilir.
+  Sonraki yeniden render işlemlerinde element/bileşen ve tüm alt elementleri statik içerik olarak değerlendirilip atlanır. Bu, güncelleme performansını iyileştirmek için kullanılabilir.
 
   ```vue-html
   <!-- tek element -->
   <span v-once>This will never change: {{msg}}</span>
-  <!-- alt öğeleri olan element -->
+  <!-- alt elementleri olan element -->
   <div v-once>
     <h1>Comment</h1>
     <p>{{msg}}</p>
@@ -465,7 +465,7 @@ Elementi ve bileşeni yalnızca bir kez render eder, sonraki güncellemeleri atl
   3.2 sürümünden itibaren [`v-memo`](#v-memo) ile şablonun bir bölümünü memoize edebilir ve hangi koşullarda geçersiz sayılacağını belirleyebilirsiniz.
 
 - **Ayrıca bakınız**
-  - [Veri Bağlama Söz Dizimi - interpolasyonlar](/guide/essentials/template-syntax#text-interpolation)
+  - [Şablon Söz Dizimi - Metin İnterpolasyonu](/guide/essentials/template-syntax#text-interpolation)
   - [v-memo](#v-memo)
 
 ## v-memo {#v-memo}
@@ -484,9 +484,9 @@ Elementi ve bileşeni yalnızca bir kez render eder, sonraki güncellemeleri atl
   </div>
   ```
 
-  Bileşen yeniden render edilirken hem `valueA` hem de `valueB` aynı kalırsa bu `<div>` ve alt öğeleri için tüm güncellemeler atlanır. Alt ağacın memoize edilmiş kopyası yeniden kullanılabildiği için sanal DOM'da sanal düğüm (vnode) oluşturma adımı bile atlanır.
+  Bileşen yeniden render edilirken hem `valueA` hem de `valueB` aynı kalırsa bu `<div>` ve alt elementleri için tüm güncellemeler atlanır. Alt ağacın memoize edilmiş kopyası yeniden kullanılabildiği için sanal DOM'da sanal düğüm (vnode) oluşturma adımı bile atlanır.
 
-  Memoization dizisini doğru belirtmek önemlidir. Aksi hâlde uygulanması gereken güncellemeleri atlayabiliriz. Boş bir bağımlılık dizisiyle kullanılan `v-memo` (`v-memo="[]"`), işlev açısından `v-once` ile eşdeğerdir.
+  Memoization dizisini doğru belirtmek önemlidir. Aksi hâlde uygulanması gereken güncellemeleri atlayabiliriz. Boş bir bağımlılık dizisiyle kullanılan `v-memo` (`v-memo="[]"`), işlev açısından `v-once` ile eş değerdir.
 
   **`v-for` ile kullanım**
 

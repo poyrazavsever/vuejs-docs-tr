@@ -14,7 +14,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği değerler sağlar.
 
 - **Ayrıntılar**
 
-  `provide` ve [`inject`](#inject) birlikte kullanılır. Bir üst bileşenin, aynı üst bileşen zincirinde oldukları sürece hiyerarşi ne kadar derin olursa olsun alt ağacındaki tüm bileşenler için bağımlılık sağlayıcısı olmasına imkân tanırlar.
+  `provide` ve [`inject`](#inject) birlikte kullanılır. Böylece bir üst bileşen, hiyerarşi ne kadar derin olursa olsun alt ağacındaki tüm bileşenlere bağımlılık sağlayabilir. Bunun için bileşenlerin aynı üst bileşen zincirinde olması gerekir.
 
   `provide` seçeneği bir nesne veya nesne döndüren bir fonksiyon olmalıdır. Bu nesne, alt ağaçtaki bileşenlerin inject edebileceği özellikleri içerir. Nesnenin anahtarlarında Symbol kullanabilirsiniz.
 
@@ -79,12 +79,12 @@ Alt ağaçtaki bileşenlerin inject edebileceği değerler sağlar.
 
   `inject` seçeneği şunlardan biri olmalıdır:
 
-  - Bir string dizisi veya
+  - Dizelerden oluşan bir dizi veya
   - Anahtarları yerel bağlama adları olan bir nesne. Bu nesnedeki değer şunlardan biridir:
-    - Inject edilebilecek değerler arasında aranacak anahtar (string veya Symbol) veya
+    - Inject edilebilecek değerler arasında aranacak anahtar (dize veya Symbol) veya
     - Şu özellikleri içeren bir nesne:
-      - `from` özelliği, inject edilebilecek değerler arasında aranacak anahtardır (string veya Symbol).
-      - `default` özelliği, yedek değer olarak kullanılır. Prop'ların varsayılan değerlerinde olduğu gibi, birden fazla bileşen örneğinin (instance) aynı değeri paylaşmasını önlemek için nesne türlerinde bir üretici fonksiyon (factory function) gerekir.
+      - `from` özelliği, inject edilebilecek değerler arasında aranacak anahtardır (dize veya Symbol).
+      - `default` özelliği, yedek değer olarak kullanılır. Prop'ların varsayılan değerlerinde olduğu gibi, birden fazla bileşen örneğinin (instance) aynı değeri paylaşmasını önlemek için nesne türlerinde bir fabrika fonksiyonu (factory function) gerekir.
 
   Eşleşen bir özellik de varsayılan değer de sağlanmamışsa inject edilen özellik `undefined` olur.
 
@@ -154,7 +154,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği değerler sağlar.
   }
   ```
 
-  Prop'ların varsayılan değerlerinde olduğu gibi, ilkel olmayan değerler için üretici fonksiyon kullanmanız gerekir:
+  Prop'ların varsayılan değerlerinde olduğu gibi, ilkel olmayan değerler için fabrika fonksiyonu kullanmanız gerekir:
 
   ```js
   const Child = {

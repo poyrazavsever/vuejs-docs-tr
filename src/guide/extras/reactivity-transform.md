@@ -3,7 +3,7 @@
 :::danger Kaldırılan Deneysel Özellik
 Deneysel bir özellik olan Tepkisellik Dönüşümü (reactivity transform), son sürüm olan 3.4'te kaldırıldı. [Bu kararın gerekçesini](https://github.com/vuejs/rfcs/discussions/369#discussioncomment-5059028) okuyun.
 
-Bu özelliği kullanmaya devam etmek istiyorsanız artık [Vue Macros](https://vue-macros.sxzz.moe/features/reactivity-transform.html) plugin'inde bulabilirsiniz.
+Bu özelliği kullanmaya devam etmek istiyorsanız onu artık [Vue Macros](https://vue-macros.sxzz.moe/features/reactivity-transform.html) plugin'inde bulabilirsiniz.
 :::
 
 :::tip Composition API'ye Özel
@@ -48,7 +48,7 @@ function increment() {
 }
 ```
 
-Ref döndüren her tepkisellik API'sinin `$` önekli bir makro karşılığı vardır. Aşağıdaki API'ler bu gruba girer:
+Ref döndüren her tepkisellik API'sinin `$` ön ekli bir makro karşılığı vardır. Aşağıdaki API'ler bu gruba girer:
 
 - [`ref`](/api/reactivity-core#ref) -> `$ref`
 - [`computed`](/api/reactivity-core#computed) -> `$computed`
@@ -111,7 +111,7 @@ let count = $(myCreateRef())
 
 1. `.value` kullanımında olduğu gibi, tepkiselliği korumak için prop'lara her zaman `props.x` biçiminde erişmeniz gerekir. Bu nedenle `defineProps` sonucuna yapı bozumu uygulayamazsınız. Elde edilen değişkenler tepkisel değildir ve güncellenmez.
 
-2. [Yalnızca tür belirten prop bildirimini](/api/sfc-script-setup#type-only-props-emit-declarations) kullandığınızda prop'ların varsayılan değerlerini belirtmenin pratik bir yolu yoktur. `withDefaults()` API'sini tam da bu amaçla sunduk, ancak kullanımı hâlâ zahmetlidir.
+2. [Yalnızca türle prop bildirimini](/api/sfc-script-setup#type-only-props-emit-declarations) kullandığınızda prop'ların varsayılan değerlerini belirtmenin pratik bir yolu yoktur. `withDefaults()` API'sini tam da bu amaçla sunduk, ancak kullanımı hâlâ zahmetlidir.
 
 `defineProps` ile yapı bozumu kullandığımızda bu sorunları derleme zamanında bir dönüşüm uygulayarak çözebiliriz. Bu dönüşüm, daha önce `$()` örneğinde gördüğümüze benzer:
 
@@ -139,7 +139,7 @@ let count = $(myCreateRef())
 </script>
 ```
 
-Derleyici yukarıdaki kodu eşdeğer bir çalışma zamanı bildirimine dönüştürür:
+Derleyici yukarıdaki kodu eş değer bir çalışma zamanı bildirimine dönüştürür:
 
 ```js
 export default {
@@ -160,7 +160,7 @@ export default {
 
 Tepkisel değişkenler her yerde `.value` kullanma gereğini ortadan kaldırır. Ancak bu değişkenleri fonksiyonlar arasında aktarırken iki durumda "tepkisellik kaybı" yaşanabilir:
 
-### Fonksiyona Argüman Olarak Geçirme {#passing-into-function-as-argument}
+### Fonksiyona Argüman Olarak Aktarma {#passing-into-function-as-argument}
 
 Örneğin argüman olarak bir ref bekleyen şu fonksiyonu ele alalım:
 
@@ -182,7 +182,7 @@ let count = ref(0)
 trackChange(count.value)
 ```
 
-Burada `trackChange` gerçek bir ref bekler. Ancak `count.value` bir sayı olarak iletilir. `count` değişkenini fonksiyona geçirmeden önce `$$()` ile sarmalayarak bunu düzeltebilirsiniz:
+Burada `trackChange` gerçek bir ref bekler. Ancak `count.value` bir sayı olarak iletilir. `count` değişkenini fonksiyona aktarmadan önce `$$()` ile sarmalayarak bunu düzeltebilirsiniz:
 
 ```diff
 let count = $ref(0)

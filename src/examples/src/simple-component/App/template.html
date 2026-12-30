@@ -1,9 +1,9 @@
 <ol>
   <!--
-    İçeriğinin dinamik olabilmesi adına her bir todo-item'a
-    temsil edeceği todo (görev) nesnesini aktarıyoruz.
-    Ayrıca her bileşene (component) özel bir "key" de atamamız gerekiyor,
-    bunun nedeni kılavuzdaki v-for bölümünde detaylıca açıklanmıştır.
+    İçeriği dinamik olabilsin diye her todo-item'a
+    temsil ettiği todo nesnesini veriyoruz.
+    Ayrıca her bileşene bir "key" vermemiz gerekir,
+    bu konu rehberin v-for bölümünde açıklanır.
   -->
   <TodoItem
     v-for="item in groceryList"

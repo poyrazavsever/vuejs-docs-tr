@@ -1,7 +1,7 @@
 <button id="show-modal" @click="showModal = true">Show Modal</button>
 
 <Teleport to="body">
-  <!-- use the modal component, pass in the prop -->
+  <!-- modal bileşenini kullan, prop'u aktar -->
   <modal :show="showModal" @close="showModal = false">
     <template #header>
       <h3>Custom Header</h3>

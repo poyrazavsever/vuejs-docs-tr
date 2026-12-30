@@ -10,7 +10,7 @@ Bileşenler, kullanıcı arayüzünü (UI) bağımsız ve yeniden kullanılabili
 
 <!-- https://www.figma.com/file/qa7WHDQRWuEZNRs7iZRZSI/components -->
 
-Bu yapı, yerel HTML elementlerini iç içe yerleştirme biçimimize çok benzer. Vue'nun kendi bileşen modeli ise özel içeriği ve mantığı her bileşenin içinde kapsüllememizi sağlar. Vue, tarayıcının yerleşik olarak desteklediği Web Bileşenleriyle (Web Components) de uyumlu çalışır. Vue bileşenleriyle tarayıcının Web Bileşenleri arasındaki ilişkiyi merak ediyorsanız [Vue ve Web Bileşenleri](/guide/extras/web-components) sayfasına bakın.
+Bu yapı, native HTML elementlerini iç içe yerleştirme biçimimize çok benzer. Vue'nun kendi bileşen modeli ise özel içeriği ve mantığı her bileşenin içinde kapsüllememizi sağlar. Vue, tarayıcının yerleşik olarak desteklediği Web Bileşenleriyle (Web Components) de uyumlu çalışır. Vue bileşenleriyle tarayıcının Web Bileşenleri arasındaki ilişkiyi merak ediyorsanız [Vue ve Web Bileşenleri](/guide/extras/web-components) sayfasına bakın.
 
 ## Bileşen Tanımlama {#defining-a-component}
 
@@ -91,7 +91,7 @@ export default {
 
 </div>
 
-Burada şablonu satır içi bir JavaScript dizesi olarak yazıyoruz. Vue bu dizeyi çalışma zamanında derler. Bir elementi (genellikle yerel bir `<template>` elementini) işaret eden bir kimlik seçicisi (ID selector) de kullanabilirsiniz. Vue, bu elementin içeriğini şablonun kaynağı olarak kullanır.
+Burada şablonu satır içi bir JavaScript dizesi olarak yazıyoruz. Vue bu dizeyi çalışma zamanında derler. Bir elementi (genellikle native bir `<template>` elementini) işaret eden bir kimlik seçicisi (ID selector) de kullanabilirsiniz. Vue, bu elementin içeriğini şablonun kaynağı olarak kullanır.
 
 Yukarıdaki örnek tek bir bileşen tanımlar ve onu bir `.js` dosyasının varsayılan dışa aktarımı (default export) olarak sunar. Aynı dosyadan birden fazla bileşeni dışa aktarmak için adlandırılmış dışa aktarım (named export) kullanabilirsiniz.
 
@@ -143,7 +143,7 @@ import ButtonCounter from './ButtonCounter.vue'
 
 </div>
 
-Bir bileşeni global olarak da kaydedebilirsiniz. Böylece uygulamadaki tüm bileşenler onu içe aktarmadan kullanabilir. Global ve yerel kaydın avantajlarını ve dezavantajlarını [Kayıt](/guide/components/registration) bölümünde ele alıyoruz.
+Bir bileşeni global olarak da kaydedebilirsiniz. Böylece uygulamadaki tüm bileşenler onu içe aktarmadan kullanabilir. Global ve yerel kaydın avantajlarını ve dezavantajlarını [Bileşen Kaydı](/guide/components/registration) sayfasında ele alıyoruz.
 
 Bileşenleri istediğiniz kadar yeniden kullanabilirsiniz:
 
@@ -167,9 +167,9 @@ Bileşenleri istediğiniz kadar yeniden kullanabilirsiniz:
 
 Düğmelere tıkladığınızda her birinin kendi `count` değerini tuttuğuna dikkat edin. Çünkü Vue, bir bileşeni her kullandığınızda o bileşenin yeni bir **örneğini** (instance) oluşturur.
 
-SFC'lerde alt bileşenleri yerel HTML elementlerinden ayırmak için `PascalCase` etiket adları kullanmanızı öneririz. Yerel HTML etiket adlarında büyük ve küçük harf ayrımı yapılmaz. Vue, SFC'leri derlediği için etiket adlarında büyük ve küçük harf ayrımı yapabiliriz. Etiketi `/>` ile de kapatabiliriz.
+SFC'lerde alt bileşenleri native HTML elementlerinden ayırmak için `PascalCase` etiket adları kullanmanızı öneririz. Native HTML etiket adlarında büyük ve küçük harf ayrımı yapılmaz. Vue, SFC'leri derlediği için etiket adlarında büyük ve küçük harf ayrımı yapabiliriz. Etiketi `/>` ile de kapatabiliriz.
 
-Şablonlarınızı doğrudan DOM içinde yazıyorsanız (örneğin yerel bir `<template>` elementinin içeriği olarak), tarayıcı şablonu kendi HTML ayrıştırma kurallarına göre işler. Bu durumda bileşenler için `kebab-case` kullanmanız ve kapanış etiketlerini açıkça yazmanız gerekir:
+Şablonlarınızı doğrudan DOM içinde yazıyorsanız (örneğin native bir `<template>` elementinin içeriği olarak), tarayıcı şablonu kendi HTML ayrıştırma kurallarına göre işler. Bu durumda bileşenler için `kebab-case` kullanmanız ve kapanış etiketlerini açıkça yazmanız gerekir:
 
 ```vue-html
 <!-- bu şablon DOM içinde yazılmışsa -->
@@ -180,11 +180,11 @@ SFC'lerde alt bileşenleri yerel HTML elementlerinden ayırmak için `PascalCase
 
 Daha fazla ayrıntı için [DOM içi şablonları ayrıştırırken dikkat edilmesi gereken noktalar](#in-dom-template-parsing-caveats) bölümüne bakın.
 
-## Prop'ları Geçirme {#passing-props}
+## Prop'ları Aktarma {#passing-props}
 
-Bir blog oluşturuyorsak muhtemelen bir blog yazısını temsil eden bir bileşene ihtiyacımız olur. Tüm blog yazılarının aynı görsel düzeni paylaşmasını, içeriklerinin ise farklı olmasını isteriz. Böyle bir bileşenin işe yaraması için bileşene veri geçirebilmemiz gerekir. Örneğin göstermek istediğimiz yazının başlığını ve içeriğini geçirebilmeliyiz. Prop'lar bu işe yarar.
+Bir blog oluşturuyorsak muhtemelen bir blog yazısını temsil eden bir bileşene ihtiyacımız olur. Tüm blog yazılarının aynı görsel düzeni paylaşmasını, içeriklerinin ise farklı olmasını isteriz. Böyle bir bileşenin işe yaraması için bileşene veri aktarabilmemiz gerekir. Örneğin göstermek istediğimiz yazının başlığını ve içeriğini aktarabilmeliyiz. Prop'lar bu işe yarar.
 
-Prop'lar, bir bileşene kaydedebileceğiniz özel niteliklerdir. Blog yazısı bileşenimize bir başlık geçirmek için <span class="options-api">[`props`](/api/options-state#props) seçeneğini</span><span class="composition-api">[`defineProps`](/api/sfc-script-setup#defineprops-defineemits) makrosunu</span> kullanarak başlığı bileşenin kabul ettiği prop'lar listesinde bildirmemiz gerekir:
+Prop'lar, bir bileşene kaydedebileceğiniz özel niteliklerdir. Blog yazısı bileşenimize bir başlık aktarmak için <span class="options-api">[`props`](/api/options-state#props) seçeneğini</span><span class="composition-api">[`defineProps`](/api/sfc-script-setup#defineprops-defineemits) makrosunu</span> kullanarak başlığı bileşenin kabul ettiği prop'lar listesinde bildirmemiz gerekir:
 
 <div class="options-api">
 
@@ -200,7 +200,7 @@ export default {
 </template>
 ```
 
-Bir prop niteliğine değer geçirdiğinizde değer, bileşen örneğinin bir özelliğine atanır. Diğer bileşen özelliklerinde olduğu gibi bu özelliğin değerine şablon içinden ve bileşenin `this` bağlamından erişebilirsiniz.
+Bir prop niteliğine değer aktardığınızda bu değer, bileşen örneğinin bir özelliğine atanır. Diğer bileşen özelliklerinde olduğu gibi bu özelliğin değerine şablon içinden ve bileşenin `this` bağlamından erişebilirsiniz.
 
 </div>
 <div class="composition-api">
@@ -215,7 +215,7 @@ defineProps(['title'])
 </template>
 ```
 
-`defineProps`, yalnızca `<script setup>` içinde kullanılabilen bir derleme zamanı makrosudur (compile-time macro). Açıkça içe aktarmanız gerekmez. Bildirdiğiniz prop'lar şablonda otomatik olarak kullanıma açılır. `defineProps` ayrıca bileşene geçirilen tüm prop'ları içeren bir nesne döndürür. Böylece gerektiğinde bu prop'lara JavaScript'ten erişebiliriz:
+`defineProps`, yalnızca `<script setup>` içinde kullanılabilen bir derleme zamanı makrosudur (compile-time macro). Açıkça içe aktarmanız gerekmez. Bildirdiğiniz prop'lar şablonda otomatik olarak kullanıma açılır. `defineProps` ayrıca bileşene aktarılan tüm prop'ları içeren bir nesne döndürür. Böylece gerektiğinde bu prop'lara JavaScript'ten erişebiliriz:
 
 ```js
 const props = defineProps(['title'])
@@ -224,7 +224,7 @@ console.log(props.title)
 
 Ayrıca [Bileşen Prop'larına Tür Verme](/guide/typescript/composition-api#typing-component-props) <sup class="vt-badge ts" /> bölümüne bakın.
 
-`<script setup>` kullanmıyorsanız prop'ları `props` seçeneğiyle bildirmelisiniz. Vue, prop'ları içeren nesneyi `setup()` fonksiyonuna ilk argüman olarak geçirir:
+`<script setup>` kullanmıyorsanız prop'ları `props` seçeneğiyle bildirmelisiniz. Vue, prop'ları içeren nesneyi `setup()` fonksiyonuna ilk argüman olarak aktarır:
 
 ```js
 export default {
@@ -237,9 +237,9 @@ export default {
 
 </div>
 
-Bir bileşenin istediğiniz kadar prop'u olabilir. Varsayılan olarak her prop'a herhangi bir değer geçirebilirsiniz.
+Bir bileşenin istediğiniz kadar prop'u olabilir. Varsayılan olarak her prop'a herhangi bir değer aktarabilirsiniz.
 
-Bir prop'u kaydettikten sonra aşağıdaki gibi özel bir nitelik üzerinden ona veri geçirebilirsiniz:
+Bir prop'u kaydettikten sonra aşağıdaki gibi özel bir nitelik üzerinden ona veri aktarabilirsiniz:
 
 ```vue-html
 <BlogPost title="My journey with Vue" />
@@ -300,7 +300,7 @@ Ardından `v-for` kullanarak her yazı için bir bileşen render etmek isteriz:
 
 </div>
 
-Dinamik prop değerlerini geçirmek için [`v-bind` söz dizimini](/api/built-in-directives#v-bind) (`:title="post.title"`) nasıl kullandığımıza dikkat edin. Bu, özellikle render edeceğiniz içeriğin tam olarak ne olacağını önceden bilmediğinizde işe yarar.
+Dinamik prop değerlerini aktarmak için [`v-bind` söz dizimini](/api/built-in-directives#v-bind) (`:title="post.title"`) nasıl kullandığımıza dikkat edin. Bu, özellikle render edeceğiniz içeriğin tam olarak ne olacağını önceden bilmediğinizde işe yarar.
 
 Prop'lar hakkında şimdilik bilmeniz gerekenler bunlar. Bu sayfayı bitirip konuyu kavradıktan sonra buraya dönüp [Props](/guide/components/props) rehberinin tamamını okumanızı öneririz.
 
@@ -360,7 +360,7 @@ Bunu şablonda tüm blog yazılarının metin boyutunu ayarlamak için kullanabi
 </template>
 ```
 
-Düğme henüz bir işlem yapmıyor. Düğmeye tıklandığında üst bileşene tüm yazıların metnini büyütmesi gerektiğini bildirmek istiyoruz. Bileşenler bunun için özel olayları destekleyen bir sistem sunar. Üst bileşen, yerel bir DOM olayında olduğu gibi `v-on` veya `@` ile alt bileşen örneğindeki herhangi bir olayı dinleyebilir:
+Düğme henüz bir işlem yapmıyor. Düğmeye tıklandığında üst bileşene tüm yazıların metnini büyütmesi gerektiğini bildirmek istiyoruz. Bileşenler bunun için özel olayları destekleyen bir sistem sunar. Üst bileşen, native bir DOM olayında olduğu gibi `v-on` veya `@` ile alt bileşen örneğindeki herhangi bir olayı dinleyebilir:
 
 ```vue-html{3}
 <BlogPost
@@ -419,11 +419,11 @@ defineEmits(['enlarge-text'])
 
 </div>
 
-Bu bildirim, bileşenin emit ettiği tüm olayları belgeler ve isteğe bağlı olarak [bu olayları doğrular](/guide/components/events#events-validation). Ayrıca Vue'nun bu olayların dinleyicilerini alt bileşenin kök elementine örtük biçimde yerel dinleyici olarak eklemesini önler.
+Bu bildirim, bileşenin emit ettiği tüm olayları belgeler ve isteğe bağlı olarak [bu olayları doğrular](/guide/components/events#events-validation). Ayrıca Vue'nun bu olayların dinleyicilerini alt bileşenin kök elementine örtük biçimde native dinleyici olarak eklemesini önler.
 
 <div class="composition-api">
 
-`defineProps` gibi `defineEmits` de yalnızca `<script setup>` içinde kullanılabilir ve içe aktarmanız gerekmez. `$emit` metoduna eşdeğer bir `emit` fonksiyonu döndürür. Bileşenin `<script setup>` bölümünde `$emit` metoduna doğrudan erişemediğimiz için olayları emit etmek üzere bu fonksiyonu kullanabiliriz:
+`defineProps` gibi `defineEmits` de yalnızca `<script setup>` içinde kullanılabilir ve içe aktarmanız gerekmez. `$emit` metoduna eş değer bir `emit` fonksiyonu döndürür. Bileşenin `<script setup>` bölümünde `$emit` metoduna doğrudan erişemediğimiz için olayları emit etmek üzere bu fonksiyonu kullanabiliriz:
 
 ```vue
 <script setup>
@@ -435,7 +435,7 @@ emit('enlarge-text')
 
 Ayrıca [Bileşen Emit'lerine Tür Verme](/guide/typescript/composition-api#typing-component-emits) <sup class="vt-badge ts" /> bölümüne bakın.
 
-`<script setup>` kullanmıyorsanız emit edilen olayları `emits` seçeneğiyle bildirebilirsiniz. `emit` fonksiyonuna, `setup()` fonksiyonuna ikinci argüman olarak geçirilen setup bağlamının (setup context) bir özelliği olarak erişebilirsiniz:
+`<script setup>` kullanmıyorsanız emit edilen olayları `emits` seçeneğiyle bildirebilirsiniz. `setup()` fonksiyonu ikinci argüman olarak setup bağlamını (setup context) alır. `emit` fonksiyonuna bu bağlamın bir özelliği olarak erişebilirsiniz:
 
 ```js
 export default {
@@ -448,11 +448,11 @@ export default {
 
 </div>
 
-Özel bileşen olayları hakkında şimdilik bilmeniz gerekenler bunlar. Bu sayfayı bitirip konuyu kavradıktan sonra buraya dönüp [Olaylar](/guide/components/events) rehberinin tamamını okumanızı öneririz.
+Özel bileşen olayları hakkında şimdilik bilmeniz gerekenler bunlar. Bu sayfayı bitirip konuyu kavradıktan sonra buraya dönüp [Bileşen Olayları](/guide/components/events) rehberinin tamamını okumanızı öneririz.
 
 ## Slot'larla İçerik Dağıtımı {#content-distribution-with-slots}
 
-HTML elementlerine olduğu gibi bileşenlere de içerik geçirebilmek çoğu zaman işe yarar. Örneğin:
+HTML elementlerine olduğu gibi bileşenlere de içerik aktarabilmek çoğu zaman işe yarar. Örneğin:
 
 ```vue-html
 <AlertBox>
@@ -532,7 +532,7 @@ Vue'nun `<component>` elementi, özel `is` niteliğiyle birlikte yukarıdaki ge�
 
 </div>
 
-Yukarıdaki örnekte `:is` niteliğine şu iki değerden birini geçirebilirsiniz:
+Yukarıdaki örnekte `:is` niteliğine şu iki değerden birini aktarabilirsiniz:
 
 - Kayıtlı bir bileşenin adını içeren dize VEYA
 - İçe aktarılan bileşen nesnesinin kendisi
@@ -625,7 +625,7 @@ Tarayıcı, özel `<blog-post-row>` bileşenini geçersiz içerik sayıp tablonu
 ```
 
 :::tip
-`is` niteliğini yerel HTML elementlerinde kullandığınızda, değerin bir Vue bileşeni olarak yorumlanması için başına `vue:` eklemeniz gerekir. Bu önek, Vue bileşenlerinin tarayıcının [özelleştirilmiş yerleşik elementleriyle](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example) karışmasını önlemek için gereklidir.
+`is` niteliğini native HTML elementlerinde kullandığınızda, değerin bir Vue bileşeni olarak yorumlanması için başına `vue:` eklemeniz gerekir. Bu ön ek, Vue bileşenlerinin tarayıcının [özelleştirilmiş yerleşik elementleriyle](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example) karışmasını önlemek için gereklidir.
 :::
 
 DOM içi şablonları ayrıştırırken dikkat edilmesi gereken noktalar hakkında şimdilik bilmeniz gerekenler bunlar.

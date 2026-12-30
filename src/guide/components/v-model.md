@@ -86,7 +86,7 @@ const emit = defineEmits(['update:modelValue'])
 
 Gördüğünüz gibi bu kod çok daha uzundur. Yine de arka planda neler olduğunu anlamak faydalıdır.
 
-`defineModel` bir prop tanımladığı için bu prop'un seçeneklerini `defineModel`'e geçirerek belirleyebilirsiniz:
+`defineModel` bir prop tanımladığı için bu prop'un seçeneklerini `defineModel`'e aktararak belirleyebilirsiniz:
 
 ```js
 // v-model'i zorunlu kılar
@@ -97,7 +97,7 @@ const model = defineModel({ default: 0 })
 ```
 
 :::warning
-`defineModel` prop'una bir `default` değeri verir ancak üst bileşenden bu prop için değer geçirmezseniz üst ve alt bileşen arasındaki eşitleme bozulabilir. Aşağıdaki örnekte üst bileşendeki `myRef` undefined, alt bileşendeki `model` ise 1'dir:
+`defineModel` prop'una bir `default` değeri verir ancak üst bileşenden bu prop için değer aktarmazsanız üst ve alt bileşen arasındaki eşitleme bozulabilir. Aşağıdaki örnekte üst bileşendeki `myRef` undefined, alt bileşendeki `model` ise 1'dir:
 
 ```vue [Child.vue]
 <script setup>
@@ -128,7 +128,7 @@ Ayrıca `defineProps` ile `withDefaults` kullanırken, diziler ve nesneler gibi 
 <input v-model="searchText" />
 ```
 
-Şablon derleyicisi arka planda `v-model`'i bizim için daha uzun olan eşdeğerine dönüştürür. Yani yukarıdaki kod şununla aynı işi yapar:
+Şablon derleyicisi arka planda `v-model`'i bizim için daha uzun olan eş değerine dönüştürür. Yani yukarıdaki kod şununla aynı işi yapar:
 
 ```vue-html
 <input
@@ -214,7 +214,7 @@ Bir bileşendeki `v-model` argüman da alabilir:
 
 <div class="composition-api">
 
-Bu argümanı alt bileşende desteklemek için `defineModel()` makrosuna ilk argüman olarak bir string geçirebiliriz:
+Bu argümanı alt bileşende desteklemek için `defineModel()` makrosuna ilk argüman olarak bir dize aktarabiliriz:
 
 ```vue [MyComponent.vue]
 <script setup>
@@ -228,7 +228,7 @@ const title = defineModel('title')
 
 [Playground'da Deneyin](https://play.vuejs.org/#eNqFklFPwjAUhf9K05dhgiyGNzJI1PCgCWqUx77McQeFrW3aOxxZ9t+9LTAXA/q2nnN6+t12Db83ZrSvgE944jIrDTIHWJmZULI02iJrmIWctSy3umQRRaPOWhweNX0pUHiyR3FP870UZkyoTCuH7FPr3VJiAWzqSwfR/rbUKyhYatdV6VugTktTQHQjVBIfeYiEFgikpwi0YizZ3M2aplfXtklMWvD6UKf+CfrUVPBuh+AspngSd718yH+hX7iS4xihjUZYQS4VLPwJgyiI/3FLZSrafzAeBqFG4jgxeuEqGTo6OZfr0dZpRVxNuFWeEa4swL4alEQm+IQFx3tpUeiv56ChrWB41rMNZLsL+tbVXhP8zYIDuyeQzkN6HyBWb88/XgJ3ZxJ95bH/MN/B6aLyjMfYQ6VWhN3LBdqn8FdJtV66eY2g3HkoD+qTbcgLTo/jX+ra6D+449E47BOq5e039mr+gA==)
 
-Prop seçenekleri de gerekiyorsa bunlar model adından sonra geçirilmelidir:
+Prop seçenekleri de gerekiyorsa bunlar model adından sonra aktarılmalıdır:
 
 ```js
 const title = defineModel('title', { required: true })
@@ -380,7 +380,7 @@ export default {
 
 Form girdisi bağlamalarını öğrenirken `v-model`'in [yerleşik değiştiricileri](/guide/essentials/forms#modifiers) (modifier) olduğunu görmüştük: `.trim`, `.number` ve `.lazy`. Bazı durumlarda özel input bileşeninizdeki `v-model`'in özel değiştiricileri desteklemesini de isteyebilirsiniz.
 
-Örnek olarak `capitalize` adlı özel bir değiştirici oluşturalım. Bu değiştirici, `v-model` bağlamasının sağladığı string'in ilk harfini büyük harfe çevirsin:
+Örnek olarak `capitalize` adlı özel bir değiştirici oluşturalım. Bu değiştirici, `v-model` bağlamasının sağladığı dizenin ilk harfini büyük harfe çevirsin:
 
 ```vue-html
 <MyComponent v-model.capitalize="myText" />
@@ -402,7 +402,7 @@ console.log(modifiers) // { capitalize: true }
 </template>
 ```
 
-Değerin nasıl okunacağını ve yazılacağını değiştiricilere göre koşullu olarak ayarlamak için `defineModel()` makrosuna `get` ve `set` seçeneklerini geçirebiliriz. Bu iki seçenek, model ref'i okunurken veya yazılırken değeri alır ve dönüştürülmüş bir değer döndürmelidir. `set` seçeneğiyle `capitalize` değiştiricisini şöyle uygulayabiliriz:
+Değerin nasıl okunacağını ve yazılacağını değiştiricilere göre koşullu olarak ayarlamak için `defineModel()` makrosuna `get` ve `set` seçeneklerini aktarabiliriz. Bu iki seçenek, model ref'i okunurken veya yazılırken değeri alır ve dönüştürülmüş bir değer döndürmelidir. `set` seçeneğiyle `capitalize` değiştiricisini şöyle uygulayabiliriz:
 
 ```vue{4-6}
 <script setup>
@@ -485,7 +485,7 @@ export default {
 
 Bileşenin `modelModifiers` prop'unun `capitalize` içerdiğine ve değerinin `true` olduğuna dikkat edin. Bunun nedeni, değiştiricinin `v-model.capitalize="myText"` bağlamasında belirtilmiş olmasıdır.
 
-Prop'umuz hazır olduğuna göre `modelModifiers` nesnesinin anahtarlarını kontrol edip emit edilen değeri değiştiren bir işleyici yazabiliriz. Aşağıdaki kodda `<input />` elementi her `input` olayı tetiklediğinde string'in ilk harfini büyük harfe çeviriyoruz.
+Prop'umuz hazır olduğuna göre `modelModifiers` nesnesinin anahtarlarını kontrol edip emit edilen değeri değiştiren bir işleyici yazabiliriz. Aşağıdaki kodda `<input />` elementi her `input` olayı tetiklediğinde dizenin ilk harfini büyük harfe çeviriyoruz.
 
 ```vue{13-15}
 <script>

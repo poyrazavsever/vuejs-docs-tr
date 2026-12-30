@@ -1,4 +1,4 @@
-// give each todo a unique id
+// her göreve benzersiz bir id verin
 let id = 0
 
 export default {

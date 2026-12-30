@@ -8,7 +8,7 @@ Yeni güvenlik açıkları nadiren keşfedilse de uygulamanızın olabildiğince
 
 ## Birinci Kural: Güvenilmeyen Şablonları Asla Kullanmayın {#rule-no-1-never-use-non-trusted-templates}
 
-Vue kullanırken uymanız gereken en temel güvenlik kuralı, **güvenilmeyen içeriği bileşen şablonunuz olarak asla kullanmamaktır**. Böyle bir içerik kullanmak, uygulamanızda herhangi bir JavaScript kodunun çalıştırılmasına izin vermekle eşdeğerdir. Daha da kötüsü, kod sunucu tarafında render etme (SSR) sırasında çalıştırılırsa sunucunun güvenliği ihlal edilebilir. Aşağıdaki örnek böyle bir kullanımı gösterir:
+Vue kullanırken uymanız gereken en temel güvenlik kuralı, **güvenilmeyen içeriği bileşen şablonunuz olarak asla kullanmamaktır**. Böyle bir içerik kullanmak, uygulamanızda herhangi bir JavaScript kodunun çalıştırılmasına izin vermekle eş değerdir. Daha da kötüsü, kod sunucu tarafında render etme (SSR) sırasında çalıştırılırsa sunucunun güvenliği ihlal edilebilir. Aşağıdaki örnek böyle bir kullanımı gösterir:
 
 ```js
 Vue.createApp({
@@ -110,7 +110,7 @@ Aşağıdaki gibi bir URL bağlamasını ele alalım:
 </a>
 ```
 
-URL, `javascript:` kullanılarak JavaScript çalıştırılmasını önleyecek biçimde "arındırılmadıysa" bir güvenlik sorunu ortaya çıkabilir. [sanitize-url](https://www.npmjs.com/package/@braintree/sanitize-url) gibi kütüphaneler bu konuda yardımcı olur. Ancak URL'yi frontend'de arındırıyorsanız zaten bir güvenlik sorununuz var demektir. **Backend'iniz, kullanıcıların sağladığı URL'leri veritabanına kaydetmeden önce her zaman arındırmalıdır.** Böylece yerel mobil uygulamalar da dahil olmak üzere API'nize bağlanan _her_ istemci için bu sorun önlenir. Ayrıca Vue'nun, arındırılmış URL'lerin bile güvenli hedeflere yöneldiğini garanti etmenize yardımcı olamayacağını unutmayın.
+URL, `javascript:` kullanılarak JavaScript çalıştırılmasını önleyecek biçimde "arındırılmadıysa" bir güvenlik sorunu ortaya çıkabilir. [sanitize-url](https://www.npmjs.com/package/@braintree/sanitize-url) gibi kütüphaneler bu konuda yardımcı olur. Ancak URL'yi frontend'de arındırıyorsanız zaten bir güvenlik sorununuz var demektir. **Backend'iniz, kullanıcıların sağladığı URL'leri veritabanına kaydetmeden önce her zaman arındırmalıdır.** Böylece native mobil uygulamalar da dahil olmak üzere API'nize bağlanan _her_ istemci için bu sorun önlenir. Ayrıca Vue'nun, arındırılmış URL'lerin bile güvenli hedeflere yöneldiğini garanti etmenize yardımcı olamayacağını unutmayın.
 
 ### Stil Enjeksiyonu {#style-injection}
 
@@ -149,7 +149,7 @@ Kullanıcılarınızı tıklama kaçırma saldırılarından tamamen korumak iç
 
 ### JavaScript Enjeksiyonu {#javascript-injection}
 
-Şablonlar ve render fonksiyonları asla yan etki (side effect) oluşturmamalıdır. Bu nedenle Vue ile bir `<script>` elementi render etmekten kesinlikle kaçınmanızı öneririz. Ancak çalışma zamanında JavaScript olarak değerlendirilecek dizeler (string) uygulamaya başka yollarla da dahil edilebilir.
+Şablonlar ve render fonksiyonları asla yan etki (side effect) oluşturmamalıdır. Bu nedenle Vue ile bir `<script>` elementi render etmekten kesinlikle kaçınmanızı öneririz. Ancak çalışma zamanında JavaScript olarak değerlendirilecek dizeler uygulamaya başka yollarla da dahil edilebilir.
 
 Her HTML elementinin `onclick`, `onfocus` ve `onmouseenter` gibi, değer olarak JavaScript kodu içeren dizeleri kabul eden nitelikleri vardır. Kullanıcının sağladığı JavaScript'i bu olay niteliklerinden herhangi birine bağlamak güvenlik riski doğurabilir. Bu nedenle bundan kaçınmalısınız.
 

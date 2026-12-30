@@ -1,5 +1,5 @@
 export default {
-  name: 'TreeItem', // necessary for self-reference
+  name: 'TreeItem', // kendine başvurabilmesi için gerekli
   props: {
     model: Object
   },

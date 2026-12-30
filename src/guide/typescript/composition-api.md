@@ -536,7 +536,7 @@ export type HighlightDirective = Directive<HTMLElement, string>
 
 declare module 'vue' {
   export interface GlobalDirectives {
-    // v önekini kullanın (v-highlight)
+    // v ön ekini kullanın (v-highlight)
     vHighlight: HighlightDirective
   }
 }

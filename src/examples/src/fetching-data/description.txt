@@ -1,2 +1,1 @@
-Bu örnekte son Vue Core commit kayıtlarının GitHub API'si üzerinden nasıl çekildiğini ve bir liste halinde nasıl ekrana basıldığını görebilirsiniz.
-İki temel dal (branch) arasında geçiş yapabilirsiniz.
+Bu örnek, Vue Core'un son commit'lerini GitHub API'sinden çekip liste olarak gösterir. İki dal arasında geçiş yapabilirsiniz.

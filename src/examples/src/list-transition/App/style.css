@@ -12,22 +12,22 @@
   box-sizing: border-box;
 }
 
-/* 1. geçiş (transition) durumunu tanımlayın */
+/* 1. geçişi tanımlayın */
 .fade-move,
 .fade-enter-active,
 .fade-leave-active {
   transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
 }
 
-/* 2. başlangıç ve bitiş (enter & leave) durumlarını tanımlayın */
+/* 2. girişin başlangıç ve çıkışın bitiş durumunu tanımlayın */
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
   transform: scaleY(0.01) translate(30px, 0);
 }
 
-/* 3. ayrılan öğelerin sayfa akışından çıkarıldığından emin olun,
-      böylece taşıma animasyonları doğru şekilde hesaplanabilir. */
+/* 3. taşıma animasyonlarının doğru hesaplanabilmesi için
+      ayrılan öğelerin yerleşim akışından çıkarıldığından emin olun. */
 .fade-leave-active {
   position: absolute;
 }

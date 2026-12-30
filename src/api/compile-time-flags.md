@@ -45,7 +45,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   define: {
-    // üretim derlemesinde hydration uyuşmazlığı ayrıntılarını etkinleştir
+    // üretim derlemesinde hydration uyuşmazlığı ayrıntılarını etkinleştirin
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true'
   }
 })

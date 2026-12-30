@@ -90,7 +90,7 @@ Dinamik bileşenleri veya elementleri render etmek için kullanılan bir "meta b
 
   Örneğin `<script setup>` içinde olduğu gibi, `is` prop'una bileşenin adı yerine kendisini aktarırsanız bileşeni kaydetmeniz gerekmez.
 
-  Bir `<component>` etiketinde `v-model` kullandığınızda şablon derleyicisi, diğer bileşenlerde olduğu gibi `v-model`'i bir `modelValue` prop'una ve bir `update:modelValue` olay dinleyicisine dönüştürür. Ancak bu yapı `<input>` veya `<select>` gibi yerel HTML elementleriyle uyumlu değildir. Bu nedenle `v-model`, dinamik olarak oluşturulan yerel bir elementle çalışmaz:
+  Bir `<component>` etiketinde `v-model` kullandığınızda şablon derleyicisi, diğer bileşenlerde olduğu gibi `v-model`'i bir `modelValue` prop'una ve bir `update:modelValue` olay dinleyicisine dönüştürür. Ancak bu yapı `<input>` veya `<select>` gibi native HTML elementleriyle uyumlu değildir. Bu nedenle `v-model`, dinamik olarak oluşturulan native bir elementle çalışmaz:
 
   ```vue
   <script setup>
@@ -106,7 +106,7 @@ Dinamik bileşenleri veya elementleri render etmek için kullanılan bir "meta b
   </template>
   ```
 
-  Gerçek uygulamalarda yerel form alanları genellikle bileşenlerle sarmalandığından bu uç durumla pek karşılaşılmaz. Yerel bir elementi doğrudan kullanmanız gerekiyorsa `v-model` yerine niteliği ve olayı ayrı ayrı kendiniz yazabilirsiniz.
+  Gerçek uygulamalarda native form alanları genellikle bileşenlerle sarmalandığından bu uç durumla pek karşılaşılmaz. Native bir elementi doğrudan kullanmanız gerekiyorsa `v-model` yerine niteliği ve olayı ayrı ayrı kendiniz yazabilirsiniz.
 
 - **Ayrıca bakınız** [Dinamik Bileşenler](/guide/essentials/component-basics#dynamic-components)
 
@@ -136,9 +136,9 @@ Dinamik bileşenleri veya elementleri render etmek için kullanılan bir "meta b
 
   Elementin yerini, eşleşen slot içeriği alır.
 
-  Vue şablonlarındaki `<slot>` elementleri JavaScript'e derlenir, bu nedenle [yerel `<slot>` elementleriyle](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/slot) karıştırılmamalıdır.
+  Vue şablonlarındaki `<slot>` elementleri JavaScript'e derlenir, bu nedenle [native `<slot>` elementleriyle](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/slot) karıştırılmamalıdır.
 
-- **Ayrıca bakınız** [Bileşen - Slot'lar](/guide/components/slots)
+- **Ayrıca bakınız** [Bileşenler - Slot'lar](/guide/components/slots)
 
 ## `<template>` {#template}
 
@@ -152,7 +152,7 @@ DOM'da bir element render etmeden yerleşik bir yönerge (directive) kullanmak i
   - `v-for`
   - `v-slot`
 
-  Bu yönergelerden hiçbiri yoksa Vue etiketi [yerel bir `<template>` elementi](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) olarak render eder.
+  Bu yönergelerden hiçbiri yoksa Vue etiketi [native bir `<template>` elementi](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) olarak render eder.
 
   `v-for` içeren bir `<template>`, [`key` niteliğine](/api/built-in-special-attributes#key) de sahip olabilir. Diğer tüm nitelikler ve yönergeler, karşılık gelen bir element olmadan anlam taşımadıkları için atılır.
 

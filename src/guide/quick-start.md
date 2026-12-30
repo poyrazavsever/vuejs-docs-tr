@@ -16,7 +16,7 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 
 - Node.js'i ve derleme araçları kavramını zaten biliyorsanız, doğrudan tarayıcınızda [StackBlitz](https://vite.new/vue) üzerinde eksiksiz bir derleme kurulumunu da deneyebilirsiniz.
 
-- Önerilen kurulumu adım adım görmek için ilk Vue uygulamanızı nasıl çalıştıracağınızı, düzenleyeceğinizi ve dağıtacağınızı gösteren bu etkileşimli [Scrimba](http://scrimba.com/links/vue-quickstart) eğitimini izleyin.
+- Önerilen kurulumu adım adım görmek isterseniz bu etkileşimli [Scrimba](http://scrimba.com/links/vue-quickstart) eğitimini izleyin. Eğitim, ilk Vue uygulamanızı nasıl çalıştıracağınızı, düzenleyeceğinizi ve dağıtacağınızı gösterir.
 
 ## Vue Uygulaması Oluşturma {#creating-a-vue-application}
 
@@ -26,7 +26,7 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 - [Node.js](https://nodejs.org/)'in `^22.18.0 || >=24.12.0` sürümünü yüklemek
   :::
 
-Bu bölümde yerel makinenizde bir Vue [Tek Sayfalı Uygulamasının](/guide/extras/ways-of-using-vue#single-page-application-spa) (SPA) iskeletini nasıl oluşturacağınızı göstereceğiz. Oluşturulan proje, [Vite](https://vite.dev/) tabanlı bir derleme kurulumu kullanır ve Vue [Tek Dosyalı Bileşenleri](/guide/scaling-up/sfc) (Single-File Components, SFC) kullanmamızı sağlar.
+Bu bölümde yerel makinenizde bir Vue [Tek Sayfalık Uygulamasının](/guide/extras/ways-of-using-vue#single-page-application-spa) (SPA) iskeletini nasıl oluşturacağınızı göstereceğiz. Oluşturulan proje, [Vite](https://vite.dev/) tabanlı bir derleme kurulumu kullanır ve Vue [Tek Dosyalı Bileşenleri](/guide/scaling-up/sfc) (Single-File Component, SFC) kullanmamızı sağlar.
 
 Güncel bir [Node.js](https://nodejs.org/) sürümünün yüklü olduğundan ve projeyi oluşturmak istediğiniz dizinde bulunduğunuzdan emin olun. Komut satırınızda aşağıdaki komutu (baştaki `$` işareti olmadan) çalıştırın:
 
@@ -60,7 +60,7 @@ $ vp create vue@latest
 ```
 :::
 
-Bu komut, resmi Vue proje iskeleti oluşturma aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükler ve çalıştırır. TypeScript ve test desteği gibi isteğe bağlı çeşitli özellikler için size birkaç soru sorulur:
+Bu komut, resmî Vue proje iskeleti oluşturma aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükler ve çalıştırır. TypeScript ve test desteği gibi isteğe bağlı çeşitli özellikler için size birkaç soru sorulur:
 
 <div class="language-sh"><pre><code><span style="color:var(--vt-c-green);">✔</span> <span style="color:#A6ACCD;">Project name: <span style="color:#888;">… <span style="color:#89DDFF;">&lt;</span><span style="color:#888;">your-project-name</span><span style="color:#89DDFF;">&gt;</span></span></span>
 <span style="color:var(--vt-c-green);">✔</span> <span style="color:#A6ACCD;">Add TypeScript? <span style="color:#888;">… <span style="color:#89DDFF;text-decoration:underline">No</span> / Yes</span></span>
@@ -117,7 +117,7 @@ Artık ilk Vue projeniz çalışıyor olmalı! Oluşturulan projedeki örnek bil
 - Önerilen IDE kurulumu [Visual Studio Code](https://code.visualstudio.com/) + [Vue - Official eklentisidir](https://marketplace.visualstudio.com/items?itemName=Vue.volar). Başka bir editör kullanıyorsanız [IDE desteği bölümüne](/guide/scaling-up/tooling#ide-support) göz atın.
 - Backend framework'leriyle entegrasyon da dahil olmak üzere araçlarla ilgili daha fazla ayrıntı [Araçlar](/guide/scaling-up/tooling) sayfasında ele alınır.
 - Arka plandaki derleme aracı Vite hakkında daha fazla bilgi edinmek için [Vite dokümantasyonuna](https://vite.dev/) göz atın.
-- TypeScript kullanmayı seçerseniz [TypeScript Kullanım Rehberi](typescript/overview)'ne göz atın.
+- TypeScript kullanmayı seçerseniz TypeScript rehberinin [Genel Bakış](typescript/overview) sayfasına göz atın.
 
 Uygulamanızı üretime taşımaya hazır olduğunuzda aşağıdaki komutu çalıştırın:
 
@@ -220,7 +220,7 @@ Rehber boyunca Composition API örneklerinin çoğu, derleme araçları gerektir
 
 ### ES Modülü Derlemesini Kullanma {#using-the-es-module-build}
 
-Dokümantasyonun geri kalanında ağırlıklı olarak [ES modülleri](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) söz dizimini kullanacağız. Modern tarayıcıların çoğu artık ES modüllerini yerel olarak destekler. Bu nedenle Vue'yu bir CDN'den yerel ES modülleriyle şu şekilde kullanabiliriz:
+Dokümantasyonun geri kalanında ağırlıklı olarak [ES modülleri](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) söz dizimini kullanacağız. Modern tarayıcıların çoğu artık ES modüllerini doğrudan destekler. Bu nedenle Vue'yu bir CDN'den, tarayıcının kendi ES modülü desteğiyle şu şekilde kullanabiliriz:
 
 <div class="options-api">
 
@@ -356,12 +356,12 @@ Import Maps nispeten yeni bir tarayıcı özelliğidir. [Destek aralığındaki]
 :::warning Üretimde Kullanımla İlgili Notlar
 Şu ana kadarki örnekler Vue'nun geliştirme derlemesini kullanıyor. Vue'yu üretimde bir CDN'den kullanmayı planlıyorsanız [Üretime Dağıtım](/guide/best-practices/production-deployment#without-build-tools) sayfasına mutlaka göz atın.
 
-Vue'yu bir derleme sistemi olmadan kullanmak mümkündür. Ancak geçmişte [`jquery/jquery`](https://github.com/jquery/jquery), günümüzde ise [`alpinejs/alpine`](https://github.com/alpinejs/alpine) kullanılabilecek durumlara daha uygun olabilecek [`vuejs/petite-vue`](https://github.com/vuejs/petite-vue) da değerlendirilebilecek alternatif bir yaklaşımdır.
+Vue'yu bir derleme sistemi olmadan kullanmak mümkündür. Ancak [`vuejs/petite-vue`](https://github.com/vuejs/petite-vue) da değerlendirebileceğiniz bir alternatiftir. Geçmişte [`jquery/jquery`](https://github.com/jquery/jquery), günümüzde ise [`alpinejs/alpine`](https://github.com/alpinejs/alpine) kullanılabilecek durumlara daha uygun olabilir.
 :::
 
 ### Modüllere Bölme {#splitting-up-the-modules}
 
-Rehberde derinleştikçe, yönetimi daha kolay olsun diye kodumuzu ayrı JavaScript dosyalarına bölmemiz gerekebilir. Örneğin:
+Rehberde ilerledikçe, yönetimi daha kolay olsun diye kodumuzu ayrı JavaScript dosyalarına bölmemiz gerekebilir. Örneğin:
 
 ```html [index.html]
 <div id="app"></div>
@@ -401,13 +401,13 @@ export default {
 
 </div>
 
-Yukarıdaki `index.html` dosyasını doğrudan tarayıcınızda açarsanız hata verdiğini görürsünüz. Bunun nedeni, ES modüllerinin `file://` protokolü üzerinden çalışamamasıdır. Bu protokol, tarayıcının yerel bir dosyayı açtığınızda kullandığı protokoldür.
+Yukarıdaki `index.html` dosyasını doğrudan tarayıcınızda açarsanız hata verdiğini görürsünüz. Bunun nedeni, ES modüllerinin `file://` protokolü üzerinden çalışamamasıdır. Yerel bir dosyayı açtığınızda tarayıcı bu protokolü kullanır.
 
 Güvenlik nedenleriyle ES modülleri yalnızca `http://` protokolü üzerinden çalışabilir. Bu, tarayıcıların web'deki sayfaları açarken kullandığı protokoldür. ES modüllerinin yerel makinemizde çalışması için `index.html` dosyasını yerel bir HTTP sunucusuyla `http://` protokolü üzerinden sunmamız gerekir.
 
 Yerel bir HTTP sunucusu başlatmak için öncelikle [Node.js](https://nodejs.org/en/)'in yüklü olduğundan emin olun, ardından HTML dosyanızla aynı dizinde komut satırından `npx serve` komutunu çalıştırın. Doğru MIME türlerine sahip statik dosyaları sunabilen başka herhangi bir HTTP sunucusu da kullanabilirsiniz.
 
-İçe aktarılan bileşenin şablonunun satır içi bir JavaScript string'i olarak yazıldığını fark etmiş olabilirsiniz. VS Code kullanıyorsanız [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) eklentisini yükleyebilir ve string'lerin başına `/*html*/` yorumunu ekleyerek söz dizimi vurgulaması elde edebilirsiniz.
+İçe aktarılan bileşenin şablonunun satır içi bir JavaScript dizesi olarak yazıldığını fark etmiş olabilirsiniz. VS Code kullanıyorsanız [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) eklentisini yükleyebilir ve dizelerin başına `/*html*/` yorumunu ekleyerek söz dizimi vurgulaması elde edebilirsiniz.
 
 ## Framework'ler {#frameworks}
 

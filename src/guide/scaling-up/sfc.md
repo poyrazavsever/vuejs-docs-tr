@@ -53,7 +53,7 @@ const greeting = ref('Hello World!')
 
 </div>
 
-Görüldüğü gibi Vue SFC, klasik HTML, CSS ve JavaScript üçlüsünün doğal bir uzantısıdır. `<template>`, `<script>` ve `<style>` blokları; bir bileşenin görünümünü, mantığını ve stilini aynı dosyada bir arada tutar. Tüm söz dizimi, [SFC Söz Dizimi Belirtimi](/api/sfc-spec) sayfasında tanımlanmıştır.
+Görüldüğü gibi Vue SFC, klasik HTML, CSS ve JavaScript üçlüsünün doğal bir uzantısıdır. `<template>`, `<script>` ve `<style>` blokları; bir bileşenin görünümünü, mantığını ve stilini aynı dosyada bir arada tutar. SFC söz diziminin tamamı [Söz Dizimi Belirtimi](/api/sfc-spec) sayfasında tanımlanmıştır.
 
 ## Neden SFC? {#why-sfc}
 
@@ -90,18 +90,18 @@ export default {
 }
 ```
 
-SFC'lerin içindeki `<style>` etiketleri, geliştirme sırasında anlık güncellemeleri (hot updates) desteklemek için genellikle yerel `<style>` etiketleri olarak enjekte edilir. Üretimde ise çıkarılıp tek bir CSS dosyasında birleştirilebilir.
+SFC'lerin içindeki `<style>` etiketleri, geliştirme sırasında anlık güncellemeleri (hot updates) desteklemek için genellikle native `<style>` etiketleri olarak enjekte edilir. Üretimde ise çıkarılıp tek bir CSS dosyasında birleştirilebilir.
 
-SFC'lerle denemeler yapmak ve nasıl derlendiklerini görmek için [Vue SFC Playground](https://play.vuejs.org/) kullanabilirsiniz.
+SFC'lerle denemeler yapmak ve nasıl derlendiklerini görmek için [Vue SFC Playground'u](https://play.vuejs.org/) kullanabilirsiniz.
 
-Gerçek projelerde SFC derleyicisini genellikle [Vite](https://vite.dev/) veya [Vue CLI](http://cli.vuejs.org/) ([webpack](https://webpack.js.org/) tabanlı) gibi bir derleme aracıyla entegre ederiz. Vue, SFC'lerle mümkün olan en hızlı şekilde başlamanız için resmi proje iskeleti oluşturma araçları sağlar. Daha fazla ayrıntı için [SFC Araçları](/guide/scaling-up/tooling) bölümüne bakın.
+Gerçek projelerde SFC derleyicisini genellikle [Vite](https://vite.dev/) veya [Vue CLI](http://cli.vuejs.org/) ([webpack](https://webpack.js.org/) tabanlı) gibi bir derleme aracıyla entegre ederiz. Vue, SFC'lerle mümkün olan en hızlı şekilde başlamanız için resmî proje iskeleti oluşturma araçları sağlar. Daha fazla ayrıntı için [Araçlar](/guide/scaling-up/tooling) sayfasına bakın.
 
 ## Peki ya Sorumlulukların Ayrılması? {#what-about-separation-of-concerns}
 
 Geleneksel web geliştirme geçmişine sahip bazı kullanıcılar, SFC'lerin farklı sorumlulukları aynı yerde karıştırdığından endişe duyabilir. Oysa HTML/CSS/JS'in amacı bunları ayırmaktı!
 
-Bu soruyu yanıtlamak için önce şu konuda uzlaşmamız önemli: **Sorumlulukların ayrılması, dosya türlerinin ayrılmasıyla aynı şey değildir.** Mühendislik ilkelerinin nihai amacı kod tabanının sürdürülebilirliğini artırmaktır. Sorumlulukların ayrılması ilkesi, dosya türlerini ayırmak olarak dogmatik biçimde uygulandığında, giderek karmaşıklaşan frontend uygulamaları bağlamında bu amaca ulaşmamıza yardımcı olmaz.
+Bu soruyu yanıtlamak için önce şu konuda uzlaşmamız önemli: **Sorumlulukların ayrılması, dosya türlerinin ayrılmasıyla aynı şey değildir.** Mühendislik ilkelerinin nihai amacı kod tabanının sürdürülebilirliğini artırmaktır. Sorumlulukların ayrılması ilkesini dogmatik biçimde dosya türlerini ayırmak olarak uygulamak, giderek karmaşıklaşan frontend uygulamalarında bu amaca ulaşmamıza yardımcı olmaz.
 
 Modern kullanıcı arayüzü geliştirmede, kod tabanını iç içe geçmiş üç büyük katmana bölmek yerine, gevşek bağlı bileşenlere ayırıp bunları bir araya getirmenin çok daha mantıklı olduğunu gördük. Bir bileşenin içinde şablon, mantık ve stiller doğası gereği birbirine bağlıdır; bunları aynı yerde tutmak bileşeni aslında daha uyumlu ve sürdürülebilir kılar.
 
-Tek Dosyalı Bileşenler fikri hoşunuza gitmese bile, JavaScript ve CSS'inizi [Src Imports](/api/sfc-spec#src-imports) ile ayrı dosyalara ayırarak hâlâ anlık yeniden yükleme (hot-reload) ve önceden derleme özelliklerinden yararlanabilirsiniz.
+Tek Dosyalı Bileşenler fikri hoşunuza gitmese bile, JavaScript ve CSS'inizi [`src` ile içe aktararak](/api/sfc-spec#src-imports) ayrı dosyalara ayırabilirsiniz. Böylece anlık yeniden yükleme (hot-reload) ve önceden derleme özelliklerinden yararlanmayı sürdürürsünüz.

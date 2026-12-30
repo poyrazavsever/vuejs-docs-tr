@@ -53,7 +53,7 @@ import { capitalize } from './helpers'
 
 ## Tepkisellik {#reactivity}
 
-Tepkisel durumu (state), [Tepkisellik: Çekirdek](./reactivity-core) bölümündeki tepkisellik (reactivity) API'lerini kullanarak açıkça oluşturmanız gerekir. `setup()` fonksiyonundan döndürülen değerlerde olduğu gibi, şablonda başvurduğunuz ref'lerin değerleri otomatik olarak açılır:
+Tepkisel durumu (state), [Tepkisellik: Çekirdek](./reactivity-core) sayfasındaki tepkisellik (reactivity) API'lerini kullanarak açıkça oluşturmanız gerekir. `setup()` fonksiyonundan döndürülen değerlerde olduğu gibi, şablonda başvurduğunuz ref'lerin değerleri otomatik olarak açılır:
 
 ```vue
 <script setup>
@@ -314,7 +314,7 @@ const myRef = ref()
 </template>
 ```
 
-Ayrıca `defineProps` ile `withDefaults` kullanırken dizi ve nesne gibi değiştirilebilir referans türlerinin varsayılan değerlerini, yanlışlıkla değiştirilmelerini ve dışarıda yan etkilere yol açmalarını önlemek için `defineModel` içinde birer fonksiyonla sarmalamalısınız.
+Ayrıca dizi ve nesne gibi değiştirilebilir referans türlerinin varsayılan değerlerini, `defineProps` ile `withDefaults` kullanırken olduğu gibi `defineModel` içinde de fonksiyonlarla sarmalamalısınız. Böylece yanlışlıkla değişiklik yapılmasını ve dışarıya yansıyan yan etkileri önlersiniz.
 :::
 
 ### Değiştiriciler ve Dönüştürücüler {#modifiers-and-transformers}

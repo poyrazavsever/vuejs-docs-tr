@@ -1,7 +1,7 @@
 # TypeScript Yardımcı Türleri {#utility-types}
 
 :::info
-Bu sayfada sık kullanılan yardımcı türlerden yalnızca birkaçını listeliyoruz. Bu türlerin nasıl kullanıldığı konusunda açıklamaya ihtiyaç duyabilirsiniz. Dışa aktarılan türlerin tam listesi için [kaynak koduna](https://github.com/vuejs/core/blob/main/packages/runtime-core/src/index.ts#L131) bakın.
+Bu sayfada, kullanımı açıklama gerektirebilecek yaygın yardımcı türlerden yalnızca birkaçını listeliyoruz. Dışa aktarılan türlerin tam listesi için [kaynak koduna](https://github.com/vuejs/core/blob/main/packages/runtime-core/src/index.ts#L131) bakın.
 :::
 
 ## PropType\<T> {#proptype-t}

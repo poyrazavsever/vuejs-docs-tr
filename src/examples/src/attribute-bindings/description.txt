@@ -1,2 +1,1 @@
-Burada, görünüm tarafındaki element özniteliklerini (attributes) tepkisel (reactive) olarak bileşenimizin durumuyla (state) birbirine bağlıyoruz.
-Kullandığımız :title yazımı aslında v-bind:title için pratik bir kısaltmadır.
+Burada element niteliklerini (attribute) ve özelliklerini (property) tepkisel olarak bileşenin durumuna (state) bağlıyoruz. :title yazımı, v-bind:title için kısa yazımdır.

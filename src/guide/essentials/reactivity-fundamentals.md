@@ -12,7 +12,7 @@ Bu sayfa ve rehberin ilerleyen bölümlerinin birçoğu, Options API ve Composit
 
 ## Tepkisel Durumu Tanımlama \* {#declaring-reactive-state}
 
-Options API ile bir bileşenin tepkisel durumunu (state) tanımlamak için `data` seçeneğini kullanırız. Bu seçeneğin değeri, nesne döndüren bir fonksiyon olmalıdır. Vue, yeni bir bileşen örneği (instance) oluştururken bu fonksiyonu çağırır ve dönen nesneyi tepkisellik (reactivity) sistemiyle sarmalar. Bu nesnenin üst düzey özelliklerine bileşen örneği üzerinden proxy ile erişilir. Bileşen örneği, metotlarda ve yaşam döngüsü kancalarında (lifecycle hooks) `this` değeridir:
+Options API ile bir bileşenin tepkisel durumunu (state) tanımlamak için `data` seçeneğini kullanırız. Bu seçeneğin değeri, nesne döndüren bir fonksiyon olmalıdır. Vue, yeni bir bileşen örneği (instance) oluştururken bu fonksiyonu çağırır ve dönen nesneyi tepkisellik (reactivity) sistemiyle sarmalar. Bu nesnenin üst düzey özelliklerine bileşen örneği üzerinden proxy ile erişilir. Bileşen örneği, metotlarda ve yaşam döngüsü kancalarında (lifecycle hook) `this` değeridir:
 
 ```js{2-6}
 export default {
@@ -27,7 +27,7 @@ export default {
     // `this`, bileşen örneğini ifade eder.
     console.log(this.count) // => 1
 
-    // data değiştirilebilir de.
+    // data'yı değiştirmek de mümkündür.
     this.count = 2
   }
 }
@@ -35,15 +35,15 @@ export default {
 
 [Playground'da Deneyin](https://play.vuejs.org/#eNpFUNFqhDAQ/JXBpzsoHu2j3B2U/oYPpnGtoetGkrW2iP/eRFsPApthd2Zndilex7H8mqioimu0wY16r4W+Rx8ULXVmYsVSC9AaNafz/gcC6RTkHwHWT6IVnne85rI+1ZLr5YJmyG1qG7gIA3Yd2R/LhN77T8y9sz1mwuyYkXazcQI2SiHz/7iP3VlQexeb5KKjEKEe2lPyMIxeSBROohqxVO4E6yV6ppL9xykTy83tOQvd7tnzoZtDwhrBO2GYNFloYWLyxrzPPOi44WWLWUt618txvASUhhRCKSHgbZt2scKy7HfCujGOqWL9BVfOgyI=)
 
-Bu örnek özellikleri yalnızca örnek ilk kez oluşturulurken eklenir. Bu nedenle hepsinin `data` fonksiyonunun döndürdüğü nesnede yer aldığından emin olmalısınız. Gerektiğinde, henüz istenen değerin hazır olmadığı özellikler için `null`, `undefined` veya başka bir yer tutucu değer kullanın.
+Vue bu özellikleri bileşen örneğine yalnızca örnek ilk kez oluşturulurken ekler. Bu nedenle hepsinin `data` fonksiyonunun döndürdüğü nesnede yer aldığından emin olmalısınız. Asıl değeri henüz hazır olmayan özellikler için gerektiğinde `null`, `undefined` veya başka bir yer tutucu değer kullanın.
 
 `data` içinde tanımlamadan doğrudan `this` üzerine yeni bir özellik eklemek mümkündür. Ancak bu şekilde eklenen özellikler tepkisel güncellemeleri tetikleyemez.
 
-Vue, kendi yerleşik API'lerini bileşen örneği üzerinden sunarken `$` önekini kullanır. Dahili özellikler için de `_` önekini ayırır. Bu nedenle üst düzey `data` özelliklerinde bu karakterlerle başlayan adlar kullanmaktan kaçınmalısınız.
+Vue, kendi yerleşik API'lerini bileşen örneği üzerinden sunarken `$` ön ekini kullanır. Dahili özellikler için de `_` ön ekini ayırır. Bu nedenle üst düzey `data` özelliklerinde bu karakterlerle başlayan adlar kullanmaktan kaçınmalısınız.
 
-### Tepkisel Proxy ve Orijinali \* {#reactive-proxy-vs-original}
+### Tepkisel Proxy ve Özgüni \* {#reactive-proxy-vs-original}
 
-Vue 3'te veriler, [JavaScript Proxy'lerinden](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) yararlanılarak tepkisel hale getirilir. Vue 2'den gelen kullanıcılar aşağıdaki uç duruma dikkat etmelidir:
+Vue 3'te veriler, [JavaScript Proxy'lerinden](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) yararlanılarak tepkisel hâle getirilir. Vue 2'den gelen kullanıcılar aşağıdaki uç duruma dikkat etmelidir:
 
 ```js
 export default {
@@ -61,7 +61,7 @@ export default {
 }
 ```
 
-Atamadan sonra `this.someObject` değerine eriştiğinizde, elde ettiğiniz değer özgün `newObject` nesnesinin tepkisel proxy'sidir. **Vue 2'den farklı olarak özgün `newObject` olduğu gibi kalır ve tepkisel hale getirilmez: tepkisel duruma her zaman `this` üzerindeki özellikler üzerinden eriştiğinizden emin olun.**
+Atamadan sonra `this.someObject` değerine eriştiğinizde, elde ettiğiniz değer özgün `newObject` nesnesinin tepkisel proxy'sidir. **Vue 2'den farklı olarak özgün `newObject` olduğu gibi kalır ve tepkisel hâle getirilmez: tepkisel duruma her zaman `this` nesnesinin bir özelliği olarak eriştiğinizden emin olun.**
 
 </div>
 
@@ -103,7 +103,7 @@ export default {
   setup() {
     const count = ref(0)
 
-    // ref'i şablona açın.
+    // ref'i şablonda kullanmak için dışa açın.
     return {
       count
     }
@@ -117,7 +117,7 @@ export default {
 
 Ref'i şablonda kullanırken `.value` eklememize gerek **olmadığına** dikkat edin. Kullanım kolaylığı için ref'ler, şablonların içinde kullanıldığında otomatik olarak açılır ([dikkat edilmesi gereken birkaç nokta](#caveat-when-unwrapping-in-templates) vardır).
 
-Ref'i olay işleyicilerinde doğrudan da değiştirebilirsiniz:
+Ref'i doğrudan olay işleyicilerinde de değiştirebilirsiniz:
 
 ```vue-html{1}
 <button @click="count++">
@@ -160,7 +160,7 @@ Bu örneğin herhangi bir derleme aracı kullanılmadan hazırlanmış canlı h�
 
 ### `<script setup>` \*\* {#script-setup}
 
-Durumu ve metotları `setup()` ile elle dışa açmak kodu uzatabilir. Neyse ki [Tek Dosyalı Bileşenler](/guide/scaling-up/sfc) (Single-File Components, SFC) kullanıldığında buna gerek kalmaz. `<script setup>` ile kullanımı sadeleştirebiliriz:
+Durumu ve metotları `setup()` ile elle dışa açmak kodu uzatabilir. Neyse ki [Tek Dosyalı Bileşenler](/guide/scaling-up/sfc) (Single-File Component, SFC) kullanıldığında buna gerek kalmaz. `<script setup>` ile kullanımı sadeleştirebiliriz:
 
 ```vue{1}
 <script setup>
@@ -198,7 +198,7 @@ Düz değişkenler yerine neden `.value` özelliği olan ref'lere ihtiyaç duydu
 
 Standart JavaScript'te düz değişkenlere erişimi veya bunların değişimini algılamanın bir yolu yoktur. Ancak bir nesnenin özelliklerindeki get ve set işlemlerini getter ve setter metotlarıyla yakalayabiliriz.
 
-`.value` özelliği, bir ref'e ne zaman erişildiğini veya ne zaman değiştirildiğini algılama fırsatını Vue'ya verir. Arka planda Vue, getter içinde izleme yapar ve setter içinde tetikleme gerçekleştirir. Kavramsal olarak bir ref'i aşağıdaki gibi bir nesne olarak düşünebilirsiniz:
+`.value` özelliği sayesinde Vue, bir ref'e ne zaman erişildiğini veya ref'in ne zaman değiştirildiğini algılayabilir. Arka planda izlemeyi getter içinde, tetiklemeyi ise setter içinde yapar. Kavramsal olarak bir ref'i aşağıdaki gibi bir nesne olarak düşünebilirsiniz:
 
 ```js
 // sözde kod, gerçek uygulaması değildir
@@ -215,7 +215,7 @@ const myRef = {
 }
 ```
 
-Ref'lerin bir diğer güzel özelliği, düz değişkenlerin aksine ref'leri fonksiyonlara geçirirken en güncel değere erişimi ve tepkisellik bağlantısını koruyabilmenizdir. Bu özellik, karmaşık mantığı yeniden kullanılabilir kod hâline getirirken özellikle faydalıdır.
+Ref'lerin güzel bir özelliği daha vardır: Düz değişkenlerin aksine ref'leri fonksiyonlara aktardığınızda en güncel değere erişimi ve tepkisellik bağlantısını korursunuz. Bu, karmaşık mantığı yeniden kullanılabilir koda dönüştürürken özellikle faydalıdır.
 
 Tepkisellik sistemi, [Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth) bölümünde daha ayrıntılı ele alınır.
 
@@ -302,9 +302,9 @@ export default {
 
 <div class="composition-api">
 
-Ref'ler, derin iç içe geçmiş nesneler, diziler veya `Map` gibi JavaScript'in yerleşik veri yapıları dahil olmak üzere her tür değeri tutabilir.
+Ref'ler, çok katmanlı iç içe nesneler, diziler veya `Map` gibi JavaScript'in yerleşik veri yapıları dahil olmak üzere her tür değeri tutabilir.
 
-Bir ref, tuttuğu değeri derin tepkisel hale getirir. Bu, iç içe nesneleri veya dizileri değiştirdiğinizde bile değişikliklerin algılanacağı anlamına gelir:
+Bir ref, tuttuğu değeri derin tepkisel hâle getirir. Bu, iç içe nesneleri veya dizileri değiştirdiğinizde bile değişikliklerin algılanacağı anlamına gelir:
 
 ```js
 import { ref } from 'vue'
@@ -327,8 +327,8 @@ function mutateDeeply() {
 
 Daha fazla bilgi:
 
-- [Büyük Değiştirilemez Yapılar için Tepkisellik Yükünü Azaltma](/guide/best-practices/performance#reduce-reactivity-overhead-for-large-immutable-structures)
-- [Harici Durum Sistemleri ile Entegrasyon](/guide/extras/reactivity-in-depth#integration-with-external-state-systems)
+- [Büyük Değişmez Yapılar için Tepkisellik Maliyetini Azaltma](/guide/best-practices/performance#reduce-reactivity-overhead-for-large-immutable-structures)
+- [Harici Durum Sistemleriyle Entegrasyon](/guide/extras/reactivity-in-depth#integration-with-external-state-systems)
 
 </div>
 
@@ -373,7 +373,7 @@ export default {
 
 ## `reactive()` \*\* {#reactive}
 
-Tepkisel durumu tanımlamanın bir başka yolu da `reactive()` API'sidir. İç değeri özel bir nesneyle saran ref'in aksine `reactive()`, nesnenin kendisini tepkisel hale getirir:
+Tepkisel durumu tanımlamanın bir başka yolu da `reactive()` API'sidir. İç değeri özel bir nesneyle saran ref'in aksine `reactive()`, nesnenin kendisini tepkisel hâle getirir:
 
 ```js
 import { reactive } from 'vue'
@@ -395,7 +395,7 @@ Tepkisel nesneler, normal nesneler gibi davranan [JavaScript Proxy'leridir](http
 
 `reactive()` nesneyi derinlemesine dönüştürür: iç içe nesneler de erişildiğinde `reactive()` ile sarılır. Ref değeri bir nesne olduğunda `ref()` de dahili olarak `reactive()` çağırır. Sığ ref'lere benzer şekilde, derin tepkiselliği devre dışı bırakmak için [`shallowReactive()`](/api/reactivity-advanced#shallowreactive) API'si de vardır.
 
-### Tepkisel Proxy ve Orijinali \*\* {#reactive-proxy-vs-original-1}
+### Tepkisel Proxy ve Özgüni \*\* {#reactive-proxy-vs-original-1}
 
 `reactive()` fonksiyonundan dönen değerin, özgün nesnenin bir [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)'si olduğunu ve özgün nesneye eşit olmadığını bilmek önemlidir:
 
@@ -446,19 +446,19 @@ console.log(proxy.nested === raw) // false
    state = reactive({ count: 1 })
    ```
 
-3. **Yapı bozumuna uygun değildir:** tepkisel bir nesnenin ilkel türdeki özelliğini yapı bozumu (destructure) ile yerel değişkenlere ayırdığımızda veya bu özelliği bir fonksiyona geçirdiğimizde tepkisellik bağlantısını kaybederiz:
+3. **Yapı bozumuna uygun değildir:** tepkisel bir nesnenin ilkel türdeki özelliğini yapı bozumu (destructure) ile yerel değişkenlere ayırdığımızda veya bu özelliği bir fonksiyona aktardığımızda tepkisellik bağlantısını kaybederiz:
 
    ```js
    const state = reactive({ count: 0 })
 
    // yapı bozumu yapıldığında count, state.count ile bağlantısını kaybeder.
    let { count } = state
-   // orijinal durumu etkilemez
+   // özgün durumu etkilemez
    count++
 
    // fonksiyon düz bir sayı alır ve
    // state.count üzerindeki değişiklikleri izleyemez
-   // tepkiselliği korumak için nesnenin tamamını geçmeliyiz
+   // tepkiselliği korumak için nesnenin tamamını aktarmalıyız
    callSomeFunction(state.count)
    ```
 
@@ -497,7 +497,7 @@ Ref açma işlemi yalnızca ref, derin tepkisel bir nesnenin içindeyse gerçekl
 
 ### Diziler ve Koleksiyonlarda Dikkat Edilmesi Gereken Nokta \*\* {#caveat-in-arrays-and-collections}
 
-Tepkisel nesnelerden farklı olarak, ref'e tepkisel bir dizinin veya `Map` gibi yerel bir koleksiyon türünün elemanı olarak erişildiğinde ref **açılmaz**:
+Tepkisel nesnelerden farklı olarak, ref'e tepkisel bir dizinin veya `Map` gibi yerleşik bir koleksiyon türünün öğesi olarak erişildiğinde ref **açılmaz**:
 
 ```js
 const books = reactive([ref('Vue 3 Guide')])
@@ -550,7 +550,7 @@ Dikkat edilmesi gereken bir diğer nokta da şudur: Bir ref, metin interpolasyon
 {{ object.id }}
 ```
 
-Bu yalnızca metin interpolasyonunun sağladığı bir kullanım kolaylığıdır ve <code v-pre>{{ object.id.value }}</code> ile eşdeğerdir.
+Bu yalnızca metin interpolasyonunun sağladığı bir kullanım kolaylığıdır ve <code v-pre>{{ object.id.value }}</code> ile eş değerdir.
 
 </div>
 

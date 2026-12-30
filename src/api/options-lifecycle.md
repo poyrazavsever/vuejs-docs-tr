@@ -96,7 +96,7 @@ Bileşen, tepkisel bir durum değişikliği nedeniyle DOM ağacını güncelleme
 
 - **Ayrıntılar**
 
-  Bu kanca, Vue DOM'u güncellemeden önce DOM'un durumuna erişmek için kullanılabilir. Bu kancanın içinde bileşen durumunu değiştirmek de güvenlidir.
+  Vue DOM'u güncellemeden önce, DOM'un o anki durumuna erişmek için bu kancayı kullanabilirsiniz. Bu kancanın içinde bileşen durumunu değiştirmek de güvenlidir.
 
   **Bu kanca sunucu tarafında render etme sırasında çağrılmaz.**
 
@@ -198,7 +198,7 @@ Alt ağaçtaki bir bileşenden yayılan hata yakalandığında çağrılır.
   Kanca üç argüman alır: hata, hatayı tetikleyen bileşen örneği ve hata kaynağının türünü belirten bir dize (string).
 
   :::tip
-  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Hata Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
+  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Üretim Hata Kodu Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
   :::
 
   Kullanıcıya bir hata durumu göstermek için `errorCaptured()` içinde bileşenin durumunu değiştirebilirsiniz. Ancak bileşen hata durumundayken hataya neden olan asıl içeriği yeniden render etmemelidir. Aksi hâlde bileşen sonsuz bir render döngüsüne girer.
@@ -209,7 +209,7 @@ Alt ağaçtaki bir bileşenden yayılan hata yakalandığında çağrılır.
 
   - Uygulama düzeyinde [`app.config.errorHandler`](/api/application#app-config-errorhandler) tanımlıysa varsayılan olarak tüm hatalar bu işleyiciye de gönderilir. Böylece tüm hataları bir analiz hizmetine tek bir yerden bildirebilirsiniz.
 
-  - Bileşenin kalıtım zincirinde veya üst bileşen zincirinde birden fazla `errorCaptured` kancası varsa hepsi aynı hata için aşağıdan yukarıya doğru sırayla çağrılır. Bu, yerel DOM olaylarındaki yukarı yayılma (bubbling) mekanizmasına benzer.
+  - Bileşenin kalıtım zincirinde veya üst bileşen zincirinde birden fazla `errorCaptured` kancası varsa hepsi aynı hata için aşağıdan yukarıya doğru sırayla çağrılır. Bu, native DOM olaylarındaki yukarı yayılma (bubbling) mekanizmasına benzer.
 
   - `errorCaptured` kancasının kendisi hata fırlatırsa hem bu hata hem de yakalanan asıl hata `app.config.errorHandler` işleyicisine gönderilir.
 

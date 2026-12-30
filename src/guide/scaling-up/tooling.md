@@ -53,16 +53,16 @@ $ vp create vue@latest
 
 :::
 
-Bu komut, Vue'nun resmi proje iskeleti aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükleyip çalıştırır.
+Bu komut, Vue'nun resmî proje iskeleti aracı olan [create-vue](https://github.com/vuejs/create-vue)'yu yükleyip çalıştırır.
 
 - Vite hakkında daha fazla bilgi için [Vite belgelerine](https://vite.dev/) göz atın.
-- Bir Vite projesinde Vue'ya özgü davranışları yapılandırmak (örneğin Vue derleyicisine seçenek geçirmek) için [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#readme) belgelerine bakın.
+- Bir Vite projesinde Vue'ya özgü davranışları yapılandırmak (örneğin Vue derleyicisine seçenek aktarmak) için [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#readme) belgelerine bakın.
 
 Yukarıda bahsi geçen iki çevrimiçi playground da dosyaları Vite projesi olarak indirmeyi destekler.
 
 ### Vue CLI {#vue-cli}
 
-[Vue CLI](https://cli.vuejs.org/), Vue için resmi webpack tabanlı araç zinciridir. Artık bakım modundadır; yalnızca webpack'e özgü özelliklere bağlı değilseniz yeni projelere Vite ile başlamanızı öneririz. Vite çoğu durumda çok daha iyi bir geliştirici deneyimi sağlayacaktır.
+[Vue CLI](https://cli.vuejs.org/), Vue için resmî webpack tabanlı araç zinciridir. Artık bakım modundadır; yalnızca webpack'e özgü özelliklere bağlı değilseniz yeni projelere Vite ile başlamanızı öneririz. Vite çoğu durumda çok daha iyi bir geliştirici deneyimi sağlayacaktır.
 
 Vue CLI'dan Vite'a geçişe ilişkin bilgiler:
 
@@ -71,11 +71,11 @@ Vue CLI'dan Vite'a geçişe ilişkin bilgiler:
 
 ### Tarayıcı İçi Şablon Derlemesi Hakkında Not {#note-on-in-browser-template-compilation}
 
-Vue'yu bir derleme adımı (build step) olmadan kullandığınızda, bileşen şablonları ya doğrudan sayfanın HTML'sine ya da satır içi JavaScript dizeleri olarak yazılır. Bu tür durumlarda Vue'nun, şablonları anlık olarak derleyebilmek için şablon derleyicisini tarayıcıya göndermesi gerekir. Öte yandan şablonları bir derleme adımıyla önceden derlerseniz derleyiciye ihtiyaç kalmaz. İstemci bundle boyutunu küçültmek için Vue, farklı kullanım senaryolarına göre optimize edilmiş [farklı "derlemeler"](https://unpkg.com/browse/vue@3/dist/) sağlar.
+Vue'yu bir derleme adımı (build step) olmadan kullandığınızda, bileşen şablonları ya doğrudan sayfanın HTML'ine ya da satır içi JavaScript dizeleri olarak yazılır. Bu tür durumlarda Vue'nun, şablonları anlık olarak derleyebilmek için şablon derleyicisini tarayıcıya göndermesi gerekir. Öte yandan şablonları bir derleme adımıyla önceden derlerseniz derleyiciye ihtiyaç kalmaz. İstemci bundle boyutunu küçültmek için Vue, farklı kullanım senaryolarına göre optimize edilmiş [farklı "derlemeler"](https://unpkg.com/browse/vue@3/dist/) sağlar.
 
-- Adı `vue.runtime.*` ile başlayan dosyalar **yalnızca çalışma zamanı derlemeleridir (runtime-only builds)**: derleyiciyi içermezler. Bu derlemeleri kullanırken tüm şablonların bir derleme adımı aracılığıyla önceden derlenmiş olması gerekir.
+- Adı `vue.runtime.*` ile başlayan dosyalar **yalnızca çalışma zamanı derlemeleridir (runtime-only builds)**: derleyiciyi içermez. Bu derlemeleri kullanırken tüm şablonların bir derleme adımı aracılığıyla önceden derlenmiş olması gerekir.
 
-- Adında `.runtime` geçmeyen dosyalar **tam derlemelerdir (full builds)**: derleyiciyi içerirler ve şablonları doğrudan tarayıcıda derlemeyi destekler. Ancak bu, indirilen dosya boyutunu ~14kb artırır.
+- Adında `.runtime` geçmeyen dosyalar **tam derlemelerdir (full builds)**: derleyiciyi içerir ve şablonları doğrudan tarayıcıda derlemeyi destekler. Ancak bu, indirilen dosya boyutunu ~14kb artırır.
 
 Varsayılan araç kurulumlarımız, tüm SFC şablonları önceden derlendiği için yalnızca çalışma zamanı derlemesini kullanır. Herhangi bir nedenle, bir derleme adımı olsa bile tarayıcı içi şablon derlemesine ihtiyaç duyarsanız, derleme aracını `vue` modülünü `vue/dist/vue.esm-bundler.js` ile eşleyecek şekilde (alias) yapılandırarak bunu sağlayabilirsiniz.
 
@@ -86,7 +86,7 @@ Derleme adımı olmadan kullanım için daha hafif bir alternatif arıyorsanız 
 - Önerilen IDE kurulumu, [VS Code](https://code.visualstudio.com/) ile birlikte [Vue - Official eklentisidir](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (önceki adıyla Volar). Eklenti; söz dizimi vurgulama, TypeScript desteği ve şablon ifadeleri ile bileşen prop'ları için akıllı tamamlama (intellisense) sağlar.
 
   :::tip
-  Vue - Official, Vue 2 için önceki resmi VS Code eklentimiz olan [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur)'un yerini alır. Eğer Vetur halen kuruluysa Vue 3 projelerinde devre dışı bıraktığınızdan emin olun.
+  Vue - Official, Vue 2 için önceki resmî VS Code eklentimiz olan [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur)'un yerini alır. Vetur hâlâ kuruluysa Vue 3 projelerinde devre dışı bıraktığınızdan emin olun.
   :::
 
 - [WebStorm](https://www.jetbrains.com/webstorm/) da Vue SFC'ler için güçlü yerleşik destek sunar.
@@ -120,7 +120,7 @@ Ana konu: [Vue'yu TypeScript ile Kullanma](/guide/typescript/overview).
 
 ## Test {#testing}
 
-Ana konu: [Test Rehberi](/guide/scaling-up/testing).
+Ana konu: [Test](/guide/scaling-up/testing).
 
 - [Cypress](https://www.cypress.io/) uçtan uca (E2E) testler için önerilir. Ayrıca [Cypress Component Test Runner](https://docs.cypress.io/guides/component-testing/introduction) aracılığıyla Vue SFC'leri için bileşen testlerinde de kullanılabilir.
 
@@ -150,7 +150,7 @@ Daha önce Vue CLI kullananlar linter'ları webpack loader'ları üzerinden yap�
 
 ## SFC Özel Blok Entegrasyonları {#sfc-custom-block-integrations}
 
-Özel bloklar (custom blocks), farklı sorgu parametreleriyle aynı Vue dosyasına yapılan import’lara derlenir. Bu import’ların nasıl ele alınacağı, kullanılan derleme aracına bağlıdır.
+Özel bloklar (custom blocks), farklı sorgu parametreleriyle aynı Vue dosyasına yapılan import'lara derlenir. Bu import'ların nasıl ele alınacağı, kullanılan derleme aracına bağlıdır.
 
 - Vite kullanıyorsanız, eşleşen özel blokları çalıştırılabilir JavaScript'e dönüştürmek için özel bir Vite plugin'i kullanılmalıdır. [Örnek](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#example-for-transforming-custom-blocks)
 
@@ -164,23 +164,23 @@ Daha önce Vue CLI kullananlar linter'ları webpack loader'ları üzerinden yap�
 
 Bu paket, Vue çekirdek monorepo'sunun bir parçasıdır ve her zaman ana `vue` paketiyle aynı sürümde yayımlanır. Ana `vue` paketine bağımlılık olarak dahil edilir ve `vue/compiler-sfc` altında proxy olarak sunulur; bu nedenle ayrıca yüklemenize gerek yoktur.
 
-Paketin kendisi, Vue SFC’leri işlemek için alt seviye yardımcı araçlar sağlar ve yalnızca kendi araçlarında Vue SFC desteği sunması gereken geliştiricilere yöneliktir.
+Paketin kendisi, Vue SFC'leri işlemek için alt seviye yardımcı araçlar sağlar ve yalnızca kendi araçlarında Vue SFC desteği sunması gereken geliştiricilere yöneliktir.
 
 :::tip
-Bu paketi, sürümünün Vue çalışma zamanıyla eşzamanlı olmasını garanti altına almak için her zaman `vue/compiler-sfc` derin içe aktarımı (deep import) üzerinden kullanmayı tercih edin.
+Bu paketi, sürümünün Vue çalışma zamanının sürümüyle aynı kalmasını sağlamak için her zaman `vue/compiler-sfc` derin içe aktarımı (deep import) üzerinden kullanmayı tercih edin.
 :::
 
 ### `@vitejs/plugin-vue` {#vitejs-plugin-vue}
 
 - [Belgeler](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue)
 
-Vite içinde Vue SFC desteği sağlayan resmi plugin.
+Vite içinde Vue SFC desteği sağlayan resmî plugin.
 
 ### `vue-loader` {#vue-loader}
 
 - [Belgeler](https://vue-loader.vuejs.org/)
 
-webpack içinde Vue SFC desteği sağlayan resmi loader. Vue CLI kullanıyorsanız ayrıca [Vue CLI'da `vue-loader` seçeneklerini değiştirmeye ilişkin belgelere](https://cli.vuejs.org/guide/webpack.html#modifying-options-of-a-loader) göz atın.
+webpack içinde Vue SFC desteği sağlayan resmî loader. Vue CLI kullanıyorsanız ayrıca [Vue CLI'da `vue-loader` seçeneklerini değiştirmeye ilişkin belgelere](https://cli.vuejs.org/guide/webpack.html#modifying-options-of-a-loader) göz atın.
 
 ## Diğer Çevrimiçi Playground'lar {#other-online-playgrounds}
 
@@ -192,6 +192,6 @@ webpack içinde Vue SFC desteği sağlayan resmi loader. Vue CLI kullanıyorsan�
 
 ## Backend Framework Entegrasyonları {#backend-framework-integrations}
 
-Vue'yu [Laravel](https://laravel.com/) ile kullanıyorsanız, framework varlıkların paketlenmesini ve modüllerin çalışırken yenilenmesini (HMR) üstlenen resmi bir [Vite plugin'iyle](https://laravel.com/docs/vite) birlikte gelir.
+Vue'yu [Laravel](https://laravel.com/) ile kullanıyorsanız, framework varlıkların paketlenmesini ve modüllerin çalışırken yenilenmesini (HMR) üstlenen resmî bir [Vite plugin'iyle](https://laravel.com/docs/vite) birlikte gelir.
 
 Diğer backend'lerde bağlantıyı elle kurmak için Vite'ın [Backend Entegrasyonu kılavuzuna](https://vite.dev/guide/backend-integration.html) bakın.

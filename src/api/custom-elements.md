@@ -2,7 +2,7 @@
 
 ## defineCustomElement() {#definecustomelement}
 
-Bu metot [`defineComponent`](#definecomponent) ile aynı argümanı kabul eder. Aralarındaki fark, `defineCustomElement()` metodunun yerel bir [custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) sınıfının kurucusunu (constructor) döndürmesidir.
+Bu metot [`defineComponent`](#definecomponent) ile aynı argümanı kabul eder. Aralarındaki fark, `defineCustomElement()` metodunun native bir [custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) sınıfının kurucusunu (constructor) döndürmesidir.
 
 - **Tür**
 

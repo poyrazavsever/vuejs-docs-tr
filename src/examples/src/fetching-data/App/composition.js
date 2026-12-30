@@ -9,8 +9,8 @@ export default {
     const commits = ref([])
 
     watchEffect(async () => {
-      // bu efekt (watchEffect) anında ilk çalışmasını yapar ve sonrasında
-      // currentBranch.value verisi her değiştiğinde yeniden tetiklenir
+      // bu etki hemen çalışır, ardından
+      // currentBranch.value her değiştiğinde yeniden çalışır
       const url = `${API_URL}${currentBranch.value}`
       commits.value = await (await fetch(url)).json()
     })

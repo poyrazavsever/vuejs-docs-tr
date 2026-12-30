@@ -137,7 +137,7 @@ Bileşen örneğinde kullanılabilecek bileşenleri kaydeden nesne.
   }
   ```
 
-- **Ayrıca bakınız** [Kayıt](/guide/components/registration)
+- **Ayrıca bakınız** [Bileşen Kaydı](/guide/components/registration)
 
 ## directives {#directives}
 

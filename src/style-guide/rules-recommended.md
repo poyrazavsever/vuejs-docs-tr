@@ -1,4 +1,4 @@
-# Öncelik C Kuralları: Önerilen {#priority-c-rules-recommended}
+# C - Önerilen {#priority-c-rules-recommended}
 
 Eşit derecede iyi birden fazla seçenek olduğunda, tutarlılığı sağlamak için bunlardan herhangi biri seçilebilir. Bu kurallarda kabul edilebilir her seçeneği açıklıyor ve varsayılan bir tercih öneriyoruz. Yani tutarlı olduğunuz ve iyi bir nedeniniz bulunduğu sürece kendi kod tabanınızda farklı bir tercih yapabilirsiniz. Ama lütfen gerçekten iyi bir nedeniniz olsun! Topluluk standardına uyum sağladığınızda:
 

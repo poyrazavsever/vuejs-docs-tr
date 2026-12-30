@@ -38,7 +38,7 @@ Vue, çift süslü parantezlerin içindeki veriyi HTML olarak yorumlamaz, düz m
   <p>Using v-html directive: <span v-html="rawHtml"></span></p>
 </div>
 
-Burada yeni bir kavramla karşılaşıyoruz. Gördüğünüz `v-html` niteliğine **yönerge** (directive) denir. `v-` öneki, yönergelerin Vue'nun sağladığı özel nitelikler olduğunu gösterir. Tahmin edebileceğiniz gibi yönergeler, render edilen DOM'a özel tepkisel davranışlar uygular. Bu örnekte Vue'ya “Bu elementin iç HTML'ini şu anda etkin olan örneğin `rawHtml` özelliğiyle uyumlu tut” diyoruz.
+Burada yeni bir kavramla karşılaşıyoruz. Gördüğünüz `v-html` niteliğine **yönerge** (directive) denir. `v-` ön eki, yönergelerin Vue'nun sağladığı özel nitelikler olduğunu gösterir. Tahmin edebileceğiniz gibi yönergeler, render edilen DOM'a özel tepkisel davranışlar uygular. Bu örnekte Vue'ya "Bu elementin iç HTML'ini şu anda etkin olan örneğin `rawHtml` özelliğiyle uyumlu tut" diyoruz.
 
 Vue, `span` elementinin içeriğini `rawHtml` özelliğinin değeriyle değiştirir, değeri düz HTML olarak yorumlar ve veri bağlamalarını yok sayar. Vue, dizelerle (string) çalışan bir şablon motoru olmadığı için `v-html` ile şablon parçalarını birleştiremezsiniz. Kullanıcı arayüzünü oluşturmak ve arayüzün parçalarını yeniden kullanmak için temel birim olarak bileşenler tercih edilir.
 
@@ -189,7 +189,7 @@ Vue, bağlama ifadelerindeki fonksiyonları bileşen her güncellendiğinde ça�
 
 ## Yönergeler {#directives}
 
-Yönergeler, `v-` öneki taşıyan özel niteliklerdir. Vue, yukarıda tanıttığımız `v-html` ve `v-bind` dahil olmak üzere bir dizi [yerleşik yönerge](/api/built-in-directives) sağlar.
+Yönergeler, `v-` ön eki taşıyan özel niteliklerdir. Vue, yukarıda tanıttığımız `v-html` ve `v-bind` dahil olmak üzere bir dizi [yerleşik yönerge](/api/built-in-directives) sağlar.
 
 Vue, her yönergenin nitelik değerinin tek bir JavaScript ifadesi olmasını bekler. İleride kendi bölümlerinde ele alacağımız `v-for`, `v-on` ve `v-slot` bunun istisnalarıdır. Bir yönergenin görevi, ifadesinin değeri değiştiğinde DOM'u tepkisel olarak güncellemektir. Örnek olarak [`v-if`](/api/built-in-directives#v-if) yönergesine bakalım:
 
@@ -201,7 +201,7 @@ Burada `seen` ifadesi doğru değerliyse `v-if` yönergesi `<p>` elementini DOM'
 
 ### Argümanlar {#arguments}
 
-Bazı yönergeler bir “argüman” alabilir. Argüman, yönergenin adından sonra iki nokta konarak belirtilir. Örneğin `v-bind` yönergesi, aşağıdaki gibi bir HTML niteliğini tepkisel olarak güncellemek için kullanılır:
+Bazı yönergeler bir "argüman" alabilir. Argüman, yönergenin adından sonra iki nokta konarak belirtilir. Örneğin `v-bind` yönergesi, aşağıdaki gibi bir HTML niteliğini tepkisel olarak güncellemek için kullanılır:
 
 ```vue-html
 <a v-bind:href="url"> ... </a>
@@ -238,7 +238,7 @@ Aşağıdaki "Dinamik Argüman Değeri Kısıtlamaları" ve "Dinamik Argüman S�
 <a :[attributeName]="url"> ... </a>
 ```
 
-Vue, burada `attributeName`'i bir JavaScript ifadesi olarak dinamik biçimde değerlendirir ve elde ettiği değeri argümanın son değeri olarak kullanır. Örneğin bileşen örneğinizde `"href"` değerine sahip `attributeName` adlı bir veri özelliği varsa bu bağlama `v-bind:href` ile eşdeğer olur.
+Vue, burada `attributeName`'i bir JavaScript ifadesi olarak dinamik biçimde değerlendirir ve elde ettiği değeri argümanın son değeri olarak kullanır. Örneğin bileşen örneğinizde `"href"` değerine sahip `attributeName` adlı bir veri özelliği varsa bu bağlama `v-bind:href` ile eş değer olur.
 
 Benzer biçimde, bir olay işleyicisini dinamik bir olay adına bağlamak için de aşağıdaki gibi dinamik argüman kullanabilirsiniz:
 
@@ -249,7 +249,7 @@ Benzer biçimde, bir olay işleyicisini dinamik bir olay adına bağlamak için 
 <a @[eventName]="doSomething"> ... </a>
 ```
 
-Bu örnekte `eventName`'in değeri `"focus"` olduğunda `v-on:[eventName]`, `v-on:focus` ile eşdeğer olur.
+Bu örnekte `eventName`'in değeri `"focus"` olduğunda `v-on:[eventName]`, `v-on:focus` ile eş değer olur.
 
 #### Dinamik Argüman Değeri Kısıtlamaları {#dynamic-argument-value-constraints}
 

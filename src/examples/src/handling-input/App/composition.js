@@ -5,8 +5,8 @@ export default {
     const message = ref('Hello World!')
 
     function reverseMessage() {
-      // Bir ref'in sahip olduğu değere onun .value
-      // özelliği üzerinden erişebilir ya da bunu değiştirebiliriz.
+      // Bir ref'in değerine .value özelliği
+      // üzerinden erişilir ve değer yine buradan değiştirilir.
       message.value = message.value.split('').reverse().join('')
     }
 

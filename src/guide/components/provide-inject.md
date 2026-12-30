@@ -6,7 +6,7 @@
 
 Üst bileşenden bir alt bileşene veri aktarmamız gerektiğinde genellikle [prop'ları](/guide/components/props) kullanırız. Büyük bir bileşen ağacının derinlerinde yer alan bir bileşenin, kendisinden çok daha yukarıdaki bir üst bileşenin verisine ihtiyaç duyduğunu düşünün. Yalnızca prop'ları kullanırsak aynı prop'u zincirdeki tüm bileşenler üzerinden aktarmamız gerekir:
 
-![Prop'ların sırf bileşen ağacının derinlerindeki bir alt bileşene ulaşması için birden çok katmandan geçirildiğini gösteren diyagram](./images/prop-drilling.png)
+![Prop'ların sırf bileşen ağacının derinlerindeki bir alt bileşene ulaşması için birden çok katman üzerinden aktarıldığını gösteren diyagram](./images/prop-drilling.png)
 
 <!-- https://www.figma.com/file/yNDTtReM2xVgjcGVRzChss/prop-drilling -->
 

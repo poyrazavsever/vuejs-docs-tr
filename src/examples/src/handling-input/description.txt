@@ -1,1 +1,1 @@
-Bu örnekte, kullanıcı etkileşimlerinin v-on yönergesi (directive) kullanılarak nasıl ele alındığını görebilirsiniz.
+Bu örnek, kullanıcı girdisinin v-on yönergesiyle (directive) nasıl işlendiğini gösterir.

@@ -12,7 +12,7 @@ import ListStagger from './transition-demos/ListStagger.vue'
 
 `<TransitionGroup>`, `<Transition>` ile aynı prop'ları, CSS geçiş sınıflarını ve JavaScript kancaları için aynı dinleyicileri destekler. İki bileşen şu noktalarda farklılık gösterir:
 
-- Liste için hangi elementin sarmalayıcı (wrapper) olarak render edileceğini belirten `tag` prop'unu kabul eder. `<Transition>` gibi varsayılan olarak sarmalayıcı bir element render etmez.
+- `tag` prop'unu kabul eder. Bu prop, listenin çevresinde sarmalayıcı (wrapper) olarak hangi elementin render edileceğini belirtir. Varsayılan olarak, `<Transition>` gibi, sarmalayıcı bir element render etmez.
 
 - [Geçiş modları](./transition#transition-modes) kullanılamaz çünkü burada elementleri sırayla birbirinin yerine göstermeyiz.
 

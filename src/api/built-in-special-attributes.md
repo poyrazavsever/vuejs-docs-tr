@@ -2,7 +2,7 @@
 
 ## key {#key}
 
-Özel `key` niteliğinin temel işlevi, Vue'nun sanal DOM algoritmasına yeni düğüm listesini eskisiyle karşılaştırırken vnode'ları ayırt edebilmesi için ipucu vermektir.
+Özel `key` niteliği temel olarak Vue'nun sanal DOM algoritmasına ipucu verir. Algoritma, yeni düğüm listesini eskisiyle karşılaştırırken vnode'ları bu ipucuyla ayırt eder.
 
 - **Beklenen değer:** `number | string | symbol`
 
@@ -10,7 +10,7 @@
 
   Anahtar kullanılmadığında Vue, elementlerin olabildiğince az yer değiştirmesini sağlayan ve aynı türdeki elementleri mümkün olduğunca yerinde patch ederek yeniden kullanmaya çalışan bir algoritma kullanır. Anahtar kullanıldığında Vue, anahtarların sırası değiştikçe elementleri de buna göre yeniden sıralar. Anahtarı yeni listede bulunmayan elementleri her zaman kaldırır veya yok eder.
 
-  Aynı üst öğeye bağlı her alt öğenin **benzersiz bir anahtarı** olması gerekir. Yinelenen anahtarlar render hatalarına neden olur.
+  Aynı üst elemente bağlı her alt elementin **benzersiz bir anahtarı** olması gerekir. Yinelenen anahtarlar render hatalarına neden olur.
 
   Bu nitelik en sık `v-for` ile birlikte kullanılır:
 
@@ -20,7 +20,7 @@
   </ul>
   ```
 
-  Bu nitelikle Vue'yu bir elementi veya bileşeni yeniden kullanmak yerine yenisiyle değiştirmeye de zorlayabilirsiniz. Bu, şunları yapmak istediğinizde yararlı olabilir:
+  Bu nitelikle Vue'yu, bir elementi veya bileşeni yeniden kullanmak yerine yenisiyle değiştirmeye de zorlayabilirsiniz. Bu, şunları yapmak istediğinizde yararlı olabilir:
 
   - Bir bileşenin yaşam döngüsü kancalarını (lifecycle hook) düzgün biçimde tetiklemek
   - Geçişleri tetiklemek
@@ -91,13 +91,13 @@ Bir [şablon ref'ini](/guide/essentials/template-refs) (template ref) belirtir.
 
 - **Beklenen değer:** `string | Component`
 
-- **Yerel elementlerde kullanım**
+- **Native elementlerde kullanım**
  
   - Yalnızca 3.1+ sürümlerinde desteklenir
 
-  `is` niteliği yerel bir HTML elementinde kullanıldığında, web platformunun yerel bir özelliği olan [özelleştirilmiş yerleşik element](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example) olarak yorumlanır.
+  `is` niteliği native bir HTML elementinde kullanıldığında, web platformunun native bir özelliği olan [özelleştirilmiş yerleşik element](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example) olarak yorumlanır.
 
-  Ancak [DOM İçi Şablonları Ayrıştırırken Dikkat Edilmesi Gereken Noktalar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) bölümünde açıklanan durumda Vue'nun yerel bir elementi bir Vue bileşeniyle değiştirmesi gerekebilir. `is` niteliğinin değerinin başına `vue:` ekleyerek Vue'nun elementi bir Vue bileşeni olarak render etmesini sağlayabilirsiniz:
+  Ancak [DOM İçi Şablonları Ayrıştırırken Dikkat Edilmesi Gereken Noktalar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) bölümünde açıklanan durumda Vue'nun native bir elementi bir Vue bileşeniyle değiştirmesi gerekebilir. `is` niteliğinin değerinin başına `vue:` ekleyerek Vue'nun elementi bir Vue bileşeni olarak render etmesini sağlayabilirsiniz:
 
   ```vue-html
   <table>

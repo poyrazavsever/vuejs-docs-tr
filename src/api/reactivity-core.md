@@ -128,11 +128,11 @@ Nesnenin tepkisel bir proxy'sini döndürür.
 
   Tepkisel dönüşüm "derindir", yani iç içe tüm özellikleri etkiler. Tepkisel bir nesnede hangi düzeyde olursa olsun bir özelliğin değeri [ref](#ref) ise bu ref otomatik olarak açılır ve tepkisellik korunur.
 
-  Ref'e tepkisel bir dizinin veya `Map` gibi yerel bir koleksiyon türünün öğesi olarak erişildiğinde ref'in otomatik olarak açılmadığını da unutmayın.
+  Ref'e tepkisel bir dizinin veya `Map` gibi native bir koleksiyon türünün öğesi olarak erişildiğinde ref'in otomatik olarak açılmadığını da unutmayın.
 
   Derinlemesine dönüşümden kaçınmak ve tepkiselliği yalnızca kök düzeyinde korumak için [shallowReactive()](./reactivity-advanced#shallowreactive) kullanın.
 
-  Döndürülen nesne ve içindeki nesneler [ES Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) ile sarmalanır ve orijinal nesnelere eşit **değildir**. Yalnızca tepkisel proxy ile çalışmanız ve orijinal nesneye bel bağlamaktan kaçınmanız önerilir.
+  Döndürülen nesne ve içindeki nesneler [ES Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) ile sarmalanır ve özgün nesnelere eşit **değildir**. Yalnızca tepkisel proxy ile çalışmanız ve özgün nesneye bel bağlamaktan kaçınmanız önerilir.
 
 - **Örnek**
 
@@ -221,7 +221,7 @@ Tepkisel bir nesne, düz bir nesne (plain object) veya bir [ref](#ref) alır ve 
     console.log(copy.count)
   })
 
-  // orijinali değiştirmek, kopyaya bağlı izleyicileri tetikler
+  // özgüni değiştirmek, kopyaya bağlı izleyicileri tetikler
   original.count++
 
   // kopyayı değiştirme girişimi başarısız olur ve uyarı verir
@@ -264,7 +264,7 @@ Bir fonksiyonu, bağımlılıklarını tepkisel olarak takip ederek hemen çalı
 
   İzleyiciler (watcher) varsayılan olarak bileşen render edilmeden hemen önce çalışır. `flush: 'post'` ayarını kullanırsanız izleyici bileşen render edildikten sonra çalışır. Daha fazla bilgi için [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) bölümüne bakın. Nadir durumlarda, örneğin bir önbelleği geçersiz kılmak için, tepkisel bir bağımlılık değiştiğinde izleyiciyi anında tetiklemek gerekebilir. Bunu `flush: 'sync'` ile yapabilirsiniz. Ancak bu ayar dikkatli kullanılmalıdır, çünkü birden fazla özellik aynı anda güncelleniyorsa performans ve veri tutarlılığı sorunlarına yol açabilir.
 
-  Bir tanıtıcı fonksiyon (handle function) döndürür. Bu fonksiyonu çağırarak etkinin yeniden çalışmasını önleyebilirsiniz.
+  `watchEffect()`, bir tanıtıcı fonksiyon (handle function) döndürür. Bu fonksiyonu çağırarak etkinin yeniden çalışmasını önleyebilirsiniz.
 
 - **Örnek**
 
@@ -423,9 +423,9 @@ Bir veya daha fazla tepkisel veri kaynağını izler ve kaynaklar değiştiğind
   İsteğe bağlı üçüncü argüman, şu seçenekleri destekleyen bir seçenekler nesnesidir:
 
   - **`immediate`**: callback'i izleyici oluşturulur oluşturulmaz tetikler. İlk çağrıda eski değer `undefined` olur.
-  - **`deep`**: kaynak bir nesneyse nesnenin derinlemesine taranmasını sağlar. Böylece iç içe özelliklerdeki değişiklikler de callback'i tetikler. 3.5+ sürümlerinde bu, en fazla kaç düzey derine inileceğini belirten bir sayı da olabilir. Bkz. [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
-  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bkz. [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
-  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bkz. [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
+  - **`deep`**: kaynak bir nesneyse nesnenin derinlemesine taranmasını sağlar. Böylece iç içe özelliklerdeki değişiklikler de callback'i tetikler. 3.5+ sürümlerinde bu, en fazla kaç düzey derine inileceğini belirten bir sayı da olabilir. Bakınız: [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
+  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bakınız: [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
+  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bakınız: [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
   - **`once`**: (3.4+) callback'i yalnızca bir kez çalıştırır. İzleyici, callback ilk kez çalıştıktan sonra otomatik olarak durdurulur.
 
   [`watchEffect()`](#watcheffect) ile karşılaştırıldığında `watch()` şunları yapmamızı sağlar:

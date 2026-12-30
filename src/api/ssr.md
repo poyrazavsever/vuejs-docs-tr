@@ -43,7 +43,7 @@
 
   Bu sayfadaki diğer SSR API'lerinin çoğuna da isteğe bağlı olarak bir bağlam nesnesi aktarabilirsiniz. Bileşen kodunda bu nesneye [useSSRContext](#usessrcontext) yardımcısıyla erişebilirsiniz.
 
-- **Ayrıca bakınız** [Rehber - Sunucu Tarafında Render Etme](/guide/scaling-up/ssr)
+- **Ayrıca bakınız** [Rehber - Sunucu Tarafında Render Etme (SSR)](/guide/scaling-up/ssr)
 
 ## renderToNodeStream() {#rendertonodestream}
 

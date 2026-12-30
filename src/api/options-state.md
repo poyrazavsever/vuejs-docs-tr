@@ -17,7 +17,7 @@ Bileşen örneğinin (instance) başlangıçtaki tepkisel durumunu (state) dönd
 
 - **Ayrıntılar**
 
-  Fonksiyonun düz bir JavaScript nesnesi (plain object) döndürmesi beklenir. Vue bu nesneyi tepkisel hâle getirir. Örnek oluşturulduktan sonra tepkisel veri nesnesine `this.$data` üzerinden erişilebilir. Bileşen örneği, veri nesnesindeki tüm özellikler için proxy görevi de görür. Bu nedenle `this.a`, `this.$data.a` ile eşdeğerdir.
+  Fonksiyonun düz bir JavaScript nesnesi (plain object) döndürmesi beklenir. Vue bu nesneyi tepkisel hâle getirir. Örnek oluşturulduktan sonra tepkisel veri nesnesine `this.$data` üzerinden erişilebilir. Bileşen örneği, veri nesnesindeki tüm özellikler için proxy görevi de görür. Bu nedenle `this.a`, `this.$data.a` ile eş değerdir.
 
   Döndürülen veri nesnesinde tüm üst düzey veri özelliklerinin yer alması gerekir. `this.$data` nesnesine yeni özellikler eklemek mümkündür ancak **önerilmez**. Bir özelliğin istenen değeri henüz hazır değilse Vue'nun bu özelliğin varlığını algılayabilmesi için yer tutucu (placeholder) olarak `undefined` veya `null` gibi boş bir değer eklenmelidir.
 
@@ -89,9 +89,9 @@ Bir bileşenin prop'larını tanımlar.
 
     Ayrıca bir prop'un `Boolean` türünde olması, hem geliştirme hem de üretim ortamında prop değerinin nasıl dönüştürüleceğini etkiler. Daha fazla ayrıntı için [Boolean Dönüştürme](/guide/components/props#boolean-casting) bölümüne bakın.
 
-  - **`default`**: Üst bileşen prop'u iletmediğinde veya prop'un değeri `undefined` olduğunda kullanılacak varsayılan değeri belirtir. Varsayılan değer bir nesne veya diziyse bu değerin bir fabrika fonksiyonuyla döndürülmesi gerekir. Fabrika fonksiyonu, argüman olarak ham props nesnesini de alır.
+  - **`default`**: Üst bileşen prop'u aktarmadığında veya prop'un değeri `undefined` olduğunda kullanılacak varsayılan değeri belirtir. Varsayılan değer bir nesne veya diziyse bu değerin bir fabrika fonksiyonuyla döndürülmesi gerekir. Fabrika fonksiyonu, argüman olarak ham props nesnesini de alır.
 
-  - **`required`**: Prop'un zorunlu olup olmadığını belirtir. Üretim dışındaki ortamlarda bu seçenek doğru değerliyse ve prop iletilmemişse konsolda uyarı gösterilir.
+  - **`required`**: Prop'un zorunlu olup olmadığını belirtir. Üretim dışındaki ortamlarda bu seçenek doğru değerliyse ve prop aktarılmamışsa konsolda uyarı gösterilir.
 
   - **`validator`**: Argüman olarak prop değerini ve props nesnesini alan özel doğrulama fonksiyonu. Geliştirme modunda bu fonksiyonun döndürdüğü sonuç yanlış değerliyse (yani doğrulama başarısız olursa) konsolda uyarı gösterilir.
 
@@ -295,9 +295,9 @@ Veri değiştiğinde çağrılacak izleyici (watcher) callback'lerini tanımlar.
   Değer, `methods` ile tanımlanan bir metodun adını içeren bir dize veya ek seçenekler içeren bir nesne de olabilir. Nesne söz dizimi kullanıldığında callback, `handler` alanında tanımlanmalıdır. Ek seçenekler şunlardır:
 
   - **`immediate`**: callback'i izleyici oluşturulur oluşturulmaz tetikler. İlk çağrıda eski değer `undefined` olur.
-  - **`deep`**: kaynak bir nesne veya diziyse Vue'nun kaynağı derinlemesine taramasını sağlar. Böylece iç içe yapılardaki değişiklikler de callback'i tetikler. Bkz. [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
-  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bkz. [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
-  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bkz. [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
+  - **`deep`**: kaynak bir nesne veya diziyse Vue'nun kaynağı derinlemesine taramasını sağlar. Böylece iç içe yapılardaki değişiklikler de callback'i tetikler. Bakınız: [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
+  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bakınız: [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
+  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bakınız: [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
 
   İzleyici callback'lerini tanımlarken ok fonksiyonu kullanmaktan kaçının, çünkü ok fonksiyonları bileşen örneğine `this` üzerinden erişemez.
 
@@ -341,7 +341,7 @@ Veri değiştiğinde çağrılacak izleyici (watcher) callback'lerini tanımlar.
         },
         immediate: true
       },
-      // callback dizisi geçirebilirsiniz, callback'ler tek tek çağrılır
+      // callback dizisi aktarabilirsiniz, callback'ler tek tek çağrılır
       f: [
         'handle1',
         function handle2(val, oldVal) {
@@ -396,7 +396,7 @@ Bileşenin emit ettiği özel olayları tanımlar.
   - Dizelerden oluşan bir diziyle basit tanımlama
   - Nesneyle tam tanımlama. Nesnedeki her özelliğin anahtarı olayın adı, değeri ise `null` veya bir doğrulama fonksiyonudur.
 
-  Doğrulama fonksiyonu, bileşenin `$emit` çağrısına geçirilen ek argümanları alır. Örneğin `this.$emit('foo', 1)` çağrılırsa `foo` için tanımlanan doğrulama fonksiyonu `1` argümanını alır. Doğrulama fonksiyonu, olay argümanlarının geçerli olup olmadığını belirten bir boolean döndürmelidir.
+  Doğrulama fonksiyonu, bileşenin `$emit` çağrısına aktarılan ek argümanları alır. Örneğin `this.$emit('foo', 1)` çağrılırsa `foo` için tanımlanan doğrulama fonksiyonu `1` argümanını alır. Doğrulama fonksiyonu, olay argümanlarının geçerli olup olmadığını belirten bir boolean döndürmelidir.
 
   `emits` seçeneği, hangi olay dinleyicilerinin yerleşik DOM olay dinleyicisi yerine bileşen olay dinleyicisi sayılacağını etkiler. Tanımlanan olayların dinleyicileri bileşenin `$attrs` nesnesinden çıkarılır, dolayısıyla bileşenin kök elementine aktarılmaz. Daha fazla ayrıntı için [Aktarılan Nitelikler](/guide/components/attrs) sayfasına bakın.
 

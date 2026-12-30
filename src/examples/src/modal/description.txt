@@ -1,1 +1,1 @@
-Özelleştirilebilir (customizable) yuvalar (slots) ve CSS geçişleri (transitions) içeren bir Modal bileşeni.
+Slot'larla özelleştirilebilen ve CSS geçişleri kullanan bir modal bileşeni.

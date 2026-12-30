@@ -6,19 +6,19 @@ Geliştirme aşamasında Vue, geliştirme deneyimini iyileştirmek için çeşit
 
 - Sık karşılaşılan hatalar ve tuzaklar için uyarılar
 - Prop / olay doğrulaması
-- [Tepkisellik hata ayıklama kancaları](/guide/extras/reactivity-in-depth#reactivity-debugging)
+- [Tepkisellikte hata ayıklama kancaları](/guide/extras/reactivity-in-depth#reactivity-debugging)
 - Devtools entegrasyonu
 
 Ancak, bu özellikler üretim ortamında (production) gereksizleşir. Bazı uyarı kontrolleri az da olsa performans maliyeti oluşturabilir. Üretim ortamına dağıtım yaparken, daha küçük dosya boyutu ve daha iyi performans elde etmek için kullanılmayan, yalnızca geliştirmeye yönelik tüm kod dallarını kaldırmalıyız.
 
 ## Derleme Araçları Olmadan {#without-build-tools}
 
-Eğer Vue'yu bir CDN veya kendi barındırdığınız (self-hosted) bir betik dosyası üzerinden yükleyerek derleme aracı (build tool) olmadan kullanıyorsanız, üretime dağıtırken üretim derlemesini (`.prod.js` ile biten dist dosyaları) kullandığınızdan emin olun. Üretim derlemeleri, yalnızca geliştirmeye yönelik tüm kod dalları kaldırılarak önceden küçültülmüş (minified) haldedir.
+Eğer Vue'yu bir CDN veya kendi barındırdığınız (self-hosted) bir betik dosyası üzerinden yükleyerek derleme aracı (build tool) olmadan kullanıyorsanız, üretime dağıtırken üretim derlemesini (`.prod.js` ile biten dist dosyaları) kullandığınızdan emin olun. Üretim derlemeleri, yalnızca geliştirmeye yönelik tüm kod dalları kaldırılarak önceden küçültülmüş (minified) hâldedir.
 
 - Eğer global derleme kullanıyorsanız (`Vue` global değişkeni üzerinden erişim): `vue.global.prod.js` dosyasını kullanın.
-- Eğer ESM derlemesi kullanıyorsanız (yerel ESM içe aktarımları ile erişim): `vue.esm-browser.prod.js` dosyasını kullanın.
+- Eğer ESM derlemesi kullanıyorsanız (native ESM içe aktarımları ile erişim): `vue.esm-browser.prod.js` dosyasını kullanın.
 
-Daha fazla detay için [dist dosyası kılavuzuna](https://github.com/vuejs/core/tree/main/packages/vue#which-dist-file-to-use) göz atın.
+Daha fazla ayrıntı için [dist dosyası kılavuzuna](https://github.com/vuejs/core/tree/main/packages/vue#which-dist-file-to-use) göz atın.
 
 ## Derleme Araçlarıyla {#with-build-tools}
 
@@ -38,7 +38,7 @@ Ek referanslar:
 
 ## Çalışma Zamanı Hatalarını İzleme {#tracking-runtime-errors}
 
-[Uygulama düzeyindeki hata işleyici](/api/application#app-config-errorhandler), hataları izleme servislerine bildirmek için kullanılabilir:
+[Uygulama düzeyindeki hata işleyicisi](/api/application#app-config-errorhandler), hataları izleme servislerine bildirmek için kullanılabilir:
 
 ```js
 import { createApp } from 'vue'
@@ -50,4 +50,4 @@ app.config.errorHandler = (err, instance, info) => {
 }
 ```
 
-[Sentry](https://docs.sentry.io/platforms/javascript/guides/vue/) ve [Bugsnag](https://docs.bugsnag.com/platforms/javascript/vue/) gibi servisler aynı zamanda Vue için resmi entegrasyonlar sağlar.
+[Sentry](https://docs.sentry.io/platforms/javascript/guides/vue/) ve [Bugsnag](https://docs.bugsnag.com/platforms/javascript/vue/) gibi servisler aynı zamanda Vue için resmî entegrasyonlar sağlar.

@@ -17,7 +17,7 @@ Daha fazla ayrıntı için:
 
 *Derleyici makrosu*, bir derleyicinin işleyip başka bir şeye dönüştürdüğü özel koddur. Makrolar aslında bir metni başka bir metinle değiştirmenin akıllıca bir yoludur.
 
-Vue'nun [Tek Dosyalı Bileşen](#single-file-component) (SFC) derleyicisi `defineProps()`, `defineEmits()` ve `defineExpose()` gibi çeşitli makroları destekler. Bu makrolar, JavaScript ve TypeScript için kullanılan ayrıştırıcıdan ve tür çıkarımı (type inference) araçlarından yararlanabilmek için bilinçli olarak normal JavaScript fonksiyonlarına benzetilmiştir. Ancak bunlar tarayıcıda çalıştırılan gerçek fonksiyonlar değildir. Derleyici bu özel dizeleri (string) tanır ve çalıştırılacak JavaScript koduyla değiştirir.
+Vue'nun [Tek Dosyalı Bileşen](#single-file-component) (SFC) derleyicisi `defineProps()`, `defineEmits()` ve `defineExpose()` gibi çeşitli makroları destekler. Bu makrolar, JavaScript ve TypeScript için kullanılan ayrıştırıcıdan ve tür çıkarımı (type inference) araçlarından yararlanabilmek için bilinçli olarak normal JavaScript fonksiyonlarına benzetilmiştir. Ancak bunlar tarayıcıda çalıştırılan gerçek fonksiyonlar değildir. Derleyici bu özel dizeleri tanır ve çalıştırılacak JavaScript koduyla değiştirir.
 
 Makroların kullanımında normal JavaScript kodu için geçerli olmayan sınırlamalar vardır. Örneğin `const dp = defineProps` yazarak `defineProps` için bir takma ad oluşturabileceğinizi düşünebilirsiniz, ancak bu aslında hataya yol açar. `defineProps()` makrosuna hangi değerlerin aktarılabileceği konusunda da sınırlamalar vardır, çünkü "argümanların" çalışma zamanında değil, derleyici tarafından işlenmesi gerekir.
 
@@ -65,7 +65,7 @@ Daha fazla ayrıntı için:
 * Composable bir fonksiyondur.
 * Composable'lar, durum (state) içeren mantığı kapsüllemek ve yeniden kullanmak için kullanılır.
 * Diğer geliştiriciler composable olduğunu anlasın diye fonksiyonun adı genellikle `use` ile başlar.
-* Fonksiyonun genellikle bir bileşenin `setup()` fonksiyonu senkron olarak çalışırken (veya buna eşdeğer olan `<script setup>` bloğu çalışırken) çağrılması beklenir. Böylece composable çağrısı, örneğin `provide()`, `inject()` veya `onMounted()` çağrıları aracılığıyla o anki bileşenin bağlamıyla ilişkilendirilir.
+* Fonksiyonun genellikle bir bileşenin `setup()` fonksiyonu senkron olarak çalışırken (veya buna eş değer olan `<script setup>` bloğu çalışırken) çağrılması beklenir. Böylece composable çağrısı, örneğin `provide()`, `inject()` veya `onMounted()` çağrıları aracılığıyla o anki bileşenin bağlamıyla ilişkilendirilir.
 * Composable'lar genellikle tepkisel bir nesne değil, düz bir nesne döndürür. Bu nesne genellikle ref'ler ve fonksiyonlar içerir. Composable'ı çağıran kodun nesneye yapı bozumu (destructure) uygulaması beklenir.
 
 Birçok desende olduğu gibi, belirli bir kodun composable sayılıp sayılmayacağı konusunda görüş ayrılıkları olabilir. Her JavaScript yardımcı fonksiyonu composable değildir. Bir fonksiyon Composition API kullanmıyorsa muhtemelen composable değildir. Fonksiyonun `setup()` senkron olarak çalışırken çağrılması beklenmiyorsa yine muhtemelen composable değildir. Composable'lar özellikle durum içeren mantığı kapsüllemek için kullanılır, fonksiyonlara yönelik bir adlandırma kuralından ibaret değildir.
@@ -93,7 +93,7 @@ Daha fazla ayrıntı için:
 
 ## yönerge {#directive}
 
-*Yönerge (directive)* terimi, `v-` ön ekiyle başlayan şablon niteliklerini veya bunların eşdeğer kısa yazımlarını ifade eder.
+*Yönerge (directive)* terimi, `v-` ön ekiyle başlayan şablon niteliklerini veya bunların eş değer kısa yazımlarını ifade eder.
 
 Yerleşik yönergeler arasında `v-if`, `v-for`, `v-bind`, `v-on` ve `v-slot` bulunur.
 
@@ -107,7 +107,7 @@ Daha fazla ayrıntı için:
 
 *Dinamik bileşen* terimi, hangi alt bileşenin render edileceğinin dinamik olarak seçilmesi gereken durumları tanımlamak için kullanılır. Bu genellikle `<component :is="type">` ile yapılır.
 
-Dinamik bileşen, özel bir bileşen türü değildir. Her bileşen dinamik bileşen olarak kullanılabilir. Dinamik olan bileşenin kendisi değil, hangi bileşenin seçileceğidir.
+Dinamik bileşen, özel bir bileşen türü değildir. Her bileşen dinamik bileşen olarak kullanılabilir. Dinamik olan, bileşenin kendisi değil, hangi bileşenin seçileceğidir.
 
 Daha fazla ayrıntı için:
 - [Rehber - Bileşenlerin Temelleri - Dinamik Bileşenler](/guide/essentials/component-basics.html#dynamic-components)
@@ -118,7 +118,7 @@ Daha fazla ayrıntı için:
 
 ## olay {#event}
 
-Programlamanın birçok alanında, bir programın farklı bölümleri arasında iletişim kurmak için olaylar kullanılır. Vue'da bu terim hem yerel HTML elementi olayları hem de Vue bileşen olayları için kullanılır. Şablonlarda her iki olay türünü de dinlemek için `v-on` yönergesi kullanılır.
+Programlamanın birçok alanında, bir programın farklı bölümleri arasında iletişim kurmak için olaylar kullanılır. Vue'da bu terim hem native HTML elementi olayları hem de Vue bileşen olayları için kullanılır. Şablonlarda her iki olay türünü de dinlemek için `v-on` yönergesi kullanılır.
 
 Daha fazla ayrıntı için:
 - [Rehber - Olay İşleme](/guide/essentials/event-handling.html)
@@ -128,7 +128,7 @@ Daha fazla ayrıntı için:
 
 *Fragment* terimi, diğer VNode'lara üst düğüm olan ancak kendisi herhangi bir element render etmeyen özel bir [VNode](#vnode) türünü ifade eder.
 
-Adı, yerel DOM API'sindeki benzer bir kavram olan [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment)'ten gelir.
+Adı, native DOM API'sindeki benzer bir kavram olan [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment)'ten gelir.
 
 Fragment'ler, birden fazla kök düğümü olan bileşenleri desteklemek için kullanılır. Bu bileşenlerin birden fazla kökü varmış gibi görünse de arka planda tek bir kök düğüm bulunur. Bu fragment düğümü, "kök" düğümlerin üst düğümüdür.
 

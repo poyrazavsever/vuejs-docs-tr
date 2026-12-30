@@ -2,11 +2,11 @@ import { ref } from 'vue'
 
 export default {
   setup() {
-    /* Bir "ref", bir değeri saklayan tepkisel (reactive) bir veri kaynağıdır.
-    Teknik olarak, string'i ekranda görüntüleyebilmek için ref() içine
-    sarmalamamıza gerek yoktur, ancak değeri ileride değiştirmeyi niyet
-    edersek bunun neden gerekli olduğunu bir sonraki örnekte göreceğiz. */
-
+    // "ref", bir değer saklayan tepkisel bir veri kaynağıdır.
+    // Teknik olarak dizeyi görüntülemek için ref() ile
+    // sarmalamamız gerekmez, ancak değeri değiştirmek
+    // istediğimizde bunun neden gerekli olduğunu
+    // bir sonraki örnekte göreceğiz.
     const message = ref('Hello World!')
 
     return {

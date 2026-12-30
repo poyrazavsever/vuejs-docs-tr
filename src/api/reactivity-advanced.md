@@ -132,9 +132,9 @@ Bağımlılık takibini (dependency tracking) ve güncellemelerin tetiklenmesini
   [Playground'da Deneyin](https://play.vuejs.org/#eNplUkFugzAQ/MqKC1SiIekxIpEq9QVV1BMXCguhBdsyaxqE/PcuGAhNfYGd3Z0ZDwzeq1K7zqB39OI205UiaJGMOieiapTUBAOYFt/wUxqRYf6OBVgotGzA30X5Bt59tX4iMilaAsIbwelxMfCvWNfSD+Gw3++fEhFHTpLFuCBsVJ0ScgUQjw6Az+VatY5PiroHo3IeaeHANlkrh7Qg1NBL43cILUmlMAfqVSXK40QUOSYmHAZHZO0KVkIZgu65kTnWp8Qb+4kHEXfjaDXkhd7DTTmuNZ7MsGyzDYbz5CgSgbdppOBFqqT4l0eX1gZDYOm057heOBQYRl81coZVg9LQWGr+IlrchYKAdJp9h0C6KkvUT3A6u8V1dq4ASqRgZnVnWg04/QWYNyYzC2rD5Y3/hkDgz8fY/cOT1ZjqizMZzGY3rDPC12KGZYyd3J26M8ny1KKx7c3X25q1c1wrZN3L9LCMWs/+AmeG6xI=)
 
   :::warning Dikkatli kullanın
-  customRef kullanırken getter'ın döndürdüğü değere dikkat edin. Bu, özellikle getter her çalıştığında yeni bir nesne oluşturuluyorsa önemlidir. Böyle bir customRef prop olarak verildiğinde bu durum, üst ve alt bileşen arasındaki ilişkiyi etkiler.
+  customRef kullanırken getter'ın döndürdüğü değere dikkat edin. Bu, özellikle getter her çalıştığında yeni bir nesne oluşturuluyorsa önemlidir. Böyle bir customRef prop olarak aktarıldığında bu durum, üst ve alt bileşen arasındaki ilişkiyi etkiler.
 
-  Üst bileşenin render fonksiyonu (render function), başka bir tepkisel durumdaki (state) değişikliklerle tetiklenebilir. Üst bileşen yeniden render edilirken customRef'in değeri tekrar değerlendirilir ve alt bileşene prop olarak yeni bir nesne verilir. Alt bileşende bu prop son değeriyle karşılaştırılır. İkisi farklı olduğu için customRef'in tepkisel bağımlılıkları alt bileşende tetiklenir. Üst bileşendeki tepkisel bağımlılıklar ise çalışmaz, çünkü customRef'in setter'ı çağrılmamış, dolayısıyla bağımlılıkları da tetiklenmemiştir.
+  Üst bileşenin render fonksiyonu (render function), başka bir tepkisel durumdaki (state) değişikliklerle tetiklenebilir. Üst bileşen yeniden render edilirken customRef'in değeri tekrar değerlendirilir ve alt bileşene prop olarak yeni bir nesne aktarılır. Alt bileşende bu prop son değeriyle karşılaştırılır. İkisi farklı olduğu için customRef'in tepkisel bağımlılıkları alt bileşende tetiklenir. Üst bileşendeki tepkisel bağımlılıklar ise çalışmaz, çünkü customRef'in setter'ı çağrılmamış, dolayısıyla bağımlılıkları da tetiklenmemiştir.
 
   [Playground'da Görün](https://play.vuejs.org/#eNqFVEtP3DAQ/itTS9Vm1ZCt1J6WBZUiDvTQIsoNcwiOkzU4tmU7+9Aq/71jO1mCWuhlN/PyfPP45kAujCk2HSdLsnLMCuPBcd+Zc6pEa7T1cADWOa/bW17nYMPPtvRsDT3UVrcww+DZ0flStybpKSkWQQqPU0IVVUwr58FYvdvDWXgpu6ek1pqSHL0fS0vJw/z0xbN1jUPHY/Ys87Zkzzl4K5qG2zmcnUN2oAqg4T6bQ/wENKNXNk+CxWKsSlmLTSk7XlhedYxnWclYDiK+MkQCoK4wnVtnIiBJuuEJNA2qPof7hzkEoc8DXgg9yzYTBBFgNr4xyY4FbaK2p6qfI0iqFgtgulOe27HyQRy69Dk1JXY9C03JIeQ6wg4xWvJCqFpnlNytOcyC2wzYulQNr0Ao+Mhw0KnTTEttl/CIaIJiMz8NGBHFtYetVrPwa58/IL48Zag4N0ssquNYLYBoW16J0vOkC3VQtVqk7cG9QcHz1kj0QAlgVYkNMFk6d0bJ1pbGYKUkmtD42HmvFfi94WhOEiXwjUnBnlEz9OLTJwy5qCo44D4O7en71SIFjI/F9VuG4jEy/GHQKq5hQrJAKOc4uNVighBF5/cygS0GgOMoK+HQb7+EWvLdMM7weVIJy5kXWi0Rj+xaNRhLKRp1IvB9hxYegA6WJ1xkUe9PcF4e9a+suA3YwYiC5MQ79KlFUzw5rZCZEUtoRWuE5PaXCXmxtuWIkpJSSr39EXXHQcWYNWfP/9A/uV3QUXJjueN2E1ZhtPnSIqGS+er3T77D76Ox1VUn0fsd4y3HfewCxuT2vVMVwp74RbTX8WQI1dy5qx12xI1Fpa1K5AreeEHCCN8q/QXul+LrSC3s4nh93jltkVPDIYt5KJkcIKStCReo4rVQ/CZI6dyEzToCCJu7hAtry/1QH/qXncQB400KJwqPxZHxEyona0xS/E3rt1m9Ld1rZl+uhaxecRtP3EjtgddCyimtXyj9H/Ii3eId7uOGTkyk/wOEbQ9h)
 
@@ -218,7 +218,7 @@ Bağımlılık takibini (dependency tracking) ve güncellemelerin tetiklenmesini
 
 ## toRaw() {#toraw}
 
-Vue'nun oluşturduğu bir proxy'nin ham, orijinal nesnesini döndürür.
+Vue'nun oluşturduğu bir proxy'nin ham, özgün nesnesini döndürür.
 
 - **Tür**
 
@@ -228,9 +228,9 @@ Vue'nun oluşturduğu bir proxy'nin ham, orijinal nesnesini döndürür.
 
 - **Ayrıntılar**
 
-  `toRaw()`, [`reactive()`](./reactivity-core#reactive), [`readonly()`](./reactivity-core#readonly), [`shallowReactive()`](#shallowreactive) veya [`shallowReadonly()`](#shallowreadonly) ile oluşturulan proxy'lerden orijinal nesneyi döndürebilir.
+  `toRaw()`, [`reactive()`](./reactivity-core#reactive), [`readonly()`](./reactivity-core#readonly), [`shallowReactive()`](#shallowreactive) veya [`shallowReadonly()`](#shallowreadonly) ile oluşturulan proxy'lerden özgün nesneyi döndürebilir.
 
-  Bu fonksiyon, gerektiğinde proxy'yi atlamanızı sağlar. Böylece proxy erişimi ve takip maliyetine katlanmadan geçici olarak okuma yapabilir veya değişiklikleri tetiklemeden yazabilirsiniz. Orijinal nesneye kalıcı bir referans tutmanız **önerilmez**. Dikkatli kullanın.
+  Bu fonksiyon, gerektiğinde proxy'yi atlamanızı sağlar. Böylece proxy erişimi ve takip maliyetine katlanmadan geçici olarak okuma yapabilir veya değişiklikleri tetiklemeden yazabilirsiniz. Özgün nesneye kalıcı bir referans tutmanız **önerilmez**. Dikkatli kullanın.
 
 - **Örnek**
 
@@ -336,7 +336,7 @@ O anda etkin olan [etki kapsamına](#effectscope) bir sonlandırma callback'i ka
 
 Her Vue bileşeninin `setup()` fonksiyonu da bir etki kapsamı içinde çağrılır. Bu nedenle yeniden kullanılabilir composable fonksiyonlarda `onUnmounted` yerine bileşene bağımlı olmayan bu metodu kullanabilirsiniz.
 
-Bu fonksiyon etkin bir etki kapsamı olmadan çağrılırsa uyarı verilir. 3.5+ sürümlerinde ikinci argüman olarak `true` vererek bu uyarıyı gizleyebilirsiniz.
+Bu fonksiyon etkin bir etki kapsamı olmadan çağrılırsa uyarı verilir. 3.5+ sürümlerinde ikinci argüman olarak `true` aktararak bu uyarıyı gizleyebilirsiniz.
 
 - **Tür**
 

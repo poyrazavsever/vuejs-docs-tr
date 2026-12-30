@@ -25,7 +25,7 @@ app.component(
 )
 ```
 
-Tek Dosyalı Bileşen (SFC) kullanıyorsanız import ettiğiniz `.vue` dosyalarını kaydedersiniz:
+Tek Dosyalı Bileşen (SFC) kullanıyorsanız içe aktardığınız `.vue` dosyalarını kaydedersiniz:
 
 ```js
 import MyComponent from './App.vue'
@@ -59,13 +59,13 @@ Global kayıt kullanışlı olsa da birkaç dezavantajı vardır:
 
 1. Global kayıt, derleme sistemlerinin kullanılmayan bileşenleri çıkarmasını ("tree-shaking") engeller. Global olarak kaydettiğiniz bir bileşeni uygulamanızın hiçbir yerinde kullanmasanız bile bu bileşen nihai bundle'a dahil edilir.
 
-2. Global kayıt, büyük uygulamalarda bağımlılık ilişkilerini daha az belirgin hâle getirir. Bir alt bileşenin tanımını, onu kullanan üst bileşenden yola çıkarak bulmayı zorlaştırır. Bu, çok fazla global değişken kullanmaya benzer şekilde uzun vadede bakım yapılabilirliği etkileyebilir.
+2. Global kayıt, büyük uygulamalarda bağımlılık ilişkilerini daha az belirgin hâle getirir. Bir alt bileşenin tanımını, onu kullanan üst bileşenden yola çıkarak bulmayı zorlaştırır. Bu, çok fazla global değişken kullanmaya benzer şekilde uzun vadede uygulamanın bakımını zorlaştırabilir.
 
 Yerel kayıt, kaydedilen bileşenlerin kullanımını yalnızca mevcut bileşenle sınırlar. Bağımlılık ilişkisini daha belirgin hâle getirir ve tree-shaking'e daha uygundur.
 
 <div class="composition-api">
 
-SFC'lerde `<script setup>` kullanırken import edilen bileşenler, kaydedilmeden yerel olarak kullanılabilir:
+SFC'lerde `<script setup>` kullanırken içe aktarılan bileşenler, kaydedilmeden yerel olarak kullanılabilir:
 
 ```vue
 <script setup>
@@ -115,7 +115,7 @@ export default {
 
 </div>
 
-`components` nesnesindeki her özelliğin anahtarı bileşenin kaydedilen adıdır, değeri ise bileşenin tanımını içerir. Yukarıdaki örnek, ES2015'in özellikler için sunduğu kısa yazımı kullanır ve şununla eşdeğerdir:
+`components` nesnesindeki her özelliğin anahtarı bileşenin kaydedilen adıdır, değeri ise bileşenin tanımını içerir. Yukarıdaki örnek, ES2015'in özellikler için sunduğu kısa yazımı kullanır ve şununla eş değerdir:
 
 ```js
 export default {
@@ -132,10 +132,10 @@ export default {
 
 Rehber boyunca bileşenleri kaydederken PascalCase adlar kullanıyoruz. Bunun nedenleri şunlardır:
 
-1. PascalCase adlar geçerli JavaScript tanımlayıcılarıdır. Bu, bileşenleri JavaScript'te import etmeyi ve kaydetmeyi kolaylaştırır. IDE'lerin otomatik tamamlama yapmasına da yardımcı olur.
+1. PascalCase adlar geçerli JavaScript tanımlayıcılarıdır. Bu, bileşenleri JavaScript'te içe aktarmayı ve kaydetmeyi kolaylaştırır. IDE'lerin otomatik tamamlama yapmasına da yardımcı olur.
 
-2. `<PascalCase />`, bunun yerleşik bir HTML elementi değil, bir Vue bileşeni olduğunu şablonlarda daha belirgin hâle getirir. Ayrıca Vue bileşenlerini custom element'lerden (web component'ler) ayırır.
+2. `<PascalCase />`, bunun yerleşik bir HTML elementi değil, bir Vue bileşeni olduğunu şablonlarda daha belirgin hâle getirir. Ayrıca Vue bileşenlerini custom element'lerden (Web Bileşenleri) ayırır.
 
-SFC'lerle veya string şablonlarla çalışırken önerilen stil budur. Ancak [DOM İçi Şablonları Ayrıştırırken Dikkat Edilmesi Gereken Noktalar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) bölümünde açıklandığı gibi, PascalCase etiketler DOM içi şablonlarda kullanılamaz.
+SFC'lerle veya dize şablonlarıyla çalışırken önerilen stil budur. Ancak [DOM İçi Şablonları Ayrıştırırken Dikkat Edilmesi Gereken Noktalar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) bölümünde açıklandığı gibi, PascalCase etiketler DOM içi şablonlarda kullanılamaz.
 
 Neyse ki Vue, kebab-case etiketleri PascalCase ile kaydedilen bileşenlere çözümlemeyi destekler. Yani `MyComponent` olarak kaydedilen bir bileşene, Vue şablonunda (veya Vue'nun render ettiği bir HTML elementinin içinde) hem `<MyComponent>` hem de `<my-component>` ile başvurabilirsiniz. Böylece şablonun kaynağı ne olursa olsun aynı JavaScript bileşen kayıt kodunu kullanabiliriz.

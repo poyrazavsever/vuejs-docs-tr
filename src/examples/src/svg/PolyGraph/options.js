@@ -9,7 +9,7 @@ export default {
     stats: Array
   },
   computed: {
-    // poligonun noktaları için computed (hesaplanmış) bir özellik
+    // poligonun noktaları için hesaplanan özellik
     points() {
       const total = this.stats.length
       return this.stats

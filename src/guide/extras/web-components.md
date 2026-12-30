@@ -60,11 +60,11 @@ module.exports = {
 }
 ```
 
-### DOM Özelliklerini Geçirme {#passing-dom-properties}
+### DOM Özelliklerini Aktarma {#passing-dom-properties}
 
-DOM nitelikleri yalnızca dize olabildiğinden karmaşık verileri custom element'lere DOM özelliği olarak geçirmemiz gerekir. Vue 3, bir custom element'in prop'larını ayarlarken DOM özelliğinin varlığını `in` operatörüyle otomatik olarak kontrol eder. Anahtar varsa değeri DOM özelliği olarak ayarlamayı tercih eder. Bu nedenle custom element [önerilen uygulamaları](https://web.dev/custom-elements-best-practices/) izliyorsa çoğu durumda bunu düşünmeniz gerekmez.
+DOM nitelikleri yalnızca dize olabildiğinden karmaşık verileri custom element'lere DOM özelliği olarak aktarmamız gerekir. Vue 3, bir custom element'in prop'larını ayarlarken DOM özelliğinin varlığını `in` operatörüyle otomatik olarak kontrol eder. Anahtar varsa değeri DOM özelliği olarak ayarlamayı tercih eder. Bu nedenle custom element [önerilen uygulamaları](https://web.dev/custom-elements-best-practices/) izliyorsa çoğu durumda bunu düşünmeniz gerekmez.
 
-Nadiren, veriyi DOM özelliği olarak geçirmeniz gerektiği hâlde custom element bu özelliği doğru tanımlamayabilir ya da yansıtmayabilir. Böylece `in` kontrolü başarısız olur. Bu durumda `.prop` değiştiricisini (modifier) kullanarak Vue'yu `v-bind` ile bağlanan değeri DOM özelliği olarak ayarlamaya zorlayabilirsiniz:
+Nadiren, veriyi DOM özelliği olarak aktarmanız gerektiği hâlde custom element bu özelliği doğru tanımlamayabilir ya da yansıtmayabilir. Böylece `in` kontrolü başarısız olur. Bu durumda `.prop` değiştiricisini (modifier) kullanarak Vue'yu `v-bind` ile bağlanan değeri DOM özelliği olarak ayarlamaya zorlayabilirsiniz:
 
 ```vue-html
 <my-element :user.prop="{ name: 'jack' }"></my-element>
@@ -157,7 +157,7 @@ Bileşenin içinde slot'ları her zamanki gibi `<slot/>` elementiyle render edeb
 
 - [Kapsamlı slot](/guide/components/slots#scoped-slots) (scoped slot) desteği yoktur.
 
-- İsimli slot'ları geçirmek için `v-slot` yönergesi (directive) yerine `slot` niteliğini kullanın:
+- İsimli slot'ları aktarmak için `v-slot` yönergesi (directive) yerine `slot` niteliğini kullanın:
 
   ```vue-html
   <my-element>
@@ -204,7 +204,7 @@ const ExampleElement = defineCustomElement(Example)
 customElements.define('my-example', ExampleElement)
 ```
 
-Hangi dosyaların custom element modunda içe aktarılacağını özelleştirmek isterseniz (örneğin SFC'lerin _tümünü_ custom element olarak ele almak için) ilgili derleme plugin'lerine `customElement` seçeneğini geçirebilirsiniz:
+Hangi dosyaların custom element modunda içe aktarılacağını özelleştirmek isterseniz (örneğin SFC'lerin _tümünü_ custom element olarak ele almak için) ilgili derleme plugin'lerine `customElement` seçeneğini aktarabilirsiniz:
 
 - [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#using-vue-sfcs-as-custom-elements)
 - [vue-loader](https://github.com/vuejs/vue-loader/tree/next#v16-only-options)
@@ -215,7 +215,7 @@ Vue ile oluşturduğunuz custom element'ler Vue'nun çalışma zamanına bağım
 
 Custom element'ler Vue kullanan bir uygulamada kullanılacaksa Vue'yu derlemenin ürettiği bundle'ın dışında tutabilirsiniz. Böylece elementler, ana uygulamanın kullandığı Vue kopyasını kullanır.
 
-Kullanıcılarınızın ihtiyaç duydukları element kurucularını içe aktarabilmeleri ve istedikleri etiket adlarıyla kaydedebilmeleri için kurucuları ayrı ayrı dışa aktarmanızı öneririz. Tüm elementleri otomatik olarak kaydeden bir yardımcı fonksiyonu da dışa aktarabilirsiniz. Aşağıda Vue ile oluşturulan bir custom element kütüphanesinin giriş noktası (entry point) örneği yer alıyor:
+Element kurucularını ayrı ayrı dışa aktarmanızı öneririz. Böylece kullanıcılarınız ihtiyaç duydukları kurucuları içe aktarıp istedikleri etiket adlarıyla kaydedebilir. Tüm elementleri otomatik olarak kaydeden bir yardımcı fonksiyonu da dışa aktarabilirsiniz. Aşağıda Vue ile oluşturulan bir custom element kütüphanesinin giriş noktası (entry point) örneği yer alıyor:
 
 ```js [elements.js]
 
@@ -269,7 +269,7 @@ export function MyComponent() {
 
 ### Vue Tabanlı Web Bileşenleri ve TypeScript {#web-components-and-typescript}
 
-Vue SFC şablonları yazarken custom element olarak tanımladıklarınız dahil olmak üzere Vue bileşenlerinize [tür denetimi](/guide/scaling-up/tooling.html#typescript) uygulamak isteyebilirsiniz.
+Vue SFC şablonları yazarken, custom element olarak tanımladıklarınız dahil olmak üzere, Vue bileşenlerinize [tür denetimi](/guide/scaling-up/tooling.html#typescript) uygulamak isteyebilirsiniz.
 
 Custom element'ler, tarayıcıların yerleşik API'leriyle global olarak kaydedilir. Vue şablonlarında kullanıldıklarında varsayılan olarak tür çıkarımı (type inference) yapılmaz. Custom element olarak kaydedilen Vue bileşenlerinin türlerini Vue şablonlarında denetleyebilmek için [`GlobalComponents` arayüzünü](https://github.com/vuejs/language-tools/wiki/Global-Component-Types) genişleterek global bileşen türlerini kaydedebiliriz. JSX kullanıyorsanız bunun yerine [JSX.IntrinsicElements](https://www.typescriptlang.org/docs/handbook/jsx.html#intrinsic-elements) türünü genişletebilirsiniz. JSX için bu işlemi burada göstermiyoruz.
 
@@ -290,7 +290,7 @@ customElements.define('some-element', SomeElement)
 // Yeni element türünü Vue'nun GlobalComponents türüne ekleyin.
 declare module 'vue' {
   interface GlobalComponents {
-    // Burada Vue bileşeninin türünü geçirdiğinizden emin olun
+    // Burada Vue bileşeninin türünü aktardığınızdan emin olun
     // (SomeElement *yerine* SomeComponent).
     // Custom element adları kısa çizgi içermelidir.
     // Bu nedenle burada kısa çizgili element adını kullanın.
@@ -383,7 +383,7 @@ type VueEmit<T extends EventMap> = EmitFn<{
 ```
 
 :::tip Not
-Bir custom element'e `ref` ile eriştiğimizde `$props` ve `$emit` özelliklerini yanlışlıkla kullanmayalım diye bu özellikleri “kullanımdan kaldırılacak” olarak işaretledik. Custom element'lerde bu özellikler yalnızca tür denetimine yarar. Aslında custom element örneklerinde bu özellikler bulunmaz.
+Bir custom element'e `ref` ile eriştiğimizde `$props` ve `$emit` özelliklerini yanlışlıkla kullanmayalım diye bu özellikleri "kullanımdan kaldırılacak" olarak işaretledik. Custom element'lerde bu özellikler yalnızca tür denetimine yarar. Aslında custom element örneklerinde bu özellikler bulunmaz.
 :::
 
 Artık bu yardımcı türle Vue şablonlarında tür denetimine açmak istediğimiz JavaScript özelliklerini seçebiliriz:
@@ -506,13 +506,13 @@ Custom element'lerle Vue bileşenlerinin bazı özellikleri gerçekten örtüş�
 
 Vue'nun bileşen modeli, bu ihtiyaçlar gözetilerek bütünlüklü bir sistem olarak tasarlanmıştır.
 
-Yetkin bir mühendislik ekibiyle muhtemelen tarayıcının yerleşik custom element desteği üzerine eşdeğer bir sistem kurabilirsiniz. Ancak böylece kendi framework'ünüzün uzun vadeli bakım yükünü üstlenir ve Vue gibi olgun bir framework'ün ekosisteminin ve topluluğunun sağladığı avantajlardan mahrum kalırsınız.
+Yetkin bir mühendislik ekibiyle muhtemelen tarayıcının yerleşik custom element desteği üzerine eş değer bir sistem kurabilirsiniz. Ancak böylece kendi framework'ünüzün uzun vadeli bakım yükünü üstlenir ve Vue gibi olgun bir framework'ün ekosisteminin ve topluluğunun sağladığı avantajlardan mahrum kalırsınız.
 
 Bileşen modelini custom element'ler üzerine kuran framework'ler de var. Ancak bunların hepsi, yukarıdaki sorunlara kaçınılmaz olarak kendi çözümlerini getirmek zorundadır. Bu framework'leri kullanmak, söz konusu sorunları nasıl çözeceklerine ilişkin teknik kararlarını benimsemek anlamına gelir. Tanıtımlarında ne söylenirse söylensin, bu seçim sizi ileride yaşanabilecek değişikliklerden kendiliğinden korumaz.
 
 Custom element'lerin sınırlayıcı olduğunu düşündüğümüz başka noktalar da var:
 
-- Slot içeriğinin baştan değerlendirilmesi (eager evaluation), bileşenleri bir araya getirmeyi zorlaştırır. Vue'nun [kapsamlı slot'ları](/guide/components/slots#scoped-slots), bileşenleri bir araya getirmek için güçlü bir mekanizma sunar. Yerleşik slot'lar baştan değerlendirildiği için custom element'ler bu mekanizmayı destekleyemez. İçeriğin baştan değerlendirilmesi, slot'u alan bileşenin slot içeriğinin bir parçasını ne zaman render edeceğine ya da render edip etmeyeceğine karar verememesi anlamına da gelir.
+- Slot içeriğinin baştan değerlendirilmesi (eager evaluation), bileşenleri bir araya getirmeyi zorlaştırır. Vue'nun [kapsamlı slot'ları](/guide/components/slots#scoped-slots), bileşenleri bir araya getirmek için güçlü bir mekanizma sunar. Yerleşik slot'lar baştan değerlendirildiği için custom element'ler bu mekanizmayı destekleyemez. Ayrıca içerik baştan değerlendirildiği için slot'u alan bileşen, slot içeriğinin bir parçasını ne zaman render edeceğine ya da render edip etmeyeceğine karar veremez.
 
 - Günümüzde bir custom element'i dağıtırken CSS kurallarının kapsamını gölge DOM (shadow DOM) ile sınırlıyorsanız CSS'i JavaScript koduna gömmeniz gerekir. Böylece stiller çalışma zamanında gölge köklerine eklenebilir. Bu kullanım, SSR senaryolarında stillerin işaretleme (markup) içinde tekrarlanmasına da yol açar. Bu alanda [platform özellikleri](https://github.com/whatwg/html/pull/4898/) geliştiriliyor. Ancak bu özellikler henüz her yerde desteklenmiyor. Üretim ortamındaki performans ve SSR konusunda hâlâ çözülmesi gereken sorunlar var. Bu arada Vue SFC'leri, stilleri düz CSS dosyalarına çıkarmayı destekleyen [CSS kapsamlandırma mekanizmaları](/api/sfc-css-features) sunar.
 

@@ -12,7 +12,7 @@ Bir uygulama örneği (instance) oluşturur.
 
 - **Ayrıntılar**
 
-  İlk argüman kök bileşendir. İsteğe bağlı ikinci argüman, kök bileşene geçirilecek prop'lardır.
+  İlk argüman kök bileşendir. İsteğe bağlı ikinci argüman, kök bileşene aktarılacak prop'lardır.
 
 - **Örnek**
 
@@ -104,7 +104,7 @@ Uygulama unmount edildiğinde çağrılacak bir callback kaydeder.
 
 ## app.component() {#app-component}
 
-Dize (string) türünde bir ad ve bir bileşen tanımı geçirirseniz bileşeni global olarak kaydeder. Yalnızca adını geçirirseniz daha önce kaydedilmiş bileşeni döndürür.
+Bir ad dizesi ve bir bileşen tanımı aktarırsanız bileşeni global olarak kaydeder. Yalnızca ad aktarırsanız daha önce bu adla kaydedilmiş bileşeni döndürür.
 
 - **Tür**
 
@@ -131,11 +131,11 @@ Dize (string) türünde bir ad ve bir bileşen tanımı geçirirseniz bileşeni 
   const MyComponent = app.component('MyComponent')
   ```
 
-- **Ayrıca bakınız** [Kayıt](/guide/components/registration)
+- **Ayrıca bakınız** [Bileşen Kaydı](/guide/components/registration)
 
 ## app.directive() {#app-directive}
 
-Dize türünde bir ad ve bir yönerge (directive) tanımı geçirirseniz özel yönergeyi global olarak kaydeder. Yalnızca adını geçirirseniz daha önce kaydedilmiş yönergeyi döndürür.
+Bir ad dizesi ve bir yönerge (directive) tanımı aktarırsanız özel yönergeyi global olarak kaydeder. Yalnızca ad aktarırsanız daha önce bu adla kaydedilmiş yönergeyi döndürür.
 
 - **Tür**
 
@@ -389,7 +389,7 @@ Uygulamanın içinden yayılan yakalanmamış hatalar için global bir işleyici
   - Geçiş kancaları
 
   :::tip
-  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Hata Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
+  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Üretim Hata Kodu Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
   :::
 
 - **Örnek**
@@ -402,7 +402,7 @@ Uygulamanın içinden yayılan yakalanmamış hatalar için global bir işleyici
 
 - **Varsayılan**
 
-  Varsayılan hata işleyicisi, hataları geliştirme sırasında yeniden fırlatır, üretimde ise kayda geçirir.
+  Varsayılan hata işleyicisi, hataları geliştirme sırasında yeniden fırlatır, üretimde ise konsola yazar.
   Bunu [throwUnhandledErrorInProduction](#app-config-throwunhandlederrorinproduction) özelliğiyle yapılandırabilirsiniz.
 
 ## app.config.warnHandler {#app-config-warnhandler}
@@ -461,15 +461,15 @@ Bu ayar yalnızca tam derlemeyi (full build), yani şablonları tarayıcıda der
 
 ### app.config.compilerOptions.isCustomElement {#app-config-compileroptions-iscustomelement}
 
-Yerel custom element'leri tanımak için bir denetim metodu belirtir.
+Native custom element'leri tanımak için bir denetim metodu belirtir.
 
 - **Tür:** `(tag: string) => boolean`
 
 - **Ayrıntılar**
 
-  Etiketin yerel bir custom element olarak ele alınması gerekiyorsa `true` döndürmelidir. Vue, eşleşen etiketi bir Vue bileşeni olarak çözümlemeye çalışmak yerine yerel element olarak render eder.
+  Etiketin native bir custom element olarak ele alınması gerekiyorsa `true` döndürmelidir. Vue, eşleşen etiketi bir Vue bileşeni olarak çözümlemeye çalışmak yerine native element olarak render eder.
 
-  Yerel HTML ve SVG etiketlerini bu fonksiyonda eşleştirmeniz gerekmez. Vue'nun ayrıştırıcısı (parser) bu etiketleri otomatik olarak tanır.
+  Native HTML ve SVG etiketlerini bu fonksiyonda eşleştirmeniz gerekmez. Vue'nun ayrıştırıcısı (parser) bu etiketleri otomatik olarak tanır.
 
 - **Örnek**
 
@@ -577,7 +577,7 @@ Uygulamadaki tüm bileşen örneklerinden erişilebilen global özellikleri kayd
   }
   ```
 
-- **Ayrıca bakınız** [Rehber - Global Özellikleri Genişletme](/guide/typescript/options-api#augmenting-global-properties) <sup class="vt-badge ts" />
+- **Ayrıca bakınız** [Rehber - Global Özelliklerin Türlerini Genişletme](/guide/typescript/options-api#augmenting-global-properties) <sup class="vt-badge ts" />
 
 ## app.config.optionMergeStrategies {#app-config-optionmergestrategies}
 
