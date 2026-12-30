@@ -440,29 +440,27 @@ console.log(proxy.nested === raw) // false
 
    ```js
    let state = reactive({ count: 0 })
+
+   // yukarıdaki referans ({ count: 0 }) artık izlenmez
+   // (tepkisellik bağlantısı kayboldu!)
+   state = reactive({ count: 1 })
    ```
-
-// yukarıdaki referans ({ count: 0 }) artık izlenmez
-// (tepkisellik bağlantısı kayboldu!)
-state = reactive({ count: 1 })
-
-````
 
 3. **Yapı bozuma uygun değildir:** tepkisel bir nesnenin ilkel türdeki özelliğini yerel değişkenlere yapı bozumu ile ayırdığımızda veya bu özelliği bir fonksiyona geçirdiğimizde tepkisellik bağlantısını kaybederiz:
 
-```js
-const state = reactive({ count: 0 })
+   ```js
+   const state = reactive({ count: 0 })
 
-// yapı bozumu yapıldığında count, state.count ile bağlantısını kaybeder.
-let { count } = state
-// orijinal durumu etkilemez
-count++
+   // yapı bozumu yapıldığında count, state.count ile bağlantısını kaybeder.
+   let { count } = state
+   // orijinal durumu etkilemez
+   count++
 
-// fonksiyon düz bir sayı alır ve
-// state.count üzerindeki değişiklikleri izleyemez
-// tepkiselliği korumak için nesnenin tamamını geçmeliyiz
-callSomeFunction(state.count)
-````
+   // fonksiyon düz bir sayı alır ve
+   // state.count üzerindeki değişiklikleri izleyemez
+   // tepkiselliği korumak için nesnenin tamamını geçmeliyiz
+   callSomeFunction(state.count)
+   ```
 
 Bu sınırlamalar nedeniyle tepkisel durum tanımlamak için birincil API olarak `ref()` kullanmanızı öneririz.
 
