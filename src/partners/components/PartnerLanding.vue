@@ -18,9 +18,9 @@ onMounted(() => {
 
 <template>
   <PageShowcaseListLayout
-    spotlightTitle="Partner Spotlight"
-    featuredTitle="Featured Partners"
-    browseLinkText="Browse All Partners"
+    spotlightTitle="Partner Tanıtımı"
+    featuredTitle="Öne Çıkan Partnerler"
+    browseLinkText="Tüm Partnerler"
     browseLinkUrl="./all.html"
   >
     <template #hero>

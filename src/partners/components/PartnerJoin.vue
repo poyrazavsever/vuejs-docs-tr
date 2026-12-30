@@ -4,9 +4,9 @@ import CallToActionSection from '@theme/components/CallToActionSection.vue'
 
 <template>
   <CallToActionSection
-    title="Grow your business with Vue"
-    description="Generate leads for new projects, boost your credibility to your clients, and support the long term sustainability of Vue.js and its ecosystem."
+    title="Vue ile İşinizi Büyütün"
+    description="Yeni projeler için potansiyel müşterilere ulaşın, müşterilerinizin size duyduğu güveni artırın ve Vue.js ile ekosisteminin uzun vadeli sürdürülebilirliğini destekleyin."
     link="https://airtable.com/shrCQhat57SApJI2l"
-    linkText="Become a partner"
+    linkText="Partner Olun"
   />
 </template>

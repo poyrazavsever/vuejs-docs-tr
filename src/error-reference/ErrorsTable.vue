@@ -10,8 +10,8 @@ defineProps<{
   <table>
     <thead>
       <tr>
-        <th>Code</th>
-        <th>Message</th>
+        <th>Kod</th>
+        <th>Mesaj</th>
       </tr>
     </thead>
     <tbody>

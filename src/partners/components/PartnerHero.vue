@@ -6,14 +6,14 @@ defineProps<{ title?: string }>()
 
 <template>
   <PageHero>
-    <template #title>{{ title || 'Vue Partners' }}</template>
+    <template #title>{{ title || 'Vue Partnerleri' }}</template>
     <template #lead>
       <p>
-        Vue Partners are Vue-team endorsed agencies that provide first-class
-        Vue consulting and development services. If your company is
-        interested in being listed as a partner, please
+        Vue Partnerleri, Vue ekibinin onayladığı ve üst düzey Vue danışmanlığı
+        ve geliştirme hizmetleri sunan ajanslardır. Şirketinizin partnerler
+        arasında yer almasını istiyorsanız
         <a class="link" href="https://airtable.com/shrCQhat57SApJI2l" target="_blank"
-          >register your interest here</a
+          >başvuru formunu doldurun</a
         >.
       </p>
     </template>

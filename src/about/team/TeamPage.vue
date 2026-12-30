@@ -36,47 +36,45 @@ shuffleMembers(membersPartnerData as Member[])
 <template>
   <div class="TeamPage">
     <TeamHero>
-      <template #title>Meet the Team</template>
+      <template #title>Ekiple Tanışın</template>
       <template #lead>
-        The development of Vue and its ecosystem is guided by an
-        international team, some of whom have chosen to be
-        <span class="nowrap">featured below.</span>
+        Uluslararası bir ekip, Vue'nun ve ekosisteminin gelişimine yön verir.
+        Ekibin burada yer almayı seçen üyelerini
+        <span class="nowrap">aşağıda görebilirsiniz.</span>
       </template>
 
       <template #action>
         <VTLink
           href="https://github.com/vuejs/governance/blob/master/Team-Charter.md"
         >
-          Learn more about teams
+          Ekipler hakkında bilgi alın
         </VTLink>
       </template>
     </TeamHero>
 
     <TeamList :members="(membersCoreData as Member[])">
-      <template #title>Core Team Members</template>
+      <template #title>Çekirdek Ekip Üyeleri</template>
       <template #lead>
-        Core team members are those who are actively involved in the
-        maintenance of one or more core projects. They have made
-        significant contributions to the Vue ecosystem, with a long term
-        commitment to the success of the project and its users.
+        Çekirdek ekip üyeleri, bir veya daha fazla çekirdek projenin bakımında
+        etkin rol alır. Vue ekosistemine önemli katkılarda bulunmuşlardır.
+        Hem projenin hem de kullanıcılarının başarısını uzun vadede desteklerler.
       </template>
     </TeamList>
 
     <TeamList :members="(membersEmeritiData as Member[])">
-      <template #title>Core Team Emeriti</template>
+      <template #title>Çekirdek Ekibin Onursal Üyeleri</template>
       <template #lead>
-        Here we honor some no-longer-active core team members who have made
-        valuable contributions in the past.
+        Geçmişte değerli katkılarda bulunan ve artık etkin görev almayan
+        bazı çekirdek ekip üyelerini burada onurlandırıyoruz.
       </template>
     </TeamList>
 
     <TeamList :members="(membersPartnerData as Member[])">
-      <template #title>Community Partners</template>
+      <template #title>Topluluk Partnerleri</template>
       <template #lead>
-        Some members of the Vue community have so enriched it, that they
-        deserve special mention. We've developed a more intimate
-        relationship with these key partners, often coordinating with them
-        on upcoming features and news.
+        Vue topluluğunu katkılarıyla zenginleştiren bazı üyeler özel olarak
+        anılmayı hak ediyor. Bu önemli partnerlerle yakın ilişkiler kurduk ve
+        yakında sunulacak özellikler ve haberler konusunda sık sık birlikte çalışıyoruz.
       </template>
     </TeamList>
   </div>

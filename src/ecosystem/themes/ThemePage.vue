@@ -7,14 +7,14 @@ import ThemeContact from './ThemeContact.vue'
 <template>
   <div class="ThemePage">
     <ThemeHero>
-      <template #title>Themes</template>
-      <template #lead>Check out the themes, UI Kits, and plugins. You can see how a real-world application is built with Vue by our partners.</template>
+      <template #title>Temalar</template>
+      <template #lead>Temaları, arayüz kitlerini ve plugin'leri inceleyin. Partnerlerimizin Vue ile gerçek bir uygulamayı nasıl geliştirdiğini görebilirsiniz.</template>
     </ThemeHero>
 
     <ThemeList />
 
     <ThemeContact>
-      Want to feature your themes here? <a class="link" href="mailto:evan@vuejs.org?subject=Theme+affiliation">Contact us!</a>
+      Temalarınızı burada sergilemek ister misiniz? <a class="link" href="mailto:evan@vuejs.org?subject=Theme+affiliation">Bize ulaşın!</a>
     </ThemeContact>
   </div>
 </template>

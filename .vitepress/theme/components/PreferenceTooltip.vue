@@ -99,30 +99,29 @@ function dismiss() {
   <Transition name="fly-in">
     <div class="preference-tooltip" v-if="show">
       <template v-if="source === 'default'">
-        <p>API style now defaults to Composition API.</p>
+        <p>Varsayılan API stili artık Composition API.</p>
         <p>
-          Some pages contain different content based on the API style
-          chosen. Use this switch to toggle between APIs styles.
+          Bazı sayfaların içeriği seçtiğiniz API stiline göre değişir.
+          Bu düğmeyle API stilleri arasında geçiş yapabilirsiniz.
         </p>
       </template>
       <template v-else-if="source && source.startsWith('url')">
         <p>
-          Showing content for
-          {{ preferComposition ? 'Composition' : 'Options' }} API because
           {{
             source === 'url-query'
-              ? 'it is specified by the URL query.'
-              : 'the target section is only available for that API.'
+              ? 'URL sorgusu bu stili belirttiği için'
+              : 'Hedef bölüm yalnızca bu API stilinde bulunduğu için'
           }}
+          {{ preferComposition ? 'Composition' : 'Options' }} API içeriği gösteriliyor.
         </p>
         <p>
-          This is different from your saved preference and will only affect
-          the current browsing session.
+          Bu seçim kayıtlı tercihinizden farklıdır ve yalnızca bu
+          oturum için geçerlidir.
         </p>
       </template>
       <p class="actions">
-        <a href="/guide/introduction#api-styles">Learn more</a>
-        <button @click="dismiss">Got it</button>
+        <a href="/guide/introduction#api-styles">Bilgi alın</a>
+        <button @click="dismiss">Anladım</button>
       </p>
       <div class="arrow-top"></div>
       <div class="arrow-top inner"></div>

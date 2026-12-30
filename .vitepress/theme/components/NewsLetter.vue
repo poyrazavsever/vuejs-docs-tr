@@ -5,7 +5,7 @@ import { VTLink } from '@vue/theme'
 <template>
   <section id="newsletter" class="NewsLetter">
     <div class="container">
-      <h2 class="title">Subscribe to our weekly newsletter.</h2>
+      <h2 class="title">Haftalık bültenimize abone olun.</h2>
 
       <div class="form">
         <form
@@ -22,7 +22,7 @@ import { VTLink } from '@vue/theme'
             id="member_email"
             name="member[email]"
             type="email"
-            placeholder="Email address"
+            placeholder="E-posta adresi"
             required
           />
 
@@ -32,21 +32,20 @@ import { VTLink } from '@vue/theme'
               id="member_submit"
               name="member[subscribe]"
               type="submit"
-              value="SUBSCRIBE"
+              value="ABONE OLUN"
             />
           </div>
         </form>
       </div>
 
       <p class="help">
-        You can read the previous issues and listen to our podcast at
         <VTLink
           class="link"
           href="https://news.vuejs.org/"
           no-icon
-        >news.vuejs.org</VTLink>. You may also go social at
-        <VTLink class="link" href="https://x.com/vuejs" no-icon>Twitter</VTLink>, or join our home at
-        <VTLink class="link" href="https://discord.com/invite/vue" no-icon>Discord</VTLink>.
+        >news.vuejs.org</VTLink> adresinde önceki sayıları okuyabilir ve podcast'imizi dinleyebilirsiniz.
+        Bizi <VTLink class="link" href="https://x.com/vuejs" no-icon>Twitter</VTLink>'da takip edebilir veya
+        <VTLink class="link" href="https://discord.com/invite/vue" no-icon>Discord</VTLink> topluluğumuza katılabilirsiniz.
       </p>
     </div>
   </section>
