@@ -1,15 +1,15 @@
-# Priority B Rules: Strongly Recommended {#priority-b-rules-strongly-recommended}
+# B - Şiddetle Önerilen {#priority-b-rules-strongly-recommended}
 
-These rules have been found to improve readability and/or developer experience in most projects. Your code will still run if you violate them, but violations should be rare and well-justified.
+Bu kuralların çoğu projede okunabilirliği ve/veya geliştirici deneyimini iyileştirdiği görülmüştür. Bunları ihlal etseniz de kodunuz çalışır, ancak ihlaller nadir olmalı ve sağlam bir gerekçeye dayanmalıdır.
 
-## Component files {#component-files}
+## Bileşen dosyaları {#component-files}
 
-**Whenever a build system is available to concatenate files, each component should be in its own file.**
+**Dosyaları birleştirecek bir derleme sistemi olduğunda her bileşen kendi dosyasında olmalıdır.**
 
-This helps you to more quickly find a component when you need to edit it or review how to use it.
+Bu, bir bileşeni düzenlemeniz veya nasıl kullanıldığını incelemeniz gerektiğinde onu daha hızlı bulmanıza yardımcı olur.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```js
 app.component('TodoList', {
@@ -24,7 +24,7 @@ app.component('TodoItem', {
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```
 components/
@@ -40,14 +40,14 @@ components/
 
 </div>
 
-## Single-file component filename casing {#single-file-component-filename-casing}
+## Tek Dosyalı Bileşenlerde dosya isimlendirme stili {#single-file-component-filename-casing}
 
-**Filenames of [Single-File Components](/guide/scaling-up/sfc) should either be always PascalCase or always kebab-case.**
+**[Tek Dosyalı Bileşenlerin](/guide/scaling-up/sfc) (SFC) dosya adları ya her zaman PascalCase ya da her zaman kebab-case olmalıdır.**
 
-PascalCase works best with autocompletion in code editors, as it's consistent with how we reference components in JS(X) and templates, wherever possible. However, mixed case filenames can sometimes create issues on case-insensitive file systems, which is why kebab-case is also perfectly acceptable.
+Kod editörlerinde otomatik tamamlama en iyi PascalCase ile çalışır. Çünkü JS(X) kodunda ve şablonlarda mümkün olduğunca bileşenlere PascalCase ile başvururuz. Ancak büyük ve küçük harflerin karışık kullanıldığı dosya adları, büyük/küçük harf ayrımı yapmayan dosya sistemlerinde bazen sorun çıkarabilir. Bu nedenle kebab-case de tamamen kabul edilebilir.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```
 components/
@@ -62,7 +62,7 @@ components/
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```
 components/
@@ -76,28 +76,28 @@ components/
 
 </div>
 
-## Base component names {#base-component-names}
+## Temel bileşen adları {#base-component-names}
 
-**Base components (a.k.a. presentational, dumb, or pure components) that apply app-specific styling and conventions should all begin with a specific prefix, such as `Base`, `App`, or `V`.**
+**Uygulamaya özgü stilleri ve kuralları kullanan tüm temel bileşenlerin (base component) adları `Base`, `App` veya `V` gibi belirli bir ön ekle başlamalıdır. Bu bileşenler sunum bileşenleri (presentational component), "aptal" bileşenler (dumb component) veya saf bileşenler (pure component) olarak da bilinir.**
 
-::: details Detailed Explanation
-These components lay the foundation for consistent styling and behavior in your application. They may **only** contain:
+::: details Ayrıntılı Açıklama
+Bu bileşenler, uygulamanızda tutarlı stil ve davranışın temelini oluşturur. **Yalnızca** şunları içerebilirler:
 
-- HTML elements,
-- other base components, and
-- 3rd-party UI components.
+- HTML elementleri,
+- diğer temel bileşenler ve
+- üçüncü taraf arayüz bileşenleri.
 
-But they'll **never** contain global state (e.g. from a [Pinia](https://pinia.vuejs.org/) store).
+Ancak **asla** global durum (state) içermezler (örneğin bir [Pinia](https://pinia.vuejs.org/) store'undan gelen durum).
 
-Their names often include the name of an element they wrap (e.g. `BaseButton`, `BaseTable`), unless no element exists for their specific purpose (e.g. `BaseIcon`). If you build similar components for a more specific context, they will almost always consume these components (e.g. `BaseButton` may be used in `ButtonSubmit`).
+Temel bileşenlerin adları genellikle sarmaladıkları elementin adını içerir (örneğin `BaseButton`, `BaseTable`). Bileşenin işlevine karşılık gelen bir element yoksa bu kural geçerli değildir (örneğin `BaseIcon`). Daha özel bir bağlam için oluşturduğunuz benzer bileşenler neredeyse her zaman bu temel bileşenleri kullanır (örneğin `ButtonSubmit` içinde `BaseButton` kullanılabilir).
 
-Some advantages of this convention:
+Bu kuralın bazı avantajları:
 
-- When organized alphabetically in editors, your app's base components are all listed together, making them easier to identify.
+- Editörlerde alfabetik olarak sıralandığında uygulamanızın temel bileşenlerinin tümü bir arada listelenir, bu da onları tanımayı kolaylaştırır.
 
-- Since component names should always be multi-word, this convention prevents you from having to choose an arbitrary prefix for simple component wrappers (e.g. `MyButton`, `VueButton`).
+- Bileşen adlarının her zaman birden fazla kelimeden oluşması gerektiğinden, bu kural sizi basit bileşen sarmalayıcıları için rastgele bir ön ek seçme zorunluluğundan kurtarır (örneğin `MyButton`, `VueButton`).
 
-- Since these components are so frequently used, you may want to simply make them global instead of importing them everywhere. A prefix makes this possible with Vite:
+- Bu bileşenler çok sık kullanıldığından, her yerde içe aktarmak yerine bunları global olarak kaydetmek isteyebilirsiniz. Ön ek, Vite ile bunu mümkün kılar:
 
   ```js
   const modules = import.meta.glob('./src/**/Base*.vue', { eager: true })
@@ -111,7 +111,7 @@ Some advantages of this convention:
   :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```
 components/
@@ -123,7 +123,7 @@ components/
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```
 components/
@@ -148,14 +148,14 @@ components/
 
 </div>
 
-## Tightly coupled component names {#tightly-coupled-component-names}
+## Birbirine sıkı sıkıya bağlı bileşenlerin adları {#tightly-coupled-component-names}
 
-**Child components that are tightly coupled with their parent should include the parent component name as a prefix.**
+**Üst bileşenine sıkı sıkıya bağlı bir alt bileşenin adı, üst bileşenin adıyla başlamalıdır.**
 
-If a component only makes sense in the context of a single parent component, that relationship should be evident in its name. Since editors typically organize files alphabetically, this also keeps these related files next to each other.
+Bir bileşen yalnızca tek bir üst bileşen bağlamında anlamlıysa bu ilişki adından anlaşılmalıdır. Editörler dosyaları genellikle alfabetik olarak düzenlediğinden ilişkili dosyalar da yan yana görünür.
 
-::: details Detailed Explanation
-You might be tempted to solve this problem by nesting child components in directories named after their parent. For example:
+::: details Ayrıntılı Açıklama
+Bu sorunu, alt bileşenleri üst bileşenlerinin adını taşıyan dizinlerin içine yerleştirerek çözmek cazip gelebilir. Örneğin:
 
 ```
 components/
@@ -166,7 +166,7 @@ components/
    |- index.vue
 ```
 
-or:
+veya:
 
 ```
 components/
@@ -177,14 +177,14 @@ components/
 |- TodoList.vue
 ```
 
-This isn't recommended, as it results in:
+Bu önerilmez, çünkü şunlara yol açar:
 
-- Many files with similar names, making rapid file switching in code editors more difficult.
-- Many nested sub-directories, which increases the time it takes to browse components in an editor's sidebar.
+- Benzer adlara sahip çok sayıda dosya oluşur, bu da kod editörlerinde dosyalar arasında hızlı geçişi zorlaştırır.
+- İç içe çok sayıda alt dizin oluşur. Bu yüzden editörün kenar çubuğunda bileşenlere göz atmak daha uzun sürer.
   :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```
 components/
@@ -202,7 +202,7 @@ components/
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```
 components/
@@ -219,24 +219,24 @@ components/
 
 </div>
 
-## Order of words in component names {#order-of-words-in-component-names}
+## Bileşen adlarında kelime sırası {#order-of-words-in-component-names}
 
-**Component names should start with the highest-level (often most general) words and end with descriptive modifying words.**
+**Bileşen adları en üst düzey (genellikle en genel) kelimelerle başlamalı ve tanımlayıcı, niteleyici kelimelerle bitmelidir.**
 
-::: details Detailed Explanation
-You may be wondering:
+::: details Ayrıntılı Açıklama
+Şunu merak ediyor olabilirsiniz:
 
-> "Why would we force component names to use less natural language?"
+> "Bileşen adlarında neden kulağa daha az doğal gelen bir kelime sırasını zorunlu tutalım?"
 
-In natural English, adjectives and other descriptors do typically appear before the nouns, while exceptions require connector words. For example:
+İngilizcede sıfatlar ve diğer niteleyiciler genellikle isimlerden önce gelir. Bu sıralamanın dışına çıkıldığında bağlayıcı kelimeler gerekir. Örneğin:
 
-- Coffee _with_ milk
-- Soup _of the_ day
-- Visitor _to the_ museum
+- Coffee _with_ milk (sütlü kahve)
+- Soup _of the_ day (günün çorbası)
+- Visitor _to the_ museum (müze ziyaretçisi)
 
-You can definitely include these connector words in component names if you'd like, but the order is still important.
+İsterseniz bu bağlayıcı kelimeleri bileşen adlarına elbette ekleyebilirsiniz, ancak sıra yine de önemlidir.
 
-Also note that **what's considered "highest-level" will be contextual to your app**. For example, imagine an app with a search form. It may include components like this one:
+Ayrıca **neyin "en üst düzey" sayılacağının uygulamanızın bağlamına göre değişeceğini** unutmayın. Örneğin arama formu olan bir uygulama düşünün. Bu uygulamada şu tür bileşenler olabilir:
 
 ```
 components/
@@ -248,7 +248,7 @@ components/
 |- TermsCheckbox.vue
 ```
 
-As you might notice, it's quite difficult to see which components are specific to the search. Now let's rename the components according to the rule:
+Gördüğünüz gibi, hangi bileşenlerin aramaya özgü olduğunu anlamak oldukça zordur. Şimdi bileşenleri kurala göre yeniden adlandıralım:
 
 ```
 components/
@@ -260,17 +260,17 @@ components/
 |- SettingsCheckboxTerms.vue
 ```
 
-Since editors typically organize files alphabetically, all the important relationships between components are now evident at a glance.
+Editörler dosyaları genellikle alfabetik olarak düzenlediğinden, bileşenler arasındaki tüm önemli ilişkiler artık bir bakışta anlaşılır.
 
-You might be tempted to solve this problem differently, nesting all the search components under a "search" directory, then all the settings components under a "settings" directory. We only recommend considering this approach in very large apps (e.g. 100+ components), for these reasons:
+Bu sorunu farklı biçimde çözmek, yani tüm arama bileşenlerini bir "search" dizinine, tüm ayar bileşenlerini de bir "settings" dizinine yerleştirmek cazip gelebilir. Bu yaklaşımı yalnızca çok büyük uygulamalarda (örneğin en az 100 bileşeni olanlarda) değerlendirmenizi öneririz. Nedenleri şunlardır:
 
-- It generally takes more time to navigate through nested sub-directories, than scrolling through a single `components` directory.
-- Name conflicts (e.g. multiple `ButtonDelete.vue` components) make it more difficult to quickly navigate to a specific component in a code editor.
-- Refactoring becomes more difficult, because find-and-replace often isn't sufficient to update relative references to a moved component.
+- İç içe alt dizinler arasında gezinmek, genellikle tek bir `components` dizinindeki dosya listesini kaydırmaktan daha fazla zaman alır.
+- Ad çakışmaları (örneğin birden fazla `ButtonDelete.vue` bileşeni), kod editöründe belirli bir bileşene hızlıca gitmeyi zorlaştırır.
+- Kodu yeniden düzenlemek (refactoring) zorlaşır, çünkü taşınan bir bileşene yapılan göreli başvuruları güncellemek için çoğu zaman "bul ve değiştir" işlemi yeterli olmaz.
   :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```
 components/
@@ -285,7 +285,7 @@ components/
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```
 components/
@@ -299,115 +299,115 @@ components/
 
 </div>
 
-## Self-closing components {#self-closing-components}
+## Kendiliğinden kapanan bileşenler {#self-closing-components}
 
-**Components with no content should be self-closing in [Single-File Components](/guide/scaling-up/sfc), string templates, and [JSX](/guide/extras/render-function#jsx-tsx) - but never in in-DOM templates.**
+**İçeriği olmayan bileşenler [Tek Dosyalı Bileşenlerde](/guide/scaling-up/sfc), dize şablonlarında ve [JSX'te](/guide/extras/render-function#jsx-tsx) kendiliğinden kapanmalı, ancak DOM içi şablonlarda asla böyle yazılmamalıdır.**
 
-Components that self-close communicate that they not only have no content, but are **meant** to have no content. It's the difference between a blank page in a book and one labeled "This page intentionally left blank." Your code is also cleaner without the unnecessary closing tag.
+Bir bileşenin kendiliğinden kapanması, bileşenin içeriği olmadığını ve **bilerek** boş bırakıldığını gösterir. Bu, bir kitaptaki boş sayfa ile üzerinde "Bu sayfa bilerek boş bırakılmıştır." yazan sayfa arasındaki farktır. Gereksiz kapanış etiketi olmadığında kodunuz da daha temiz olur.
 
-Unfortunately, HTML doesn't allow custom elements to be self-closing - only [official "void" elements](https://html.spec.whatwg.org/multipage/syntax.html#void-elements). That's why the strategy is only possible when Vue's template compiler can reach the template before the DOM, then serve the DOM spec-compliant HTML.
+Ne yazık ki HTML, custom element'lerin kendiliğinden kapanmasına izin vermez. Yalnızca [HTML standardında "void" olarak tanımlanan elementler](https://html.spec.whatwg.org/multipage/syntax.html#void-elements) kendiliğinden kapanabilir. Bu nedenle bu yaklaşımın işe yaraması için Vue'nun şablon derleyicisinin şablonu DOM'dan önce işleyip DOM'a standarda uygun HTML sunabilmesi gerekir.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
-<!-- In Single-File Components, string templates, and JSX -->
+<!-- Tek Dosyalı Bileşenlerde, dize şablonlarında ve JSX'te -->
 <MyComponent></MyComponent>
 ```
 
 ```vue-html
-<!-- In in-DOM templates -->
+<!-- DOM içi şablonlarda -->
 <my-component/>
 ```
 
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
-<!-- In Single-File Components, string templates, and JSX -->
+<!-- Tek Dosyalı Bileşenlerde, dize şablonlarında ve JSX'te -->
 <MyComponent/>
 ```
 
 ```vue-html
-<!-- In in-DOM templates -->
+<!-- DOM içi şablonlarda -->
 <my-component></my-component>
 ```
 
 </div>
 
-## Component name casing in templates {#component-name-casing-in-templates}
+## Şablonlarda bileşen isimlendirme stili {#component-name-casing-in-templates}
 
-**In most projects, component names should always be PascalCase in [Single-File Components](/guide/scaling-up/sfc) and string templates - but kebab-case in in-DOM templates.**
+**Çoğu projede bileşen adları [Tek Dosyalı Bileşenlerde](/guide/scaling-up/sfc) ve dize şablonlarında her zaman PascalCase, DOM içi şablonlarda ise kebab-case olmalıdır.**
 
-PascalCase has a few advantages over kebab-case:
+PascalCase'in kebab-case'e göre birkaç avantajı vardır:
 
-- Editors can autocomplete component names in templates, because PascalCase is also used in JavaScript.
-- `<MyComponent>` is more visually distinct from a single-word HTML element than `<my-component>`, because there are two character differences (the two capitals), rather than just one (a hyphen).
-- If you use any non-Vue custom elements in your templates, such as a web component, PascalCase ensures that your Vue components remain distinctly visible.
+- PascalCase JavaScript'te de kullanıldığından editörler şablonlardaki bileşen adlarını otomatik tamamlayabilir.
+- `<MyComponent>` etiketini tek kelimelik bir HTML elementinden ayırt etmek `<my-component>` etiketine göre daha kolaydır. İlkinde iki karakter (iki büyük harf), ikincisinde ise yalnızca bir karakter (kısa çizgi) fark yaratır.
+- Şablonlarınızda web bileşeni (web component) gibi Vue'ya ait olmayan custom element'ler kullanıyorsanız PascalCase sayesinde Vue bileşenlerini yine bir bakışta ayırt edebilirsiniz.
 
-Unfortunately, due to HTML's case insensitivity, in-DOM templates must still use kebab-case.
+Ne yazık ki HTML büyük/küçük harf ayrımı yapmadığından, DOM içi şablonlarda yine kebab-case kullanılması gerekir.
 
-Also note that if you've already invested heavily in kebab-case, consistency with HTML conventions and being able to use the same casing across all your projects may be more important than the advantages listed above. In those cases, **using kebab-case everywhere is also acceptable.**
+Ayrıca projelerinizde zaten yaygın olarak kebab-case kullanıyorsanız, HTML kurallarıyla tutarlılığın ve tüm projelerinizde aynı isimlendirme stilini kullanabilmenin yukarıdaki avantajlardan daha önemli olabileceğini unutmayın. Bu durumlarda **her yerde kebab-case kullanmak da kabul edilebilir.**
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
-<!-- In Single-File Components and string templates -->
+<!-- Tek Dosyalı Bileşenlerde ve dize şablonlarında -->
 <mycomponent/>
 ```
 
 ```vue-html
-<!-- In Single-File Components and string templates -->
+<!-- Tek Dosyalı Bileşenlerde ve dize şablonlarında -->
 <myComponent/>
 ```
 
 ```vue-html
-<!-- In in-DOM templates -->
+<!-- DOM içi şablonlarda -->
 <MyComponent></MyComponent>
 ```
 
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
-<!-- In Single-File Components and string templates -->
+<!-- Tek Dosyalı Bileşenlerde ve dize şablonlarında -->
 <MyComponent/>
 ```
 
 ```vue-html
-<!-- In in-DOM templates -->
+<!-- DOM içi şablonlarda -->
 <my-component></my-component>
 ```
 
-OR
+VEYA
 
 ```vue-html
-<!-- Everywhere -->
+<!-- Her yerde -->
 <my-component></my-component>
 ```
 
 </div>
 
-## Component name casing in JS/JSX {#component-name-casing-in-js-jsx}
+## JS/JSX'te bileşen isimlendirme stili {#component-name-casing-in-js-jsx}
 
-**Component names in JS/[JSX](/guide/extras/render-function#jsx-tsx) should always be PascalCase, though they may be kebab-case inside strings for simpler applications that only use global component registration through `app.component`.**
+**JS/[JSX](/guide/extras/render-function#jsx-tsx) içinde bileşen adları her zaman PascalCase olmalıdır. Ancak bileşenleri yalnızca `app.component` ile global olarak kaydeden daha basit uygulamalarda dize içindeki bileşen adları kebab-case ile yazılabilir.**
 
-::: details Detailed Explanation
-In JavaScript, PascalCase is the convention for classes and prototype constructors - essentially, anything that can have distinct instances. Vue components also have instances, so it makes sense to also use PascalCase. As an added benefit, using PascalCase within JSX (and templates) allows readers of the code to more easily distinguish between components and HTML elements.
+::: details Ayrıntılı Açıklama
+JavaScript'te sınıflar ve prototype constructor'ları, yani ayrı ayrı örnekleri (instance) olabilen her şey için geleneksel olarak PascalCase kullanılır. Vue bileşenlerinin de örnekleri vardır, bu yüzden onlarda da PascalCase kullanmak mantıklıdır. Ayrıca JSX'te (ve şablonlarda) PascalCase kullanmak, kodu okuyanların bileşenleri HTML elementlerinden ayırt etmesini kolaylaştırır.
 
-However, for applications that use **only** global component definitions via `app.component`, we recommend kebab-case instead. The reasons are:
+Ancak **yalnızca** `app.component` ile yapılan global bileşen tanımlarını kullanan uygulamalar için kebab-case öneririz. Nedenleri şunlardır:
 
-- It's rare that global components are ever referenced in JavaScript, so following a convention for JavaScript makes less sense.
-- These applications always include many in-DOM templates, where [kebab-case **must** be used](#component-name-casing-in-templates).
+- Global bileşenlere JavaScript'te nadiren başvurulur, bu yüzden JavaScript'e yönelik bir kurala uymak daha az anlamlıdır.
+- Bu uygulamalar her zaman çok sayıda DOM içi şablon içerir ve bunlarda [kebab-case kullanılması **gerekir**](#component-name-casing-in-templates).
   :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```js
 app.component('myComponent', {
@@ -436,7 +436,7 @@ export default {
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```js
 app.component('MyComponent', {
@@ -463,14 +463,14 @@ export default {
 
 </div>
 
-## Full-word component names {#full-word-component-names}
+## Kısaltmasız bileşen adları {#full-word-component-names}
 
-**Component names should prefer full words over abbreviations.**
+**Bileşen adlarında kısaltmalar yerine tam kelimeler tercih edilmelidir.**
 
-The autocompletion in editors make the cost of writing longer names very low, while the clarity they provide is invaluable. Uncommon abbreviations, in particular, should always be avoided.
+Editörlerdeki otomatik tamamlama sayesinde uzun adlar yazmak çok az ek çaba gerektirir. Bu adların sağladığı netlik ise paha biçilmezdir. Özellikle yaygın olmayan kısaltmalardan her zaman kaçınılmalıdır.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```
 components/
@@ -481,7 +481,7 @@ components/
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```
 components/
@@ -491,12 +491,12 @@ components/
 
 </div>
 
-## Prop name casing {#prop-name-casing}
+## Prop isimlendirme stili {#prop-name-casing}
 
-**Prop names should always use camelCase during declaration. When used inside in-DOM templates, props should be kebab-cased. Single-File Components templates and [JSX](/guide/extras/render-function#jsx-tsx) can use either kebab-case or camelCase props. Casing should be consistent - if you choose to use camelCased props, make sure you don't use kebab-cased ones in your application**
+**Prop adları tanımlanırken her zaman camelCase kullanılmalıdır. DOM içi şablonlarda kullanılan prop'lar kebab-case olmalıdır. Tek Dosyalı Bileşen şablonlarında ve [JSX'te](/guide/extras/render-function#jsx-tsx) prop'lar kebab-case veya camelCase olabilir. İsimlendirme stili tutarlı olmalıdır: camelCase prop'lar kullanmayı seçerseniz uygulamanızda kebab-case prop'lar kullanmadığınızdan emin olun**
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 <div class="options-api">
 
@@ -519,14 +519,14 @@ const props = defineProps({
 </div>
 
 ```vue-html
-// for in-DOM templates
+// DOM içi şablonlar için
 <welcome-message greetingText="hi"></welcome-message>
 ```
 
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 <div class="options-api">
 
@@ -549,28 +549,28 @@ const props = defineProps({
 </div>
 
 ```vue-html
-// for SFC - please make sure your casing is consistent throughout the project
-// you can use either convention but we don't recommend mixing two different casing styles
+// SFC için - lütfen isimlendirme stilinizin proje genelinde tutarlı olduğundan emin olun
+// iki kuraldan birini kullanabilirsiniz, ancak iki farklı stili karıştırmanızı önermeyiz
 <WelcomeMessage greeting-text="hi"/>
-// or
+// veya
 <WelcomeMessage greetingText="hi"/>
 ```
 
 ```vue-html
-// for in-DOM templates
+// DOM içi şablonlar için
 <welcome-message greeting-text="hi"></welcome-message>
 ```
 
 </div>
 
-## Multi-attribute elements {#multi-attribute-elements}
+## Birden fazla niteliği olan elementler {#multi-attribute-elements}
 
-**Elements with multiple attributes should span multiple lines, with one attribute per line.**
+**Birden fazla niteliği olan elementler, her satırda bir nitelik olacak şekilde birden fazla satıra yayılmalıdır.**
 
-In JavaScript, splitting objects with multiple properties over multiple lines is widely considered a good convention, because it's much easier to read. Our templates and [JSX](/guide/extras/render-function#jsx-tsx) deserve the same consideration.
+JavaScript'te birden fazla özelliği olan nesneleri birden fazla satıra bölmek, okumayı çok kolaylaştırdığı için yaygın olarak iyi bir kural kabul edilir. Şablonlarımız ve [JSX](/guide/extras/render-function#jsx-tsx) de aynı özeni hak eder.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <img src="https://vuejs.org/images/logo.png" alt="Vue Logo">
@@ -583,7 +583,7 @@ In JavaScript, splitting objects with multiple properties over multiple lines is
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <img
@@ -602,14 +602,14 @@ In JavaScript, splitting objects with multiple properties over multiple lines is
 
 </div>
 
-## Simple expressions in templates {#simple-expressions-in-templates}
+## Şablonlarda basit ifadeler {#simple-expressions-in-templates}
 
-**Component templates should only include simple expressions, with more complex expressions refactored into computed properties or methods.**
+**Bileşen şablonları yalnızca basit ifadeler içermeli, daha karmaşık ifadeler hesaplanan özelliklere (computed property) veya metotlara taşınmalıdır.**
 
-Complex expressions in your templates make them less declarative. We should strive to describe _what_ should appear, not _how_ we're computing that value. Computed properties and methods also allow the code to be reused.
+Karmaşık ifadeler şablonların bildirimsel (declarative) niteliğini zayıflatır. Bir değeri _nasıl_ hesapladığımızı değil, ekranda _neyin_ görünmesi gerektiğini anlatmaya çalışmalıyız. Hesaplanan özellikler ve metotlar kodun yeniden kullanılmasını da sağlar.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 {{
@@ -622,17 +622,17 @@ Complex expressions in your templates make them less declarative. We should stri
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
-<!-- In a template -->
+<!-- Bir şablonda -->
 {{ normalizedFullName }}
 ```
 
 <div class="options-api">
 
 ```js
-// The complex expression has been moved to a computed property
+// Karmaşık ifade bir hesaplanan özelliğe taşındı
 computed: {
   normalizedFullName() {
     return this.fullName.split(' ')
@@ -647,7 +647,7 @@ computed: {
 <div class="composition-api">
 
 ```js
-// The complex expression has been moved to a computed property
+// Karmaşık ifade bir hesaplanan özelliğe taşındı
 const normalizedFullName = computed(() =>
   fullName.value
     .split(' ')
@@ -660,30 +660,30 @@ const normalizedFullName = computed(() =>
 
 </div>
 
-## Simple computed properties {#simple-computed-properties}
+## Basit hesaplanan özellikler {#simple-computed-properties}
 
-**Complex computed properties should be split into as many simpler properties as possible.**
+**Karmaşık hesaplanan özellikler, mümkün olduğunca çok sayıda daha basit özelliğe bölünmelidir.**
 
-::: details Detailed Explanation
-Simpler, well-named computed properties are:
+::: details Ayrıntılı Açıklama
+Daha basit ve iyi adlandırılmış hesaplanan özellikler:
 
-- **Easier to test**
+- **Daha kolay test edilir**
 
-  When each computed property contains only a very simple expression, with very few dependencies, it's much easier to write tests confirming that it works correctly.
+  Her hesaplanan özellik çok az bağımlılığı olan çok basit tek bir ifade içerdiğinde, özelliğin doğru çalıştığını doğrulayan testler yazmak çok daha kolaydır.
 
-- **Easier to read**
+- **Daha kolay okunur**
 
-  Simplifying computed properties forces you to give each value a descriptive name, even if it's not reused. This makes it much easier for other developers (and future you) to focus in on the code they care about and figure out what's going on.
+  Hesaplanan özellikleri basitleştirmek, yeniden kullanılmasa bile her değere açıklayıcı bir ad vermenizi zorunlu kılar. Böylece hem diğer geliştiriciler hem de ileride siz, ilgilendiğiniz koda çok daha rahat odaklanıp kodun ne yaptığını anlayabilirsiniz.
 
-- **More adaptable to changing requirements**
+- **Değişen gereksinimlere daha iyi uyum sağlar**
 
-  Any value that can be named might be useful to the view. For example, we might decide to display a message telling the user how much money they saved. We might also decide to calculate sales tax, but perhaps display it separately, rather than as part of the final price.
+  Adlandırılabilen her değer görünüm için yararlı olabilir. Örneğin kullanıcıya ne kadar tasarruf ettiğini söyleyen bir mesaj göstermeye karar verebiliriz. Satış vergisini de hesaplamaya karar verebiliriz. Vergiyi nihai fiyatın bir parçası olarak göstermek yerine ayrı göstermeyi tercih edebiliriz.
 
-  Small, focused computed properties make fewer assumptions about how information will be used, so require less refactoring as requirements change.
+  Her biri tek bir işe odaklanan küçük hesaplanan özellikler, bilginin nasıl kullanılacağına ilişkin daha az varsayıma dayanır. Bu yüzden gereksinimler değiştiğinde kodda daha az düzenleme yapmanız gerekir.
   :::
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 <div class="options-api">
 
@@ -715,7 +715,7 @@ const price = computed(() => {
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 <div class="options-api">
 
@@ -755,14 +755,14 @@ const finalPrice = computed(() => basePrice.value - discount.value)
 
 </div>
 
-## Quoted attribute values {#quoted-attribute-values}
+## Tırnak içinde nitelik değerleri {#quoted-attribute-values}
 
-**Non-empty HTML attribute values should always be inside quotes (single or double, whichever is not used in JS).**
+**Boş olmayan HTML nitelik değerleri her zaman tırnak içinde olmalıdır (tek veya çift, JS'te hangisi kullanılmıyorsa).**
 
-While attribute values without any spaces are not required to have quotes in HTML, this practice often leads to _avoiding_ spaces, making attribute values less readable.
+HTML'de boşluk içermeyen nitelik değerlerinin tırnak içinde olması gerekmez. Ancak bu alışkanlık çoğu zaman boşluklardan _kaçınmaya_ yol açar ve nitelik değerlerini daha az okunabilir kılar.
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <input type=text>
@@ -775,7 +775,7 @@ While attribute values without any spaces are not required to have quotes in HTM
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <input type="text">
@@ -787,12 +787,12 @@ While attribute values without any spaces are not required to have quotes in HTM
 
 </div>
 
-## Directive shorthands {#directive-shorthands}
+## Yönerge kısa yazımları {#directive-shorthands}
 
-**Directive shorthands (`:` for `v-bind:`, `@` for `v-on:` and `#` for `v-slot`) should be used always or never.**
+**Yönerge (directive) kısa yazımları (`v-bind:` için `:`, `v-on:` için `@` ve `v-slot` için `#`) ya her zaman kullanılmalı ya da hiç kullanılmamalıdır.**
 
 <div class="style-example style-example-bad">
-<h3>Bad</h3>
+<h3>Kötü</h3>
 
 ```vue-html
 <input
@@ -821,7 +821,7 @@ While attribute values without any spaces are not required to have quotes in HTM
 </div>
 
 <div class="style-example style-example-good">
-<h3>Good</h3>
+<h3>İyi</h3>
 
 ```vue-html
 <input
