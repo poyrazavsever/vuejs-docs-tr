@@ -13,9 +13,8 @@ onMounted(load)
   <section id="hero">
     <img id="uwu" alt="@icarusgkx imzalı Vue.js Kawaii logosu" />
     <h1 class="tagline">
-      Vue,
-      <span class="accent">ilerlemeci</span>
-      <br />JavaScript framework'ü
+      <span class="accent">Aşamalı</span>
+      <br />JavaScript Framework'ü
     </h1>
     <p class="description">
       Web kullanıcı arayüzleri oluşturmak için öğrenmesi kolay, yüksek

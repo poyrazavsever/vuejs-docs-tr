@@ -130,6 +130,7 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 | opt-in / opt-out | isteğe bağlı etkinleştirme / devre dışı bırakma |
 | out of the box | hazır olarak |
 | performance overhead | performans maliyeti |
+| progressive framework | aşamalı framework |
 | shorthand | kısa yazım |
 | syntax | söz dizimi |
 | trade-off | ödünleşim |
