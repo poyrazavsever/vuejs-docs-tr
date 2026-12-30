@@ -1,60 +1,60 @@
-# Ways of Using Vue {#ways-of-using-vue}
+# Vue Kullanım Yolları {#ways-of-using-vue}
 
-We believe there is no "one size fits all" story for the web. This is why Vue is designed to be flexible and incrementally adoptable. Depending on your use case, Vue can be used in different ways to strike the optimal balance between stack complexity, developer experience and end performance.
+Web için her duruma uyan tek bir yaklaşım olmadığına inanıyoruz. Bu nedenle Vue, esnek ve kademeli olarak benimsenebilir şekilde tasarlanmıştır. Kullanım durumunuza bağlı olarak Vue, yığın karmaşıklığı, geliştirici deneyimi ve nihai performans arasında en uygun dengeyi kurmak için farklı şekillerde kullanılabilir.
 
-## Standalone Script {#standalone-script}
+## Bağımsız Betik {#standalone-script}
 
-Vue can be used as a standalone script file - no build step required! If you have a backend framework already rendering most of the HTML, or your frontend logic isn't complex enough to justify a build step, this is the easiest way to integrate Vue into your stack. You can think of Vue as a more declarative replacement of jQuery in such cases.
+Vue, bağımsız bir betik dosyası olarak kullanılabilir ve derleme adımı gerektirmez! HTML'in büyük bir kısmını render eden bir backend framework'ünüz varsa veya frontend mantığınız derleme adımını gerektirecek kadar karmaşık değilse, Vue'yu projenize eklemenin en kısa yolu budur. Bu tür durumlarda Vue'yu jQuery'nin daha bildirimsel bir alternatifi olarak düşünebilirsiniz.
 
-We previously provided an alternative distribution called [petite-vue](https://github.com/vuejs/petite-vue) that was specifically optimized for progressively enhancing existing HTML. However, petite-vue is no longer actively maintained, with the last version published at Vue 3.2.27. 
+Daha önce, mevcut HTML'i aşamalı olarak geliştirmek için özel olarak optimize edilmiş [petite-vue](https://github.com/vuejs/petite-vue) adında alternatif bir dağıtım sunuyorduk. Ancak, petite-vue artık aktif olarak sürdürülmemektedir ve yayınlanan son sürümü Vue 3.2.27'dir.
 
-## Embedded Web Components {#embedded-web-components}
+## Gömülü Web Bileşenleri {#embedded-web-components}
 
-You can use Vue to [build standard Web Components](/guide/extras/web-components) that can be embedded in any HTML page, regardless of how they are rendered. This option allows you to leverage Vue in a completely consumer-agnostic fashion: the resulting web components can be embedded in legacy applications, static HTML, or even applications built with other frameworks.
+Vue'yu, nasıl render edildiklerine bakılmaksızın herhangi bir HTML sayfasına gömülebilen [standart Web Bileşenleri oluşturmak](/guide/extras/web-components) için kullanabilirsiniz. Bu seçenek, Vue'yu, bileşenleri kullanan uygulamadan tamamen bağımsız bir şekilde kullanmanıza olanak tanır: ortaya çıkan web bileşenleri eski uygulamalara, statik HTML'e ve hatta diğer framework'lerle oluşturulmuş uygulamalara gömülebilir.
 
-## Single-Page Application (SPA) {#single-page-application-spa}
+## Tek Sayfalı Uygulama (SPA) {#single-page-application-spa}
 
-Some applications require rich interactivity, deep session depth, and non-trivial stateful logic on the frontend. The best way to build such applications is to use an architecture where Vue not only controls the entire page, but also handles data updates and navigation without having to reload the page. This type of application is typically referred to as a Single-Page Application (SPA).
+Bazı uygulamalar frontend'de zengin etkileşim, çok adımlı oturumlar ve karmaşık durum (state) mantığı gerektirir. Bu tür uygulamaları oluşturmanın en iyi yolu, Vue'nun yalnızca tüm sayfayı kontrol etmekle kalmayıp, aynı zamanda sayfayı yeniden yüklemeye gerek kalmadan veri güncellemelerini ve gezinmeyi de işlediği bir mimari kullanmaktır. Bu tür uygulamalar genellikle Tek Sayfalı Uygulama (Single-Page Application) olarak adlandırılır.
 
-Vue provides core libraries and [comprehensive tooling support](/guide/scaling-up/tooling) with amazing developer experience for building modern SPAs, including:
+Vue, modern SPA'lar oluşturmak için harika bir geliştirici deneyimiyle birlikte çekirdek kütüphaneler ve [kapsamlı araç desteği](/guide/scaling-up/tooling) sunar, bunlara şunlar dahildir:
 
-- Client-side router
-- Blazing fast build tool chain
-- IDE support
-- Browser devtools
-- TypeScript integrations
-- Testing utilities
+- İstemci tarafı yönlendirici
+- İnanılmaz hızlı derleme araç zinciri
+- IDE desteği
+- Tarayıcı geliştirici araçları
+- TypeScript entegrasyonları
+- Test araçları
 
-SPAs typically require the backend to expose API endpoints - but you can also pair Vue with solutions like [Inertia.js](https://inertiajs.com) to get the SPA benefits while retaining a server-centric development model.
+SPA'lar genellikle backend'in API uç noktalarını sunmasını gerektirir; ancak sunucu merkezli bir geliştirme modelini korurken SPA avantajlarını elde etmek için Vue'yu [Inertia.js](https://inertiajs.com) gibi çözümlerle de eşleştirebilirsiniz.
 
 ## Fullstack / SSR {#fullstack-ssr}
 
-Pure client-side SPAs are problematic when the app is sensitive to SEO and time-to-content. This is because the browser will receive a largely empty HTML page, and has to wait until the JavaScript is loaded before rendering anything.
+Tamamen istemci tarafı olan SPA'lar, uygulamanın SEO'ya ve içeriğin görünme süresine duyarlı olduğu durumlarda sorunludur. Bunun nedeni, tarayıcının büyük ölçüde boş bir HTML sayfası alması ve herhangi bir şeyi render etmeden önce JavaScript'in yüklenmesini beklemek zorunda kalmasıdır.
 
-Vue provides first-class APIs to "render" a Vue app into HTML strings on the server. This allows the server to send back already-rendered HTML, allowing end users to see the content immediately while the JavaScript is being downloaded. Vue will then "hydrate" the application on the client side to make it interactive. This is called [Server-Side Rendering (SSR)](/guide/scaling-up/ssr) and it greatly improves Core Web Vital metrics such as [Largest Contentful Paint (LCP)](https://web.dev/lcp/).
+Vue, bir Vue uygulamasını sunucuda HTML dizelerine "render etmek" için birinci sınıf API'ler sağlar. Bu, sunucunun önceden render edilmiş HTML'i geri göndermesine olanak tanıyarak son kullanıcıların JavaScript indirilirken içeriği anında görmelerini sağlar. Vue daha sonra uygulamayı istemci tarafında etkileşimli hale getirir, yani "hydrate" eder. Buna [sunucu tarafında render etme (SSR)](/guide/scaling-up/ssr) denir ve [Largest Contentful Paint (LCP)](https://web.dev/lcp/) gibi Core Web Vitals metriklerini büyük ölçüde iyileştirir.
 
-There are also higher level [Vue frameworks](/guide/quick-start#frameworks), which are built on top of this paradigm and provide built-in support for SSR for developing full stack applications.
+Bu yaklaşım üzerine inşa edilmiş, fullstack uygulamalar geliştirmek için yerleşik SSR desteği sunan daha üst düzey [Vue framework'leri](/guide/quick-start#frameworks) de vardır.
 
 ## JAMStack / SSG {#jamstack-ssg}
 
-Server-side rendering can be done ahead of time if the required data is static. This means we can pre-render an entire application into HTML and serve them as static files. This improves site performance and makes deployment a lot simpler since we no longer need to dynamically render pages on each request. Vue can still hydrate such applications to provide rich interactivity on the client. This technique is commonly referred to as Static-Site Generation (SSG), also known as [JAMStack](https://jamstack.org/what-is-jamstack/).
+Gerekli veriler statik ise, sunucu tarafı render işlemi önceden yapılabilir. Bu, uygulamanın tamamını önceden HTML olarak render edip (pre-render) statik dosyalar halinde sunabileceğimiz anlamına gelir. Bu işlem, site performansını artırır ve artık her istekte sayfaları dinamik olarak render etmemize gerek kalmadığından dağıtımı çok daha basit hale getirir. Vue, istemcide zengin bir etkileşim sağlamak için bu tür uygulamaları yine hydrate edebilir. Bu teknik genellikle statik site üretimi (SSG) olarak adlandırılır ve [JAMStack](https://jamstack.org/what-is-jamstack/) olarak da bilinir.
 
-There are two flavors of SSG: single-page and multi-page. Both flavors pre-render the site into static HTML, the difference is that:
+İki tür SSG vardır: tek sayfalı ve çok sayfalı. Her iki tür de siteyi statik HTML'e önceden render eder, fark şudur:
 
-- After the initial page load, a single-page SSG "hydrates" the page into an SPA. This requires more upfront JS payload and hydration cost, but subsequent navigations will be faster, since it only needs to partially update the page content instead of reloading the entire page.
+- İlk sayfa yüklendikten sonra, tek sayfalı bir SSG sayfayı "hydrate" ederek bir SPA'ya dönüştürür. Bu, başlangıçta daha fazla JS yükü ve hydration maliyeti gerektirir, ancak sayfayı tamamen yeniden yüklemek yerine yalnızca sayfa içeriğini kısmen güncellemesi gerektiğinden sonraki gezinmeler daha hızlı olacaktır.
 
-- A multi-page SSG loads a new page on every navigation. The upside is that it can ship minimal JS - or no JS at all if the page requires no interaction! Some multi-page SSG frameworks such as [Astro](https://astro.build/) also support "partial hydration" - which allows you to use Vue components to create interactive "islands" inside static HTML.
+- Çok sayfalı bir SSG, her gezinmede yeni bir sayfa yükler. Avantajı, sayfa herhangi bir etkileşim gerektirmiyorsa çok az JS gönderebilmesi veya hiç JS göndermemesidir! [Astro](https://astro.build/) gibi bazı çok sayfalı SSG framework'leri, statik HTML içinde etkileşimli "adalar" oluşturmak için Vue bileşenlerini kullanmanıza olanak tanıyan "kısmi hydration" (partial hydration) yöntemini de destekler.
 
-Single-page SSGs are better suited if you expect non-trivial interactivity, deep session lengths, or persisted elements / state across navigations. Otherwise, multi-page SSG would be the better choice.
+Karmaşık etkileşimler, çok adımlı oturumlar veya gezinmeler arasında korunan öğeler / durum bekliyorsanız tek sayfalı SSG'ler daha uygundur. Aksi takdirde, çok sayfalı SSG daha iyi bir seçim olacaktır.
 
-The Vue team maintains a static-site generator called [VitePress](https://vitepress.dev/), which powers this website you are reading right now and supports both flavors of SSG! In addition, be sure to check out other [Vue frameworks](/guide/quick-start#frameworks) that usually support SSG.
+Vue ekibi, şu anda okuduğunuz bu web sitesinin de altyapısı olan [VitePress](https://vitepress.dev/) adlı statik site oluşturucuyu geliştirir ve VitePress her iki SSG türünü de destekler! Ayrıca genellikle SSG desteği de sunan diğer [Vue framework'lerine](/guide/quick-start#frameworks) göz atın.
 
-## Beyond the Web {#beyond-the-web}
+## Web'in Ötesi {#beyond-the-web}
 
-Although Vue is primarily designed for building web applications, it is by no means limited to just the browser. You can:
+Vue, öncelikli olarak web uygulamaları oluşturmak için tasarlanmış olsa da, yalnızca tarayıcıyla sınırlı değildir. Şunları yapabilirsiniz:
 
-- Build desktop apps with [Electron](https://www.electronjs.org/) or [Wails](https://wails.io)
-- Build mobile apps with [Ionic Vue](https://ionicframework.com/docs/vue/overview)
-- Build desktop and mobile apps from the same codebase with [Quasar](https://quasar.dev/) or [Tauri](https://tauri.app)
-- Build 3D WebGL experiences with [TresJS](https://tresjs.org/)
-- Use Vue's [Custom Renderer API](/api/custom-renderer) to build custom renderers, like those for [the terminal](https://github.com/vue-terminal/vue-termui)!
+- [Electron](https://www.electronjs.org/) veya [Wails](https://wails.io) ile masaüstü uygulamaları geliştirmek
+- [Ionic Vue](https://ionicframework.com/docs/vue/overview) ile mobil uygulamalar geliştirmek
+- Aynı kod tabanından [Quasar](https://quasar.dev/) veya [Tauri](https://tauri.app) ile masaüstü ve mobil uygulamalar geliştirmek
+- [TresJS](https://tresjs.org/) ile 3 boyutlu WebGL deneyimleri oluşturmak
+- Vue'nun [Custom Renderer API'si](/api/custom-renderer) ile [terminal](https://github.com/vue-terminal/vue-termui) için olanlar gibi özel render ediciler oluşturmak!
