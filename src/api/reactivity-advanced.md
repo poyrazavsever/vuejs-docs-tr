@@ -1,10 +1,10 @@
-# Reactivity API: Advanced {#reactivity-api-advanced}
+# Tepkisellik: İleri Düzey {#reactivity-api-advanced}
 
 ## shallowRef() {#shallowref}
 
-Shallow version of [`ref()`](./reactivity-core#ref).
+[`ref()`](./reactivity-core#ref) fonksiyonunun sığ sürümüdür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function shallowRef<T>(value: T): ShallowRef<T>
@@ -14,62 +14,62 @@ Shallow version of [`ref()`](./reactivity-core#ref).
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Unlike `ref()`, the inner value of a shallow ref is stored and exposed as-is, and will not be made deeply reactive. Only the `.value` access is reactive.
+  `ref()`'ten farklı olarak sığ bir ref'in (shallow ref) içindeki değer olduğu gibi saklanır ve dışa açılır. Bu değer derinlemesine tepkisel hâle getirilmez. Yalnızca `.value` erişimi tepkiseldir.
 
-  `shallowRef()` is typically used for performance optimizations of large data structures, or integration with external state management systems.
+  `shallowRef()` genellikle büyük veri yapılarında performansı iyileştirmek veya harici durum yönetimi (state management) sistemleriyle bütünleşmek için kullanılır.
 
-- **Example**
+- **Örnek**
 
   ```js
   const state = shallowRef({ count: 1 })
 
-  // does NOT trigger change
+  // değişikliği TETİKLEMEZ
   state.value.count = 2
 
-  // does trigger change
+  // değişikliği tetikler
   state.value = { count: 2 }
   ```
 
-- **See also**
-  - [Guide - Reduce Reactivity Overhead for Large Immutable Structures](/guide/best-practices/performance#reduce-reactivity-overhead-for-large-immutable-structures)
-  - [Guide - Integration with External State Systems](/guide/extras/reactivity-in-depth#integration-with-external-state-systems)
+- **Ayrıca bakınız**
+  - [Rehber - Büyük Değişmez Yapılar için Tepkisellik Maliyetini Azaltma](/guide/best-practices/performance#reduce-reactivity-overhead-for-large-immutable-structures)
+  - [Rehber - Harici Durum Sistemleriyle Entegrasyon](/guide/extras/reactivity-in-depth#integration-with-external-state-systems)
 
 ## triggerRef() {#triggerref}
 
-Force trigger effects that depend on a [shallow ref](#shallowref). This is typically used after making deep mutations to the inner value of a shallow ref.
+[Sığ bir ref'e](#shallowref) bağlı etkileri zorla tetikler. Genellikle sığ bir ref'in iç değerinde derin değişiklikler yapıldıktan sonra kullanılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   function triggerRef(ref: ShallowRef): void
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   const shallow = shallowRef({
     greet: 'Hello, world'
   })
 
-  // Logs "Hello, world" once for the first run-through
+  // İlk çalışmada bir kez "Hello, world" yazdırır
   watchEffect(() => {
     console.log(shallow.value.greet)
   })
 
-  // This won't trigger the effect because the ref is shallow
+  // Ref sığ olduğu için bu değişiklik etkiyi tetiklemez
   shallow.value.greet = 'Hello, universe'
 
-  // Logs "Hello, universe"
+  // "Hello, universe" yazdırır
   triggerRef(shallow)
   ```
 
 ## customRef() {#customref}
 
-Creates a customized ref with explicit control over its dependency tracking and updates triggering.
+Bağımlılık takibini (dependency tracking) ve güncellemelerin tetiklenmesini doğrudan denetleyebildiğiniz özel bir ref oluşturur.
 
-- **Type**
+- **Tür**
 
   ```ts
   function customRef<T>(factory: CustomRefFactory<T>): Ref<T>
@@ -83,15 +83,15 @@ Creates a customized ref with explicit control over its dependency tracking and 
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  `customRef()` expects a factory function, which receives `track` and `trigger` functions as arguments and should return an object with `get` and `set` methods.
+  `customRef()`, bir fabrika fonksiyonu bekler. Bu fonksiyon `track` ve `trigger` fonksiyonlarını argüman olarak alır ve `get` ile `set` metotlarına sahip bir nesne döndürmelidir.
 
-  In general, `track()` should be called inside `get()`, and `trigger()` should be called inside `set()`. However, you have full control over when they should be called, or whether they should be called at all.
+  Genel olarak `track()` fonksiyonu `get()` içinde, `trigger()` fonksiyonu ise `set()` içinde çağrılmalıdır. Ancak bunların ne zaman çağrılacağı, hatta çağrılıp çağrılmayacağı tamamen sizin denetiminizdedir.
 
-- **Example**
+- **Örnek**
 
-  Creating a debounced ref that only updates the value after a certain timeout after the latest set call:
+  Değeri yalnızca son set çağrısının üzerinden belirli bir süre geçtikten sonra güncelleyen debounce edilmiş bir ref oluşturma:
 
   ```js
   import { customRef } from 'vue'
@@ -116,7 +116,7 @@ Creates a customized ref with explicit control over its dependency tracking and 
   }
   ```
 
-  Usage in component:
+  Bileşende kullanımı:
 
   ```vue
   <script setup>
@@ -129,36 +129,36 @@ Creates a customized ref with explicit control over its dependency tracking and 
   </template>
   ```
 
-  [Try it in the Playground](https://play.vuejs.org/#eNplUkFugzAQ/MqKC1SiIekxIpEq9QVV1BMXCguhBdsyaxqE/PcuGAhNfYGd3Z0ZDwzeq1K7zqB39OI205UiaJGMOieiapTUBAOYFt/wUxqRYf6OBVgotGzA30X5Bt59tX4iMilaAsIbwelxMfCvWNfSD+Gw3++fEhFHTpLFuCBsVJ0ScgUQjw6Az+VatY5PiroHo3IeaeHANlkrh7Qg1NBL43cILUmlMAfqVSXK40QUOSYmHAZHZO0KVkIZgu65kTnWp8Qb+4kHEXfjaDXkhd7DTTmuNZ7MsGyzDYbz5CgSgbdppOBFqqT4l0eX1gZDYOm057heOBQYRl81coZVg9LQWGr+IlrchYKAdJp9h0C6KkvUT3A6u8V1dq4ASqRgZnVnWg04/QWYNyYzC2rD5Y3/hkDgz8fY/cOT1ZjqizMZzGY3rDPC12KGZYyd3J26M8ny1KKx7c3X25q1c1wrZN3L9LCMWs/+AmeG6xI=)
+  [Playground'da Deneyin](https://play.vuejs.org/#eNplUkFugzAQ/MqKC1SiIekxIpEq9QVV1BMXCguhBdsyaxqE/PcuGAhNfYGd3Z0ZDwzeq1K7zqB39OI205UiaJGMOieiapTUBAOYFt/wUxqRYf6OBVgotGzA30X5Bt59tX4iMilaAsIbwelxMfCvWNfSD+Gw3++fEhFHTpLFuCBsVJ0ScgUQjw6Az+VatY5PiroHo3IeaeHANlkrh7Qg1NBL43cILUmlMAfqVSXK40QUOSYmHAZHZO0KVkIZgu65kTnWp8Qb+4kHEXfjaDXkhd7DTTmuNZ7MsGyzDYbz5CgSgbdppOBFqqT4l0eX1gZDYOm057heOBQYRl81coZVg9LQWGr+IlrchYKAdJp9h0C6KkvUT3A6u8V1dq4ASqRgZnVnWg04/QWYNyYzC2rD5Y3/hkDgz8fY/cOT1ZjqizMZzGY3rDPC12KGZYyd3J26M8ny1KKx7c3X25q1c1wrZN3L9LCMWs/+AmeG6xI=)
 
-  :::warning Use with caution
-  When using customRef, we should be cautious about the return value of its getter, particularly when generating new object datatypes each time the getter is run. This affects the relationship between parent and child components, where such a customRef has been passed as a prop.
+  :::warning Dikkatli kullanın
+  customRef kullanırken getter'ın döndürdüğü değere dikkat edin. Bu, özellikle getter her çalıştığında yeni bir nesne oluşturuluyorsa önemlidir. Böyle bir customRef prop olarak verildiğinde bu durum, üst ve alt bileşen arasındaki ilişkiyi etkiler.
 
-  The parent component's render function could be triggered by changes to a different reactive state. During rerender, the value of our customRef is reevaluated, returning a new object datatype as a prop to a child component. This prop is compared with its last value in the child component, and since they are different, the reactive dependencies of the customRef are triggered in the child component. Meanwhile, the reactive dependencies in the parent component do not run because the customRef's setter was not called, and its dependencies were not triggered as a result.
+  Üst bileşenin render fonksiyonu (render function), başka bir tepkisel durumdaki (state) değişikliklerle tetiklenebilir. Üst bileşen yeniden render edilirken customRef'in değeri tekrar değerlendirilir ve alt bileşene prop olarak yeni bir nesne verilir. Alt bileşende bu prop son değeriyle karşılaştırılır. İkisi farklı olduğu için customRef'in tepkisel bağımlılıkları alt bileşende tetiklenir. Üst bileşendeki tepkisel bağımlılıklar ise çalışmaz, çünkü customRef'in setter'ı çağrılmamış, dolayısıyla bağımlılıkları da tetiklenmemiştir.
 
-  [See it in the Playground](https://play.vuejs.org/#eNqFVEtP3DAQ/itTS9Vm1ZCt1J6WBZUiDvTQIsoNcwiOkzU4tmU7+9Aq/71jO1mCWuhlN/PyfPP45kAujCk2HSdLsnLMCuPBcd+Zc6pEa7T1cADWOa/bW17nYMPPtvRsDT3UVrcww+DZ0flStybpKSkWQQqPU0IVVUwr58FYvdvDWXgpu6ek1pqSHL0fS0vJw/z0xbN1jUPHY/Ys87Zkzzl4K5qG2zmcnUN2oAqg4T6bQ/wENKNXNk+CxWKsSlmLTSk7XlhedYxnWclYDiK+MkQCoK4wnVtnIiBJuuEJNA2qPof7hzkEoc8DXgg9yzYTBBFgNr4xyY4FbaK2p6qfI0iqFgtgulOe27HyQRy69Dk1JXY9C03JIeQ6wg4xWvJCqFpnlNytOcyC2wzYulQNr0Ao+Mhw0KnTTEttl/CIaIJiMz8NGBHFtYetVrPwa58/IL48Zag4N0ssquNYLYBoW16J0vOkC3VQtVqk7cG9QcHz1kj0QAlgVYkNMFk6d0bJ1pbGYKUkmtD42HmvFfi94WhOEiXwjUnBnlEz9OLTJwy5qCo44D4O7en71SIFjI/F9VuG4jEy/GHQKq5hQrJAKOc4uNVighBF5/cygS0GgOMoK+HQb7+EWvLdMM7weVIJy5kXWi0Rj+xaNRhLKRp1IvB9hxYegA6WJ1xkUe9PcF4e9a+suA3YwYiC5MQ79KlFUzw5rZCZEUtoRWuE5PaXCXmxtuWIkpJSSr39EXXHQcWYNWfP/9A/uV3QUXJjueN2E1ZhtPnSIqGS+er3T77D76Ox1VUn0fsd4y3HfewCxuT2vVMVwp74RbTX8WQI1dy5qx12xI1Fpa1K5AreeEHCCN8q/QXul+LrSC3s4nh93jltkVPDIYt5KJkcIKStCReo4rVQ/CZI6dyEzToCCJu7hAtry/1QH/qXncQB400KJwqPxZHxEyona0xS/E3rt1m9Ld1rZl+uhaxecRtP3EjtgddCyimtXyj9H/Ii3eId7uOGTkyk/wOEbQ9h)
+  [Playground'da Görün](https://play.vuejs.org/#eNqFVEtP3DAQ/itTS9Vm1ZCt1J6WBZUiDvTQIsoNcwiOkzU4tmU7+9Aq/71jO1mCWuhlN/PyfPP45kAujCk2HSdLsnLMCuPBcd+Zc6pEa7T1cADWOa/bW17nYMPPtvRsDT3UVrcww+DZ0flStybpKSkWQQqPU0IVVUwr58FYvdvDWXgpu6ek1pqSHL0fS0vJw/z0xbN1jUPHY/Ys87Zkzzl4K5qG2zmcnUN2oAqg4T6bQ/wENKNXNk+CxWKsSlmLTSk7XlhedYxnWclYDiK+MkQCoK4wnVtnIiBJuuEJNA2qPof7hzkEoc8DXgg9yzYTBBFgNr4xyY4FbaK2p6qfI0iqFgtgulOe27HyQRy69Dk1JXY9C03JIeQ6wg4xWvJCqFpnlNytOcyC2wzYulQNr0Ao+Mhw0KnTTEttl/CIaIJiMz8NGBHFtYetVrPwa58/IL48Zag4N0ssquNYLYBoW16J0vOkC3VQtVqk7cG9QcHz1kj0QAlgVYkNMFk6d0bJ1pbGYKUkmtD42HmvFfi94WhOEiXwjUnBnlEz9OLTJwy5qCo44D4O7en71SIFjI/F9VuG4jEy/GHQKq5hQrJAKOc4uNVighBF5/cygS0GgOMoK+HQb7+EWvLdMM7weVIJy5kXWi0Rj+xaNRhLKRp1IvB9hxYegA6WJ1xkUe9PcF4e9a+suA3YwYiC5MQ79KlFUzw5rZCZEUtoRWuE5PaXCXmxtuWIkpJSSr39EXXHQcWYNWfP/9A/uV3QUXJjueN2E1ZhtPnSIqGS+er3T77D76Ox1VUn0fsd4y3HfewCxuT2vVMVwp74RbTX8WQI1dy5qx12xI1Fpa1K5AreeEHCCN8q/QXul+LrSC3s4nh93jltkVPDIYt5KJkcIKStCReo4rVQ/CZI6dyEzToCCJu7hAtry/1QH/qXncQB400KJwqPxZHxEyona0xS/E3rt1m9Ld1rZl+uhaxecRtP3EjtgddCyimtXyj9H/Ii3eId7uOGTkyk/wOEbQ9h)
 
   :::
 
 ## shallowReactive() {#shallowreactive}
 
-Shallow version of [`reactive()`](./reactivity-core#reactive).
+[`reactive()`](./reactivity-core#reactive) fonksiyonunun sığ sürümüdür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function shallowReactive<T extends object>(target: T): T
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Unlike `reactive()`, there is no deep conversion: only root-level properties are reactive for a shallow reactive object. Property values are stored and exposed as-is - this also means properties with ref values will **not** be automatically unwrapped.
+  `reactive()`'in aksine derin dönüşüm yapılmaz: sığ tepkisel bir nesnede yalnızca kök düzeyindeki özellikler tepkiseldir. Özellik değerleri olduğu gibi saklanır ve dışa açılır. Bu, değeri ref olan özelliklerin otomatik olarak **açılmayacağı** anlamına da gelir.
 
-  :::warning Use with Caution
-  Shallow data structures should only be used for root level state in a component. Avoid nesting it inside a deep reactive object as it creates a tree with inconsistent reactivity behavior which can be difficult to understand and debug.
+  :::warning Dikkatli kullanın
+  Sığ veri yapılarını yalnızca bileşenin kök düzeyindeki durum için kullanmalısınız. Bu yapıları derinlemesine tepkisel bir nesnenin içine yerleştirmekten kaçının. Aksi hâlde ağaçta tepkisellik (reactivity) tutarsız hâle gelir. Bu da ağacı anlamayı ve hataları ayıklamayı zorlaştırabilir.
   :::
 
-- **Example**
+- **Örnek**
 
   ```js
   const state = shallowReactive({
@@ -168,35 +168,35 @@ Shallow version of [`reactive()`](./reactivity-core#reactive).
     }
   })
 
-  // mutating state's own properties is reactive
+  // state'in kendi özelliklerini değiştirmek tepkiseldir
   state.foo++
 
-  // ...but does not convert nested objects
+  // ...ancak iç içe nesneleri dönüştürmez
   isReactive(state.nested) // false
 
-  // NOT reactive
+  // tepkisel DEĞİLDİR
   state.nested.bar++
   ```
 
 ## shallowReadonly() {#shallowreadonly}
 
-Shallow version of [`readonly()`](./reactivity-core#readonly).
+[`readonly()`](./reactivity-core#readonly) fonksiyonunun sığ sürümüdür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function shallowReadonly<T extends object>(target: T): Readonly<T>
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Unlike `readonly()`, there is no deep conversion: only root-level properties are made readonly. Property values are stored and exposed as-is - this also means properties with ref values will **not** be automatically unwrapped.
+  `readonly()`'nin aksine derin dönüşüm yapılmaz: yalnızca kök düzeyindeki özellikler salt okunur hâle getirilir. Özellik değerleri olduğu gibi saklanır ve dışa açılır. Bu, değeri ref olan özelliklerin otomatik olarak **açılmayacağı** anlamına da gelir.
 
-  :::warning Use with Caution
-  Shallow data structures should only be used for root level state in a component. Avoid nesting it inside a deep reactive object as it creates a tree with inconsistent reactivity behavior which can be difficult to understand and debug.
+  :::warning Dikkatli kullanın
+  Sığ veri yapılarını yalnızca bileşenin kök düzeyindeki durum için kullanmalısınız. Bu yapıları derinlemesine tepkisel bir nesnenin içine yerleştirmekten kaçının. Aksi hâlde ağaçta tepkisellik tutarsız hâle gelir. Bu da ağacı anlamayı ve hataları ayıklamayı zorlaştırabilir.
   :::
 
-- **Example**
+- **Örnek**
 
   ```js
   const state = shallowReadonly({
@@ -206,33 +206,33 @@ Shallow version of [`readonly()`](./reactivity-core#readonly).
     }
   })
 
-  // mutating state's own properties will fail
+  // state'in kendi özelliklerini değiştiremezsiniz
   state.foo++
 
-  // ...but works on nested objects
+  // ...ancak iç içe nesnelerin özelliklerini değiştirebilirsiniz
   isReadonly(state.nested) // false
 
-  // works
+  // çalışır
   state.nested.bar++
   ```
 
 ## toRaw() {#toraw}
 
-Returns the raw, original object of a Vue-created proxy.
+Vue'nun oluşturduğu bir proxy'nin ham, orijinal nesnesini döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function toRaw<T>(proxy: T): T
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  `toRaw()` can return the original object from proxies created by [`reactive()`](./reactivity-core#reactive), [`readonly()`](./reactivity-core#readonly), [`shallowReactive()`](#shallowreactive) or [`shallowReadonly()`](#shallowreadonly).
+  `toRaw()`, [`reactive()`](./reactivity-core#reactive), [`readonly()`](./reactivity-core#readonly), [`shallowReactive()`](#shallowreactive) veya [`shallowReadonly()`](#shallowreadonly) ile oluşturulan proxy'lerden orijinal nesneyi döndürebilir.
 
-  This is an escape hatch that can be used to temporarily read without incurring proxy access / tracking overhead or write without triggering changes. It is **not** recommended to hold a persistent reference to the original object. Use with caution.
+  Bu fonksiyon, gerektiğinde proxy'yi atlamanızı sağlar. Böylece proxy erişimi ve takip maliyetine katlanmadan geçici olarak okuma yapabilir veya değişiklikleri tetiklemeden yazabilirsiniz. Orijinal nesneye kalıcı bir referans tutmanız **önerilmez**. Dikkatli kullanın.
 
-- **Example**
+- **Örnek**
 
   ```js
   const foo = {}
@@ -243,33 +243,33 @@ Returns the raw, original object of a Vue-created proxy.
 
 ## markRaw() {#markraw}
 
-Marks an object so that it will never be converted to a proxy. Returns the object itself.
+Bir nesneyi, hiçbir zaman proxy'ye dönüştürülmeyecek şekilde işaretler. Nesnenin kendisini döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function markRaw<T extends object>(value: T): T
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   const foo = markRaw({})
   console.log(isReactive(reactive(foo))) // false
 
-  // also works when nested inside other reactive objects
+  // başka tepkisel nesnelerin içine yerleştirildiğinde de çalışır
   const bar = reactive({ foo })
   console.log(isReactive(bar.foo)) // false
   ```
 
-  :::warning Use with Caution
-  `markRaw()` and shallow APIs such as `shallowReactive()` allow you to selectively opt-out of the default deep reactive/readonly conversion and embed raw, non-proxied objects in your state graph. They can be used for various reasons:
+  :::warning Dikkatli kullanın
+  `markRaw()` ve `shallowReactive()` gibi sığ API'lerle, seçtiğiniz nesneler için Vue'nun varsayılan olarak uyguladığı derinlemesine tepkisel veya salt okunur hâle getirme işlemini devre dışı bırakabilirsiniz. Böylece durum grafına (state graph) proxy'ye dönüştürülmemiş ham nesneler ekleyebilirsiniz. Bu API'leri çeşitli nedenlerle kullanabilirsiniz:
 
-  - Some values simply should not be made reactive, for example a complex 3rd party class instance, or a Vue component object.
+  - Bazı değerler tepkisel hâle getirilmemelidir. Üçüncü taraflara ait karmaşık bir sınıfın örneği (instance) veya bir Vue bileşenini temsil eden nesne buna örnektir.
 
-  - Skipping proxy conversion can provide performance improvements when rendering large lists with immutable data sources.
+  - Proxy dönüşümünü atlamak, değişmez veri kaynaklarına sahip büyük listeleri render ederken performansı artırabilir.
 
-  They are considered advanced because the raw opt-out is only at the root level, so if you set a nested, non-marked raw object into a reactive object and then access it again, you get the proxied version back. This can lead to **identity hazards** - i.e. performing an operation that relies on object identity but using both the raw and the proxied version of the same object:
+  Bu API'ler ileri düzey kabul edilir çünkü dönüşüm yalnızca kök düzeyinde devre dışı kalır. İç içe geçmiş, işaretlenmemiş bir ham nesneyi tepkisel bir nesnenin bir özelliğine atarsanız bu özelliği yeniden okuduğunuzda ham nesnenin proxy'ye dönüştürülmüş sürümünü alırsınız. Bu durum **nesne kimliğiyle ilgili riskler (identity hazard)** doğurabilir. Yani nesne kimliğine (object identity) dayanan bir işlemde aynı nesnenin hem ham hem de proxy'ye dönüştürülmüş sürümünü kullanabilirsiniz:
 
   ```js
   const foo = markRaw({
@@ -277,33 +277,33 @@ Marks an object so that it will never be converted to a proxy. Returns the objec
   })
 
   const bar = reactive({
-    // although `foo` is marked as raw, foo.nested is not.
+    // `foo` ham olarak işaretlenmiş olsa da foo.nested işaretlenmemiştir.
     nested: foo.nested
   })
 
   console.log(foo.nested === bar.nested) // false
   ```
 
-  Identity hazards are in general rare. However, to properly utilize these APIs while safely avoiding identity hazards requires a solid understanding of how the reactivity system works.
+  Nesne kimliğiyle ilgili bu sorunlara nadiren rastlanır. Ancak bu API'leri doğru kullanmak ve söz konusu risklerden güvenle kaçınmak için tepkisellik sisteminin nasıl çalıştığını iyi anlamanız gerekir.
 
   :::
 
 ## effectScope() {#effectscope}
 
-Creates an effect scope object which can capture the reactive effects (i.e. computed and watchers) created within it so that these effects can be disposed together. For detailed use cases of this API, please consult its corresponding [RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0041-reactivity-effect-scope.md).
+İçinde oluşturulan tepkisel etkileri, yani hesaplanan özellikleri (computed property) ve izleyicileri (watcher) yakalayabilen bir etki kapsamı nesnesi oluşturur. Böylece bu etkiler birlikte sonlandırılabilir. Bu API'nin ayrıntılı kullanım senaryoları için ilgili [RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0041-reactivity-effect-scope.md) belgesine başvurun.
 
-- **Type**
+- **Tür**
 
   ```ts
   function effectScope(detached?: boolean): EffectScope
 
   interface EffectScope {
-    run<T>(fn: () => T): T | undefined // undefined if scope is inactive
+    run<T>(fn: () => T): T | undefined // kapsam etkin değilse undefined
     stop(): void
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   const scope = effectScope()
@@ -316,15 +316,15 @@ Creates an effect scope object which can capture the reactive effects (i.e. comp
     watchEffect(() => console.log('Count: ', doubled.value))
   })
 
-  // to dispose all effects in the scope
+  // kapsamdaki tüm etkileri sonlandırmak için
   scope.stop()
   ```
 
 ## getCurrentScope() {#getcurrentscope}
 
-Returns the current active [effect scope](#effectscope) if there is one.
+Varsa o anda etkin olan [etki kapsamını](#effectscope) döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function getCurrentScope(): EffectScope | undefined
@@ -332,13 +332,13 @@ Returns the current active [effect scope](#effectscope) if there is one.
 
 ## onScopeDispose() {#onscopedispose}
 
-Registers a dispose callback on the current active [effect scope](#effectscope). The callback will be invoked when the associated effect scope is stopped.
+O anda etkin olan [etki kapsamına](#effectscope) bir sonlandırma callback'i kaydeder. Callback, ilişkili etki kapsamı durdurulduğunda çağrılır.
 
-This method can be used as a non-component-coupled replacement of `onUnmounted` in reusable composition functions, since each Vue component's `setup()` function is also invoked in an effect scope.
+Her Vue bileşeninin `setup()` fonksiyonu da bir etki kapsamı içinde çağrılır. Bu nedenle yeniden kullanılabilir composable fonksiyonlarda `onUnmounted` yerine bileşene bağımlı olmayan bu metodu kullanabilirsiniz.
 
-A warning will be thrown if this function is called without an active effect scope. In 3.5+, this warning can be suppressed by passing `true` as the second argument.
+Bu fonksiyon etkin bir etki kapsamı olmadan çağrılırsa uyarı verilir. 3.5+ sürümlerinde ikinci argüman olarak `true` vererek bu uyarıyı gizleyebilirsiniz.
 
-- **Type**
+- **Tür**
 
   ```ts
   function onScopeDispose(fn: () => void, failSilently?: boolean): void

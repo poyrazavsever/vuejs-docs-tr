@@ -2,82 +2,82 @@
 outline: deep
 ---
 
-# Community Guide {#community-guide}
+# Topluluk Rehberi {#community-guide}
 
-Vue's community is growing incredibly fast and if you're reading this, there's a good chance you're ready to join it. So... welcome!
+Vue topluluğu inanılmaz bir hızla büyüyor. Bu satırları okuyorsanız büyük olasılıkla topluluğa katılmaya hazırsınız. Öyleyse... hoş geldiniz!
 
-Now we'll answer both what the community can do for you and what you can do for the community.
+Şimdi iki soruyu yanıtlayacağız. Topluluk sizin için neler yapabilir? Siz topluluk için neler yapabilirsiniz?
 
-## Resources {#resources}
+## Kaynaklar {#resources}
 
-### Code of Conduct {#code-of-conduct}
+### Davranış Kuralları {#code-of-conduct}
 
-Our [Code of Conduct](/about/coc) is a guide to make it easier to enrich all of us and the technical communities in which we participate.
+[Davranış Kurallarımız](/about/coc), hepimizi ve parçası olduğumuz teknik toplulukları zenginleştirmeyi kolaylaştıran bir rehberdir.
 
-### Stay in the Know {#stay-in-the-know}
+### Haberdar Olun {#stay-in-the-know}
 
-- Follow our [official Twitter account](https://x.com/vuejs).
-- Follow our [team members](./team) on Twitter or GitHub.
-- Follow the [RFC discussions](https://github.com/vuejs/rfcs).
-- Subscribe to the [official blog](https://blog.vuejs.org/).
+- [Resmî Twitter hesabımızı](https://x.com/vuejs) takip edin.
+- [Ekip üyelerimizi](./team) Twitter veya GitHub'da takip edin.
+- [RFC tartışmalarını](https://github.com/vuejs/rfcs) takip edin.
+- [Resmî bloga](https://blog.vuejs.org/) abone olun.
 
-### Get Support {#get-support}
+### Destek Alın {#get-support}
 
-- [Discord Chat](https://discord.com/invite/vue): A place for Vue devs to meet and chat in real time.
-- [Forum](https://forum.vuejs.org/): The best place to ask questions and get answers about Vue and its ecosystem.
-- [DEV Community](https://dev.to/t/vue): Share and discuss Vue related topics on Dev.to.
-- [Meetups](https://events.vuejs.org/meetups): Want to find local Vue enthusiasts like yourself? Interested in becoming a community leader? We have the help and support you need right here!
-- [GitHub](https://github.com/vuejs): If you have a bug to report or feature to request, that's what the GitHub issues are for. Please respect the rules specified in each repository's issue template.
-- [Twitter Community (unofficial)](https://x.com/i/communities/1516368750634840064): A Twitter community, where you can meet other Vue enthusiasts, get help, or just chat about Vue.
+- [Discord Sohbeti](https://discord.com/invite/vue): Vue geliştiricilerinin buluşup gerçek zamanlı sohbet ettiği yer.
+- [Forum](https://forum.vuejs.org/): Vue ve ekosistemi hakkında soru sorup yanıt almak için en iyi yer.
+- [DEV Topluluğu](https://dev.to/t/vue): Vue ile ilgili konuları Dev.to'da paylaşın ve tartışın.
+- [Buluşmalar](https://events.vuejs.org/meetups): Çevrenizde sizin gibi Vue meraklılarını bulmak ister misiniz? Topluluk lideri olmak ilginizi mi çekiyor? İhtiyacınız olan yardım ve destek burada!
+- [GitHub](https://github.com/vuejs): Hata bildirmek veya yeni bir özellik talep etmek için GitHub'da issue açın. Lütfen her deponun issue şablonunda belirtilen kurallara uyun.
+- [Twitter Topluluğu (resmî değil)](https://x.com/i/communities/1516368750634840064): Diğer Vue meraklılarıyla tanışabileceğiniz, yardım alabileceğiniz veya yalnızca Vue hakkında sohbet edebileceğiniz bir Twitter topluluğu.
 
-### Explore the Ecosystem {#explore-the-ecosystem}
+### Ekosistemi Keşfedin {#explore-the-ecosystem}
 
-- [The Awesome Vue Page](https://github.com/vuejs/awesome-vue): See what other awesome resources have been published by other awesome people.
-- [Vue Telescope Explorer](https://vuetelescope.com/explore): Explore websites made with Vue, with insights on what framework / libraries they use.
-- [Made with Vue.js](https://madewithvuejs.com/): showcases of projects and libraries made with Vue.
-- [The "Show and Tell" Subforum](https://github.com/vuejs/core/discussions/categories/show-and-tell): Another great place to check out what others have built with and for the growing Vue ecosystem.
+- [Awesome Vue Sayfası](https://github.com/vuejs/awesome-vue): Harika insanların yayımladığı diğer harika kaynakları görün.
+- [Vue Telescope Explorer](https://vuetelescope.com/explore): Vue ile yapılmış web sitelerini keşfedin ve bu sitelerin hangi framework veya kütüphaneleri kullandığını öğrenin.
+- [Made with Vue.js](https://madewithvuejs.com/): Vue ile yapılmış proje ve kütüphanelerin vitrini.
+- ["Show and Tell" Alt Forumu](https://github.com/vuejs/core/discussions/categories/show-and-tell): Başkalarının hem büyüyen Vue ekosistemindeki araçlarla hem de bu ekosistem için neler geliştirdiğine göz atabileceğiniz bir başka harika yer.
 
-## What You Can Do {#what-you-can-do}
+## Neler Yapabilirsiniz? {#what-you-can-do}
 
-### Help Fellow Users {#help-fellow-users}
+### Diğer Kullanıcılara Yardım Edin {#help-fellow-users}
 
-Code contribution is not the only form of contribution to the Vue community. Answering a question for a fellow Vue user on Discord or the forum is also considered a valuable contribution.
+Vue topluluğuna katkıda bulunmanın tek yolu kod yazmak değildir. Discord'da veya forumda başka bir Vue kullanıcısının sorusunu yanıtlamak da değerli bir katkı sayılır.
 
-### Help Triage Issues {#help-triage-issues}
+### Issue'ların Ön İncelemesine Yardım Edin {#help-triage-issues}
 
-Triaging an issue means gathering missing information, running the reproduction, verifying the issue's validity, and investigating the cause of the issue.
+Bir issue'nun ön incelemesini (triage) yapmak, eksik bilgileri toplamak, sorunu yeniden üreten örneği çalıştırmak, bildirilen sorunun gerçekten var olduğunu doğrulamak ve sorunun nedenini araştırmak demektir.
 
-We receive many issues in [our repositories on GitHub](https://github.com/vuejs) every single day. Our bandwidth is limited compared to the amount of users we have, so issue triaging alone can take an enormous amount of effort from the team. By helping us triage the issues, you are helping us become more efficient, allowing us to spend time on higher priority work.
+[GitHub'daki depolarımıza](https://github.com/vuejs) her gün çok sayıda issue geliyor. Kullanıcı sayımıza kıyasla ekibimizin kapasitesi sınırlı. Bu yüzden ekibimiz yalnızca issue'ların ön incelemesi için bile çok emek harcamak zorunda kalabilir. Ön incelemeye yardım ederek daha verimli olmamızı ve önceliği daha yüksek işlere zaman ayırabilmemizi sağlarsınız.
 
-You don't have to triage an issue with the goal of fixing it (although that would be nice too). Sharing the result of your investigation, for example the commit that led to the bug, can already save us a ton of time.
+Bir issue'yu incelerken sorunu çözmeyi hedeflemeniz gerekmez (çözerseniz o da güzel olur). Araştırmanızın sonucunu, örneğin hataya yol açan commit'i, paylaşmanız bile bize çok zaman kazandırabilir.
 
-### Contribute Code {#contribute-code}
+### Kodla Katkıda Bulunun {#contribute-code}
 
-Contributing bug fixes or new features is the most direct form of contribution you can make.
+Katkıda bulunmanın en doğrudan yolu hataları düzeltmek veya yeni özellikler eklemektir.
 
-The Vue core repository provides a [contributing guide](https://github.com/vuejs/core/blob/main/.github/contributing.md), which contains pull request guidelines and information regarding build setup and high-level architecture. Other sub-project repositories may also contain its own contribution guide - please make sure to read them before submitting pull requests.
+Vue çekirdek deposunda, pull request yönergelerinin yanı sıra derleme ortamının kurulumu ve üst düzey mimari hakkında bilgiler içeren bir [katkı rehberi](https://github.com/vuejs/core/blob/main/.github/contributing.md) bulunur. Diğer alt proje depolarının da kendi katkı rehberleri olabilir. Lütfen pull request göndermeden önce bunları mutlaka okuyun.
 
-Bug fixes are welcome at any time. For new features, it is best to discuss the use case and implementation details first in the [RFC repo](https://github.com/vuejs/rfcs/discussions).
+Hata düzeltmelerine her zaman açığız. Yeni özelliklerde ise kullanım senaryosunu ve uygulama ayrıntılarını önce [RFC deposunda](https://github.com/vuejs/rfcs/discussions) tartışmak en iyisidir.
 
-### Share (and Build) Your Experience {#share-and-build-your-experience}
+### Deneyiminizi Paylaşın (ve Geliştirin) {#share-and-build-your-experience}
 
-Apart from answering questions and sharing resources in the forum and chat, there are a few other less obvious ways to share and expand what you know:
+Forumda ve sohbette soru yanıtlayıp kaynak paylaşmanın dışında, bilginizi paylaşmanın ve artırmanın ilk anda akla gelmeyen birkaç yolu daha var:
 
-- **Develop learning materials.** It's often said that the best way to learn is to teach. If there's something interesting you're doing with Vue, strengthen your expertise by writing a blog post, developing a workshop, or even publishing a gist that you share on social media.
-- **Watch a repo you care about.** This will send you notifications whenever there's activity in that repository, giving you insider knowledge about ongoing discussions and upcoming features. It's a fantastic way to build expertise so that you're eventually able to help address issues and pull requests.
+- **Öğrenme materyalleri hazırlayın.** Öğrenmenin en iyi yolunun öğretmek olduğu sık sık söylenir. Vue ile ilginç bir şey yapıyorsanız blog yazısı yazarak, atölye hazırlayarak, hatta sosyal medyada paylaşacağınız bir gist yayımlayarak uzmanlığınızı pekiştirin.
+- **Önemsediğiniz bir depoyu izleyin.** Depodaki her etkinlik için bildirim alırsınız. Böylece devam eden tartışmalar ve yakında eklenecek özellikler hakkında ilk elden bilgi edinirsiniz. Bir depoyu izlemek uzmanlık kazanmanın harika bir yoludur. Zamanla issue'ları ve pull request'leri değerlendirmeye de yardımcı olabilirsiniz.
 
-### Translate Docs {#translate-docs}
+### Dokümantasyonu Çevirin {#translate-docs}
 
-I hope that right now, you're reading this sentence in your preferred language. If not, would you like to help us get there?
+Umarım şu anda bu cümleyi tercih ettiğiniz dilde okuyorsunuzdur. Öyle değilse bu metni tercih ettiğiniz dile çevirmemize yardımcı olmak ister misiniz?
 
-See the [Translations guide](/translations/) for more details on how you can get involved.
+Nasıl katkıda bulunabileceğinizle ilgili ayrıntılar için [Çeviriye Yardım Edin!](/translations/) sayfasına bakın.
 
-### Become a Community Leader {#become-a-community-leader}
+### Topluluk Lideri Olun {#become-a-community-leader}
 
-There's a lot you can do to help Vue grow in your community:
+Vue'nun topluluğunuzda yaygınlaşmasına yardımcı olmak için yapabileceğiniz çok şey var:
 
-- **Present at your local meetup.** Whether it's giving a talk or running a workshop, you can bring a lot of value to your community by helping both new and experienced Vue developers continue to grow.
-- **Start your own meetup.** If there's not already a Vue meetup in your area, you can start your own! Use the [resources at events.vuejs.org](https://events.vuejs.org/resources/#getting-started) to help you succeed!
-- **Help meetup organizers.** There can never be too much help when it comes to running an event, so offer a hand to help out local organizers to help make every event a success.
+- **Yerel buluşmanızda sunum yapın.** İster konuşma yapın ister atölye düzenleyin, hem yeni hem de deneyimli Vue geliştiricilerinin kendilerini geliştirmelerine yardımcı olarak topluluğunuza büyük değer katabilirsiniz.
+- **Kendi buluşmanızı başlatın.** Bölgenizde henüz bir Vue buluşması yoksa kendiniz başlatabilirsiniz! Başarılı olmak için [events.vuejs.org'daki kaynaklardan](https://events.vuejs.org/resources/#getting-started) yararlanın!
+- **Buluşma düzenleyenlere yardım edin.** Etkinlik düzenlerken yardımın fazlası olmaz. Yerel organizatörlere el uzatarak her etkinliğin başarılı geçmesine destek olun.
 
-If you have any questions on how you can get more involved with your local Vue community, reach out on Twitter at [@vuejs_events](https://x.com/vuejs_events)!
+Yerel Vue topluluğunuza nasıl daha etkin katılabileceğinize dair sorularınız varsa Twitter'da [@vuejs_events](https://x.com/vuejs_events) hesabına yazın!

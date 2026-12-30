@@ -1,17 +1,17 @@
-# Reactivity API: Core {#reactivity-api-core}
+# Tepkisellik: Çekirdek {#reactivity-api-core}
 
-:::info See also
-To better understand the Reactivity APIs, it is recommended to read the following chapters in the guide:
+:::info Ayrıca bakınız
+Tepkisellik (reactivity) API'lerini daha iyi anlamak için rehberdeki şu bölümleri okumanız önerilir:
 
-- [Reactivity Fundamentals](/guide/essentials/reactivity-fundamentals) (with the API preference set to Composition API)
-- [Reactivity in Depth](/guide/extras/reactivity-in-depth)
+- [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) (API tercihini Composition API olarak ayarlayın)
+- [Derinlemesine Tepkisellik](/guide/extras/reactivity-in-depth)
   :::
 
 ## ref() {#ref}
 
-Takes an inner value and returns a reactive and mutable ref object, which has a single property `.value` that points to the inner value.
+Bir iç değer alır ve tepkisel, değiştirilebilir bir ref nesnesi döndürür. Bu nesnenin, iç değeri gösteren `.value` adlı tek bir özelliği vardır.
 
-- **Type**
+- **Tür**
 
   ```ts
   function ref<T>(value: T): Ref<UnwrapRef<T>>
@@ -21,15 +21,15 @@ Takes an inner value and returns a reactive and mutable ref object, which has a 
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The ref object is mutable - i.e. you can assign new values to `.value`. It is also reactive - i.e. any read operations to `.value` are tracked, and write operations will trigger associated effects.
+  Ref nesnesi değiştirilebilir, yani `.value` özelliğine yeni değerler atayabilirsiniz. Aynı zamanda tepkiseldir, yani `.value` üzerindeki tüm okuma işlemleri takip edilir ve yazma işlemleri ilişkili etkileri tetikler.
 
-  If an object is assigned as a ref's value, the object is made deeply reactive with [reactive()](#reactive). This also means if the object contains nested refs, they will be deeply unwrapped.
+  Bir ref'e nesne atarsanız bu nesne [reactive()](#reactive) ile derinlemesine tepkisel hâle getirilir. Nesnenin tüm düzeylerindeki ref'ler de otomatik olarak açılır.
 
-  To avoid the deep conversion, use [`shallowRef()`](./reactivity-advanced#shallowref) instead.
+  Derinlemesine dönüşümden kaçınmak için [`shallowRef()`](./reactivity-advanced#shallowref) kullanın.
 
-- **Example**
+- **Örnek**
 
   ```js
   const count = ref(0)
@@ -39,25 +39,25 @@ Takes an inner value and returns a reactive and mutable ref object, which has a 
   console.log(count.value) // 1
   ```
 
-- **See also**
-  - [Guide - Reactivity Fundamentals with `ref()`](/guide/essentials/reactivity-fundamentals#ref)
-  - [Guide - Typing `ref()`](/guide/typescript/composition-api#typing-ref) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - `ref()` ile Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals#ref)
+  - [Rehber - `ref()`'e Tür Verme](/guide/typescript/composition-api#typing-ref) <sup class="vt-badge ts" />
 
 ## computed() {#computed}
 
-Takes a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) and returns a readonly reactive [ref](#ref) object for the returned value from the getter. It can also take an object with `get` and `set` functions to create a writable ref object.
+Bir [getter fonksiyonu](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) alır ve getter'ın döndürdüğü değer için salt okunur, tepkisel bir [ref](#ref) nesnesi döndürür. Yazılabilir bir ref nesnesi oluşturmak için `get` ve `set` fonksiyonları olan bir nesne de alabilir.
 
-- **Type**
+- **Tür**
 
   ```ts
-  // read-only
+  // salt okunur
   function computed<T>(
     getter: (oldValue: T | undefined) => T,
-    // see "Computed Debugging" link below
+    // aşağıdaki "Hesaplanan Özelliklerde Hata Ayıklama" linkine bakın
     debuggerOptions?: DebuggerOptions
   ): Readonly<Ref<Readonly<T>>>
 
-  // writable
+  // yazılabilir
   function computed<T>(
     options: {
       get: (oldValue: T | undefined) => T
@@ -67,9 +67,9 @@ Takes a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScrip
   ): Ref<T>
   ```
 
-- **Example**
+- **Örnek**
 
-  Creating a readonly computed ref:
+  Salt okunur bir hesaplanan ref (computed ref) oluşturma:
 
   ```js
   const count = ref(1)
@@ -77,10 +77,10 @@ Takes a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScrip
 
   console.log(plusOne.value) // 2
 
-  plusOne.value++ // error
+  plusOne.value++ // hata
   ```
 
-  Creating a writable computed ref:
+  Yazılabilir bir hesaplanan ref oluşturma:
 
   ```js
   const count = ref(1)
@@ -95,7 +95,7 @@ Takes a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScrip
   console.log(count.value) // 0
   ```
 
-  Debugging:
+  Hata ayıklama:
 
   ```js
   const plusOne = computed(() => count.value + 1, {
@@ -108,74 +108,74 @@ Takes a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScrip
   })
   ```
 
-- **See also**
-  - [Guide - Computed Properties](/guide/essentials/computed)
-  - [Guide - Computed Debugging](/guide/extras/reactivity-in-depth#computed-debugging)
-  - [Guide - Typing `computed()`](/guide/typescript/composition-api#typing-computed) <sup class="vt-badge ts" />
-  - [Guide - Performance - Computed Stability](/guide/best-practices/performance#computed-stability)
+- **Ayrıca bakınız**
+  - [Rehber - Hesaplanan Özellikler](/guide/essentials/computed)
+  - [Rehber - Hesaplanan Özelliklerde Hata Ayıklama](/guide/extras/reactivity-in-depth#computed-debugging)
+  - [Rehber - `computed()`'a Tür Verme](/guide/typescript/composition-api#typing-computed) <sup class="vt-badge ts" />
+  - [Rehber - Performans - Hesaplanan Özelliklerin Kararlılığı](/guide/best-practices/performance#computed-stability)
 
 ## reactive() {#reactive}
 
-Returns a reactive proxy of the object.
+Nesnenin tepkisel bir proxy'sini döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function reactive<T extends object>(target: T): UnwrapNestedRefs<T>
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The reactive conversion is "deep": it affects all nested properties. A reactive object also deeply unwraps any properties that are [refs](#ref) while maintaining reactivity.
+  Tepkisel dönüşüm "derindir", yani iç içe tüm özellikleri etkiler. Tepkisel bir nesnede hangi düzeyde olursa olsun bir özelliğin değeri [ref](#ref) ise bu ref otomatik olarak açılır ve tepkisellik korunur.
 
-  It should also be noted that there is no ref unwrapping performed when the ref is accessed as an element of a reactive array or a native collection type like `Map`.
+  Ref'e tepkisel bir dizinin veya `Map` gibi yerel bir koleksiyon türünün öğesi olarak erişildiğinde ref'in otomatik olarak açılmadığını da unutmayın.
 
-  To avoid the deep conversion and only retain reactivity at the root level, use [shallowReactive()](./reactivity-advanced#shallowreactive) instead.
+  Derinlemesine dönüşümden kaçınmak ve tepkiselliği yalnızca kök düzeyinde korumak için [shallowReactive()](./reactivity-advanced#shallowreactive) kullanın.
 
-  The returned object and its nested objects are wrapped with [ES Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) and **not** equal to the original objects. It is recommended to work exclusively with the reactive proxy and avoid relying on the original object.
+  Döndürülen nesne ve içindeki nesneler [ES Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) ile sarmalanır ve orijinal nesnelere eşit **değildir**. Yalnızca tepkisel proxy ile çalışmanız ve orijinal nesneye bel bağlamaktan kaçınmanız önerilir.
 
-- **Example**
+- **Örnek**
 
-  Creating a reactive object:
+  Tepkisel bir nesne oluşturma:
 
   ```js
   const obj = reactive({ count: 0 })
   obj.count++
   ```
 
-  Ref unwrapping:
+  Ref'lerin otomatik olarak açılması:
 
   ```ts
   const count = ref(1)
   const obj = reactive({ count })
 
-  // ref will be unwrapped
+  // ref otomatik olarak açılır
   console.log(obj.count === count.value) // true
 
-  // it will update `obj.count`
+  // `obj.count` değerini günceller
   count.value++
   console.log(count.value) // 2
   console.log(obj.count) // 2
 
-  // it will also update `count` ref
+  // `count` ref'ini de günceller
   obj.count++
   console.log(obj.count) // 3
   console.log(count.value) // 3
   ```
 
-  Note that refs are **not** unwrapped when accessed as array or collection elements:
+  Dizi veya koleksiyon öğesi olarak erişildiğinde ref'lerin otomatik olarak **açılmadığına** dikkat edin:
 
   ```js
   const books = reactive([ref('Vue 3 Guide')])
-  // need .value here
+  // burada .value gerekir
   console.log(books[0].value)
 
   const map = reactive(new Map([['count', ref(0)]]))
-  // need .value here
+  // burada .value gerekir
   console.log(map.get('count').value)
   ```
 
-  When assigning a [ref](#ref) to a `reactive` property, that ref will also be automatically unwrapped:
+  Bir `reactive` özelliğine [ref](#ref) atadığınızda bu ref de otomatik olarak açılır:
 
   ```ts
   const count = ref(1)
@@ -187,15 +187,15 @@ Returns a reactive proxy of the object.
   console.log(obj.count === count.value) // true
   ```
 
-- **See also**
-  - [Guide - Reactivity Fundamentals](/guide/essentials/reactivity-fundamentals)
-  - [Guide - Typing `reactive()`](/guide/typescript/composition-api#typing-reactive) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals)
+  - [Rehber - `reactive()`'e Tür Verme](/guide/typescript/composition-api#typing-reactive) <sup class="vt-badge ts" />
 
 ## readonly() {#readonly}
 
-Takes an object (reactive or plain) or a [ref](#ref) and returns a readonly proxy to the original.
+Tepkisel bir nesne, düz bir nesne (plain object) veya bir [ref](#ref) alır ve aldığı değerin salt okunur bir proxy'sini döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   function readonly<T extends object>(
@@ -203,13 +203,13 @@ Takes an object (reactive or plain) or a [ref](#ref) and returns a readonly prox
   ): DeepReadonly<UnwrapNestedRefs<T>>
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  A readonly proxy is deep: any nested property accessed will be readonly as well. It also has the same ref-unwrapping behavior as `reactive()`, except the unwrapped values will also be made readonly.
+  Salt okunur proxy tüm düzeylerde geçerlidir. İç içe özelliklere eriştiğinizde bunlar da salt okunurdur. Ref'leri `reactive()` ile aynı şekilde otomatik olarak açar, ancak açılan değerler de salt okunur hâle getirilir.
 
-  To avoid the deep conversion, use [shallowReadonly()](./reactivity-advanced#shallowreadonly) instead.
+  Derinlemesine dönüşümden kaçınmak için [shallowReadonly()](./reactivity-advanced#shallowreadonly) kullanın.
 
-- **Example**
+- **Örnek**
 
   ```js
   const original = reactive({ count: 0 })
@@ -217,22 +217,22 @@ Takes an object (reactive or plain) or a [ref](#ref) and returns a readonly prox
   const copy = readonly(original)
 
   watchEffect(() => {
-    // works for reactivity tracking
+    // tepkisellik takibi çalışır
     console.log(copy.count)
   })
 
-  // mutating original will trigger watchers relying on the copy
+  // orijinali değiştirmek, kopyaya bağlı izleyicileri tetikler
   original.count++
 
-  // mutating the copy will fail and result in a warning
-  copy.count++ // warning!
+  // kopyayı değiştirme girişimi başarısız olur ve uyarı verir
+  copy.count++ // uyarı!
   ```
 
 ## watchEffect() {#watcheffect}
 
-Runs a function immediately while reactively tracking its dependencies and re-runs it whenever the dependencies are changed.
+Bir fonksiyonu, bağımlılıklarını tepkisel olarak takip ederek hemen çalıştırır ve bağımlılıklar her değiştiğinde yeniden çalıştırır.
 
-- **Type**
+- **Tür**
 
   ```ts
   function watchEffect(
@@ -243,92 +243,92 @@ Runs a function immediately while reactively tracking its dependencies and re-ru
   type OnCleanup = (cleanupFn: () => void) => void
 
   interface WatchEffectOptions {
-    flush?: 'pre' | 'post' | 'sync' // default: 'pre'
+    flush?: 'pre' | 'post' | 'sync' // varsayılan: 'pre'
     onTrack?: (event: DebuggerEvent) => void
     onTrigger?: (event: DebuggerEvent) => void
   }
 
   interface WatchHandle {
-    (): void // callable, same as `stop`
+    (): void // çağrılabilir, `stop` ile aynıdır
     pause: () => void
     resume: () => void
     stop: () => void
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The first argument is the effect function to be run. The effect function receives a function that can be used to register a cleanup callback. The cleanup callback will be called right before the next time the effect is re-run, and can be used to clean up invalidated side effects, e.g. a pending async request (see example below).
+  İlk argüman, çalıştırılacak etki fonksiyonudur (effect function). Etki fonksiyonu, temizleme callback'i kaydetmek için kullanılabilen bir fonksiyon alır. Temizleme callback'i, etki yeniden çalıştırılmadan hemen önce çağrılır. Geçerliliğini yitiren yan etkileri (side effect) temizlemek için bu callback'i kullanabilirsiniz. Örneğin henüz yanıt gelmemiş bir asenkron isteği iptal edebilirsiniz (aşağıdaki örneğe bakın).
 
-  The second argument is an optional options object that can be used to adjust the effect's flush timing or to debug the effect's dependencies.
+  İkinci argüman, etkinin çalışma zamanlamasını (flush timing) ayarlamak veya bağımlılıklarında hata ayıklamak için kullanılabilen isteğe bağlı bir seçenekler nesnesidir.
 
-  By default, watchers will run just prior to component rendering. Setting `flush: 'post'` will defer the watcher until after component rendering. See [Callback Flush Timing](/guide/essentials/watchers#callback-flush-timing) for more information. In rare cases, it might be necessary to trigger a watcher immediately when a reactive dependency changes, e.g. to invalidate a cache. This can be achieved using `flush: 'sync'`. However, this setting should be used with caution, as it can lead to problems with performance and data consistency if multiple properties are being updated at the same time.
+  İzleyiciler (watcher) varsayılan olarak bileşen render edilmeden hemen önce çalışır. `flush: 'post'` ayarını kullanırsanız izleyici bileşen render edildikten sonra çalışır. Daha fazla bilgi için [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) bölümüne bakın. Nadir durumlarda, örneğin bir önbelleği geçersiz kılmak için, tepkisel bir bağımlılık değiştiğinde izleyiciyi anında tetiklemek gerekebilir. Bunu `flush: 'sync'` ile yapabilirsiniz. Ancak bu ayar dikkatli kullanılmalıdır, çünkü birden fazla özellik aynı anda güncelleniyorsa performans ve veri tutarlılığı sorunlarına yol açabilir.
 
-  The return value is a handle function that can be called to stop the effect from running again.
+  Bir tanıtıcı fonksiyon (handle function) döndürür. Bu fonksiyonu çağırarak etkinin yeniden çalışmasını önleyebilirsiniz.
 
-- **Example**
+- **Örnek**
 
   ```js
   const count = ref(0)
 
   watchEffect(() => console.log(count.value))
-  // -> logs 0
+  // -> 0 yazdırır
 
   count.value++
-  // -> logs 1
+  // -> 1 yazdırır
   ```
 
-  Stopping the watcher:
+  İzleyiciyi durdurma:
 
   ```js
   const stop = watchEffect(() => {})
 
-  // when the watcher is no longer needed:
+  // izleyiciye artık ihtiyaç kalmadığında:
   stop()
   ```
 
-  Pausing / resuming the watcher: <sup class="vt-badge" data-text="3.5+" />
+  İzleyiciyi duraklatma / sürdürme: <sup class="vt-badge" data-text="3.5+" />
 
   ```js
   const { stop, pause, resume } = watchEffect(() => {})
 
-  // temporarily pause the watcher
+  // izleyiciyi geçici olarak duraklat
   pause()
 
-  // resume later
+  // daha sonra sürdür
   resume()
 
-  // stop
+  // durdur
   stop()
   ```
 
-  Side effect cleanup:
+  Yan etkileri temizleme:
 
   ```js
   watchEffect(async (onCleanup) => {
     const { response, cancel } = doAsyncWork(newId)
-    // `cancel` will be called if `id` changes, cancelling
-    // the previous request if it hasn't completed yet
+    // `id` değişirse `cancel` çağrılır. Önceki istek henüz
+    // tamamlanmadıysa iptal edilir
     onCleanup(cancel)
     data.value = await response
   })
   ```
 
-  Side effect cleanup in 3.5+:
+  3.5+ sürümlerinde yan etkileri temizleme:
 
   ```js
   import { onWatcherCleanup } from 'vue'
 
   watchEffect(async () => {
     const { response, cancel } = doAsyncWork(newId)
-    // `cancel` will be called if `id` changes, cancelling
-    // the previous request if it hasn't completed yet
+    // `id` değişirse `cancel` çağrılır. Önceki istek henüz
+    // tamamlanmadıysa iptal edilir
     onWatcherCleanup(cancel)
     data.value = await response
   })
   ```
 
-  Options:
+  Seçenekler:
 
   ```js
   watchEffect(() => {}, {
@@ -342,33 +342,33 @@ Runs a function immediately while reactively tracking its dependencies and re-ru
   })
   ```
 
-- **See also**
-  - [Guide - Watchers](/guide/essentials/watchers#watcheffect)
-  - [Guide - Watcher Debugging](/guide/extras/reactivity-in-depth#watcher-debugging)
+- **Ayrıca bakınız**
+  - [Rehber - İzleyiciler](/guide/essentials/watchers#watcheffect)
+  - [Rehber - İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging)
 
 ## watchPostEffect() {#watchposteffect}
 
-Alias of [`watchEffect()`](#watcheffect) with `flush: 'post'` option.
+`flush: 'post'` seçeneğiyle kullanılan [`watchEffect()`](#watcheffect) için takma addır (alias).
 
 ## watchSyncEffect() {#watchsynceffect}
 
-Alias of [`watchEffect()`](#watcheffect) with `flush: 'sync'` option.
+`flush: 'sync'` seçeneğiyle kullanılan [`watchEffect()`](#watcheffect) için takma addır.
 
 ## watch() {#watch}
 
-Watches one or more reactive data sources and invokes a callback function when the sources change.
+Bir veya daha fazla tepkisel veri kaynağını izler ve kaynaklar değiştiğinde bir callback fonksiyonu çağırır.
 
-- **Type**
+- **Tür**
 
   ```ts
-  // watching single source
+  // tek bir kaynağı izleme
   function watch<T>(
     source: WatchSource<T>,
     callback: WatchCallback<T>,
     options?: WatchOptions
   ): WatchHandle
 
-  // watching multiple sources
+  // birden fazla kaynağı izleme
   function watch<T>(
     sources: WatchSource<T>[],
     callback: WatchCallback<T[]>,
@@ -384,59 +384,59 @@ Watches one or more reactive data sources and invokes a callback function when t
   type WatchSource<T> =
     | Ref<T> // ref
     | (() => T) // getter
-    | (T extends object ? T : never) // reactive object
+    | (T extends object ? T : never) // tepkisel nesne
 
   interface WatchOptions extends WatchEffectOptions {
-    immediate?: boolean // default: false
-    deep?: boolean | number // default: false
-    flush?: 'pre' | 'post' | 'sync' // default: 'pre'
+    immediate?: boolean // varsayılan: false
+    deep?: boolean | number // varsayılan: false
+    flush?: 'pre' | 'post' | 'sync' // varsayılan: 'pre'
     onTrack?: (event: DebuggerEvent) => void
     onTrigger?: (event: DebuggerEvent) => void
-    once?: boolean // default: false (3.4+)
+    once?: boolean // varsayılan: false (3.4+)
   }
 
   interface WatchHandle {
-    (): void // callable, same as `stop`
+    (): void // çağrılabilir, `stop` ile aynıdır
     pause: () => void
     resume: () => void
     stop: () => void
   }
   ```
 
-  > Types are simplified for readability.
+  > Türler okunabilirlik için sadeleştirilmiştir.
 
-- **Details**
+- **Ayrıntılar**
 
-  `watch()` is lazy by default - i.e. the callback is only called when the watched source has changed.
+  `watch()` varsayılan olarak tembel (lazy) çalışır. Yani callback yalnızca izlenen kaynak değiştiğinde çağrılır.
 
-  The first argument is the watcher's **source**. The source can be one of the following:
+  İlk argüman, **izleme kaynağıdır** (watch source). Kaynak şunlardan biri olabilir:
 
-  - A getter function that returns a value
-  - A ref
-  - A reactive object
-  - ...or an array of the above.
+  - Bir değer döndüren getter fonksiyonu
+  - Bir ref
+  - Tepkisel bir nesne
+  - ...veya yukarıdakilerden oluşan bir dizi.
 
-  The second argument is the callback that will be called when the source changes. The callback receives three arguments: the new value, the old value, and a function for registering a side effect cleanup callback. The cleanup callback will be called right before the next time the effect is re-run, and can be used to clean up invalidated side effects, e.g. a pending async request.
+  İkinci argüman, kaynak değiştiğinde çağrılacak callback'tir. Callback üç argüman alır: yeni değer, eski değer ve yan etki temizleme callback'i kaydetmeye yarayan bir fonksiyon. Temizleme callback'i, etki yeniden çalıştırılmadan hemen önce çağrılır. Geçerliliğini yitiren yan etkileri temizlemek için bu callback'i kullanabilirsiniz. Örneğin henüz yanıt gelmemiş bir asenkron isteği iptal edebilirsiniz.
 
-  When watching multiple sources, the callback receives two arrays containing new / old values corresponding to the source array.
+  Birden fazla kaynak izlenirken callback, kaynak dizisine karşılık gelen yeni ve eski değerleri içeren iki dizi alır.
 
-  The third optional argument is an options object that supports the following options:
+  İsteğe bağlı üçüncü argüman, şu seçenekleri destekleyen bir seçenekler nesnesidir:
 
-  - **`immediate`**: trigger the callback immediately on watcher creation. Old value will be `undefined` on the first call.
-  - **`deep`**: force deep traversal of the source if it is an object, so that the callback fires on deep mutations. In 3.5+, this can also be a number indicating the max traversal depth. See [Deep Watchers](/guide/essentials/watchers#deep-watchers).
-  - **`flush`**: adjust the callback's flush timing. See [Callback Flush Timing](/guide/essentials/watchers#callback-flush-timing) and [`watchEffect()`](/api/reactivity-core#watcheffect).
-  - **`onTrack / onTrigger`**: debug the watcher's dependencies. See [Watcher Debugging](/guide/extras/reactivity-in-depth#watcher-debugging).
-  - **`once`**: (3.4+) run the callback only once. The watcher is automatically stopped after the first callback run.
+  - **`immediate`**: callback'i izleyici oluşturulur oluşturulmaz tetikler. İlk çağrıda eski değer `undefined` olur.
+  - **`deep`**: kaynak bir nesneyse nesnenin derinlemesine taranmasını sağlar. Böylece iç içe özelliklerdeki değişiklikler de callback'i tetikler. 3.5+ sürümlerinde bu, en fazla kaç düzey derine inileceğini belirten bir sayı da olabilir. Bkz. [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
+  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bkz. [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
+  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bkz. [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
+  - **`once`**: (3.4+) callback'i yalnızca bir kez çalıştırır. İzleyici, callback ilk kez çalıştıktan sonra otomatik olarak durdurulur.
 
-  Compared to [`watchEffect()`](#watcheffect), `watch()` allows us to:
+  [`watchEffect()`](#watcheffect) ile karşılaştırıldığında `watch()` şunları yapmamızı sağlar:
 
-  - Perform the side effect lazily;
-  - Be more specific about what state should trigger the watcher to re-run;
-  - Access both the previous and current value of the watched state.
+  - Yan etkiyi kaynak değişene kadar ertelemek,
+  - İzleyicinin yeniden çalışmasını hangi durum (state) değişikliklerinin tetikleyeceğini daha kesin olarak belirlemek,
+  - İzlenen durumun hem önceki hem de şimdiki değerine erişmek.
 
-- **Example**
+- **Örnek**
 
-  Watching a getter:
+  Bir getter'ı izleme:
 
   ```js
   const state = reactive({ count: 0 })
@@ -448,7 +448,7 @@ Watches one or more reactive data sources and invokes a callback function when t
   )
   ```
 
-  Watching a ref:
+  Bir ref'i izleme:
 
   ```js
   const count = ref(0)
@@ -457,7 +457,7 @@ Watches one or more reactive data sources and invokes a callback function when t
   })
   ```
 
-  When watching multiple sources, the callback receives arrays containing new / old values corresponding to the source array:
+  Birden fazla kaynak izlenirken callback, kaynak dizisine karşılık gelen yeni ve eski değerleri içeren diziler alır:
 
   ```js
   watch([fooRef, barRef], ([foo, bar], [prevFoo, prevBar]) => {
@@ -465,7 +465,7 @@ Watches one or more reactive data sources and invokes a callback function when t
   })
   ```
 
-  When using a getter source, the watcher only fires if the getter's return value has changed. If you want the callback to fire even on deep mutations, you need to explicitly force the watcher into deep mode with `{ deep: true }`. Note in deep mode, the new value and the old will be the same object if the callback was triggered by a deep mutation:
+  Kaynak olarak getter kullanıldığında izleyici yalnızca getter'ın dönüş değeri değiştiyse çalışır. Callback'in iç içe özellikler değiştiğinde de çalışmasını istiyorsanız `{ deep: true }` ile izleyiciyi açıkça derin moda geçirmeniz gerekir. Derin modda, callback'i iç içe bir özellikteki değişiklik tetiklediyse yeni değer ile eski değerin aynı nesne olacağını unutmayın:
 
   ```js
   const state = reactive({ count: 0 })
@@ -478,16 +478,16 @@ Watches one or more reactive data sources and invokes a callback function when t
   )
   ```
 
-  When directly watching a reactive object, the watcher is automatically in deep mode:
+  Tepkisel bir nesne doğrudan izlendiğinde izleyici otomatik olarak derin modda olur:
 
   ```js
   const state = reactive({ count: 0 })
   watch(state, () => {
-    /* triggers on deep mutation to state */
+    /* state içindeki özellikler değiştiğinde tetiklenir */
   })
   ```
 
-  `watch()` shares the same flush timing and debugging options with [`watchEffect()`](#watcheffect):
+  `watch()`, çalışma zamanlaması ve hata ayıklama için [`watchEffect()`](#watcheffect) ile aynı seçenekleri kullanır:
 
   ```js
   watch(source, callback, {
@@ -501,43 +501,43 @@ Watches one or more reactive data sources and invokes a callback function when t
   })
   ```
 
-  Stopping the watcher:
+  İzleyiciyi durdurma:
 
   ```js
   const stop = watch(source, callback)
 
-  // when the watcher is no longer needed:
+  // izleyiciye artık ihtiyaç kalmadığında:
   stop()
   ```
 
-  Pausing / resuming the watcher: <sup class="vt-badge" data-text="3.5+" />
+  İzleyiciyi duraklatma / sürdürme: <sup class="vt-badge" data-text="3.5+" />
 
   ```js
   const { stop, pause, resume } = watch(() => {})
 
-  // temporarily pause the watcher
+  // izleyiciyi geçici olarak duraklat
   pause()
 
-  // resume later
+  // daha sonra sürdür
   resume()
 
-  // stop
+  // durdur
   stop()
   ```
 
-  Side effect cleanup:
+  Yan etkileri temizleme:
 
   ```js
   watch(id, async (newId, oldId, onCleanup) => {
     const { response, cancel } = doAsyncWork(newId)
-    // `cancel` will be called if `id` changes, cancelling
-    // the previous request if it hasn't completed yet
+    // `id` değişirse `cancel` çağrılır. Önceki istek henüz
+    // tamamlanmadıysa iptal edilir
     onCleanup(cancel)
     data.value = await response
   })
   ```
 
-  Side effect cleanup in 3.5+:
+  3.5+ sürümlerinde yan etkileri temizleme:
 
   ```js
   import { onWatcherCleanup } from 'vue'
@@ -549,16 +549,16 @@ Watches one or more reactive data sources and invokes a callback function when t
   })
   ```
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Guide - Watchers](/guide/essentials/watchers)
-  - [Guide - Watcher Debugging](/guide/extras/reactivity-in-depth#watcher-debugging)
+  - [Rehber - İzleyiciler](/guide/essentials/watchers)
+  - [Rehber - İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging)
 
 ## onWatcherCleanup() <sup class="vt-badge" data-text="3.5+" /> {#onwatchercleanup}
 
-Register a cleanup function to be executed when the current watcher is about to re-run. Can only be called during the synchronous execution of a `watchEffect` effect function or `watch` callback function (i.e. it cannot be called after an `await` statement in an async function.)
+Geçerli izleyici yeniden çalışmadan hemen önce çağrılacak bir temizleme fonksiyonu (cleanup function) kaydeder. Yalnızca bir `watchEffect` etki fonksiyonunun veya `watch` callback fonksiyonunun senkron çalışması sırasında çağrılabilir (yani asenkron bir fonksiyonda `await` deyiminden sonra çağrılamaz).
 
-- **Type**
+- **Tür**
 
   ```ts
   function onWatcherCleanup(
@@ -567,15 +567,15 @@ Register a cleanup function to be executed when the current watcher is about to 
   ): void
   ```
 
-- **Example**
+- **Örnek**
 
   ```ts
   import { watch, onWatcherCleanup } from 'vue'
 
   watch(id, (newId) => {
     const { response, cancel } = doAsyncWork(newId)
-    // `cancel` will be called if `id` changes, cancelling
-    // the previous request if it hasn't completed yet
+    // `id` değişirse `cancel` çağrılır. Önceki istek henüz
+    // tamamlanmadıysa iptal edilir
     onWatcherCleanup(cancel)
   })
   ```

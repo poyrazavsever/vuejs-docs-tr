@@ -1,10 +1,10 @@
-# Composition API: Helpers {#composition-api-helpers}
+# Composition API: Yardımcılar {#composition-api-helpers}
 
 ## useAttrs() {#useattrs}
 
-Returns the `attrs` object from the [Setup Context](/api/composition-api-setup#setup-context), which includes the [fallthrough attributes](/guide/components/attrs#fallthrough-attributes) of the current component. This is intended to be used in `<script setup>` where the setup context object is not available.
+[Setup bağlamındaki](/api/composition-api-setup#setup-context) `attrs` nesnesini döndürür. Bu nesne, geçerli bileşenin [aktarılan niteliklerini](/guide/components/attrs#fallthrough-attributes) (fallthrough attribute) içerir. `useAttrs()`, setup bağlamı (setup context) nesnesinin bulunmadığı `<script setup>` içinde kullanılmak üzere tasarlanmıştır.
 
-- **Type**
+- **Tür**
 
   ```ts
   function useAttrs(): Record<string, unknown>
@@ -12,11 +12,11 @@ Returns the `attrs` object from the [Setup Context](/api/composition-api-setup#s
 
 ## useSlots() {#useslots}
 
-Returns the `slots` object from the [Setup Context](/api/composition-api-setup#setup-context), which includes parent passed slots as callable functions that return Virtual DOM nodes. This is intended to be used in `<script setup>` where the setup context object is not available.
+[Setup bağlamındaki](/api/composition-api-setup#setup-context) `slots` nesnesini döndürür. Üst bileşenin ilettiği slot'lar bu nesnede fonksiyon olarak yer alır. Bu fonksiyonları çağırdığınızda sanal DOM düğümleri döner. `useSlots()`, setup bağlamı nesnesinin bulunmadığı `<script setup>` içinde kullanılmak üzere tasarlanmıştır.
 
-If using TypeScript, [`defineSlots()`](/api/sfc-script-setup#defineslots) should be preferred instead.
+TypeScript kullanıyorsanız bunun yerine [`defineSlots()`](/api/sfc-script-setup#defineslots) kullanmayı tercih etmelisiniz.
 
-- **Type**
+- **Tür**
 
   ```ts
   function useSlots(): Record<string, (...args: any[]) => VNode[]>
@@ -24,11 +24,11 @@ If using TypeScript, [`defineSlots()`](/api/sfc-script-setup#defineslots) should
 
 ## useModel() {#usemodel}
 
-This is the underlying helper that powers [`defineModel()`](/api/sfc-script-setup#definemodel). If using `<script setup>`, `defineModel()` should be preferred instead.
+[`defineModel()`](/api/sfc-script-setup#definemodel) makrosunun arka planda kullandığı yardımcıdır. `<script setup>` kullanıyorsanız bunun yerine `defineModel()` kullanmayı tercih etmelisiniz.
 
-- Only available in 3.4+
+- Yalnızca 3.4+ sürümlerinde kullanılabilir
 
-- **Type**
+- **Tür**
 
   ```ts
   function useModel(
@@ -48,7 +48,7 @@ This is the underlying helper that powers [`defineModel()`](/api/sfc-script-setu
   ]
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
@@ -61,21 +61,21 @@ This is the underlying helper that powers [`defineModel()`](/api/sfc-script-setu
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  `useModel()` can be used in non-SFC components, e.g. when using raw `setup()` function. It expects the `props` object as the first argument, and the model name as the second argument. The optional third argument can be used to declare custom getter and setter for the resulting model ref. Note that unlike `defineModel()`, you are responsible for declaring the props and emits yourself.
+  Tek Dosyalı Bileşen (SFC) biçiminde yazılmayan bileşenlerde, örneğin doğrudan `setup()` fonksiyonunu kullanırken `useModel()` çağırabilirsiniz. `useModel()` ilk argüman olarak `props` nesnesini, ikinci argüman olarak model adını bekler. Döndürülen model ref'i için özel getter ve setter tanımlamak isterseniz isteğe bağlı üçüncü argümanı kullanabilirsiniz. `defineModel()` makrosundan farklı olarak `useModel()` kullanırken prop'ları ve emit'leri kendiniz tanımlamanız gerektiğini unutmayın.
 
 ## useTemplateRef() <sup class="vt-badge" data-text="3.5+" /> {#usetemplateref}
 
-Returns a shallow ref whose value will be synced with the template element or component with a matching ref attribute.
+Sığ bir ref (shallow ref) döndürür. Bu ref'in değeri, şablonda `ref` niteliği verilen anahtarla eşleşen element veya bileşenle eşitlenir.
 
-- **Type**
+- **Tür**
 
   ```ts
   function useTemplateRef<T>(key: string): Readonly<ShallowRef<T | null>>
   ```
 
-- **Example**
+- **Örnek**
 
   ```vue
   <script setup>
@@ -93,22 +93,22 @@ Returns a shallow ref whose value will be synced with the template element or co
   </template>
   ```
 
-- **See also**
-  - [Guide - Template Refs](/guide/essentials/template-refs)
-  - [Guide - Typing Template Refs](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
-  - [Guide - Typing Component Template Refs](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
+- **Ayrıca bakınız**
+  - [Rehber - Şablon Ref'leri](/guide/essentials/template-refs)
+  - [Rehber - Şablon Ref'lerine Tür Verme](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
+  - [Rehber - Bileşen Şablon Ref'lerine Tür Verme](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
 
 ## useId() <sup class="vt-badge" data-text="3.5+" /> {#useid}
 
-Used to generate unique-per-application IDs for accessibility attributes or form elements.
+Erişilebilirlik (accessibility) nitelikleri veya form elementleri için uygulama genelinde benzersiz ID'ler oluşturmak amacıyla kullanılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   function useId(): string
   ```
 
-- **Example**
+- **Örnek**
 
   ```vue
   <script setup>
@@ -125,14 +125,14 @@ Used to generate unique-per-application IDs for accessibility attributes or form
   </template>
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  IDs generated by `useId()` are unique-per-application. It can be used to generate IDs for form elements and accessibility attributes. Multiple calls in the same component will generate different IDs; multiple instances of the same component calling `useId()` will also have different IDs.
+  `useId()` ile oluşturulan ID'ler uygulama genelinde benzersizdir. Form elementleri ve erişilebilirlik nitelikleri için `useId()` ile ID oluşturabilirsiniz. Aynı bileşende `useId()` her çağrıldığında farklı bir ID oluşturur. Aynı bileşenin birden fazla örneği (instance) `useId()` çağırdığında da her örnek farklı bir ID alır.
 
-  IDs generated by `useId()` are also guaranteed to be stable across the server and client renders, so they can be used in SSR applications without leading to hydration mismatches.
+  `useId()` ile oluşturulan ID'lerin sunucu ve istemci render'ları arasında değişmeyeceği de garanti edilir. Bu nedenle sunucu tarafında render etme (SSR) kullanan uygulamalarda hydration uyuşmazlığına yol açmadan kullanılabilirler.
 
-  If you have more than one Vue application instance of the same page, you can avoid ID conflicts by giving each app an ID prefix via [`app.config.idPrefix`](/api/application#app-config-idprefix).
+  Aynı sayfada birden fazla Vue uygulama örneğiniz varsa [`app.config.idPrefix`](/api/application#app-config-idprefix) ile her uygulamaya bir ID ön eki (prefix) vererek ID çakışmalarını önleyebilirsiniz.
 
-  :::warning Caution
-  `useId()` should not be called inside a `computed()` property as it may cause instance conflicts. Instead, declare the ID outside of `computed()` and reference it within the computed function.
+  :::warning Dikkat
+  `useId()`, örnek çakışmalarına neden olabileceği için bir `computed()` özelliğinin içinde çağrılmamalıdır. Bunun yerine ID'yi `computed()` dışında tanımlayın ve hesaplama fonksiyonunun içinde ona başvurun.
   :::

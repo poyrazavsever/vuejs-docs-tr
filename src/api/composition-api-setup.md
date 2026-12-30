@@ -1,17 +1,17 @@
 # Composition API: setup() {#composition-api-setup}
 
-## Basic Usage {#basic-usage}
+## Temel Kullanım {#basic-usage}
 
-The `setup()` hook serves as the entry point for Composition API usage in components in the following cases:
+Aşağıdaki durumlarda bir bileşende Composition API'yi kullanmaya `setup()` kancasıyla başlarsınız:
 
-1. Using Composition API without a build step;
-2. Integrating with Composition-API-based code in an Options API component.
+1. Composition API'yi derleme adımı (build step) olmadan kullanırken.
+2. Bir Options API bileşenine Composition API tabanlı kod entegre ederken.
 
-:::info Note
-If you are using Composition API with Single-File Components, [`<script setup>`](/api/sfc-script-setup) is strongly recommended for a more succinct and ergonomic syntax.
+:::info Not
+Composition API'yi Tek Dosyalı Bileşenlerle (SFC) kullanıyorsanız daha kısa ve kullanışlı bir söz dizimi için [`<script setup>`](/api/sfc-script-setup) kullanmanızı özellikle öneririz.
 :::
 
-We can declare reactive state using [Reactivity APIs](./reactivity-core) and expose them to the template by returning an object from `setup()`. The properties on the returned object will also be made available on the component instance (if other options are used):
+[Tepkisellik API'lerini](./reactivity-core) kullanarak tepkisel durum (state) tanımlayabilir ve `setup()` fonksiyonundan bir nesne döndürerek bu durumu şablonun kullanımına açabiliriz. Başka seçenekler de kullanıyorsanız döndürülen nesnenin özelliklerine bileşen örneği (instance) üzerinden de erişebilirsiniz:
 
 ```vue
 <script>
@@ -21,7 +21,7 @@ export default {
   setup() {
     const count = ref(0)
 
-    // expose to template and other options API hooks
+    // şablonun ve diğer Options API kancalarının kullanımına aç
     return {
       count
     }
@@ -38,15 +38,15 @@ export default {
 </template>
 ```
 
-[refs](/api/reactivity-core#ref) returned from `setup` are [automatically shallow unwrapped](/guide/essentials/reactivity-fundamentals#deep-reactivity) when accessed in the template so you do not need to use `.value` when accessing them. They are also unwrapped in the same way when accessed on `this`.
+`setup` fonksiyonunun döndürdüğü [ref'lere](/api/reactivity-core#ref) şablonda eriştiğinizde [yalnızca üst düzeydeki ref'ler otomatik olarak açılır](/guide/essentials/reactivity-fundamentals#deep-reactivity). Bu nedenle bu ref'lere erişirken `.value` kullanmanız gerekmez. `this` üzerinden eriştiğinizde de aynı şekilde açılırlar.
 
-`setup()` itself does not have access to the component instance - `this` will have a value of `undefined` inside `setup()`. You can access Composition-API-exposed values from Options API, but not the other way around.
+`setup()` fonksiyonunun kendisi bileşen örneğine erişemez: `this`, `setup()` içinde `undefined` değerindedir. Composition API'nin dışa açtığı değerlere Options API'den erişebilirsiniz, ancak bunun tersi mümkün değildir.
 
-`setup()` should return an object _synchronously_. The only case when `async setup()` can be used is when the component is a descendant of a [Suspense](../guide/built-ins/suspense) component.
+`setup()` bir nesneyi _senkron olarak_ döndürmelidir. `async setup()` yalnızca bileşen bir [Suspense](../guide/built-ins/suspense) bileşeninin alt ağacında yer alıyorsa kullanılabilir.
 
-## Accessing Props {#accessing-props}
+## Prop'lara Erişme {#accessing-props}
 
-The first argument in the `setup` function is the `props` argument. Just as you would expect in a standard component, `props` inside of a `setup` function are reactive and will be updated when new props are passed in.
+`setup` fonksiyonunun ilk argümanı `props` nesnesidir. Standart bir bileşende olduğu gibi `setup` fonksiyonu içinde de `props` tepkiseldir ve yeni prop'lar iletildiğinde güncellenir.
 
 ```js
 export default {
@@ -59,49 +59,49 @@ export default {
 }
 ```
 
-Note that if you destructure the `props` object, the destructured variables will lose reactivity. It is therefore recommended to always access props in the form of `props.xxx`.
+`props` nesnesine yapı bozumu (destructure) uygularsanız elde edilen değişkenlerin tepkiselliğini (reactivity) kaybedeceğini unutmayın. Bu nedenle prop'lara her zaman `props.xxx` biçiminde erişmeniz önerilir.
 
-If you really need to destructure the props, or need to pass a prop into an external function while retaining reactivity, you can do so with the [toRefs()](./reactivity-utilities#torefs) and [toRef()](/api/reactivity-utilities#toref) utility APIs:
+Prop'lara gerçekten yapı bozumu uygulamanız veya bir prop'u tepkiselliğini koruyarak harici bir fonksiyona vermeniz gerekiyorsa bunu [toRefs()](./reactivity-utilities#torefs) ve [toRef()](/api/reactivity-utilities#toref) yardımcı API'leriyle yapabilirsiniz:
 
 ```js
 import { toRefs, toRef } from 'vue'
 
 export default {
   setup(props) {
-    // turn `props` into an object of refs, then destructure
+    // `props`'u ref'lerden oluşan bir nesneye dönüştür, ardından yapı bozumu uygula
     const { title } = toRefs(props)
-    // `title` is a ref that tracks `props.title`
+    // `title`, `props.title` değerini takip eden bir ref'tir
     console.log(title.value)
 
-    // OR, turn a single property on `props` into a ref
+    // VEYA `props` üzerindeki tek bir özelliği ref'e dönüştür
     const title = toRef(props, 'title')
   }
 }
 ```
 
-## Setup Context {#setup-context}
+## Setup Bağlamı {#setup-context}
 
-The second argument passed to the `setup` function is a **Setup Context** object. The context object exposes other values that may be useful inside `setup`:
+`setup` fonksiyonuna verilen ikinci argüman bir **setup bağlamı (setup context)** nesnesidir. Bağlam nesnesi, `setup` içinde yararlı olabilecek diğer değerleri dışa açar:
 
 ```js
 export default {
   setup(props, context) {
-    // Attributes (Non-reactive object, equivalent to $attrs)
+    // Nitelikler (tepkisel olmayan nesne, $attrs ile eş değer)
     console.log(context.attrs)
 
-    // Slots (Non-reactive object, equivalent to $slots)
+    // Slot'lar (tepkisel olmayan nesne, $slots ile eş değer)
     console.log(context.slots)
 
-    // Emit events (Function, equivalent to $emit)
+    // Olay emit etme (fonksiyon, $emit ile eş değer)
     console.log(context.emit)
 
-    // Expose public properties (Function)
+    // Herkese açık özellikleri dışa açma (fonksiyon)
     console.log(context.expose)
   }
 }
 ```
 
-The context object is not reactive and can be safely destructured:
+Bağlam nesnesi tepkisel olmadığı için bu nesneye güvenle yapı bozumu uygulayabilirsiniz:
 
 ```js
 export default {
@@ -111,30 +111,30 @@ export default {
 }
 ```
 
-`attrs` and `slots` are stateful objects that are always updated when the component itself is updated. This means you should avoid destructuring them and always reference properties as `attrs.x` or `slots.x`. Also note that, unlike `props`, the properties of `attrs` and `slots` are **not** reactive. If you intend to apply side effects based on changes to `attrs` or `slots`, you should do so inside an `onBeforeUpdate` lifecycle hook.
+`attrs` ve `slots` durum tutan nesnelerdir. Bileşen her güncellendiğinde bu nesneler de güncellenir. Bu nedenle bu nesnelere yapı bozumu uygulamaktan kaçınmalı ve özelliklerine her zaman `attrs.x` veya `slots.x` biçiminde erişmelisiniz. Şunu da unutmayın: `props` nesnesinin özellikleri tepkiseldir, ancak `attrs` ve `slots` nesnelerinin özellikleri tepkisel **değildir**. `attrs` veya `slots` nesnesindeki değişikliklere bağlı olarak bir yan etki (side effect) oluşturmak istiyorsanız bunu `onBeforeUpdate` yaşam döngüsü kancası (lifecycle hook) içinde yapmalısınız.
 
-### Exposing Public Properties {#exposing-public-properties}
+### Herkese Açık Özellikleri Dışa Açma {#exposing-public-properties}
 
-`expose` is a function that can be used to explicitly limit the properties exposed when the component instance is accessed by a parent component via [template refs](/guide/essentials/template-refs#ref-on-component):
+Üst bileşen, bileşen örneğine [şablon ref'leri](/guide/essentials/template-refs#ref-on-component) aracılığıyla eriştiğinde hangi özellikleri görebileceğini `expose` fonksiyonuyla açıkça sınırlayabilirsiniz:
 
 ```js{5,10}
 export default {
   setup(props, { expose }) {
-    // make the instance "closed" -
-    // i.e. do not expose anything to the parent
+    // örneği "kapalı" hâle getir,
+    // yani hiçbir özelliği üst bileşenin kullanımına açma
     expose()
 
     const publicCount = ref(0)
     const privateCount = ref(0)
-    // selectively expose local state
+    // yerel durumun yalnızca seçtiğin kısmını dışa aç
     expose({ count: publicCount })
   }
 }
 ```
 
-## Usage with Render Functions {#usage-with-render-functions}
+## Render Fonksiyonlarıyla Kullanım {#usage-with-render-functions}
 
-`setup` can also return a [render function](/guide/extras/render-function) which can directly make use of the reactive state declared in the same scope:
+`setup`, aynı kapsamda tanımlanan tepkisel durumu doğrudan kullanabilen bir [render fonksiyonu](/guide/extras/render-function) da döndürebilir:
 
 ```js{6}
 import { h, ref } from 'vue'
@@ -147,9 +147,9 @@ export default {
 }
 ```
 
-Returning a render function prevents us from returning anything else. Internally that shouldn't be a problem, but it can be problematic if we want to expose methods of this component to the parent component via template refs.
+Bir render fonksiyonu (render function) döndürdüğümüzde başka bir şey döndüremeyiz. Bu durum bileşenin kendi içinde sorun yaratmamalıdır. Ancak bileşenin metotlarını şablon ref'leri (template ref) aracılığıyla üst bileşenin kullanımına açmak istiyorsak sorun yaratabilir.
 
-We can solve this problem by calling [`expose()`](#exposing-public-properties):
+Bu sorunu [`expose()`](#exposing-public-properties) fonksiyonunu çağırarak çözebiliriz:
 
 ```js{8-10}
 import { h, ref } from 'vue'
@@ -168,4 +168,4 @@ export default {
 }
 ```
 
-The `increment` method would then be available in the parent component via a template ref.
+Böylece `increment` metodu, üst bileşende bir şablon ref'i aracılığıyla kullanılabilir.

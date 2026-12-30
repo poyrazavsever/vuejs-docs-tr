@@ -1,16 +1,16 @@
-# Component Instance {#component-instance}
+# Bileşen Örneği {#component-instance}
 
 :::info
-This page documents the built-in properties and methods exposed on the component public instance, i.e. `this`.
+Bu sayfada bileşenin herkese açık örneği (instance) olan `this` üzerinden erişebileceğiniz yerleşik özellikler ve metotlar açıklanır.
 
-All properties listed on this page are readonly (except nested properties in `$data`).
+Bu sayfada listelenen tüm özellikler salt okunurdur (`$data` içindeki iç içe özellikler hariç).
 :::
 
 ## $data {#data}
 
-The object returned from the [`data`](./options-state#data) option, made reactive by the component. The component instance proxies access to the properties on its data object.
+[`data`](./options-state#data) seçeneğinden döndürülen ve bileşenin tepkisel hâle getirdiği nesne. Bileşen örneği, veri nesnesindeki özelliklere erişim için proxy görevi görür.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -20,9 +20,9 @@ The object returned from the [`data`](./options-state#data) option, made reactiv
 
 ## $props {#props}
 
-An object representing the component's current, resolved props.
+Bileşenin güncel ve çözümlenmiş prop'larını temsil eden nesne.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -30,15 +30,15 @@ An object representing the component's current, resolved props.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Only props declared via the [`props`](./options-state#props) option will be included. The component instance proxies access to the properties on its props object.
+  Yalnızca [`props`](./options-state#props) seçeneğiyle tanımlanan prop'ları içerir. Bileşen örneği, prop nesnesindeki özelliklere erişim için proxy görevi görür.
 
 ## $el {#el}
 
-The root DOM node that the component instance is managing.
+Bileşen örneğinin yönettiği kök DOM düğümü.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -46,23 +46,23 @@ The root DOM node that the component instance is managing.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  `$el` will be `undefined` until the component is [mounted](./options-lifecycle#mounted).
+  `$el`, bileşen [mount edilene](./options-lifecycle#mounted) kadar `undefined` olur.
 
-  - For components with a single root element, `$el` will point to that element.
-  - For components with text root, `$el` will point to the text node.
-  - For components with multiple root nodes, `$el` will be the placeholder DOM node that Vue uses to keep track of the component's position in the DOM (a text node, or a comment node in SSR hydration mode).
+  - Tek kök elementi olan bileşenlerde `$el` bu elementi işaret eder.
+  - Kökü metin olan bileşenlerde `$el` metin düğümünü işaret eder.
+  - Birden fazla kök düğümü olan bileşenlerde `$el`, Vue'nun bileşenin DOM'daki konumunu takip etmek için kullandığı yer tutucu DOM düğümüdür. Bu düğüm normalde bir metin düğümüdür. Sunucu tarafında render etme (SSR) sonrasında hydration modunda ise bir yorum düğümüdür.
 
   :::tip
-  For consistency, it is recommended to use [template refs](/guide/essentials/template-refs) for direct access to elements instead of relying on `$el`.
+  Tutarlılık için elementlere doğrudan erişirken `$el` yerine [şablon ref'lerini](/guide/essentials/template-refs) (template ref) kullanmanız önerilir.
   :::
 
 ## $options {#options}
 
-The resolved component options used for instantiating the current component instance.
+Geçerli bileşen örneğini oluşturmak için kullanılan çözümlenmiş bileşen seçenekleri.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -70,15 +70,15 @@ The resolved component options used for instantiating the current component inst
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The `$options` object exposes the resolved options for the current component and is the merge result of these possible sources:
+  `$options` nesnesi, geçerli bileşenin çözümlenmiş seçeneklerini sunar ve şu olası kaynakların birleştirilmesiyle oluşur:
 
-  - Global mixins
-  - Component `extends` base
-  - Component mixins
+  - Global mixin'ler
+  - Bileşenin `extends` ile genişlettiği temel bileşen
+  - Bileşen mixin'leri
 
-  It is typically used to support custom component options:
+  Genellikle özel bileşen seçeneklerini desteklemek için kullanılır:
 
   ```js
   const app = createApp({
@@ -89,13 +89,13 @@ The resolved component options used for instantiating the current component inst
   })
   ```
 
-- **See also** [`app.config.optionMergeStrategies`](/api/application#app-config-optionmergestrategies)
+- **Ayrıca bakınız** [`app.config.optionMergeStrategies`](/api/application#app-config-optionmergestrategies)
 
 ## $parent {#parent}
 
-The parent instance, if the current instance has one. It will be `null` for the root instance itself.
+Varsa geçerli örneğin üst örneği. Kök örnek için bu değer `null` olur.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -105,9 +105,9 @@ The parent instance, if the current instance has one. It will be `null` for the 
 
 ## $root {#root}
 
-The root component instance of the current component tree. If the current instance has no parents this value will be itself.
+Geçerli bileşen ağacının kök bileşen örneği. Geçerli örneğin üst örneği yoksa bu değer örneğin kendisidir.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -117,9 +117,9 @@ The root component instance of the current component tree. If the current instan
 
 ## $slots {#slots}
 
-An object representing the [slots](/guide/components/slots) passed by the parent component.
+Üst bileşenin aktardığı [slot'ları](/guide/components/slots) temsil eden nesne.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -129,21 +129,21 @@ An object representing the [slots](/guide/components/slots) passed by the parent
   type Slot = (...args: any[]) => VNode[]
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Typically used when manually authoring [render functions](/guide/extras/render-function), but can also be used to detect whether a slot is present.
+  Genellikle [render fonksiyonlarını](/guide/extras/render-function) (render function) elle yazarken kullanılır, ancak bir slot'un var olup olmadığını anlamak için de kullanılabilir.
 
-  Each slot is exposed on `this.$slots` as a function that returns an array of vnodes under the key corresponding to that slot's name. The default slot is exposed as `this.$slots.default`.
+  `this.$slots` nesnesinde her slot'un adı bir anahtardır. Bu anahtarın değeri, bir vnode dizisi döndüren fonksiyondur. Varsayılan slot'a `this.$slots.default` ile erişirsiniz.
 
-  If a slot is a [scoped slot](/guide/components/slots#scoped-slots), arguments passed to the slot functions are available to the slot as its slot props.
+  Bir [kapsamlı slot](/guide/components/slots#scoped-slots) (scoped slot), fonksiyonuna aktarılan argümanları slot prop'ları olarak kullanabilir.
 
-- **See also** [Render Functions - Rendering Slots](/guide/extras/render-function#rendering-slots)
+- **Ayrıca bakınız** [Render Fonksiyonları ve JSX - Slot'ları Render Etme](/guide/extras/render-function#rendering-slots)
 
 ## $refs {#refs}
 
-An object of DOM elements and component instances, registered via [template refs](/guide/essentials/template-refs).
+[Şablon ref'leri](/guide/essentials/template-refs) aracılığıyla kaydedilen DOM elementlerini ve bileşen örneklerini içeren nesne.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -151,16 +151,16 @@ An object of DOM elements and component instances, registered via [template refs
   }
   ```
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Template refs](/guide/essentials/template-refs)
-  - [Special Attributes - ref](./built-in-special-attributes.md#ref)
+  - [Şablon Ref'leri](/guide/essentials/template-refs)
+  - [Özel Nitelikler - ref](./built-in-special-attributes.md#ref)
 
 ## $attrs {#attrs}
 
-An object that contains the component's fallthrough attributes.
+Bileşenin aktarılan niteliklerini (fallthrough attribute) içeren nesne.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -168,21 +168,21 @@ An object that contains the component's fallthrough attributes.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  [Fallthrough Attributes](/guide/components/attrs) are attributes and event handlers passed by the parent component, but not declared as a prop or an emitted event by the child.
+  [Aktarılan nitelikler](/guide/components/attrs), üst bileşenin aktardığı ancak alt bileşenin prop veya emit edeceği olay olarak tanımlamadığı nitelikler ve olay işleyicileridir.
 
-  By default, everything in `$attrs` will be automatically inherited on the component's root element if there is only a single root element. This behavior is disabled if the component has multiple root nodes, and can be explicitly disabled with the [`inheritAttrs`](./options-misc#inheritattrs) option.
+  Varsayılan olarak, bileşenin tek bir kök elementi varsa Vue `$attrs` içindeki her şeyi otomatik olarak bu elemente aktarır. Bileşenin birden fazla kök düğümü varsa bu davranış devre dışı kalır. Bu davranışı [`inheritAttrs`](./options-misc#inheritattrs) seçeneğiyle kendiniz de devre dışı bırakabilirsiniz.
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Fallthrough Attributes](/guide/components/attrs)
+  - [Aktarılan Nitelikler](/guide/components/attrs)
 
 ## $watch() {#watch}
 
-Imperative API for creating watchers.
+İzleyici (watcher) oluşturmak için buyurgan (imperative) API.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -200,9 +200,9 @@ Imperative API for creating watchers.
   ) => void
 
   interface WatchOptions {
-    immediate?: boolean // default: false
-    deep?: boolean // default: false
-    flush?: 'pre' | 'post' | 'sync' // default: 'pre'
+    immediate?: boolean // varsayılan: false
+    deep?: boolean // varsayılan: false
+    flush?: 'pre' | 'post' | 'sync' // varsayılan: 'pre'
     onTrack?: (event: DebuggerEvent) => void
     onTrigger?: (event: DebuggerEvent) => void
   }
@@ -210,62 +210,62 @@ Imperative API for creating watchers.
   type StopHandle = () => void
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The first argument is the watch source. It can be a component property name string, a simple dot-delimited path string, or a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description).
+  İlk argüman izlenecek kaynaktır. Bu kaynak, bir bileşen özelliğinin adını veya noktalarla ayrılmış basit bir yolu belirten bir dize ya da bir [getter fonksiyonu](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) olabilir.
 
-  The second argument is the callback function. The callback receives the new value and the old value of the watched source.
+  İkinci argüman callback fonksiyonudur. Callback, izlenen kaynağın yeni ve eski değerini alır.
 
-  - **`immediate`**: trigger the callback immediately on watcher creation. Old value will be `undefined` on the first call.
-  - **`deep`**: force deep traversal of the source if it is an object, so that the callback fires on deep mutations. See [Deep Watchers](/guide/essentials/watchers#deep-watchers).
-  - **`flush`**: adjust the callback's flush timing. See [Callback Flush Timing](/guide/essentials/watchers#callback-flush-timing) and [`watchEffect()`](/api/reactivity-core#watcheffect).
-  - **`onTrack / onTrigger`**: debug the watcher's dependencies. See [Watcher Debugging](/guide/extras/reactivity-in-depth#watcher-debugging).
+  - **`immediate`**: callback'i izleyici oluşturulur oluşturulmaz tetikler. İlk çağrıda eski değer `undefined` olur.
+  - **`deep`**: kaynak bir nesneyse nesnenin derinlemesine taranmasını sağlar. Böylece iç içe özellikler değiştiğinde de callback tetiklenir. Bkz. [Derin İzleyiciler](/guide/essentials/watchers#deep-watchers).
+  - **`flush`**: callback'in çalışma zamanlamasını ayarlar. Bkz. [Callback'lerin Çalışma Zamanlaması](/guide/essentials/watchers#callback-flush-timing) ve [`watchEffect()`](/api/reactivity-core#watcheffect).
+  - **`onTrack / onTrigger`**: izleyicinin bağımlılıklarında hata ayıklamayı sağlar. Bkz. [İzleyicilerde Hata Ayıklama](/guide/extras/reactivity-in-depth#watcher-debugging).
 
-- **Example**
+- **Örnek**
 
-  Watch a property name:
+  Bir özelliği adıyla izleme:
 
   ```js
   this.$watch('a', (newVal, oldVal) => {})
   ```
 
-  Watch a dot-delimited path:
+  Noktalarla ayrılmış bir yolu izleme:
 
   ```js
   this.$watch('a.b', (newVal, oldVal) => {})
   ```
 
-  Using getter for more complex expressions:
+  Daha karmaşık ifadeler için getter kullanma:
 
   ```js
   this.$watch(
-    // every time the expression `this.a + this.b` yields
-    // a different result, the handler will be called.
-    // It's as if we were watching a computed property
-    // without defining the computed property itself.
+    // `this.a + this.b` ifadesinin sonucu her
+    // değiştiğinde işleyici çağrılır.
+    // Bu, hesaplanan bir özelliği (computed property)
+    // tanımlamadan izlemeye benzer.
     () => this.a + this.b,
     (newVal, oldVal) => {}
   )
   ```
 
-  Stopping the watcher:
+  İzleyiciyi durdurma:
 
   ```js
   const unwatch = this.$watch('a', cb)
 
-  // later...
+  // daha sonra...
   unwatch()
   ```
 
-- **See also**
-  - [Options - `watch`](/api/options-state#watch)
-  - [Guide - Watchers](/guide/essentials/watchers)
+- **Ayrıca bakınız**
+  - [Seçenekler - `watch`](/api/options-state#watch)
+  - [Rehber - İzleyiciler](/guide/essentials/watchers)
 
 ## $emit() {#emit}
 
-Trigger a custom event on the current instance. Any additional arguments will be passed into the listener's callback function.
+Geçerli örnekte özel bir olay tetikler. Ek argümanlar dinleyicinin callback fonksiyonuna aktarılır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -273,29 +273,29 @@ Trigger a custom event on the current instance. Any additional arguments will be
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
     created() {
-      // only event
+      // yalnızca olay
       this.$emit('foo')
-      // with additional arguments
+      // ek argümanlarla
       this.$emit('bar', 1, 2, 3)
     }
   }
   ```
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Component - Events](/guide/components/events)
-  - [`emits` option](./options-state#emits)
+  - [Bileşen - Olaylar](/guide/components/events)
+  - [`emits` seçeneği](./options-state#emits)
 
 ## $forceUpdate() {#forceupdate}
 
-Force the component instance to re-render.
+Bileşen örneğini yeniden render etmeye zorlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -303,15 +303,15 @@ Force the component instance to re-render.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  This should be rarely needed given Vue's fully automatic reactivity system. The only cases where you may need it is when you have explicitly created non-reactive component state using advanced reactivity APIs.
+  Vue'nun tepkisellik (reactivity) sistemi tamamen otomatik çalıştığından bu metoda nadiren ihtiyaç duymanız beklenir. Bu metot yalnızca gelişmiş tepkisellik API'leriyle bileşen durumunu (state) açıkça tepkisel olmayacak şekilde oluşturduğunuzda gerekebilir.
 
 ## $nextTick() {#nexttick}
 
-Instance-bound version of the global [`nextTick()`](./general#nexttick).
+Global [`nextTick()`](./general#nexttick) fonksiyonunun örneğe bağlı sürümü.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentPublicInstance {
@@ -319,8 +319,8 @@ Instance-bound version of the global [`nextTick()`](./general#nexttick).
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The only difference from the global version of `nextTick()` is that the callback passed to `this.$nextTick()` will have its `this` context bound to the current component instance.
+  `nextTick()` fonksiyonunun global sürümünden tek farkı, `this.$nextTick()` metoduna aktarılan callback'in `this` bağlamının geçerli bileşen örneğine bağlanmasıdır.
 
-- **See also** [`nextTick()`](./general#nexttick)
+- **Ayrıca bakınız** [`nextTick()`](./general#nexttick)

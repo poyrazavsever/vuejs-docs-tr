@@ -1,100 +1,100 @@
-# Frequently Asked Questions {#frequently-asked-questions}
+# SSS {#frequently-asked-questions}
 
-## Who maintains Vue? {#who-maintains-vue}
+## Vue'nun bakımını kim yapıyor? {#who-maintains-vue}
 
-Vue is an independent, community-driven project. It was created by [Evan You](https://x.com/evanyou) in 2014 as a personal side project. Today, Vue is actively maintained by [a team of both full-time and volunteer members from all around the world](/about/team), where Evan serves as the project lead. You can learn more about the story of Vue in this [documentary](https://www.youtube.com/watch?v=OrxmtDw4pVI).
+Vue, bağımsız ve topluluk odaklı bir projedir. [Evan You](https://x.com/evanyou), 2014'te Vue'yu kişisel bir yan proje olarak başlattı. Bugün Vue'nun bakımını, [dünyanın dört bir yanındaki tam zamanlı çalışanlardan ve gönüllülerden oluşan bir ekip](/about/team) etkin olarak yürütüyor. Projenin liderliğini Evan üstleniyor. Vue'nun hikâyesi hakkında daha fazla bilgiyi bu [belgeselde](https://www.youtube.com/watch?v=OrxmtDw4pVI) bulabilirsiniz.
 
-Vue's development is primarily funded through sponsorships and we have been financially sustainable since 2016. If you or your business benefit from Vue, consider [sponsoring us](/sponsor/) to support Vue's development!
+Vue'nun geliştirilmesini büyük ölçüde sponsorluklarla finanse ediyoruz. 2016'dan beri projenin mali sürdürülebilirliğini sağlıyoruz. Siz veya işletmeniz Vue'dan yararlanıyorsanız, Vue'nun geliştirilmesini desteklemek için [sponsorumuz olmayı](/sponsor/) düşünün!
 
-## What's the difference between Vue 2 and Vue 3? {#what-s-the-difference-between-vue-2-and-vue-3}
+## Vue 2 ile Vue 3 arasındaki fark nedir? {#what-s-the-difference-between-vue-2-and-vue-3}
 
-Vue 3 is the current, latest major version of Vue. It contains new features that are not present in Vue 2, such as Teleport, Suspense, and multiple root elements per template. It also contains breaking changes that make it incompatible with Vue 2. Full details are documented in the [Vue 3 Migration Guide](https://v3-migration.vuejs.org/).
+Vue 3, Vue'nun en son majör sürümüdür. Teleport, Suspense ve bir şablonda birden fazla kök element kullanabilme gibi Vue 2'de bulunmayan yeni özellikler içerir. Bazı değişiklikler ise Vue 2 ile geriye dönük uyumluluğu bozar. Tüm ayrıntılar [Vue 3 Geçiş Rehberi](https://v3-migration.vuejs.org/)'nde belgelenmiştir.
 
-Despite the differences, the majority of Vue APIs are shared between the two major versions, so most of your Vue 2 knowledge will continue to work in Vue 3. Notably, Composition API was originally a Vue-3-only feature, but has now been backported to Vue 2 and is available in [Vue 2.7](https://github.com/vuejs/vue/blob/main/CHANGELOG.md#270-2022-07-01).
+Farklara rağmen Vue API'lerinin büyük bölümü iki majör sürümde ortaktır. Bu nedenle Vue 2 hakkında bildiklerinizin çoğu Vue 3'te de geçerlidir. Bunun dikkat çekici bir örneği Composition API'dir. Başlangıçta yalnızca Vue 3'te bulunan bu özellik daha sonra Vue 2'ye de aktarıldı ve [Vue 2.7](https://github.com/vuejs/vue/blob/main/CHANGELOG.md#270-2022-07-01)'de kullanılabilir.
 
-In general, Vue 3 provides smaller bundle sizes, better performance, better scalability, and better TypeScript / IDE support. If you are starting a new project today, Vue 3 is the recommended choice. There are only a few reasons for you to consider Vue 2 as of now:
+Genel olarak Vue 3 daha küçük bundle'lar, daha iyi performans, daha iyi ölçeklenebilirlik ve daha iyi TypeScript / IDE desteği sunar. Bugün yeni bir projeye başlıyorsanız Vue 3'ü öneririz. Şu an itibarıyla Vue 2'yi düşünmeniz için yalnızca birkaç neden vardır:
 
-- You need to support IE11. Vue 3 leverages modern JavaScript features and does not support IE11.
+- IE11'i desteklemeniz gerekiyor. Vue 3 modern JavaScript özelliklerinden yararlanır ve IE11'i desteklemez.
 
-If you intend to migrate an existing Vue 2 app to Vue 3, consult the [migration guide](https://v3-migration.vuejs.org/).
+Mevcut bir Vue 2 uygulamasını Vue 3'e geçirmeyi düşünüyorsanız [geçiş rehberine](https://v3-migration.vuejs.org/) başvurun.
 
-## Is Vue 2 Still Supported? {#is-vue-2-still-supported}
+## Vue 2 hâlâ destekleniyor mu? {#is-vue-2-still-supported}
 
-Vue 2.7, which was shipped in July 2022, is the final minor release of the Vue 2 version range. Vue 2 has entered maintenance mode: it will no longer ship new features, but will continue to receive critical bug fixes and security updates for 18 months starting from the 2.7 release date. This means **Vue 2 reached End of Life on December 31st, 2023**.
+Temmuz 2022'de yayımlanan Vue 2.7, Vue 2 serisinin son minör sürümüdür. Vue 2 bakım moduna geçti. Artık Vue 2'ye yeni özellik eklenmeyecek, ancak 2.7'nin yayımlandığı tarihten itibaren 18 ay boyunca kritik hatalar giderilecek ve güvenlik güncellemeleri yayımlanacak. Bu, **Vue 2'nin 31 Aralık 2023'te kullanım ömrünün sonuna (end of life) ulaştığı** anlamına gelir.
 
-We believe this should provide plenty of time for most of the ecosystem to migrate over to Vue 3. However, we also understand that there could be teams or projects that cannot upgrade by this timeline while still needing to fulfill security and compliance requirements. We are partnering with industry experts to provide extended support for Vue 2 for teams with such needs - if your team expects to be using Vue 2 beyond the end of 2023, make sure to plan ahead and learn more about [Vue 2 Extended LTS](https://v2.vuejs.org/lts/).
+Bu sürenin ekosistemin büyük bölümüne Vue 3'e geçmek için bolca zaman tanıyacağına inanıyoruz. Ancak bazı ekiplerin veya projelerin bu süre içinde yeni sürüme geçemeyebileceğini ve yine de güvenlik ve uyumluluk gereksinimlerini karşılamak zorunda olduğunu anlıyoruz. Bu tür ihtiyaçları olan ekiplere Vue 2 için uzatılmış destek sağlamak üzere sektör uzmanlarıyla iş birliği yapıyoruz. Ekibiniz 2023 sonrasında da Vue 2 kullanmayı öngörüyorsa mutlaka önceden plan yapın ve [Vue 2 Uzatılmış LTS](https://v2.vuejs.org/lts/) hakkında daha fazla bilgi edinin.
 
-## What license does Vue use? {#what-license-does-vue-use}
+## Vue hangi lisansı kullanıyor? {#what-license-does-vue-use}
 
-Vue is a free and open source project released under the [MIT License](https://opensource.org/licenses/MIT).
+Vue, [MIT Lisansı](https://opensource.org/licenses/MIT) altında yayımlanan özgür ve açık kaynaklı bir projedir.
 
-## What browsers does Vue support? {#what-browsers-does-vue-support}
+## Vue hangi tarayıcıları destekliyor? {#what-browsers-does-vue-support}
 
-The latest version of Vue (3.x) only supports [browsers with native ES2016 support](https://caniuse.com/es2016). This excludes IE11. Vue 3.x uses ES2016 features that cannot be polyfilled in legacy browsers, so if you need to support legacy browsers, you will need to use Vue 2.x instead.
+Vue'nun en son sürümü (3.x) yalnızca [yerel ES2016 desteği olan tarayıcıları](https://caniuse.com/es2016) destekler. IE11 bunların dışındadır. Vue 3.x, eski tarayıcılarda polyfill ile sağlanamayan ES2016 özelliklerini kullanır. Bu nedenle eski tarayıcıları desteklemeniz gerekiyorsa bunun yerine Vue 2.x kullanmanız gerekir.
 
-## Is Vue reliable? {#is-vue-reliable}
+## Vue güvenilir mi? {#is-vue-reliable}
 
-Vue is a mature and battle-tested framework. It is one of the most widely used JavaScript frameworks in production today, with over 1.5 million users worldwide, and is downloaded close to 10 million times a month on npm.
+Vue olgun ve sahada kendini kanıtlamış bir framework'tür. Dünya genelinde 1,5 milyonu aşkın kullanıcısıyla bugün üretimde en yaygın kullanılan JavaScript framework'lerinden biridir ve npm'den ayda 10 milyona yakın kez indirilir.
 
-Vue is used in production by renowned organizations in varying capacities all around the world, including Wikimedia Foundation, NASA, Apple, Google, Microsoft, GitLab, Zoom, Tencent, Weibo, Bilibili, Kuaishou, and many more.
+Wikimedia Vakfı, NASA, Apple, Google, Microsoft, GitLab, Zoom, Tencent, Weibo, Bilibili ve Kuaishou gibi dünyanın dört bir yanından tanınmış pek çok kuruluş, Vue'yu üretim ortamlarında farklı ölçeklerde kullanır.
 
-## Is Vue fast? {#is-vue-fast}
+## Vue hızlı mı? {#is-vue-fast}
 
-Vue 3 is one of the most performant mainstream frontend frameworks, and handles most web application use cases with ease, without the need for manual optimizations.
+Vue 3, yaygın olarak kullanılan frontend framework'leri arasında en yüksek performansı sunanlardan biridir. Elle optimizasyona gerek kalmadan web uygulamalarındaki çoğu kullanım senaryosunun rahatlıkla üstesinden gelir.
 
-In stress-testing scenarios, Vue outperforms React and Angular by a decent margin in the [js-framework-benchmark](https://krausest.github.io/js-framework-benchmark/current.html). It also goes neck-and-neck against some of the fastest production-level non-Virtual-DOM frameworks in the benchmark.
+Stres testi (stress test) senaryolarında Vue, [js-framework-benchmark](https://krausest.github.io/js-framework-benchmark/current.html)'ta React ve Angular'ı kayda değer bir farkla geride bırakır. Aynı karşılaştırmada, sanal DOM kullanmayan ve üretimde kullanılabilecek düzeydeki en hızlı framework'lerden bazılarıyla da başa baş gider.
 
-Do note that synthetic benchmarks like the above focus on raw rendering performance with dedicated optimizations and may not be fully representative of real-world performance results. If you care more about page load performance, you are welcome to audit this very website using [WebPageTest](https://www.webpagetest.org/lighthouse) or [PageSpeed Insights](https://pagespeed.web.dev/). This website is powered by Vue itself, with SSG pre-rendering, full page hydration and SPA client-side navigation. It scores 100 in performance on an emulated Moto G4 with 4x CPU throttling over slow 4G networks.
+Yukarıdaki gibi sentetik performans testlerinin (synthetic benchmark) özel optimizasyonlarla ham render performansına odaklandığını ve gerçek dünyadaki performans sonuçlarını tam olarak temsil etmeyebileceğini unutmayın. Sayfa yükleme performansıyla daha çok ilgileniyorsanız bu web sitesini [WebPageTest](https://www.webpagetest.org/lighthouse) veya [PageSpeed Insights](https://pagespeed.web.dev/) ile inceleyebilirsiniz. Bu site de Vue ile çalışır. Her sayfa statik site üretimi (SSG) ile önceden render edilir ve ardından tümüyle hydrate edilir. Site, tek sayfalık uygulama (SPA) olarak istemci tarafında gezinme sağlar. Yavaş bir 4G bağlantısında, işlemcinin dört kat yavaşlatıldığı bir Moto G4 emülasyonunda site 100 performans puanı alır.
 
-You can learn more about how Vue automatically optimizes runtime performance in the [Rendering Mechanism](/guide/extras/rendering-mechanism) section, and how to optimize a Vue app in particularly demanding cases in the [Performance Optimization Guide](/guide/best-practices/performance).
+Vue'nun çalışma zamanı performansını otomatik olarak nasıl optimize ettiğini [Render Mekanizması](/guide/extras/rendering-mechanism) bölümünde, özellikle zorlu koşullarda bir Vue uygulamasını nasıl optimize edebileceğinizi ise [Performans](/guide/best-practices/performance) rehberinde öğrenebilirsiniz.
 
-## Is Vue lightweight? {#is-vue-lightweight}
+## Vue hafif mi? {#is-vue-lightweight}
 
-When you use a build tool, many of Vue's APIs are ["tree-shakable"](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking). For example, if you don't use the built-in `<Transition>` component, it won't be included in the final production bundle.
+Bir derleme aracı (build tool) kullandığınızda kullanmadığınız Vue API'lerinin birçoğu ["tree-shaking"](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking) ile bundle'dan çıkarılabilir. Örneğin yerleşik `<Transition>` bileşenini kullanmazsanız bu bileşen üretim bundle'ına dahil edilmez.
 
-A hello world Vue app that only uses the absolutely minimal APIs has a baseline size of only around **16kb**, with minification and brotli compression. The actual size of the application will depend on how many optional features you use from the framework. In the unlikely case where an app uses every single feature that Vue provides, the total runtime size is around **27kb**.
+Yalnızca en temel API'leri kullanan bir "Merhaba Dünya" Vue uygulamasının başlangıç boyutu, kod küçültme (minification) ve Brotli sıkıştırmasından sonra **16kb** civarındadır. Uygulamanın gerçek boyutu, framework'ün isteğe bağlı özelliklerinden kaçını kullandığınıza bağlıdır. Pek olası olmasa da bir uygulama Vue'nun sunduğu tüm özellikleri kullanırsa toplam çalışma zamanı boyutu **27kb** civarındadır.
 
-When using Vue without a build tool, we not only lose tree-shaking, but also have to ship the template compiler to the browser. This bloats up the size to around **41kb**. Therefore, if you are using Vue primarily for progressive enhancement without a build step, consider using [petite-vue](https://github.com/vuejs/petite-vue) (only **6kb**) instead.
+Vue'yu derleme aracı olmadan kullandığımızda hem tree-shaking'den yararlanamayız hem de şablon derleyicisini tarayıcıya göndermek zorunda kalırız. Bu, boyutu **41kb** civarına çıkarır. Bu nedenle Vue'yu derleme adımı (build step) olmadan, öncelikle aşamalı geliştirme (progressive enhancement) için kullanıyorsanız bunun yerine [petite-vue](https://github.com/vuejs/petite-vue) (yalnızca **6kb**) kullanmayı düşünün.
 
-Some frameworks, such as Svelte, use a compilation strategy that produces extremely lightweight output in single-component scenarios. However, [our research](https://github.com/yyx990803/vue-svelte-size-analysis) shows that the size difference heavily depends on the number of components in the application. While Vue has a heavier baseline size, it generates less code per component. In real-world scenarios, a Vue app may very well end up being lighter.
+Svelte gibi bazı framework'ler, tek bileşenli senaryolarda son derece hafif çıktı üreten bir derleme stratejisi kullanır. Ancak [araştırmamız](https://github.com/yyx990803/vue-svelte-size-analysis), boyut farkının büyük ölçüde uygulamadaki bileşen sayısına bağlı olduğunu gösteriyor. Vue'nun başlangıç boyutu daha büyük olsa da bileşen başına daha az kod üretir. Gerçek dünya senaryolarında bir Vue uygulaması pekâlâ daha hafif olabilir.
 
-## Does Vue scale? {#does-vue-scale}
+## Vue ölçeklenebilir mi? {#does-vue-scale}
 
-Yes. Despite a common misconception that Vue is only suitable for simple use cases, Vue is perfectly capable of handling large scale applications:
+Evet. Vue'nun yalnızca basit kullanım senaryolarına uygun olduğu yönündeki yaygın yanılgıya karşın Vue, büyük ölçekli uygulamaların üstesinden gelebilir:
 
-- [Single-File Components](/guide/scaling-up/sfc) provide a modularized development model that allows different parts of an application to be developed in isolation.
+- [Tek Dosyalı Bileşenler](/guide/scaling-up/sfc) (SFC), bir uygulamanın farklı bölümlerini birbirinden bağımsız olarak geliştirebileceğiniz modüler bir geliştirme modeli sunar.
 
-- [Composition API](/guide/reusability/composables) provides first-class TypeScript integration and enables clean patterns for organizing, extracting and reusing complex logic.
+- [Composition API](/guide/reusability/composables), birinci sınıf TypeScript entegrasyonu sağlar ve karmaşık mantığı düzenlemek, bağımsız birimlere ayırmak ve yeniden kullanmak için anlaşılır kalıplar sunar.
 
-- [Comprehensive tooling support](/guide/scaling-up/tooling) ensures a smooth development experience as the application grows.
+- [Kapsamlı araç desteği](/guide/scaling-up/tooling), uygulama büyüdükçe sorunsuz bir geliştirme deneyimi sağlar.
 
-- Lower barrier to entry and excellent documentation translate to lower onboarding and training costs for new developers.
+- Vue'yu kullanmaya başlamanın görece kolay olması ve dokümantasyonun kalitesi, yeni geliştiricilerin uyum ve eğitim maliyetlerini düşürür.
 
-## How do I contribute to Vue? {#how-do-i-contribute-to-vue}
+## Vue'ya nasıl katkıda bulunurum? {#how-do-i-contribute-to-vue}
 
-We appreciate your interest! Please check out our [Community Guide](/about/community-guide).
+İlginiz için teşekkür ederiz! Lütfen [Topluluk Rehberimize](/about/community-guide) göz atın.
 
-## Should I use Options API or Composition API? {#should-i-use-options-api-or-composition-api}
+## Options API mi yoksa Composition API mi kullanmalıyım? {#should-i-use-options-api-or-composition-api}
 
-If you are new to Vue, we provide a high-level comparison between the two styles [here](/guide/introduction#which-to-choose).
+Vue'da yeniyseniz iki stilin genel bir karşılaştırmasını [burada](/guide/introduction#which-to-choose) sunuyoruz.
 
-If you have previously used Options API and are currently evaluating Composition API, check out [this FAQ](/guide/extras/composition-api-faq).
+Daha önce Options API kullandıysanız ve şu anda Composition API'yi değerlendiriyorsanız [Composition API SSS sayfasına](/guide/extras/composition-api-faq) göz atın.
 
-## Should I use JavaScript or TypeScript with Vue? {#should-i-use-javascript-or-typescript-with-vue}
+## Vue ile JavaScript mi yoksa TypeScript mi kullanmalıyım? {#should-i-use-javascript-or-typescript-with-vue}
 
-While Vue itself is implemented in TypeScript and provides first-class TypeScript support, it does not enforce an opinion on whether you should use TypeScript as a user.
+Vue'nun kendisi TypeScript ile yazılmıştır ve birinci sınıf TypeScript desteği sunar. Ancak TypeScript kullanıp kullanmama kararını size bırakır.
 
-TypeScript support is an important consideration when new features are added to Vue. APIs that are designed with TypeScript in mind are typically easier for IDEs and linters to understand, even if you aren't using TypeScript yourself. Everybody wins. Vue APIs are also designed to work the same way in both JavaScript and TypeScript as much as possible.
+Vue'ya yeni özellikler eklenirken TypeScript desteği önemli bir ölçüttür. TypeScript göz önünde bulundurularak tasarlanan API'leri, siz TypeScript kullanmasanız bile IDE'lerin ve linter'ların anlaması genellikle daha kolaydır. Herkes kazanır. Vue API'leri ayrıca JavaScript'te ve TypeScript'te mümkün olduğunca aynı şekilde çalışacak biçimde tasarlanır.
 
-Adopting TypeScript involves a trade-off between onboarding complexity and long-term maintainability gains. Whether such a trade-off can be justified can vary depending on your team's background and project scale, but Vue isn't really an influencing factor in making that decision.
+TypeScript'e geçerken başlangıçtaki öğrenme güçlüğü ile uzun vadede bakımın kolaylaşması arasında bir ödünleşim söz konusudur. Bakım kolaylığının başlangıçtaki zorluğa değip değmeyeceği ekibinizin deneyimine ve projenizin ölçeğine göre değişebilir. Vue'nun bu karar üzerinde pek etkisi yoktur.
 
-## How does Vue compare to Web Components? {#how-does-vue-compare-to-web-components}
+## Vue ile Web Bileşenleri arasında ne gibi farklar var? {#how-does-vue-compare-to-web-components}
 
-Vue was created before Web Components were natively available, and some aspects of Vue's design (e.g. slots) were inspired by the Web Components model.
+Vue geliştirildiğinde tarayıcılar henüz Web Bileşenlerini (Web Components) yerel olarak desteklemiyordu. Vue'nun slot'lar gibi bazı özellikleri tasarlanırken Web Bileşenleri modelinden esinlenildi.
 
-The Web Components specs are relatively low-level, as they are centered around defining custom elements. As a framework, Vue addresses additional higher-level concerns such as efficient DOM rendering, reactive state management, tooling, client-side routing, and server-side rendering.
+Web Bileşenleri belirtimleri, custom element tanımlamaya odaklandığı için görece düşük düzeylidir. Vue bir framework olarak DOM'u verimli biçimde render etme, tepkisel durum yönetimi (state management), geliştirme araçları, istemci tarafında yönlendirme ve sunucu tarafında render etme (SSR) gibi daha üst düzey konuları da ele alır.
 
-Vue also fully supports consuming or exporting to native custom elements - check out the [Vue and Web Components Guide](/guide/extras/web-components) for more details.
+Vue ayrıca yerel custom element'leri kullanmayı ve bileşenleri yerel custom element olarak dışa aktarmayı tam olarak destekler. Daha fazla ayrıntı için [Vue ve Web Bileşenleri](/guide/extras/web-components) rehberine göz atın.
 
 <!-- ## TODO How does Vue compare to React? -->
 

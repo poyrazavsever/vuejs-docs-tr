@@ -1,32 +1,32 @@
-# Application API {#application-api}
+# Uygulama {#application-api}
 
 ## createApp() {#createapp}
 
-Creates an application instance.
+Bir uygulama örneği (instance) oluşturur.
 
-- **Type**
+- **Tür**
 
   ```ts
   function createApp(rootComponent: Component, rootProps?: object): App
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The first argument is the root component. The second optional argument is the props to be passed to the root component.
+  İlk argüman kök bileşendir. İsteğe bağlı ikinci argüman, kök bileşene geçirilecek prop'lardır.
 
-- **Example**
+- **Örnek**
 
-  With inline root component:
+  Satır içi kök bileşenle:
 
   ```js
   import { createApp } from 'vue'
 
   const app = createApp({
-    /* root component options */
+    /* kök bileşen seçenekleri */
   })
   ```
 
-  With imported component:
+  İçe aktarılan bileşenle:
 
   ```js
   import { createApp } from 'vue'
@@ -35,17 +35,17 @@ Creates an application instance.
   const app = createApp(App)
   ```
 
-- **See also** [Guide - Creating a Vue Application](/guide/essentials/application)
+- **Ayrıca bakınız** [Rehber - Uygulama Oluşturma](/guide/essentials/application)
 
 ## createSSRApp() {#createssrapp}
 
-Creates an application instance in [SSR Hydration](/guide/scaling-up/ssr#client-hydration) mode. Usage is exactly the same as `createApp()`.
+Sunucu tarafında render etme (SSR) için [hydration](/guide/scaling-up/ssr#client-hydration) modunda bir uygulama örneği oluşturur. Kullanımı `createApp()` ile tamamen aynıdır.
 
 ## app.mount() {#app-mount}
 
-Mounts the application instance in a container element.
+Uygulama örneğini bir kapsayıcı elemente mount eder.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -53,17 +53,17 @@ Mounts the application instance in a container element.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The argument can either be an actual DOM element or a CSS selector (the first matched element will be used). Returns the root component instance.
+  Argüman gerçek bir DOM elementi veya bir CSS seçicisi (CSS selector) olabilir. Seçici verirseniz Vue eşleşen ilk elementi kullanır. Metot kök bileşen örneğini döndürür.
 
-  If the component has a template or a render function defined, it will replace any existing DOM nodes inside the container. Otherwise, if the runtime compiler is available, the `innerHTML` of the container will be used as the template.
+  Bileşende bir şablon veya render fonksiyonu (render function) tanımlanmışsa Vue, kapsayıcıdaki mevcut DOM düğümlerini bileşenin çıktısıyla değiştirir. Aksi hâlde, çalışma zamanı derleyicisi varsa Vue kapsayıcının `innerHTML` değerini şablon olarak kullanır.
 
-  In SSR hydration mode, it will hydrate the existing DOM nodes inside the container. If there are [mismatches](/guide/scaling-up/ssr#hydration-mismatch), the existing DOM nodes will be morphed to match the expected output.
+  SSR hydration modunda kapsayıcının içindeki mevcut DOM düğümlerini hydrate eder. [Uyuşmazlıklar](/guide/scaling-up/ssr#hydration-mismatch) varsa mevcut DOM düğümleri beklenen çıktıyla eşleşecek biçimde dönüştürülür.
 
-  For each app instance, `mount()` can only be called once.
+  Her uygulama örneği için `mount()` yalnızca bir kez çağrılabilir.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { createApp } from 'vue'
@@ -72,7 +72,7 @@ Mounts the application instance in a container element.
   app.mount('#app')
   ```
 
-  Can also mount to an actual DOM element:
+  Gerçek bir DOM elementine de mount edilebilir:
 
   ```js
   app.mount(document.body.firstChild)
@@ -80,9 +80,9 @@ Mounts the application instance in a container element.
 
 ## app.unmount() {#app-unmount}
 
-Unmounts a mounted application instance, triggering the unmount lifecycle hooks for all components in the application's component tree.
+Mount edilmiş bir uygulama örneğini unmount eder ve uygulamanın bileşen ağacındaki tüm bileşenlerin unmount yaşam döngüsü kancalarını (lifecycle hook) tetikler.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -92,9 +92,9 @@ Unmounts a mounted application instance, triggering the unmount lifecycle hooks 
 
 ## app.onUnmount() <sup class="vt-badge" data-text="3.5+" /> {#app-onunmount}
 
-Registers a callback to be called when the app is unmounted.
+Uygulama unmount edildiğinde çağrılacak bir callback kaydeder.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -104,9 +104,9 @@ Registers a callback to be called when the app is unmounted.
 
 ## app.component() {#app-component}
 
-Registers a global component if passing both a name string and a component definition, or retrieves an already registered one if only the name is passed.
+Dize (string) türünde bir ad ve bir bileşen tanımı geçirirseniz bileşeni global olarak kaydeder. Yalnızca adını geçirirseniz daha önce kaydedilmiş bileşeni döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -115,29 +115,29 @@ Registers a global component if passing both a name string and a component defin
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   import { createApp } from 'vue'
 
   const app = createApp({})
 
-  // register an options object
+  // bir seçenekler nesnesi kaydedin
   app.component('MyComponent', {
     /* ... */
   })
 
-  // retrieve a registered component
+  // kayıtlı bir bileşeni alın
   const MyComponent = app.component('MyComponent')
   ```
 
-- **See also** [Component Registration](/guide/components/registration)
+- **Ayrıca bakınız** [Kayıt](/guide/components/registration)
 
 ## app.directive() {#app-directive}
 
-Registers a global custom directive if passing both a name string and a directive definition, or retrieves an already registered one if only the name is passed.
+Dize türünde bir ad ve bir yönerge (directive) tanımı geçirirseniz özel yönergeyi global olarak kaydeder. Yalnızca adını geçirirseniz daha önce kaydedilmiş yönergeyi döndürür.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -146,7 +146,7 @@ Registers a global custom directive if passing both a name string and a directiv
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   import { createApp } from 'vue'
@@ -155,27 +155,27 @@ Registers a global custom directive if passing both a name string and a directiv
     /* ... */
   })
 
-  // register (object directive)
+  // yönergeyi nesne olarak kaydedin
   app.directive('myDirective', {
-    /* custom directive hooks */
+    /* özel yönerge kancaları */
   })
 
-  // register (function directive shorthand)
+  // kısa yazımla yönergeyi fonksiyon olarak kaydedin
   app.directive('myDirective', () => {
     /* ... */
   })
 
-  // retrieve a registered directive
+  // kayıtlı bir yönergeyi alın
   const myDirective = app.directive('myDirective')
   ```
 
-- **See also** [Custom Directives](/guide/reusability/custom-directives)
+- **Ayrıca bakınız** [Özel Yönergeler](/guide/reusability/custom-directives)
 
 ## app.use() {#app-use}
 
-Installs a [plugin](/guide/reusability/plugins).
+Bir [plugin](/guide/reusability/plugins) kurar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -183,15 +183,15 @@ Installs a [plugin](/guide/reusability/plugins).
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Expects the plugin as the first argument, and optional plugin options as the second argument.
+  İlk argüman olarak plugin'i, ikinci argüman olarak isteğe bağlı plugin seçeneklerini bekler.
 
-  The plugin can either be an object with an `install()` method, or just a function that will be used as the `install()` method. The options (second argument of `app.use()`) will be passed along to the plugin's `install()` method.
+  Plugin, `install()` metodu olan bir nesne veya `install()` metodu olarak kullanılacak bir fonksiyon olabilir. Seçenekler (`app.use()`'un ikinci argümanı) plugin'in `install()` metoduna aktarılır.
 
-  When `app.use()` is called on the same plugin multiple times, the plugin will be installed only once.
+  `app.use()` aynı plugin için birden çok kez çağrıldığında plugin yalnızca bir kez kurulur.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { createApp } from 'vue'
@@ -204,19 +204,19 @@ Installs a [plugin](/guide/reusability/plugins).
   app.use(MyPlugin)
   ```
 
-- **See also** [Plugins](/guide/reusability/plugins)
+- **Ayrıca bakınız** [Plugin'ler](/guide/reusability/plugins)
 
 ## app.mixin() {#app-mixin}
 
-Applies a global mixin (scoped to the application). A global mixin applies its included options to every component instance in the application.
+Global bir mixin uygular (kapsamı uygulamayla sınırlıdır). Global mixin, içerdiği seçenekleri uygulamadaki her bileşen örneğine uygular.
 
-:::warning Not Recommended
-Mixins are supported in Vue 3 mainly for backwards compatibility, due to their widespread use in ecosystem libraries. Use of mixins, especially global mixins, should be avoided in application code.
+:::warning Önerilmez
+Mixin'ler, ekosistemdeki kütüphanelerde yaygın olarak kullanıldıkları için Vue 3'te temelde geriye dönük uyumluluk amacıyla desteklenir. Uygulama kodunda mixin'lerden, özellikle de global mixin'lerden kaçınılmalıdır.
 
-For logic reuse, prefer [Composables](/guide/reusability/composables) instead.
+Mantığı yeniden kullanmak için [Composable'ları](/guide/reusability/composables) tercih edin.
 :::
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -226,9 +226,9 @@ For logic reuse, prefer [Composables](/guide/reusability/composables) instead.
 
 ## app.provide() {#app-provide}
 
-Provide a value that can be injected in all descendant components within the application.
+Uygulamadaki tüm alt bileşenlerin inject edebileceği bir değer sağlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -236,11 +236,11 @@ Provide a value that can be injected in all descendant components within the app
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Expects the injection key as the first argument, and the provided value as the second. Returns the application instance itself.
+  İlk argüman olarak enjeksiyon anahtarını (injection key), ikinci argüman olarak sağlanan değeri bekler. Uygulama örneğinin kendisini döndürür.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { createApp } from 'vue'
@@ -250,7 +250,7 @@ Provide a value that can be injected in all descendant components within the app
   app.provide('message', 'hello')
   ```
 
-  Inside a component in the application:
+  Uygulamadaki bir bileşenin içinde:
 
   <div class="composition-api">
 
@@ -278,18 +278,18 @@ Provide a value that can be injected in all descendant components within the app
 
   </div>
 
-- **See also**
+- **Ayrıca bakınız**
   - [Provide / Inject](/guide/components/provide-inject)
-  - [App-level Provide](/guide/components/provide-inject#app-level-provide)
+  - [Uygulama Düzeyinde Provide](/guide/components/provide-inject#app-level-provide)
   - [app.runWithContext()](#app-runwithcontext)
 
 ## app.runWithContext() {#app-runwithcontext}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-Execute a callback with the current app as injection context.
+Geçerli uygulamayı enjeksiyon bağlamı (injection context) olarak kullanarak bir callback çalıştırır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -297,11 +297,11 @@ Execute a callback with the current app as injection context.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Expects a callback function and runs the callback immediately. During the synchronous call of the callback, `inject()` calls are able to look up injections from the values provided by the current app, even when there is no current active component instance. The return value of the callback will also be returned.
+  Bir callback fonksiyonu bekler ve hemen çalıştırır. Callback senkron olarak çalışırken etkin bir bileşen örneği olmasa bile `inject()` çağrıları, istenen değeri geçerli uygulamanın sağladığı değerler arasında arayabilir. Metodun dönüş değeri, callback'in dönüş değeriyle aynıdır.
 
-- **Example**
+- **Örnek**
 
   ```js
   import { inject } from 'vue'
@@ -317,9 +317,9 @@ Execute a callback with the current app as injection context.
 
 ## app.version {#app-version}
 
-Provides the version of Vue that the application was created with. This is useful inside [plugins](/guide/reusability/plugins), where you might need conditional logic based on different Vue versions.
+Uygulamayı oluşturmak için kullanılan Vue sürümünü verir. [Plugin'lerde](/guide/reusability/plugins) Vue sürümüne göre farklı işlemler yapmanız gerekebilir. Bu bilgi böyle durumlarda yararlıdır.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface App {
@@ -327,9 +327,9 @@ Provides the version of Vue that the application was created with. This is usefu
   }
   ```
 
-- **Example**
+- **Örnek**
 
-  Performing a version check inside a plugin:
+  Bir plugin içinde sürüm denetimi yapma:
 
   ```js
   export default {
@@ -342,11 +342,11 @@ Provides the version of Vue that the application was created with. This is usefu
   }
   ```
 
-- **See also** [Global API - version](/api/general#version)
+- **Ayrıca bakınız** [Global API - version](/api/general#version)
 
 ## app.config {#app-config}
 
-Every application instance exposes a `config` object that contains the configuration settings for that application. You can modify its properties (documented below) before mounting your application.
+Her uygulama örneği, o uygulamanın yapılandırma ayarlarını içeren bir `config` nesnesini dışa açar. Uygulamanızı mount etmeden önce bu nesnenin aşağıda açıklanan özelliklerini değiştirebilirsiniz.
 
 ```js
 import { createApp } from 'vue'
@@ -358,58 +358,58 @@ console.log(app.config)
 
 ## app.config.errorHandler {#app-config-errorhandler}
 
-Assign a global handler for uncaught errors propagating from within the application.
+Uygulamanın içinden yayılan yakalanmamış hatalar için global bir işleyici atar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface AppConfig {
     errorHandler?: (
       err: unknown,
       instance: ComponentPublicInstance | null,
-      // `info` is a Vue-specific error info,
-      // e.g. which lifecycle hook the error was thrown in
+      // `info`, Vue'ya özgü bir hata bilgisidir,
+      // ör. hatanın hangi yaşam döngüsü kancasında fırlatıldığı
       info: string
     ) => void
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The error handler receives three arguments: the error, the component instance that triggered the error, and an information string specifying the error source type.
+  Hata işleyicisi üç argüman alır: hata, hatayı tetikleyen bileşen örneği ve hata kaynağının türünü belirten bir dize.
 
-  It can capture errors from the following sources:
+  Aşağıdaki kaynaklardan gelen hataları yakalayabilir:
 
-  - Component renders
-  - Event handlers
-  - Lifecycle hooks
-  - `setup()` function
-  - Watchers
-  - Custom directive hooks
-  - Transition hooks
+  - Bileşen render işlemleri
+  - Olay işleyicileri
+  - Yaşam döngüsü kancaları
+  - `setup()` fonksiyonu
+  - İzleyiciler (watcher)
+  - Özel yönerge kancaları
+  - Geçiş kancaları
 
   :::tip
-  In production, the 3rd argument (`info`) will be a shortened code instead of the full information string. You can find the code to string mapping in the [Production Error Code Reference](/error-reference/#runtime-errors).
+  Üretim ortamında (production) üçüncü argüman (`info`) tam bilgi metni yerine kısa bir koddur. Kodların metin karşılıklarını [Hata Referansı](/error-reference/#runtime-errors) sayfasında bulabilirsiniz.
   :::
 
-- **Example**
+- **Örnek**
 
   ```js
   app.config.errorHandler = (err, instance, info) => {
-    // handle error, e.g. report to a service
+    // hatayı işleyin, örneğin bir servise bildirin
   }
   ```
 
-- **Default**
+- **Varsayılan**
 
-  The default error handler will re-throw errors during development and log errors during production.
-  You can configure this using the [throwUnhandledErrorInProduction](#app-config-throwunhandlederrorinproduction) property.
+  Varsayılan hata işleyicisi, hataları geliştirme sırasında yeniden fırlatır, üretimde ise kayda geçirir.
+  Bunu [throwUnhandledErrorInProduction](#app-config-throwunhandlederrorinproduction) özelliğiyle yapılandırabilirsiniz.
 
 ## app.config.warnHandler {#app-config-warnhandler}
 
-Assign a custom handler for runtime warnings from Vue.
+Vue'nun çalışma zamanı uyarıları için özel bir işleyici atar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface AppConfig {
@@ -421,86 +421,86 @@ Assign a custom handler for runtime warnings from Vue.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The warning handler receives the warning message as the first argument, the source component instance as the second argument, and a component trace string as the third.
+  Uyarı işleyicisi ilk argüman olarak uyarı mesajını, ikinci argüman olarak uyarının kaynağı olan bileşen örneğini, üçüncü argüman olarak da bileşen hiyerarşisindeki yolu gösteren bir dizeyi alır.
 
-  It can be used to filter out specific warnings to reduce console verbosity. All Vue warnings should be addressed during development, so this is only recommended during debug sessions to focus on specific warnings among many, and should be removed once the debugging is done.
+  Konsoldaki mesaj sayısını azaltmak için bu işleyiciyle belirli uyarıları filtreleyebilirsiniz. Geliştirme sırasında tüm Vue uyarılarını gidermelisiniz. Bu nedenle filtrelemeyi yalnızca hata ayıklarken çok sayıda uyarı arasından belirli uyarılara odaklanmak için öneririz. Hata ayıklamayı bitirdiğinizde bu ayarı kaldırmalısınız.
 
   :::tip
-  Warnings only work during development, so this config is ignored in production mode.
+  Vue yalnızca geliştirme sırasında uyarı verdiği için üretim modunda bu ayarı yok sayar.
   :::
 
-- **Example**
+- **Örnek**
 
   ```js
   app.config.warnHandler = (msg, instance, trace) => {
-    // `trace` is the component hierarchy trace
+    // `trace`, bileşen hiyerarşisindeki yolu gösterir
   }
   ```
 
 ## app.config.performance {#app-config-performance}
 
-Set this to `true` to enable component init, compile, render and patch performance tracing in the browser devtool performance/timeline panel. Only works in development mode and in browsers that support the [performance.mark](https://developer.mozilla.org/en-US/docs/Web/API/Performance/mark) API.
+Bileşenlerin başlatma, derleme, render ve patch işlemlerinin performansını tarayıcıdaki devtools'un performans/zaman çizelgesi panelinde izlemek için bu ayarı `true` yapın. Bu ayar yalnızca geliştirme modunda ve [performance.mark](https://developer.mozilla.org/en-US/docs/Web/API/Performance/mark) API'sini destekleyen tarayıcılarda çalışır.
 
-- **Type:** `boolean`
+- **Tür:** `boolean`
 
-- **See also** [Guide - Performance](/guide/best-practices/performance)
+- **Ayrıca bakınız** [Rehber - Performans](/guide/best-practices/performance)
 
 ## app.config.compilerOptions {#app-config-compileroptions}
 
-Configure runtime compiler options. Values set on this object will be passed to the in-browser template compiler and affect every component in the configured app. Note you can also override these options on a per-component basis using the [`compilerOptions` option](/api/options-rendering#compileroptions).
+Çalışma zamanı derleyicisinin seçeneklerini yapılandırır. Bu nesnede belirlediğiniz değerler tarayıcıda çalışan şablon derleyicisine aktarılır ve uygulamadaki tüm bileşenleri etkiler. [`compilerOptions` seçeneğiyle](/api/options-rendering#compileroptions) bu ayarları her bileşen için ayrı ayrı geçersiz kılabilirsiniz.
 
-::: warning Important
-This config option is only respected when using the full build (i.e. the standalone `vue.js` that can compile templates in the browser). If you are using the runtime-only build with a build setup, compiler options must be passed to `@vue/compiler-dom` via build tool configurations instead.
+::: warning Önemli
+Bu ayar yalnızca tam derlemeyi (full build), yani şablonları tarayıcıda derleyebilen bağımsız `vue.js` dosyasını kullandığınızda dikkate alınır. Bir derleme aracıyla (build tool) birlikte yalnızca çalışma zamanını içeren derlemeyi (runtime-only build) kullanıyorsanız derleyici seçeneklerini derleme aracının ayarları üzerinden `@vue/compiler-dom`'a aktarmanız gerekir.
 
-- For `vue-loader`: [pass via the `compilerOptions` loader option](https://vue-loader.vuejs.org/options.html#compileroptions). Also see [how to configure it in `vue-cli`](https://cli.vuejs.org/guide/webpack.html#modifying-options-of-a-loader).
+- `vue-loader` için: [Loader'ın `compilerOptions` seçeneğiyle aktarın](https://vue-loader.vuejs.org/options.html#compileroptions). Ayrıca [bu seçeneğin `vue-cli` içinde nasıl yapılandırılacağına](https://cli.vuejs.org/guide/webpack.html#modifying-options-of-a-loader) bakın.
 
-- For `vite`: [pass via `@vitejs/plugin-vue` options](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#options).
+- `vite` için: [`@vitejs/plugin-vue` seçenekleriyle aktarın](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#options).
   :::
 
 ### app.config.compilerOptions.isCustomElement {#app-config-compileroptions-iscustomelement}
 
-Specifies a check method to recognize native custom elements.
+Yerel custom element'leri tanımak için bir denetim metodu belirtir.
 
-- **Type:** `(tag: string) => boolean`
+- **Tür:** `(tag: string) => boolean`
 
-- **Details**
+- **Ayrıntılar**
 
-  Should return `true` if the tag should be treated as a native custom element. For a matched tag, Vue will render it as a native element instead of attempting to resolve it as a Vue component.
+  Etiketin yerel bir custom element olarak ele alınması gerekiyorsa `true` döndürmelidir. Vue, eşleşen etiketi bir Vue bileşeni olarak çözümlemeye çalışmak yerine yerel element olarak render eder.
 
-  Native HTML and SVG tags don't need to be matched in this function - Vue's parser recognizes them automatically.
+  Yerel HTML ve SVG etiketlerini bu fonksiyonda eşleştirmeniz gerekmez. Vue'nun ayrıştırıcısı (parser) bu etiketleri otomatik olarak tanır.
 
-- **Example**
+- **Örnek**
 
   ```js
-  // treat all tags starting with 'ion-' as custom elements
+  // 'ion-' ile başlayan tüm etiketleri custom element olarak ele alın
   app.config.compilerOptions.isCustomElement = (tag) => {
     return tag.startsWith('ion-')
   }
   ```
 
-- **See also** [Vue and Web Components](/guide/extras/web-components)
+- **Ayrıca bakınız** [Vue ve Web Bileşenleri](/guide/extras/web-components)
 
 ### app.config.compilerOptions.whitespace {#app-config-compileroptions-whitespace}
 
-Adjusts template whitespace handling behavior.
+Şablondaki boşluk karakterlerinin nasıl işleneceğini ayarlar.
 
-- **Type:** `'condense' | 'preserve'`
+- **Tür:** `'condense' | 'preserve'`
 
-- **Default:** `'condense'`
+- **Varsayılan:** `'condense'`
 
-- **Details**
+- **Ayrıntılar**
 
-  Vue removes / condenses whitespace characters in templates to produce more efficient compiled output. The default strategy is "condense", with the following behavior:
+  Vue, daha verimli bir derleme çıktısı üretmek için şablonlardaki boşluk karakterlerini kaldırır veya sayılarını azaltır. Varsayılan "condense" stratejisi şu kuralları uygular:
 
-  1. Leading / ending whitespace characters inside an element are condensed into a single space.
-  2. Whitespace characters between elements that contain newlines are removed.
-  3. Consecutive whitespace characters in text nodes are condensed into a single space.
+  1. Element içeriğinin başında veya sonunda art arda gelen boşluk karakterleri tek bir boşluğa indirilir.
+  2. İki element arasındaki boşluk dizisi yeni satır karakteri içeriyorsa dizinin tamamı kaldırılır.
+  3. Metin düğümlerindeki ardışık boşluk karakterleri tek bir boşluğa indirilir.
 
-  Setting this option to `'preserve'` will disable (2) and (3).
+  Bu seçeneği `'preserve'` olarak ayarlarsanız ikinci ve üçüncü kurallar devre dışı kalır.
 
-- **Example**
+- **Örnek**
 
   ```js
   app.config.compilerOptions.whitespace = 'preserve'
@@ -508,36 +508,36 @@ Adjusts template whitespace handling behavior.
 
 ### app.config.compilerOptions.delimiters {#app-config-compileroptions-delimiters}
 
-Adjusts the delimiters used for text interpolation within the template.
+Şablonda metin interpolasyonu (interpolation) için kullanılan ayırıcıları (delimiter) ayarlar.
 
-- **Type:** `[string, string]`
+- **Tür:** `[string, string]`
 
-- **Default:** `{{ "['\u007b\u007b', '\u007d\u007d']" }}`
+- **Varsayılan:** `{{ "['\u007b\u007b', '\u007d\u007d']" }}`
 
-- **Details**
+- **Ayrıntılar**
 
-  This is typically used to avoid conflicting with server-side frameworks that also use mustache syntax.
+  Bu ayar genellikle çift süslü parantez (mustache) söz dizimini de kullanan sunucu tarafı framework'leriyle çakışmayı önlemek için kullanılır.
 
-- **Example**
+- **Örnek**
 
   ```js
-  // Delimiters changed to ES6 template string style
+  // Ayırıcılar ES6 şablon dizelerinin söz dizimine uyarlandı
   app.config.compilerOptions.delimiters = ['${', '}']
   ```
 
 ### app.config.compilerOptions.comments {#app-config-compileroptions-comments}
 
-Adjusts treatment of HTML comments in templates.
+Şablonlardaki HTML yorumlarının nasıl ele alınacağını ayarlar.
 
-- **Type:** `boolean`
+- **Tür:** `boolean`
 
-- **Default:** `false`
+- **Varsayılan:** `false`
 
-- **Details**
+- **Ayrıntılar**
 
-  By default, Vue will remove the comments in production. Setting this option to `true` will force Vue to preserve comments even in production. Comments are always preserved during development. This option is typically used when Vue is used with other libraries that rely on HTML comments.
+  Vue varsayılan olarak üretimde yorumları kaldırır. Bu seçeneği `true` yaparsanız Vue yorumları üretimde de korur. Geliştirme sırasında yorumlar her zaman korunur. Bu seçenek genellikle Vue ile birlikte HTML yorumlarına ihtiyaç duyan başka kütüphaneler kullanıldığında tercih edilir.
 
-- **Example**
+- **Örnek**
 
   ```js
   app.config.compilerOptions.comments = true
@@ -545,9 +545,9 @@ Adjusts treatment of HTML comments in templates.
 
 ## app.config.globalProperties {#app-config-globalproperties}
 
-An object that can be used to register global properties that can be accessed on any component instance inside the application.
+Uygulamadaki tüm bileşen örneklerinden erişilebilen global özellikleri kaydetmek için kullanabileceğiniz bir nesnedir.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface AppConfig {
@@ -555,19 +555,19 @@ An object that can be used to register global properties that can be accessed on
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  This is a replacement of Vue 2's `Vue.prototype` which is no longer present in Vue 3. As with anything global, this should be used sparingly.
+  Bu nesne, Vue 2'de bulunan ancak Vue 3'te kaldırılan `Vue.prototype`'ın yerini alır. Global olan her şey gibi bu nesneyi de ölçülü kullanmalısınız.
 
-  If a global property conflicts with a component’s own property, the component's own property will have higher priority.
+  Global bir özellik bileşenin kendi özelliğiyle çakışırsa öncelik bileşenin kendi özelliğindedir.
 
-- **Usage**
+- **Kullanım**
 
   ```js
   app.config.globalProperties.msg = 'hello'
   ```
 
-  This makes `msg` available inside any component template in the application, and also on `this` of any component instance:
+  Böylece `msg` özelliğini uygulamadaki tüm bileşenlerin şablonlarında kullanabilir ve her bileşen örneğinde `this` üzerinden bu özelliğe erişebilirsiniz:
 
   ```js
   export default {
@@ -577,13 +577,13 @@ An object that can be used to register global properties that can be accessed on
   }
   ```
 
-- **See also** [Guide - Augmenting Global Properties](/guide/typescript/options-api#augmenting-global-properties) <sup class="vt-badge ts" />
+- **Ayrıca bakınız** [Rehber - Global Özellikleri Genişletme](/guide/typescript/options-api#augmenting-global-properties) <sup class="vt-badge ts" />
 
 ## app.config.optionMergeStrategies {#app-config-optionmergestrategies}
 
-An object for defining merging strategies for custom component options.
+Özel bileşen seçenekleri için birleştirme stratejileri (merge strategy) tanımlamaya yarayan bir nesnedir.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface AppConfig {
@@ -593,77 +593,77 @@ An object for defining merging strategies for custom component options.
   type OptionMergeFunction = (to: unknown, from: unknown) => any
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  Some plugins / libraries add support for custom component options (by injecting global mixins). These options may require special merging logic when the same option needs to be "merged" from multiple sources (e.g. mixins or component inheritance).
+  Bazı plugin'ler ve kütüphaneler global mixin'ler ekleyerek özel bileşen seçeneklerini destekler. Aynı seçenek birden fazla kaynaktan (örneğin mixin'lerden veya bileşen kalıtımından) gelebilir. Bu durumda seçeneğin değerlerini "birleştirmek" için özel bir mantık gerekebilir.
 
-  A merge strategy function can be registered for a custom option by assigning it on the `app.config.optionMergeStrategies` object using the option's name as the key.
+  Özel bir seçeneğe yönelik birleştirme stratejisini kaydetmek için `app.config.optionMergeStrategies` nesnesinde seçenek adını anahtar, strateji fonksiyonunu da değer olarak kullanın.
 
-  The merge strategy function receives the value of that option defined on the parent and child instances as the first and second arguments, respectively.
+  Birleştirme stratejisi fonksiyonu, o seçeneğin üst ve alt örneklerde tanımlanan değerlerini sırasıyla birinci ve ikinci argüman olarak alır.
 
-- **Example**
+- **Örnek**
 
   ```js
   const app = createApp({
-    // option from self
+    // bileşenin kendi seçeneği
     msg: 'Vue',
-    // option from a mixin
+    // bir mixin'den gelen seçenek
     mixins: [
       {
         msg: 'Hello '
       }
     ],
     mounted() {
-      // merged options exposed on this.$options
+      // birleştirilen seçenekler this.$options üzerinde dışa açılır
       console.log(this.$options.msg)
     }
   })
 
-  // define a custom merge strategy for `msg`
+  // `msg` için özel bir birleştirme stratejisi tanımlayın
   app.config.optionMergeStrategies.msg = (parent, child) => {
     return (parent || '') + (child || '')
   }
 
   app.mount('#app')
-  // logs 'Hello Vue'
+  // konsola 'Hello Vue' yazar
   ```
 
-- **See also** [Component Instance - `$options`](/api/component-instance#options)
+- **Ayrıca bakınız** [Bileşen Örneği - `$options`](/api/component-instance#options)
 
 ## app.config.idPrefix <sup class="vt-badge" data-text="3.5+" /> {#app-config-idprefix}
 
-Configure a prefix for all IDs generated via [useId()](/api/composition-api-helpers.html#useid) inside this application.
+Bu uygulamada [useId()](/api/composition-api-helpers.html#useid) ile üretilen tüm ID'ler için bir ön ek (prefix) belirler.
 
-- **Type:** `string`
+- **Tür:** `string`
 
-- **Default:** `undefined`
+- **Varsayılan:** `undefined`
 
-- **Example**
+- **Örnek**
 
   ```js
   app.config.idPrefix = 'myApp'
   ```
 
   ```js
-  // in a component:
+  // bir bileşende:
   const id1 = useId() // 'myApp:0'
   const id2 = useId() // 'myApp:1'
   ```
 
 ## app.config.throwUnhandledErrorInProduction <sup class="vt-badge" data-text="3.5+" /> {#app-config-throwunhandlederrorinproduction}
 
-Force unhandled errors to be thrown in production mode.
+İşlenmeyen hataların üretim modunda fırlatılmasını zorunlu kılar.
 
-- **Type:** `boolean`
+- **Tür:** `boolean`
 
-- **Default:** `false`
+- **Varsayılan:** `false`
 
-- **Details**
+- **Ayrıntılar**
 
-  By default, errors thrown inside a Vue application but not explicitly handled have different behavior between development and production modes:
+  Varsayılan olarak Vue, uygulama içinde fırlatılan ancak açıkça işlenmeyen hataları geliştirme ve üretim modlarında farklı biçimlerde ele alır:
 
-  - In development, the error is thrown and can possibly crash the application. This is to make the error more prominent so that it can be noticed and fixed during development.
+  - Geliştirme modunda hata fırlatılır ve uygulamanın çökmesine yol açabilir. Amaç, hatayı daha belirgin hâle getirerek geliştirme sırasında fark edilip düzeltilmesini sağlamaktır.
 
-  - In production, the error will only be logged to the console to minimize the impact to end users. However, this may prevent errors that only happen in production from being caught by error monitoring services.
+  - Üretim modunda son kullanıcıların olabildiğince az etkilenmesi için hata yalnızca konsola yazılır. Ancak bu durum, hata izleme servislerinin yalnızca üretimde ortaya çıkan hataları yakalamasını engelleyebilir.
 
-  By setting `app.config.throwUnhandledErrorInProduction` to `true`, unhandled errors will be thrown even in production mode.
+  `app.config.throwUnhandledErrorInProduction` değerini `true` yaptığınızda işlenmeyen hatalar üretim modunda da fırlatılır.

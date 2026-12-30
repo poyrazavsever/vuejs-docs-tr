@@ -1,92 +1,92 @@
-# Built-in Directives {#built-in-directives}
+# Yerleşik Yönergeler {#built-in-directives}
 
 ## v-text {#v-text}
 
-Update the element's text content.
+Elementin metin içeriğini günceller.
 
-- **Expects:** `string`
+- **Beklenen değer:** `string`
 
-- **Details**
+- **Ayrıntılar**
 
-  `v-text` works by setting the element's [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) property, so it will overwrite any existing content inside the element. If you need to update only part of the `textContent`, you should use [mustache interpolations](/guide/essentials/template-syntax#text-interpolation) instead (ie. <span v-pre>`<span>Keep this but update a {{dynamicPortion}}</span>`</span>).
+  `v-text`, elementin [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) özelliğini ayarlar. Böylece elementin mevcut içeriğinin üzerine yazar. `textContent` değerinin yalnızca bir bölümünü güncellemeniz gerekiyorsa bunun yerine [çift süslü parantez](/guide/essentials/template-syntax#text-interpolation) (mustache) ile interpolasyon (interpolation) kullanmalısınız (örneğin <span v-pre>`<span>Keep this but update a {{dynamicPortion}}</span>`</span>).
 
-- **Example**
+- **Örnek**
 
   ```vue-html
   <span v-text="msg"></span>
-  <!-- same as -->
+  <!-- şununla aynıdır -->
   <span>{{msg}}</span>
   ```
 
-- **See also** [Template Syntax - Text Interpolation](/guide/essentials/template-syntax#text-interpolation)
+- **Ayrıca bakınız** [Şablon Söz Dizimi - Metin İnterpolasyonu](/guide/essentials/template-syntax#text-interpolation)
 
 ## v-html {#v-html}
 
-Update the element's [innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML).
+Elementin [innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) değerini günceller.
 
-- **Expects:** `string`
+- **Beklenen değer:** `string`
 
-- **Details**
+- **Ayrıntılar**
 
-  Contents of `v-html` are inserted as plain HTML - Vue template syntax will not be processed. If you find yourself trying to compose templates using `v-html`, try to rethink the solution by using components instead.
+  `v-html` içeriği düz HTML olarak eklenir. Vue şablon söz dizimi işlenmez. `v-html` ile şablon parçalarını birleştirmeye çalışıyorsanız aynı işi bileşenlerle nasıl yapabileceğinizi düşünün.
 
-  ::: warning Security Note
-  Dynamically rendering arbitrary HTML on your website can be very dangerous because it can easily lead to [XSS attacks](https://en.wikipedia.org/wiki/Cross-site_scripting). Only use `v-html` on trusted content and **never** on user-provided content.
+  ::: warning Güvenlik Notu
+  Web sitenizde herhangi bir HTML içeriğini dinamik olarak render etmek, [XSS saldırılarına](https://en.wikipedia.org/wiki/Cross-site_scripting) zemin hazırlayabileceği için çok tehlikeli olabilir. `v-html`'i yalnızca güvenilir içerikte kullanın ve kullanıcıdan gelen içerikte **asla** kullanmayın.
   :::
 
-  In [Single-File Components](/guide/scaling-up/sfc), `scoped` styles will not apply to content inside `v-html`, because that HTML is not processed by Vue's template compiler. If you want to target `v-html` content with scoped CSS, you can instead use [CSS modules](./sfc-css-features#css-modules) or an additional, global `<style>` element with a manual scoping strategy such as BEM.
+  [Tek Dosyalı Bileşenlerde](/guide/scaling-up/sfc) (SFC) Vue'nun şablon derleyicisi `v-html` ile eklenen HTML'i işlemediği için `scoped` stiller bu içeriğe uygulanmaz. `v-html` içeriğini kapsamlı CSS ile hedeflemek istiyorsanız bunun yerine [CSS modüllerini](./sfc-css-features#css-modules) kullanabilir ya da ek bir global `<style>` elementiyle stillerin kapsamını BEM gibi bir stratejiyle kendiniz belirleyebilirsiniz.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
   <div v-html="html"></div>
   ```
 
-- **See also** [Template Syntax - Raw HTML](/guide/essentials/template-syntax#raw-html)
+- **Ayrıca bakınız** [Şablon Söz Dizimi - Ham HTML](/guide/essentials/template-syntax#raw-html)
 
 ## v-show {#v-show}
 
-Toggle the element's visibility based on the truthy-ness of the expression value.
+İfadenin doğru değerli (truthy) olup olmamasına göre elementi gösterir veya gizler.
 
-- **Expects:** `any`
+- **Beklenen değer:** `any`
 
-- **Details**
+- **Ayrıntılar**
 
-  `v-show` works by setting the `display` CSS property via inline styles, and will try to respect the initial `display` value when the element is visible. It also triggers transitions when its condition changes.
+  `v-show`, satır içi stiller aracılığıyla `display` CSS özelliğini ayarlayarak çalışır ve element görünür olduğunda başlangıçtaki `display` değerini korumaya çalışır. Koşulu değiştiğinde geçişleri de tetikler.
 
-- **See also** [Conditional Rendering - v-show](/guide/essentials/conditional#v-show)
+- **Ayrıca bakınız** [Koşullu Render Etme - v-show](/guide/essentials/conditional#v-show)
 
 ## v-if {#v-if}
 
-Conditionally render an element or a template fragment based on the truthy-ness of the expression value.
+İfadenin doğru değerli olup olmamasına göre bir elementi veya şablon parçasını koşullu olarak render eder.
 
-- **Expects:** `any`
+- **Beklenen değer:** `any`
 
-- **Details**
+- **Ayrıntılar**
 
-  When a `v-if` element is toggled, the element and its contained directives / components are destroyed and re-constructed. If the initial condition is falsy, then the inner content won't be rendered at all.
+  `v-if` koşulu yanlış değerli (falsy) hâle geldiğinde element, içerdiği yönergeler (directive) ve bileşenlerle birlikte yok edilir. Koşul yeniden doğru değerli olduğunda hepsi yeniden oluşturulur. Koşul başlangıçta yanlış değerliyse elementin içeriği hiç render edilmez.
 
-  Can be used on `<template>` to denote a conditional block containing only text or multiple elements.
+  Yalnızca metin veya birden fazla element içeren koşullu bir blok belirtmek için `<template>` üzerinde kullanılabilir.
 
-  This directive triggers transitions when its condition changes.
+  Bu yönerge, koşulu değiştiğinde geçişleri tetikler.
 
-  When used together, `v-if` has a higher priority than `v-for`. We don't recommend using these two directives together on one element — see the [list rendering guide](/guide/essentials/list#v-for-with-v-if) for details.
+  Birlikte kullanıldıklarında `v-if`, `v-for`'dan daha yüksek önceliğe sahiptir. Bu iki yönergeyi aynı elementte birlikte kullanmanızı önermeyiz. Ayrıntılar için [liste render etme rehberine](/guide/essentials/list#v-for-with-v-if) bakın.
 
-- **See also** [Conditional Rendering - v-if](/guide/essentials/conditional#v-if)
+- **Ayrıca bakınız** [Koşullu Render Etme - v-if](/guide/essentials/conditional#v-if)
 
 ## v-else {#v-else}
 
-Denote the "else block" for `v-if` or a `v-if` / `v-else-if` chain.
+`v-if` veya bir `v-if` / `v-else-if` zinciri için "else bloğunu" belirtir.
 
-- **Does not expect expression**
+- **İfade beklemez**
 
-- **Details**
+- **Ayrıntılar**
 
-  - Restriction: previous sibling element must have `v-if` or `v-else-if`.
+  - Kısıtlama: Hemen önceki kardeş elementte `v-if` veya `v-else-if` bulunması gerekir.
 
-  - Can be used on `<template>` to denote a conditional block containing only text or multiple elements.
+  - Yalnızca metin veya birden fazla element içeren koşullu bir blok belirtmek için `<template>` üzerinde kullanılabilir.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
   <div v-if="Math.random() > 0.5">
@@ -97,21 +97,21 @@ Denote the "else block" for `v-if` or a `v-if` / `v-else-if` chain.
   </div>
   ```
 
-- **See also** [Conditional Rendering - v-else](/guide/essentials/conditional#v-else)
+- **Ayrıca bakınız** [Koşullu Render Etme - v-else](/guide/essentials/conditional#v-else)
 
 ## v-else-if {#v-else-if}
 
-Denote the "else if block" for `v-if`. Can be chained.
+`v-if` için "else if bloğunu" belirtir. Zincirlenebilir.
 
-- **Expects:** `any`
+- **Beklenen değer:** `any`
 
-- **Details**
+- **Ayrıntılar**
 
-  - Restriction: previous sibling element must have `v-if` or `v-else-if`.
+  - Kısıtlama: Hemen önceki kardeş elementte `v-if` veya `v-else-if` bulunması gerekir.
 
-  - Can be used on `<template>` to denote a conditional block containing only text or multiple elements.
+  - Yalnızca metin veya birden fazla element içeren koşullu bir blok belirtmek için `<template>` üzerinde kullanılabilir.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
   <div v-if="type === 'A'">
@@ -128,17 +128,17 @@ Denote the "else if block" for `v-if`. Can be chained.
   </div>
   ```
 
-- **See also** [Conditional Rendering - v-else-if](/guide/essentials/conditional#v-else-if)
+- **Ayrıca bakınız** [Koşullu Render Etme - v-else-if](/guide/essentials/conditional#v-else-if)
 
 ## v-for {#v-for}
 
-Render the element or template block multiple times based on the source data.
+Elementi veya şablon bloğunu kaynak veriye göre birden çok kez render eder.
 
-- **Expects:** `Array | Object | number | string | Iterable`
+- **Beklenen değer:** `Array | Object | number | string | Iterable`
 
-- **Details**
+- **Ayrıntılar**
 
-  The directive's value must use the special syntax `alias in expression` to provide an alias for the current element being iterated on:
+  Döngünün her adımında işlenen öğeye bir takma ad (alias) vermek için yönergenin değerini `alias in expression` biçimindeki özel söz dizimiyle yazmanız gerekir:
 
   ```vue-html
   <div v-for="item in items">
@@ -146,7 +146,7 @@ Render the element or template block multiple times based on the source data.
   </div>
   ```
 
-  Alternatively, you can also specify an alias for the index (or the key if used on an Object):
+  İndeks (index) için de bir takma ad belirtebilirsiniz. Bir nesnenin özellikleri üzerinde döngü kuruyorsanız anahtara takma ad verebilirsiniz:
 
   ```vue-html
   <div v-for="(item, index) in items"></div>
@@ -154,7 +154,7 @@ Render the element or template block multiple times based on the source data.
   <div v-for="(value, name, index) in object"></div>
   ```
 
-  The default behavior of `v-for` will try to patch the elements in-place without moving them. To force it to reorder elements, you should provide an ordering hint with the `key` special attribute:
+  `v-for` varsayılan olarak elementleri taşımadan yerinde patch etmeye (in-place patch) çalışır. `v-for`'u elementleri yeniden sıralamaya zorlamak için özel `key` niteliğiyle sıralama hakkında ipucu vermelisiniz:
 
   ```vue-html
   <div v-for="item in items" :key="item.id">
@@ -162,232 +162,232 @@ Render the element or template block multiple times based on the source data.
   </div>
   ```
 
-  `v-for` can also work on values that implement the [Iterable Protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterable_protocol), including native `Map` and `Set`.
+  `v-for`, JavaScript'in yerleşik `Map` ve `Set` türleri de dahil olmak üzere [Iterable Protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterable_protocol) kurallarını uygulayan değerlerle de çalışabilir.
 
-- **See also**
-  - [List Rendering](/guide/essentials/list)
+- **Ayrıca bakınız**
+  - [Liste Render Etme](/guide/essentials/list)
 
 ## v-on {#v-on}
 
-Attach an event listener to the element.
+Elemente bir olay dinleyicisi ekler.
 
-- **Shorthand:** `@`
+- **Kısa yazım:** `@`
 
-- **Expects:** `Function | Inline Statement | Object (without argument)`
+- **Beklenen değer:** `Function | Inline Statement | Object (without argument)`
 
-- **Argument:** `event` (optional if using Object syntax)
+- **Argüman:** `event` (nesne söz dizimi kullanılıyorsa isteğe bağlıdır)
 
-- **Modifiers**
+- **Değiştiriciler**
 
-  - `.stop` - call `event.stopPropagation()`.
-  - `.prevent` - call `event.preventDefault()`.
-  - `.capture` - add event listener in capture mode.
-  - `.self` - only trigger handler if event was dispatched from this element.
-  - `.{keyAlias}` - only trigger handler on certain keys.
-  - `.once` - trigger handler at most once.
-  - `.left` - only trigger handler for left button mouse events.
-  - `.right` - only trigger handler for right button mouse events.
-  - `.middle` - only trigger handler for middle button mouse events.
-  - `.passive` - attaches a DOM event with `{ passive: true }`.
+  - `.stop` - `event.stopPropagation()` metodunu çağırır.
+  - `.prevent` - `event.preventDefault()` metodunu çağırır.
+  - `.capture` - olay dinleyicisini capture modunda ekler.
+  - `.self` - işleyiciyi yalnızca olay bu elementten gönderildiyse tetikler.
+  - `.{keyAlias}` - işleyiciyi yalnızca belirli tuşlarda tetikler.
+  - `.once` - işleyiciyi en fazla bir kez tetikler.
+  - `.left` - işleyiciyi yalnızca sol fare düğmesi olaylarında tetikler.
+  - `.right` - işleyiciyi yalnızca sağ fare düğmesi olaylarında tetikler.
+  - `.middle` - işleyiciyi yalnızca orta fare düğmesi olaylarında tetikler.
+  - `.passive` - DOM olayını `{ passive: true }` ile ekler.
 
-- **Details**
+- **Ayrıntılar**
 
-  The event type is denoted by the argument. The expression can be a method name, an inline statement, or omitted if there are modifiers present.
+  Olay türü argümanla belirtilir. İfade bir metot adı veya satır içi bir deyim olabilir. Değiştirici (modifier) varsa ifade yazılmayabilir.
 
-  When used on a normal element, it listens to [**native DOM events**](https://developer.mozilla.org/en-US/docs/Web/Events) only. When used on a custom element component, it listens to **custom events** emitted on that child component.
+  Normal bir elementte kullanıldığında yalnızca [**yerel DOM olaylarını**](https://developer.mozilla.org/en-US/docs/Web/Events) dinler. Custom element bileşeninde kullanıldığında o alt bileşenin emit ettiği **özel olayları** dinler.
 
-  When listening to native DOM events, the method receives the native event as the only argument. If using inline statement, the statement has access to the special `$event` property: `v-on:click="handle('ok', $event)"`.
+  Yerel DOM olayları dinlenirken metot, tek argüman olarak yerel olayı alır. Satır içi deyim kullanılıyorsa deyim özel `$event` özelliğine erişebilir: `v-on:click="handle('ok', $event)"`.
 
-  `v-on` also supports binding to an object of event / listener pairs without an argument. Note when using the object syntax, it does not support any modifiers.
+  `v-on` ile argüman vermeden olay ve dinleyici çiftlerinden oluşan bir nesneyi de bağlayabilirsiniz. Nesne söz diziminin hiçbir değiştiriciyi desteklemediğini unutmayın.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
-  <!-- method handler -->
+  <!-- metot işleyicisi -->
   <button v-on:click="doThis"></button>
 
-  <!-- dynamic event -->
+  <!-- dinamik olay -->
   <button v-on:[event]="doThis"></button>
 
-  <!-- inline statement -->
+  <!-- satır içi deyim -->
   <button v-on:click="doThat('hello', $event)"></button>
 
-  <!-- shorthand -->
+  <!-- kısa yazım -->
   <button @click="doThis"></button>
 
-  <!-- shorthand dynamic event -->
+  <!-- dinamik olayın kısa yazımı -->
   <button @[event]="doThis"></button>
 
-  <!-- stop propagation -->
+  <!-- yayılmayı durdurma -->
   <button @click.stop="doThis"></button>
 
-  <!-- prevent default -->
+  <!-- varsayılan davranışı engelleme -->
   <button @click.prevent="doThis"></button>
 
-  <!-- prevent default without expression -->
+  <!-- ifade olmadan varsayılan davranışı engelleme -->
   <form @submit.prevent></form>
 
-  <!-- chain modifiers -->
+  <!-- değiştiricileri zincirleme -->
   <button @click.stop.prevent="doThis"></button>
 
-  <!-- key modifier using keyAlias -->
+  <!-- keyAlias kullanan tuş değiştiricisi -->
   <input @keyup.enter="onEnter" />
 
-  <!-- the click event will be triggered at most once -->
+  <!-- click olayı en fazla bir kez tetiklenir -->
   <button v-on:click.once="doThis"></button>
 
-  <!-- object syntax -->
+  <!-- nesne söz dizimi -->
   <button v-on="{ mousedown: doThis, mouseup: doThat }"></button>
   ```
 
-  Listening to custom events on a child component (the handler is called when "my-event" is emitted on the child):
+  Bir alt bileşendeki özel olayları dinleme (alt bileşen "my-event" olayını emit ettiğinde işleyici çağrılır):
 
   ```vue-html
   <MyComponent @my-event="handleThis" />
 
-  <!-- inline statement -->
+  <!-- satır içi deyim -->
   <MyComponent @my-event="handleThis(123, $event)" />
   ```
 
-- **See also**
-  - [Event Handling](/guide/essentials/event-handling)
-  - [Components - Custom Events](/guide/essentials/component-basics#listening-to-events)
+- **Ayrıca bakınız**
+  - [Olay İşleme](/guide/essentials/event-handling)
+  - [Bileşenler - Özel Olaylar](/guide/essentials/component-basics#listening-to-events)
 
 ## v-bind {#v-bind}
 
-Dynamically bind one or more attributes, or a component prop to an expression.
+Bir veya daha fazla niteliği ya da bir bileşen prop'unu dinamik olarak bir ifadeye bağlar.
 
-- **Shorthand:**
-  - `:` or `.` (when using `.prop` modifier)
-  - Omitting value (when attribute and bound value has the same name, requires 3.4+)
+- **Kısa yazım:**
+  - `:` veya `.` (`.prop` değiştiricisi kullanılırken)
+  - Niteliğin adı ile bağlanan değerin adı aynıysa değeri yazmayabilirsiniz (3.4+ gerekir).
 
-- **Expects:** `any (with argument) | Object (without argument)`
+- **Beklenen değer:** `any (with argument) | Object (without argument)`
 
-- **Argument:** `attrOrProp (optional)`
+- **Argüman:** `attrOrProp (optional)`
 
-- **Modifiers**
+- **Değiştiriciler**
 
-  - `.camel` - transform the kebab-case attribute name into camelCase.
-  - `.prop` - force a binding to be set as a DOM property (3.2+).
-  - `.attr` - force a binding to be set as a DOM attribute (3.2+).
+  - `.camel` - kebab-case nitelik adını camelCase'e dönüştürür.
+  - `.prop` - bağlamanın DOM özelliği olarak ayarlanmasını zorunlu kılar (3.2+).
+  - `.attr` - bağlamanın DOM niteliği olarak ayarlanmasını zorunlu kılar (3.2+).
 
-- **Usage**
+- **Kullanım**
 
-  When used to bind the `class` or `style` attribute, `v-bind` supports additional value types such as Array or Objects. See linked guide section below for more details.
+  `v-bind`, `class` veya `style` niteliğini bağlarken dizi ve nesne gibi ek değer türlerini destekler. Daha fazla ayrıntı için aşağıda bağlantısı verilen rehber bölümüne bakın.
 
-  When setting a binding on an element, Vue by default checks whether the element has the key defined as a property using an `in` operator check. If the property is defined, Vue will set the value as a DOM property instead of an attribute. This should work in most cases, but you can override this behavior by explicitly using `.prop` or `.attr` modifiers. This is sometimes necessary, especially when [working with custom elements](/guide/extras/web-components#passing-dom-properties).
+  Bir elemente bir değer bağladığınızda Vue varsayılan olarak `in` operatörüyle ilgili anahtarın elementte bir özellik olarak tanımlı olup olmadığını denetler. Özellik tanımlıysa Vue değeri nitelik yerine DOM özelliği olarak ayarlar. Bu davranış çoğu durumda işe yarar. Ancak `.prop` veya `.attr` değiştiricilerini açıkça belirterek bu davranışı değiştirebilirsiniz. Özellikle [custom element'lerle çalışırken](/guide/extras/web-components#passing-dom-properties) bazen bunu yapmanız gerekir.
 
-  When used for component prop binding, the prop must be properly declared in the child component.
+  Bir bileşen prop'unu `v-bind` ile bağlamak için prop'un alt bileşende doğru biçimde bildirilmiş olması gerekir.
 
-  When used without an argument, can be used to bind an object containing attribute name-value pairs.
+  Argüman vermeden `v-bind` ile nitelik adlarını ve değerlerini çiftler hâlinde içeren bir nesneyi bağlayabilirsiniz.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
-  <!-- bind an attribute -->
+  <!-- nitelik bağlama -->
   <img v-bind:src="imageSrc" />
 
-  <!-- dynamic attribute name -->
+  <!-- dinamik nitelik adı -->
   <button v-bind:[key]="value"></button>
 
-  <!-- shorthand -->
+  <!-- kısa yazım -->
   <img :src="imageSrc" />
 
-  <!-- same-name shorthand (3.4+), expands to :src="src" -->
+  <!-- aynı adla kısa yazım (3.4+), :src="src" biçimine genişler -->
   <img :src />
 
-  <!-- shorthand dynamic attribute name -->
+  <!-- dinamik nitelik adının kısa yazımı -->
   <button :[key]="value"></button>
 
-  <!-- with inline string concatenation -->
+  <!-- satır içinde dizeleri birleştirerek -->
   <img :src="'/path/to/images/' + fileName" />
 
-  <!-- class binding -->
+  <!-- sınıf bağlama -->
   <div :class="{ red: isRed }"></div>
   <div :class="[classA, classB]"></div>
   <div :class="[classA, { classB: isB, classC: isC }]"></div>
 
-  <!-- style binding -->
+  <!-- stil bağlama -->
   <div :style="{ fontSize: size + 'px' }"></div>
   <div :style="[styleObjectA, styleObjectB]"></div>
 
-  <!-- binding an object of attributes -->
+  <!-- niteliklerden oluşan bir nesneyi bağlama -->
   <div v-bind="{ id: someProp, 'other-attr': otherProp }"></div>
 
-  <!-- prop binding. "prop" must be declared in the child component. -->
+  <!-- prop bağlama. "prop", alt bileşende bildirilmelidir. -->
   <MyComponent :prop="someThing" />
 
-  <!-- pass down parent props in common with a child component -->
+  <!-- üst ve alt bileşenin ortak prop'larını alt bileşene geçirme -->
   <MyComponent v-bind="$props" />
 
   <!-- XLink -->
   <svg><a :xlink:special="foo"></a></svg>
   ```
 
-  The `.prop` modifier also has a dedicated shorthand, `.`:
+  `.prop` değiştiricisinin kendine özgü kısa yazımı da vardır (`.`):
 
   ```vue-html
   <div :someProperty.prop="someObject"></div>
 
-  <!-- equivalent to -->
+  <!-- şuna eşdeğerdir -->
   <div .someProperty="someObject"></div>
   ```
 
-  The `.camel` modifier allows camelizing a `v-bind` attribute name when using in-DOM templates, e.g. the SVG `viewBox` attribute:
+  `.camel` değiştiricisi, DOM içi şablonlar kullanılırken bir `v-bind` nitelik adının camelCase'e dönüştürülmesini sağlar. Örneğin SVG `viewBox` niteliği:
 
   ```vue-html
   <svg :view-box.camel="viewBox"></svg>
   ```
 
-  `.camel` is not needed if you are using string templates, or pre-compiling the template with a build step.
+  Dize şablonları kullanıyorsanız veya şablonu bir derleme adımıyla (build step) önceden derliyorsanız `.camel` gerekmez.
 
-- **See also**
-  - [Class and Style Bindings](/guide/essentials/class-and-style)
-  - [Components - Prop Passing Details](/guide/components/props#prop-passing-details)
+- **Ayrıca bakınız**
+  - [Sınıf ve Stil Bağlamaları](/guide/essentials/class-and-style)
+  - [Bileşenler - Prop Geçirmenin Ayrıntıları](/guide/components/props#prop-passing-details)
 
 ## v-model {#v-model}
 
-Create a two-way binding on a form input element or a component.
+Bir form girdisi elementinde veya bileşende çift yönlü bağlama (two-way binding) oluşturur.
 
-- **Expects:** varies based on value of form inputs element or output of components
+- **Beklenen değer:** form girdisi elementinin değerine veya bileşenlerin çıktısına göre değişir
 
-- **Limited to:**
+- **Kullanılabildiği yerler:**
 
   - `<input>`
   - `<select>`
   - `<textarea>`
-  - components
+  - bileşenler
 
-- **Modifiers**
+- **Değiştiriciler**
 
-  - [`.lazy`](/guide/essentials/forms#lazy) - listen to `change` events instead of `input`
-  - [`.number`](/guide/essentials/forms#number) - cast valid input string to numbers
-  - [`.trim`](/guide/essentials/forms#trim) - trim input
+  - [`.lazy`](/guide/essentials/forms#lazy) - `input` yerine `change` olaylarını dinler
+  - [`.number`](/guide/essentials/forms#number) - geçerli bir girdi dizesini (string) sayıya dönüştürür
+  - [`.trim`](/guide/essentials/forms#trim) - girdinin başındaki ve sonundaki boşlukları kırpar
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Form Input Bindings](/guide/essentials/forms)
-  - [Component Events - Usage with `v-model`](/guide/components/v-model)
+  - [Form Girdisi Bağlamaları](/guide/essentials/forms)
+  - [Bileşen Olayları - `v-model` ile Kullanım](/guide/components/v-model)
 
 ## v-slot {#v-slot}
 
-Denote named slots or scoped slots that expect to receive props.
+İsimli slot'ları veya prop almayı bekleyen kapsamlı slot'ları (scoped slot) belirtir.
 
-- **Shorthand:** `#`
+- **Kısa yazım:** `#`
 
-- **Expects:** JavaScript expression that is valid in a function argument position, including support for destructuring. Optional - only needed if expecting props to be passed to the slot.
+- **Beklenen değer:** Fonksiyon argümanı olarak kullanılabilen bir JavaScript ifadesi. Yapı bozumu (destructure) da desteklenir. İfade isteğe bağlıdır ve yalnızca slot'a prop geçirilmesi bekleniyorsa gerekir.
 
-- **Argument:** slot name (optional, defaults to `default`)
+- **Argüman:** slot adı (isteğe bağlıdır, varsayılanı `default`)
 
-- **Limited to:**
+- **Kullanılabildiği yerler:**
 
   - `<template>`
-  - [components](/guide/components/slots#scoped-slots) (for a lone default slot with props)
+  - [bileşenler](/guide/components/slots#scoped-slots) (prop alan tek bir varsayılan slot için)
 
-- **Example**
+- **Örnek**
 
   ```vue-html
-  <!-- Named slots -->
+  <!-- İsimli slot'lar -->
   <BaseLayout>
     <template v-slot:header>
       Header content
@@ -402,7 +402,7 @@ Denote named slots or scoped slots that expect to receive props.
     </template>
   </BaseLayout>
 
-  <!-- Named slot that receives props -->
+  <!-- Prop alan isimli slot -->
   <InfiniteScroll>
     <template v-slot:item="slotProps">
       <div class="item">
@@ -411,26 +411,26 @@ Denote named slots or scoped slots that expect to receive props.
     </template>
   </InfiniteScroll>
 
-  <!-- Default slot that receive props, with destructuring -->
+  <!-- Yapı bozumuyla prop alan varsayılan slot -->
   <Mouse v-slot="{ x, y }">
     Mouse position: {{ x }}, {{ y }}
   </Mouse>
   ```
 
-- **See also**
-  - [Components - Slots](/guide/components/slots)
+- **Ayrıca bakınız**
+  - [Bileşenler - Slot'lar](/guide/components/slots)
 
 ## v-pre {#v-pre}
 
-Skip compilation for this element and all its children.
+Bu elementin ve tüm alt öğelerinin derlenmesini atlar.
 
-- **Does not expect expression**
+- **İfade beklemez**
 
-- **Details**
+- **Ayrıntılar**
 
-  Inside the element with `v-pre`, all Vue template syntax will be preserved and rendered as-is. The most common use case of this is displaying raw mustache tags.
+  `v-pre` bulunan elementin içindeki tüm Vue şablon söz dizimi korunur ve olduğu gibi render edilir. En yaygın kullanım senaryosu, çift süslü parantezli etiketleri ham hâlleriyle göstermektir.
 
-- **Example**
+- **Örnek**
 
   ```vue-html
   <span v-pre>{{ this will not be compiled }}</span>
@@ -438,45 +438,45 @@ Skip compilation for this element and all its children.
 
 ## v-once {#v-once}
 
-Render the element and component once only, and skip future updates.
+Elementi ve bileşeni yalnızca bir kez render eder, sonraki güncellemeleri atlar.
 
-- **Does not expect expression**
+- **İfade beklemez**
 
-- **Details**
+- **Ayrıntılar**
 
-  On subsequent re-renders, the element/component and all its children will be treated as static content and skipped. This can be used to optimize update performance.
+  Sonraki yeniden render işlemlerinde element/bileşen ve tüm alt öğeleri statik içerik olarak değerlendirilip atlanır. Bu, güncelleme performansını iyileştirmek için kullanılabilir.
 
   ```vue-html
-  <!-- single element -->
+  <!-- tek element -->
   <span v-once>This will never change: {{msg}}</span>
-  <!-- the element have children -->
+  <!-- alt öğeleri olan element -->
   <div v-once>
     <h1>Comment</h1>
     <p>{{msg}}</p>
   </div>
-  <!-- component -->
+  <!-- bileşen -->
   <MyComponent v-once :comment="msg"></MyComponent>
-  <!-- `v-for` directive -->
+  <!-- `v-for` yönergesi -->
   <ul>
     <li v-for="i in list" v-once>{{i}}</li>
   </ul>
   ```
 
-  Since 3.2, you can also memoize part of the template with invalidation conditions using [`v-memo`](#v-memo).
+  3.2 sürümünden itibaren [`v-memo`](#v-memo) ile şablonun bir bölümünü memoize edebilir ve hangi koşullarda geçersiz sayılacağını belirleyebilirsiniz.
 
-- **See also**
-  - [Data Binding Syntax - interpolations](/guide/essentials/template-syntax#text-interpolation)
+- **Ayrıca bakınız**
+  - [Veri Bağlama Söz Dizimi - interpolasyonlar](/guide/essentials/template-syntax#text-interpolation)
   - [v-memo](#v-memo)
 
 ## v-memo {#v-memo}
 
-- Only supported in 3.2+
+- Yalnızca 3.2+ sürümlerinde desteklenir
 
-- **Expects:** `any[]`
+- **Beklenen değer:** `any[]`
 
-- **Details**
+- **Ayrıntılar**
 
-  Memoize a sub-tree of the template. Can be used on both elements and components. The directive expects a fixed-length array of dependency values to compare for the memoization. If every value in the array was the same as last render, then updates for the entire sub-tree will be skipped. For example:
+  Şablonun bir alt ağacını memoize eder. Hem elementlerde hem de bileşenlerde kullanılabilir. Yönerge, memoization için karşılaştırılacak bağımlılık değerlerinden oluşan sabit uzunlukta bir dizi bekler. Önceki render işleminden bu yana dizideki hiçbir değer değişmemişse alt ağacın tamamı için güncellemeler atlanır. Örneğin:
 
   ```vue-html
   <div v-memo="[valueA, valueB]">
@@ -484,13 +484,13 @@ Render the element and component once only, and skip future updates.
   </div>
   ```
 
-  When the component re-renders, if both `valueA` and `valueB` remain the same, all updates for this `<div>` and its children will be skipped. In fact, even the Virtual DOM VNode creation will also be skipped since the memoized copy of the sub-tree can be reused.
+  Bileşen yeniden render edilirken hem `valueA` hem de `valueB` aynı kalırsa bu `<div>` ve alt öğeleri için tüm güncellemeler atlanır. Alt ağacın memoize edilmiş kopyası yeniden kullanılabildiği için sanal DOM'da sanal düğüm (vnode) oluşturma adımı bile atlanır.
 
-  It is important to specify the memoization array correctly, otherwise we may skip updates that should indeed be applied. `v-memo` with an empty dependency array (`v-memo="[]"`) would be functionally equivalent to `v-once`.
+  Memoization dizisini doğru belirtmek önemlidir. Aksi hâlde uygulanması gereken güncellemeleri atlayabiliriz. Boş bir bağımlılık dizisiyle kullanılan `v-memo` (`v-memo="[]"`), işlev açısından `v-once` ile eşdeğerdir.
 
-  **Usage with `v-for`**
+  **`v-for` ile kullanım**
 
-  `v-memo` is provided solely for micro optimizations in performance-critical scenarios and should be rarely needed. The most common case where this may prove helpful is when rendering large `v-for` lists (where `length > 1000`):
+  `v-memo` yalnızca performansın kritik olduğu senaryolardaki mikro optimizasyonlar için sunulur ve nadiren gerekir. Yararlı olabileceği en yaygın durum, büyük `v-for` listelerini (`length > 1000` olduğunda) render etmektir:
 
   ```vue-html
   <div v-for="item in list" :key="item.id" v-memo="[item.id === selected]">
@@ -499,32 +499,32 @@ Render the element and component once only, and skip future updates.
   </div>
   ```
 
-  When the component's `selected` state changes, a large amount of VNodes will be created even though most of the items remained exactly the same. The `v-memo` usage here is essentially saying "only update this item if it went from non-selected to selected, or the other way around". This allows every unaffected item to reuse its previous VNode and skip diffing entirely. Note we don't need to include `item.id` in the memo dependency array here since Vue automatically infers it from the item's `:key`.
+  Bileşenin `selected` durumu (state) değiştiğinde öğelerin çoğu aynı kalsa bile çok sayıda sanal düğüm oluşturulur. Burada `v-memo` ile şunu söylüyoruz: "Bu öğeyi yalnızca seçildiğinde veya seçimi kaldırıldığında güncelle." Böylece değişiklikten etkilenmeyen her öğe önceki sanal düğümünü yeniden kullanabilir ve farkları belirleme (diffing) adımını tamamen atlayabilir. Vue, `item.id` değerini öğenin `:key` değerinden otomatik olarak çıkarabildiği için burada `item.id` değerini bağımlılık dizisine eklememiz gerekmez.
 
   :::warning
-  When using `v-memo` with `v-for`, make sure they are used on the same element. **`v-memo` does not work inside `v-for`.**
+  `v-memo`'yu `v-for` ile kullanırken ikisinin de aynı elementte olduğundan emin olun. **`v-memo`, `v-for` içinde çalışmaz.**
   :::
 
-  `v-memo` can also be used on components to manually prevent unwanted updates in certain edge cases where the child component update check has been de-optimized. But again, it is the developer's responsibility to specify correct dependency arrays to avoid skipping necessary updates.
+  Bazı uç durumlarda alt bileşenin güncellenip güncellenmeyeceğine ilişkin denetim artık optimize edilmez. Böyle durumlarda istenmeyen güncellemeleri elle önlemek için bileşenlerde de `v-memo` kullanabilirsiniz. Ancak gerekli güncellemelerin atlanmaması için doğru bağımlılık dizilerini belirtmek yine geliştiricinin sorumluluğundadır.
 
-- **See also**
+- **Ayrıca bakınız**
   - [v-once](#v-once)
 
 ## v-cloak {#v-cloak}
 
-Used to hide un-compiled template until it is ready.
+Derlenmemiş şablonu hazır olana kadar gizlemek için kullanılır.
 
-- **Does not expect expression**
+- **İfade beklemez**
 
-- **Details**
+- **Ayrıntılar**
 
-  **This directive is only needed in no-build-step setups.**
+  **Bu yönerge yalnızca derleme adımı olmayan kurulumlarda gerekir.**
 
-  When using in-DOM templates, there can be a "flash of un-compiled templates": the user may see raw mustache tags until the mounted component replaces them with rendered content.
+  DOM içi şablonlar kullanıldığında derlenmemiş şablonlar bir anlığına görünebilir. Mount edilen bileşen çift süslü parantezli etiketleri render edilmiş içerikle değiştirene kadar kullanıcı bu etiketleri ham hâlleriyle görebilir.
 
-  `v-cloak` will remain on the element until the associated component instance is mounted. Combined with CSS rules such as `[v-cloak] { display: none }`, it can be used to hide the raw templates until the component is ready.
+  `v-cloak`, ilişkili bileşen örneği (instance) mount edilene kadar elementte kalır. `[v-cloak] { display: none }` gibi CSS kurallarıyla birlikte, bileşen hazır olana kadar ham şablonları gizlemek için kullanılabilir.
 
-- **Example**
+- **Örnek**
 
   ```css
   [v-cloak] {
@@ -538,4 +538,4 @@ Used to hide un-compiled template until it is ready.
   </div>
   ```
 
-  The `<div>` will not be visible until the compilation is done.
+  `<div>`, derleme tamamlanana kadar görünmez.

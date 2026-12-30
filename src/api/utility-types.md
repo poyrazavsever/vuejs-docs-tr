@@ -1,14 +1,14 @@
-# Utility Types {#utility-types}
+# TypeScript Yardımcı Türleri {#utility-types}
 
 :::info
-This page only lists a few commonly used utility types that may need explanation for their usage. For a full list of exported types, consult the [source code](https://github.com/vuejs/core/blob/main/packages/runtime-core/src/index.ts#L131).
+Bu sayfada sık kullanılan yardımcı türlerden yalnızca birkaçını listeliyoruz. Bu türlerin nasıl kullanıldığı konusunda açıklamaya ihtiyaç duyabilirsiniz. Dışa aktarılan türlerin tam listesi için [kaynak koduna](https://github.com/vuejs/core/blob/main/packages/runtime-core/src/index.ts#L131) bakın.
 :::
 
 ## PropType\<T> {#proptype-t}
 
-Used to annotate a prop with more advanced types when using runtime props declarations.
+Çalışma zamanı props bildirimlerinde bir prop için daha gelişmiş türler belirtmenizi sağlar.
 
-- **Example**
+- **Örnek**
 
   ```ts
   import type { PropType } from 'vue'
@@ -22,7 +22,7 @@ Used to annotate a prop with more advanced types when using runtime props declar
   export default {
     props: {
       book: {
-        // provide more specific type to `Object`
+        // `Object` için daha özgül bir tür belirtin
         type: Object as PropType<Book>,
         required: true
       }
@@ -30,27 +30,27 @@ Used to annotate a prop with more advanced types when using runtime props declar
   }
   ```
 
-- **See also** [Guide - Typing Component Props](/guide/typescript/options-api#typing-component-props)
+- **Ayrıca bakınız** [Rehber - Bileşen Prop'larına Tür Verme](/guide/typescript/options-api#typing-component-props)
 
 ## MaybeRef\<T> {#mayberef}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-Alias for `T | Ref<T>`. Useful for annotating arguments of [Composables](/guide/reusability/composables.html).
+`T | Ref<T>` için takma addır (alias). [Composable'ların](/guide/reusability/composables.html) argümanlarının türünü belirtmek için kullanışlıdır.
 
 ## MaybeRefOrGetter\<T> {#maybereforgetter}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-Alias for `T | Ref<T> | (() => T)`. Useful for annotating arguments of [Composables](/guide/reusability/composables.html).
+`T | Ref<T> | (() => T)` için takma addır. [Composable'ların](/guide/reusability/composables.html) argümanlarının türünü belirtmek için kullanışlıdır.
 
 ## ExtractPropTypes\<T> {#extractproptypes}
 
-Extract prop types from a runtime props options object. The extracted types are internal facing - i.e. the resolved props received by the component. This means boolean props and props with default values are always defined, even if they are not required.
+Çalışma zamanında kullanılan props seçenekleri nesnesinden prop türlerini çıkarır. Bunlar bileşenin kendi içinde kullandığı türlerdir, yani bileşenin aldığı çözümlenmiş prop'ların türleridir. Bu nedenle boolean prop'lar ve varsayılan değeri olan prop'lar zorunlu olmasalar bile her zaman tanımlıdır.
 
-To extract public facing props, i.e. props that the parent is allowed to pass, use [`ExtractPublicPropTypes`](#extractpublicproptypes).
+Dış kullanıma yönelik prop'ların, yani üst bileşenin aktarabileceği prop'ların türlerini çıkarmak için [`ExtractPublicPropTypes`](#extractpublicproptypes) kullanın.
 
-- **Example**
+- **Örnek**
 
   ```ts
   const propsOptions = {
@@ -77,11 +77,11 @@ To extract public facing props, i.e. props that the parent is allowed to pass, u
 
 ## ExtractPublicPropTypes\<T> {#extractpublicproptypes}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-Extract prop types from a runtime props options object. The extracted types are public facing - i.e. the props that the parent is allowed to pass.
+Çalışma zamanında kullanılan props seçenekleri nesnesinden prop türlerini çıkarır. Bunlar dış kullanıma yönelik türlerdir, yani üst bileşenin aktarabileceği prop'ların türleridir.
 
-- **Example**
+- **Örnek**
 
   ```ts
   const propsOptions = {
@@ -108,9 +108,9 @@ Extract prop types from a runtime props options object. The extracted types are 
 
 ## ComponentCustomProperties {#componentcustomproperties}
 
-Used to augment the component instance type to support custom global properties.
+Özel global özellikleri desteklemek üzere bileşen örneği (instance) türünü genişletmek için kullanılır.
 
-- **Example**
+- **Örnek**
 
   ```ts
   import axios from 'axios'
@@ -124,16 +124,16 @@ Used to augment the component instance type to support custom global properties.
   ```
 
   :::tip
-  Augmentations must be placed in a module `.ts` or `.d.ts` file. See [Type Augmentation Placement](/guide/typescript/options-api#augmenting-global-properties) for more details.
+  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
   :::
 
-- **See also** [Guide - Augmenting Global Properties](/guide/typescript/options-api#augmenting-global-properties)
+- **Ayrıca bakınız** [Rehber - Global Özelliklerin Türlerini Genişletme](/guide/typescript/options-api#augmenting-global-properties)
 
 ## ComponentCustomOptions {#componentcustomoptions}
 
-Used to augment the component options type to support custom options.
+Özel seçenekleri desteklemek üzere bileşen seçenekleri türünü genişletmek için kullanılır.
 
-- **Example**
+- **Örnek**
 
   ```ts
   import { Route } from 'vue-router'
@@ -146,16 +146,16 @@ Used to augment the component options type to support custom options.
   ```
 
   :::tip
-  Augmentations must be placed in a module `.ts` or `.d.ts` file. See [Type Augmentation Placement](/guide/typescript/options-api#augmenting-global-properties) for more details.
+  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
   :::
 
-- **See also** [Guide - Augmenting Custom Options](/guide/typescript/options-api#augmenting-custom-options)
+- **Ayrıca bakınız** [Rehber - Özel Seçeneklerin Türlerini Genişletme](/guide/typescript/options-api#augmenting-custom-options)
 
 ## ComponentCustomProps {#componentcustomprops}
 
-Used to augment allowed TSX props in order to use non-declared props on TSX elements.
+TSX'te izin verilen prop'ların kapsamını genişletir. Böylece TSX elementlerinde bildirilmemiş prop'ları da kullanabilirsiniz.
 
-- **Example**
+- **Örnek**
 
   ```ts
   declare module 'vue' {
@@ -168,21 +168,21 @@ Used to augment allowed TSX props in order to use non-declared props on TSX elem
   ```
 
   ```tsx
-  // now works even if hello is not a declared prop
+  // hello bildirilmiş bir prop olmasa da artık çalışır
   <MyComponent hello="world" />
   ```
 
   :::tip
-  Augmentations must be placed in a module `.ts` or `.d.ts` file. See [Type Augmentation Placement](/guide/typescript/options-api#augmenting-global-properties) for more details.
+  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
   :::
 
 ## CSSProperties {#cssproperties}
 
-Used to augment allowed values in style property bindings.
+Stil özelliğine bağlanabilecek değerlerin kapsamını genişletmek için kullanılır.
 
-- **Example**
+- **Örnek**
 
-  Allow any custom CSS property
+  Herhangi bir özel CSS özelliğine izin verme
 
   ```ts
   declare module 'vue' {
@@ -201,11 +201,11 @@ Used to augment allowed values in style property bindings.
   ```
 
 :::tip
-Augmentations must be placed in a module `.ts` or `.d.ts` file. See [Type Augmentation Placement](/guide/typescript/options-api#augmenting-global-properties) for more details.
+Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
 :::
 
-:::info See also
-SFC `<style>` tags support linking CSS values to dynamic component state using the `v-bind` CSS function. This allows for custom properties without type augmentation.
+:::info Ayrıca bakınız
+Tek Dosyalı Bileşenlerde (SFC) `<style>` etiketleri içinde `v-bind` CSS fonksiyonunu kullanarak CSS değerlerini bileşenin dinamik durumuna (state) bağlayabilirsiniz. Bu sayede tür genişletmesi yapmadan özel CSS özellikleri kullanılabilir.
 
-- [v-bind() in CSS](/api/sfc-css-features#v-bind-in-css)
+- [CSS'te v-bind()](/api/sfc-css-features#v-bind-in-css)
   :::

@@ -1,10 +1,10 @@
-# SFC Syntax Specification {#sfc-syntax-specification}
+# Söz Dizimi Belirtimi {#sfc-syntax-specification}
 
-## Overview {#overview}
+## Genel Bakış {#overview}
 
-A Vue Single-File Component (SFC), conventionally using the `*.vue` file extension, is a custom file format that uses an HTML-like syntax to describe a Vue component. A Vue SFC is syntactically compatible with HTML.
+Vue'da Tek Dosyalı Bileşen (SFC), bir Vue bileşenini HTML benzeri bir söz dizimiyle tanımlamak için kullanılan özel bir dosya biçimidir. Bu dosyalar genellikle `*.vue` uzantısını taşır. Vue SFC'leri söz dizimi açısından HTML ile uyumludur.
 
-Each `*.vue` file consists of three types of top-level language blocks: `<template>`, `<script>`, and `<style>`, and optionally additional custom blocks:
+Her `*.vue` dosyası üç tür üst düzey dil bloğundan oluşur: `<template>`, `<script>` ve `<style>`. İsteğe bağlı olarak başka özel bloklar da içerebilir:
 
 ```vue
 <template>
@@ -32,63 +32,63 @@ export default {
 </custom1>
 ```
 
-## Language Blocks {#language-blocks}
+## Dil Blokları {#language-blocks}
 
 ### `<template>` {#template}
 
-- Each `*.vue` file can contain at most one top-level `<template>` block.
+- Her `*.vue` dosyası en fazla bir üst düzey `<template>` bloğu içerebilir.
 
-- Contents will be extracted and passed on to `@vue/compiler-dom`, pre-compiled into JavaScript render functions, and attached to the exported component as its `render` option.
+- Bloğun içeriği çıkarılıp `@vue/compiler-dom` paketine aktarılır, JavaScript render fonksiyonlarına (render function) önceden derlenir ve dışa aktarılan bileşene `render` seçeneği olarak eklenir.
 
 ### `<script>` {#script}
 
-- Each `*.vue` file can contain at most one `<script>` block (excluding [`<script setup>`](/api/sfc-script-setup)).
+- Her `*.vue` dosyası en fazla bir `<script>` bloğu içerebilir ([`<script setup>`](/api/sfc-script-setup) hariç).
 
-- The script is executed as an ES Module.
+- Script, bir ES modülü olarak çalıştırılır.
 
-- The **default export** should be a Vue component options object, either as a plain object or as the return value of [defineComponent](/api/general#definecomponent).
+- **Varsayılan dışa aktarım** (default export), bir Vue bileşeninin seçeneklerini içeren bir nesne olmalıdır. Bu nesne düz bir nesne (plain object) veya [defineComponent](/api/general#definecomponent) fonksiyonunun döndürdüğü değer olabilir.
 
 ### `<script setup>` {#script-setup}
 
-- Each `*.vue` file can contain at most one `<script setup>` block (excluding normal `<script>`).
+- Her `*.vue` dosyası en fazla bir `<script setup>` bloğu içerebilir (normal `<script>` hariç).
 
-- The script is pre-processed and used as the component's `setup()` function, which means it will be executed **for each instance of the component**. Top-level bindings in `<script setup>` are automatically exposed to the template. For more details, see [dedicated documentation on `<script setup>`](/api/sfc-script-setup).
+- Script ön işlemden geçirilir ve bileşenin `setup()` fonksiyonu olarak kullanılır. Yani **bileşenin her örneği (instance) için** çalıştırılır. `<script setup>` içindeki üst düzey bağlamalar otomatik olarak şablonun kullanımına açılır. Ayrıntılar için [`<script setup>`](/api/sfc-script-setup) sayfasına bakın.
 
 ### `<style>` {#style}
 
-- A single `*.vue` file can contain multiple `<style>` tags.
+- Tek bir `*.vue` dosyası birden fazla `<style>` etiketi içerebilir.
 
-- A `<style>` tag can have `scoped` or `module` attributes (see [SFC Style Features](/api/sfc-css-features) for more details) to help encapsulate the styles to the current component. Multiple `<style>` tags with different encapsulation modes can be mixed in the same component.
+- `<style>` etiketine ekleyebileceğiniz `scoped` veya `module` niteliği, stilleri geçerli bileşenle sınırlamanıza yardımcı olur (ayrıntılar için [CSS Özellikleri](/api/sfc-css-features) sayfasına bakın). Aynı bileşende farklı kapsülleme (encapsulation) modlarına sahip birden fazla `<style>` etiketini birlikte kullanabilirsiniz.
 
-### Custom Blocks {#custom-blocks}
+### Özel Bloklar {#custom-blocks}
 
-Additional custom blocks can be included in a `*.vue` file for any project-specific needs, for example a `<docs>` block. Some real-world examples of custom blocks include:
+Projeye özgü ihtiyaçlar için `*.vue` dosyasına `<docs>` gibi özel bloklar ekleyebilirsiniz. Gerçek projelerde kullanılan özel bloklara bazı örnekler:
 
 - [Gridsome: `<page-query>`](https://gridsome.org/docs/querying-data/)
 - [vite-plugin-vue-gql: `<gql>`](https://github.com/wheatjs/vite-plugin-vue-gql)
 - [vue-i18n: `<i18n>`](https://github.com/intlify/bundle-tools/tree/main/packages/unplugin-vue-i18n#i18n-custom-block)
 
-Handling of Custom Blocks will depend on tooling - if you want to build your own custom block integrations, see the [SFC custom block integrations tooling section](/guide/scaling-up/tooling#sfc-custom-block-integrations) for more details.
+Özel blokların nasıl işleneceği kullanılan araçlara bağlıdır. Kendi özel blok entegrasyonlarınızı geliştirmek istiyorsanız daha fazla ayrıntı için [Araçlar sayfasındaki SFC Özel Blok Entegrasyonları bölümüne](/guide/scaling-up/tooling#sfc-custom-block-integrations) bakın.
 
-## Automatic Name Inference {#automatic-name-inference}
+## Otomatik Ad Çıkarımı {#automatic-name-inference}
 
-An SFC automatically infers the component's name from its **filename** in the following cases:
+Bir SFC, aşağıdaki durumlarda bileşenin adını **dosya adından** otomatik olarak çıkarır:
 
-- Dev warning formatting
-- DevTools inspection
-- Recursive self-reference, e.g. a file named `FooBar.vue` can refer to itself as `<FooBar/>` in its template. This has lower priority than explicitly registered/imported components.
+- Geliştirme uyarılarının biçimlendirilmesi
+- DevTools ile inceleme
+- Özyinelemeli olarak kendine başvurma. Örneğin `FooBar.vue` adlı bir dosya, şablonunda kendisine `<FooBar/>` olarak başvurabilir. Açıkça kaydedilen veya içe aktarılan bileşenler bu başvurudan daha yüksek önceliğe sahiptir.
 
-## Pre-Processors {#pre-processors}
+## Ön İşlemciler {#pre-processors}
 
-Blocks can declare pre-processor languages using the `lang` attribute. The most common case is using TypeScript for the `<script>` block:
+Bir blokta kullanılacak ön işlemci (pre-processor) dilini `lang` niteliğiyle belirtebilirsiniz. Bunun en yaygın örneği `<script>` bloğunda TypeScript kullanmaktır:
 
 ```vue-html
 <script lang="ts">
-  // use TypeScript
+  // TypeScript kullan
 </script>
 ```
 
-`lang` can be applied to any block - for example we can use `<style>` with [Sass](https://sass-lang.com/) and `<template>` with [Pug](https://pugjs.org/api/getting-started.html):
+`lang` herhangi bir bloğa uygulanabilir. Örneğin `<style>` ile [Sass](https://sass-lang.com/), `<template>` ile [Pug](https://pugjs.org/api/getting-started.html) kullanabiliriz:
 
 ```vue-html
 <template lang="pug">
@@ -103,15 +103,15 @@ p {{ msg }}
 </style>
 ```
 
-Note that integration with various pre-processors may differ by toolchain. Check out the respective documentation for examples:
+Farklı ön işlemcilerle entegrasyonun kullandığınız araç zincirine (toolchain) göre değişebileceğini unutmayın. Örnekler için ilgili dokümantasyona göz atın:
 
 - [Vite](https://vite.dev/guide/features.html#css-pre-processors)
 - [Vue CLI](https://cli.vuejs.org/guide/css.html#pre-processors)
 - [webpack + vue-loader](https://vue-loader.vuejs.org/guide/pre-processors.html#using-pre-processors)
 
-## `src` Imports {#src-imports}
+## `src` ile İçe Aktarma {#src-imports}
 
-If you prefer splitting up your `*.vue` components into multiple files, you can use the `src` attribute to import an external file for a language block:
+`*.vue` bileşenlerinizi birden fazla dosyaya bölmeyi tercih ediyorsanız `src` niteliğiyle bir dil bloğunun içeriğini harici bir dosyadan içe aktarabilirsiniz:
 
 ```vue
 <template src="./template.html"></template>
@@ -119,30 +119,30 @@ If you prefer splitting up your `*.vue` components into multiple files, you can 
 <script src="./script.js"></script>
 ```
 
-Beware that `src` imports follow the same path resolution rules as webpack module requests, which means:
+`src` ile içe aktarırken webpack modül isteklerindeki yol çözümleme (path resolution) kurallarının geçerli olduğunu unutmayın. Yani:
 
-- Relative paths need to start with `./`
-- You can import resources from npm dependencies:
+- Göreli yolların (relative path) `./` ile başlaması gerekir
+- npm bağımlılıklarından kaynak içe aktarabilirsiniz:
 
 ```vue
-<!-- import a file from the installed "todomvc-app-css" npm package -->
+<!-- kurulu "todomvc-app-css" npm paketinden bir dosyayı içe aktar -->
 <style src="todomvc-app-css/index.css" />
 ```
 
-`src` imports also work with custom blocks, e.g.:
+`src` ile içe aktarma özel bloklarda da çalışır, örneğin:
 
 ```vue
 <unit-test src="./unit-test.js">
 </unit-test>
 ```
 
-:::warning Note
-While using aliases in `src`, don't start with `~`, anything after it is interpreted as a module request. This means you can reference assets inside node modules:
+:::warning Not
+`src` içinde kullandığınız takma adların (alias) başına `~` koymayın. `~` işaretinden sonra gelen her şey bir modül isteği olarak yorumlanır. Bu sayede Node modüllerindeki varlıklara (asset) başvurabilirsiniz:
 ```vue
 <img src="~some-npm-package/foo.png">
 ```
 :::
 
-## Comments {#comments}
+## Yorumlar {#comments}
 
-Inside each block you shall use the comment syntax of the language being used (HTML, CSS, JavaScript, Pug, etc.). For top-level comments, use HTML comment syntax: `<!-- comment contents here -->`
+Her blokta o bloğun diline (HTML, CSS, JavaScript, Pug vb.) özgü yorum söz dizimini kullanmanız gerekir. Üst düzey yorumlar için HTML yorum söz dizimini kullanın: `<!-- comment contents here -->`

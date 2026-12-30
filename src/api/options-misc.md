@@ -1,10 +1,10 @@
-# Options: Misc {#options-misc}
+# Seçenekler: Diğer {#options-misc}
 
 ## name {#name}
 
-Explicitly declare a display name for the component.
+Bileşenin görünen adını (display name) açıkça belirtmenizi sağlar.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -12,43 +12,43 @@ Explicitly declare a display name for the component.
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  The name of a component is used for the following:
+  Bileşenin adı şu durumlarda kullanılır:
 
-  - Recursive self-reference in the component's own template
-  - Display in Vue DevTools' component inspection tree
-  - Display in warning component traces
+  - Bileşen, kendi şablonunda bu adla kendisine özyinelemeli olarak başvurur.
+  - Vue DevTools'un bileşen inceleme ağacında bileşen bu adla görünür.
+  - Uyarılarda bileşenin hiyerarşideki yolu (component trace) gösterilirken bu ad kullanılır.
 
-  When you use Single-File Components, the component already infers its own name from the filename. For example, a file named `MyComponent.vue` will have the inferred display name "MyComponent".
+  Tek Dosyalı Bileşen (SFC) kullandığınızda bileşen kendi adını zaten dosya adından çıkarır. Örneğin dosyanın adı `MyComponent.vue` ise bileşenin görünen adı "MyComponent" olur.
 
-  Another case is that when a component is registered globally with [`app.component`](/api/application#app-component), the global ID is automatically set as its name.
+  Bir bileşeni [`app.component`](/api/application#app-component) ile global olarak kaydettiğinizde bileşenin global kimliği otomatik olarak bileşenin adı olur.
 
-  The `name` option allows you to override the inferred name, or to explicitly provide a name when no name can be inferred (e.g. when not using build tools, or an inlined non-SFC component).
+  `name` seçeneği, çıkarılan adı geçersiz kılmanızı veya ad çıkarılamadığında (örneğin derleme araçları kullanılmadığında ya da SFC olmayan satır içi bir bileşende) açıkça bir ad vermenizi sağlar.
 
-  There is one case where `name` is explicitly necessary: when matching against cacheable components in [`<KeepAlive>`](/guide/built-ins/keep-alive) via its `include / exclude` props.
+  [`<KeepAlive>`](/guide/built-ins/keep-alive) içinde hangi bileşenlerin önbelleğe alınabileceğini belirlemek için `include / exclude` prop'larıyla eşleştirme yaparken `name` seçeneğini açıkça belirtmeniz gerekir.
 
   :::tip
-  Since version 3.2.34, a single-file component using `<script setup>` will automatically infer its `name` option based on the filename, removing the need to manually declare the name even when used with `<KeepAlive>`.
+  3.2.34 sürümünden itibaren `<script setup>` kullanan bir Tek Dosyalı Bileşen, `name` seçeneğini dosya adına göre otomatik olarak çıkarır. Böylece `<KeepAlive>` ile kullanıldığında bile adı elle tanımlamak gerekmez.
   :::
 
 ## inheritAttrs {#inheritattrs}
 
-Controls whether the default component attribute fallthrough behavior should be enabled.
+Bileşenin varsayılan nitelik aktarma davranışının etkin olup olmayacağını denetler.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
-    inheritAttrs?: boolean // default: true
+    inheritAttrs?: boolean // varsayılan: true
   }
   ```
 
-- **Details**
+- **Ayrıntılar**
 
-  By default, parent scope attribute bindings that are not recognized as props will "fallthrough". This means that when we have a single-root component, these bindings will be applied to the root element of the child component as normal HTML attributes. When authoring a component that wraps a target element or another component, this may not always be the desired behavior. By setting `inheritAttrs` to `false`, this default behavior can be disabled. The attributes are available via the `$attrs` instance property and can be explicitly bound to a non-root element using `v-bind`.
+  Vue varsayılan olarak üst kapsamdaki nitelik bağlamalarından prop olarak tanınmayanları aktarılan nitelik (fallthrough attribute) olarak ele alır. Yani alt bileşenin tek bir kök elementi varsa bu bağlamalar o elemente normal HTML nitelikleri olarak uygulanır. Hedef bir elementi veya başka bir bileşeni sarmalayan bir bileşen yazarken bu davranışı her zaman istemeyebilirsiniz. `inheritAttrs` değerini `false` yaparak bu varsayılan davranışı devre dışı bırakabilirsiniz. Bu niteliklere bileşen örneğinin (instance) `$attrs` özelliği üzerinden erişebilir ve bunları `v-bind` ile kök dışındaki bir elemente açıkça bağlayabilirsiniz.
 
-- **Example**
+- **Örnek**
 
   <div class="options-api">
 
@@ -76,7 +76,7 @@ Controls whether the default component attribute fallthrough behavior should be 
   </div>
   <div class="composition-api">
 
-  When declaring this option in a component that uses `<script setup>`, you can use the [`defineOptions`](/api/sfc-script-setup#defineoptions) macro:
+  Bu seçeneği `<script setup>` kullanan bir bileşende tanımlarken [`defineOptions`](/api/sfc-script-setup#defineoptions) makrosunu kullanabilirsiniz:
 
   ```vue
   <script setup>
@@ -101,19 +101,19 @@ Controls whether the default component attribute fallthrough behavior should be 
 
   </div>
 
-- **See also**
+- **Ayrıca bakınız**
 
-  - [Fallthrough Attributes](/guide/components/attrs)
+  - [Aktarılan Nitelikler](/guide/components/attrs)
   <div class="composition-api">
 
-  - [Using `inheritAttrs` in normal `<script>`](/api/sfc-script-setup.html#usage-alongside-normal-script)
+  - [Normal `<script>` içinde `inheritAttrs` kullanımı](/api/sfc-script-setup.html#usage-alongside-normal-script)
   </div>
 
 ## components {#components}
 
-An object that registers components to be made available to the component instance.
+Bileşen örneğinde kullanılabilecek bileşenleri kaydeden nesne.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -121,7 +121,7 @@ An object that registers components to be made available to the component instan
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   import Foo from './Foo.vue'
@@ -129,21 +129,21 @@ An object that registers components to be made available to the component instan
 
   export default {
     components: {
-      // shorthand
+      // kısa yazım
       Foo,
-      // register under a different name
+      // farklı bir adla kaydet
       RenamedBar: Bar
     }
   }
   ```
 
-- **See also** [Component Registration](/guide/components/registration)
+- **Ayrıca bakınız** [Kayıt](/guide/components/registration)
 
 ## directives {#directives}
 
-An object that registers directives to be made available to the component instance.
+Bileşen örneğinde kullanılabilecek yönergeleri (directive) kaydeden nesne.
 
-- **Type**
+- **Tür**
 
   ```ts
   interface ComponentOptions {
@@ -151,12 +151,12 @@ An object that registers directives to be made available to the component instan
   }
   ```
 
-- **Example**
+- **Örnek**
 
   ```js
   export default {
     directives: {
-      // enables v-focus in template
+      // şablonda v-focus kullanımını etkinleştirir
       focus: {
         mounted(el) {
           el.focus()
@@ -170,4 +170,4 @@ An object that registers directives to be made available to the component instan
   <input v-focus>
   ```
 
-- **See also** [Custom Directives](/guide/reusability/custom-directives)
+- **Ayrıca bakınız** [Özel Yönergeler](/guide/reusability/custom-directives)

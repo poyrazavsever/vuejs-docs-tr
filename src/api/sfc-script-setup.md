@@ -1,15 +1,15 @@
 # \<script setup> {#script-setup}
 
-`<script setup>` is a compile-time syntactic sugar for using Composition API inside Single-File Components (SFCs). It is the recommended syntax if you are using both SFCs and Composition API. It provides a number of advantages over the normal `<script>` syntax:
+`<script setup>`, Tek Dosyalı Bileşenlerde (SFC) Composition API kullanmak için sunulan, derleme zamanında işlenen bir söz dizimi kolaylığıdır. Hem SFC hem de Composition API kullanıyorsanız önerilen söz dizimi budur. Normal `<script>` söz dizimine göre birçok avantaj sağlar:
 
-- More succinct code with less boilerplate
-- Ability to declare props and emitted events using pure TypeScript
-- Better runtime performance (the template is compiled into a render function in the same scope, without an intermediate proxy)
-- Better IDE type-inference performance (less work for the language server to extract types from code)
+- Daha az boilerplate içeren, daha kısa ve öz kod
+- Prop'ları ve emit edilen olayları yalnızca TypeScript kullanarak bildirebilme
+- Daha iyi çalışma zamanı performansı (şablon, arada bir proxy olmadan aynı kapsamdaki bir render fonksiyonuna (render function) derlenir)
+- IDE'de daha iyi tür çıkarımı (type inference) performansı (dil sunucusu, türleri koddan çıkarmak için daha az iş yapar)
 
-## Basic Syntax {#basic-syntax}
+## Temel Söz Dizimi {#basic-syntax}
 
-To opt-in to the syntax, add the `setup` attribute to the `<script>` block:
+Bu söz dizimini etkinleştirmek için `<script>` bloğuna `setup` niteliğini ekleyin:
 
 ```vue
 <script setup>
@@ -17,18 +17,18 @@ console.log('hello script setup')
 </script>
 ```
 
-The code inside is compiled as the content of the component's `setup()` function. This means that unlike normal `<script>`, which only executes once when the component is first imported, code inside `<script setup>` will **execute every time an instance of the component is created**.
+Vue bu bloğun içindeki kodu bileşenin `setup()` fonksiyonunun gövdesi olarak derler. Normal `<script>` bloğu, bileşen ilk kez içe aktarıldığında yalnızca bir kez çalışır. `<script setup>` içindeki kod ise **bileşenin her yeni örneği (instance) oluşturulduğunda çalışır**.
 
-### Top-level bindings are exposed to template {#top-level-bindings-are-exposed-to-template}
+### Üst düzey bağlamalar şablona açılır {#top-level-bindings-are-exposed-to-template}
 
-When using `<script setup>`, any top-level bindings (including variables, function declarations, and imports) declared inside `<script setup>` are directly usable in the template:
+`<script setup>` içinde bildirilen tüm üst düzey bağlamaları (değişkenler, fonksiyon bildirimleri ve içe aktarılanlar dahil) şablonda doğrudan kullanabilirsiniz:
 
 ```vue
 <script setup>
-// variable
+// değişken
 const msg = 'Hello!'
 
-// functions
+// fonksiyonlar
 function log() {
   console.log(msg)
 }
@@ -39,7 +39,7 @@ function log() {
 </template>
 ```
 
-Imports are exposed in the same fashion. This means you can directly use an imported helper function in template expressions without having to expose it via the `methods` option:
+İçe aktarılan bağlamalar da aynı şekilde dışa açılır. Yani içe aktardığınız bir yardımcı fonksiyonu `methods` seçeneğiyle dışa açmanız gerekmeden şablon ifadelerinde doğrudan kullanabilirsiniz:
 
 ```vue
 <script setup>
@@ -51,9 +51,9 @@ import { capitalize } from './helpers'
 </template>
 ```
 
-## Reactivity {#reactivity}
+## Tepkisellik {#reactivity}
 
-Reactive state needs to be explicitly created using [Reactivity APIs](./reactivity-core). Similar to values returned from a `setup()` function, refs are automatically unwrapped when referenced in templates:
+Tepkisel durumu (state), [Tepkisellik: Çekirdek](./reactivity-core) bölümündeki tepkisellik (reactivity) API'lerini kullanarak açıkça oluşturmanız gerekir. `setup()` fonksiyonundan döndürülen değerlerde olduğu gibi, şablonda başvurduğunuz ref'lerin değerleri otomatik olarak açılır:
 
 ```vue
 <script setup>
@@ -67,9 +67,9 @@ const count = ref(0)
 </template>
 ```
 
-## Using Components {#using-components}
+## Bileşenleri Kullanma {#using-components}
 
-Values in the scope of `<script setup>` can also be used directly as custom component tag names:
+`<script setup>` kapsamındaki değerler, özel bileşen etiketi adı olarak da doğrudan kullanılabilir:
 
 ```vue
 <script setup>
@@ -81,11 +81,11 @@ import MyComponent from './MyComponent.vue'
 </template>
 ```
 
-Think of `MyComponent` as being referenced as a variable. If you have used JSX, the mental model is similar here. The kebab-case equivalent `<my-component>` also works in the template - however PascalCase component tags are strongly recommended for consistency. It also helps differentiating from native custom elements.
+`MyComponent`'e bir değişken gibi başvurulduğunu düşünün. JSX kullandıysanız bu yaklaşım size tanıdık gelecektir. Şablonda kebab-case karşılığı olan `<my-component>` de çalışır, ancak tutarlılık için bileşen etiketlerinde PascalCase kullanmanızı şiddetle öneririz. Bu, bileşenleri tarayıcının yerleşik olarak desteklediği custom element'lerden ayırt etmeye de yardımcı olur.
 
-### Dynamic Components {#dynamic-components}
+### Dinamik Bileşenler {#dynamic-components}
 
-Since components are referenced as variables instead of registered under string keys, we should use dynamic `:is` binding when using dynamic components inside `<script setup>`:
+Bileşenler dize türünde anahtarlarla kaydedilmek yerine değişken olarak kullanıldığından, `<script setup>` içinde dinamik bileşenlerle çalışırken dinamik `:is` bağlamasını kullanmalıyız:
 
 ```vue
 <script setup>
@@ -99,21 +99,21 @@ import Bar from './Bar.vue'
 </template>
 ```
 
-Note how the components can be used as variables in a ternary expression.
+Bileşenlerin üçlü bir ifadede (ternary expression) değişken olarak kullanılabildiğine dikkat edin.
 
-### Recursive Components {#recursive-components}
+### Özyinelemeli Bileşenler {#recursive-components}
 
-An SFC can implicitly refer to itself via its filename. E.g. a file named `FooBar.vue` can refer to itself as `<FooBar/>` in its template.
+Bir SFC, dosya adı aracılığıyla örtük olarak kendisine başvurabilir. Örneğin `FooBar.vue` adlı bir dosya, şablonunda kendisine `<FooBar/>` olarak başvurabilir.
 
-Note this has lower priority than imported components. If you have a named import that conflicts with the component's inferred name, you can alias the import:
+İçe aktarılan bileşenlerin öncelikli olduğunu unutmayın. Adlandırılmış bir içe aktarımda (named import) kullandığınız ad, bileşenin dosya adından çıkarılan adla çakışıyorsa içe aktarırken takma ad (alias) kullanabilirsiniz:
 
 ```js
 import { FooBar as FooBarChild } from './components'
 ```
 
-### Namespaced Components {#namespaced-components}
+### Ad Alanlı Bileşenler {#namespaced-components}
 
-You can use component tags with dots like `<Foo.Bar>` to refer to components nested under object properties. This is useful when you import multiple components from a single file:
+Bir nesnenin iç içe geçmiş özelliklerinde yer alan bileşenlere başvurmak için `<Foo.Bar>` gibi noktalı bileşen etiketleri kullanabilirsiniz. Bu, tek bir dosyadan birden fazla bileşen içe aktardığınızda kullanışlıdır:
 
 ```vue
 <script setup>
@@ -127,15 +127,15 @@ import * as Form from './form-components'
 </template>
 ```
 
-## Using Custom Directives {#using-custom-directives}
+## Özel Yönergeleri Kullanma {#using-custom-directives}
 
-Globally registered custom directives just work as normal. Local custom directives don't need to be explicitly registered with `<script setup>`, but they must follow the naming scheme `vNameOfDirective`:
+Global olarak kaydedilen özel yönergeler her zamanki gibi çalışır. Yerel özel yönergeleri `<script setup>` ile açıkça kaydetmek gerekmez, ancak adlarının `vNameOfDirective` biçimine uyması gerekir:
 
 ```vue
 <script setup>
 const vMyDirective = {
   beforeMount: (el) => {
-    // do something with the element
+    // element üzerinde bir işlem yap
   }
 }
 </script>
@@ -144,7 +144,7 @@ const vMyDirective = {
 </template>
 ```
 
-If you're importing a directive from elsewhere, it can be renamed to fit the required naming scheme:
+Bir yönergeyi (directive) başka bir yerden içe aktarıyorsanız, gereken adlandırma biçimine uyması için yeniden adlandırabilirsiniz:
 
 ```vue
 <script setup>
@@ -152,9 +152,9 @@ import { myDirective as vMyDirective } from './MyDirective.js'
 </script>
 ```
 
-## defineProps() & defineEmits() {#defineprops-defineemits}
+## defineProps() ve defineEmits() {#defineprops-defineemits}
 
-To declare options like `props` and `emits` with full type inference support, we can use the `defineProps` and `defineEmits` APIs, which are automatically available inside `<script setup>`:
+`props` ve `emits` gibi seçenekleri tam tür çıkarımı desteğiyle bildirmek için, `<script setup>` içinde otomatik olarak kullanılabilen `defineProps` ve `defineEmits` API'lerinden yararlanabiliriz:
 
 ```vue
 <script setup>
@@ -163,21 +163,21 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['change', 'delete'])
-// setup code
+// setup kodu
 </script>
 ```
 
-- `defineProps` and `defineEmits` are **compiler macros** only usable inside `<script setup>`. They do not need to be imported, and are compiled away when `<script setup>` is processed.
+- `defineProps` ve `defineEmits`, yalnızca `<script setup>` içinde kullanılabilen **derleyici makrolarıdır**. İçe aktarılmaları gerekmez ve `<script setup>` işlenirken derleme sırasında koddan çıkarılırlar.
 
-- `defineProps` accepts the same value as the `props` option, while `defineEmits` accepts the same value as the `emits` option.
+- `defineProps`, `props` seçeneğiyle aynı değeri; `defineEmits` ise `emits` seçeneğiyle aynı değeri kabul eder.
 
-- `defineProps` and `defineEmits` provide proper type inference based on the options passed.
+- `defineProps` ve `defineEmits`, aktarılan seçeneklere göre doğru tür çıkarımı sağlar.
 
-- The options passed to `defineProps` and `defineEmits` will be hoisted out of setup into module scope. Therefore, the options cannot reference local variables declared in setup scope. Doing so will result in a compile error. However, it _can_ reference imported bindings since they are in the module scope as well.
+- `defineProps` ve `defineEmits` makrolarına aktarılan seçenekler, hoisting ile setup kapsamından modül kapsamına taşınır. Bu nedenle seçenekler, setup kapsamında bildirilen yerel değişkenlere başvuramaz. Başvurursa derleme hatası oluşur. Ancak içe aktarılan bağlamalar da modül kapsamında olduğundan onlara _başvurabilir_.
 
-### Type-only props/emit declarations<sup class="vt-badge ts" /> {#type-only-props-emit-declarations}
+### Yalnızca türle prop/emit bildirimi<sup class="vt-badge ts" /> {#type-only-props-emit-declarations}
 
-Props and emits can also be declared using pure-type syntax by passing a literal type argument to `defineProps` or `defineEmits`:
+Prop'ları ve emit edilecek olayları yalnızca tür söz dizimiyle de bildirebilirsiniz. Bunun için `defineProps` veya `defineEmits` çağrısında tür argümanını doğrudan bir değişmez (literal) olarak aktarın:
 
 ```ts
 const props = defineProps<{
@@ -190,51 +190,51 @@ const emit = defineEmits<{
   (e: 'update', value: string): void
 }>()
 
-// 3.3+: alternative, more succinct syntax
+// 3.3+: alternatif, daha kısa söz dizimi
 const emit = defineEmits<{
-  change: [id: number] // named tuple syntax
+  change: [id: number] // isimli demet (named tuple) söz dizimi
   update: [value: string]
 }>()
 ```
 
-- `defineProps` or `defineEmits` can only use either runtime declaration OR type declaration. Using both at the same time will result in a compile error.
+- `defineProps` veya `defineEmits`, ya çalışma zamanı bildirimini YA DA tür bildirimini kullanabilir. İkisini aynı anda kullanmak derleme hatasına yol açar.
 
-- When using type declaration, the equivalent runtime declaration is automatically generated from static analysis to remove the need for double declaration and still ensure correct runtime behavior.
+- Tür bildirimi kullanıldığında, eş değer çalışma zamanı bildirimi statik analizle otomatik olarak üretilir. Böylece aynı bildirimi iki kez yapmanız gerekmez ve çalışma zamanı davranışı yine doğru olur.
 
-  - In dev mode, the compiler will try to infer corresponding runtime validation from the types. For example here `foo: String` is inferred from the `foo: string` type. Imported types are also resolved, provided TypeScript is installed as a peer dependency.
+  - Geliştirme modunda derleyici, türlerden yola çıkarak çalışma zamanında hangi doğrulamanın yapılacağını belirlemeye çalışır. Örneğin burada `foo: string` türünden `foo: String` çıkarılır. TypeScript'in eş bağımlılık (peer dependency) olarak kurulu olması koşuluyla içe aktarılan türler de çözümlenir.
 
-  - In prod mode, the compiler will generate the array format declaration to reduce bundle size (the props here will be compiled into `['foo', 'bar']`)
+  - Üretim modunda derleyici, bundle boyutunu küçültmek için dizi biçiminde bir bildirim üretir (buradaki prop'lar `['foo', 'bar']` olarak derlenir).
 
-- In version 3.2 and below, the generic type parameter for `defineProps()` were limited to a type literal or a reference to a local interface.
+- 3.2 ve önceki sürümlerde `defineProps()`'un generic tür parametresi, bir tür değişmezi (type literal) veya yerel bir arayüze başvuruyla sınırlıydı.
 
-  This limitation was resolved in 3.3. The latest version of Vue supports referencing imported and a limited set of complex types in the type parameter position. However, because the type to runtime conversion is still AST-based, some complex types that require actual type analysis, e.g. conditional types, are not supported. You can use conditional types for the type of a single prop, but not the entire props object.
+  Bu sınırlama 3.3 sürümünde giderildi. Vue'nun son sürümü, tür parametresi olarak içe aktarılan türlere ve sınırlı sayıda karmaşık türe başvurmayı destekler. Ancak türlerin çalışma zamanı seçeneklerine dönüştürülmesi hâlâ soyut söz dizimi ağacına (AST) dayandığından koşullu türler (conditional type) gibi gerçek tür analizi gerektiren bazı karmaşık türler desteklenmez. Koşullu türleri tek bir prop'un türü için kullanabilirsiniz, ancak prop nesnesinin tamamı için kullanamazsınız.
 
-### Reactive Props Destructure <sup class="vt-badge" data-text="3.5+" /> {#reactive-props-destructure}
+### Tepkisel Prop'larda Yapı Bozumu <sup class="vt-badge" data-text="3.5+" /> {#reactive-props-destructure}
 
-In Vue 3.5 and above, variables destructured from the return value of `defineProps` are reactive. Vue's compiler automatically prepends `props.` when code in the same `<script setup>` block accesses variables destructured from `defineProps`:
+Vue 3.5 ve sonraki sürümlerde, `defineProps`'un dönüş değerinden yapı bozumuyla (destructure) alınan değişkenler tepkiseldir. Aynı `<script setup>` bloğundaki kod, `defineProps`'tan yapı bozumuyla alınan değişkenlere eriştiğinde Vue'nun derleyicisi başlarına otomatik olarak `props.` ekler:
 
 ```ts
 const { foo } = defineProps(['foo'])
 
 watchEffect(() => {
-  // runs only once before 3.5
-  // re-runs when the "foo" prop changes in 3.5+
+  // 3.5 öncesinde yalnızca bir kez çalışır
+  // 3.5+ sürümlerinde "foo" prop'u değiştiğinde yeniden çalışır
   console.log(foo)
 })
 ```
 
-The above is compiled to the following equivalent:
+Derleyici yukarıdaki kodu şu eş değer koda dönüştürür:
 
 ```js {5}
 const props = defineProps(['foo'])
 
 watchEffect(() => {
-  // `foo` transformed to `props.foo` by the compiler
+  // derleyici `foo` ifadesini `props.foo` ifadesine dönüştürür
   console.log(props.foo)
 })
 ```
 
-In addition, you can use JavaScript's native default value syntax to declare default values for the props. This is particularly useful when using the type-based props declaration:
+Ayrıca prop'ların varsayılan değerlerini bildirmek için JavaScript'in kendi varsayılan değer söz dizimini kullanabilirsiniz. Bu, özellikle prop'ları türe dayalı olarak bildirirken işe yarar:
 
 ```ts
 interface Props {
@@ -245,9 +245,9 @@ interface Props {
 const { msg = 'hello', labels = ['one', 'two'] } = defineProps<Props>()
 ```
 
-### Default props values when using type declaration <sup class="vt-badge ts" /> {#default-props-values-when-using-type-declaration}
+### Tür bildirimi kullanırken varsayılan prop değerleri <sup class="vt-badge ts" /> {#default-props-values-when-using-type-declaration}
 
-In 3.5 and above, default values can be naturally declared when using Reactive Props Destructure. But in 3.4 and below, Reactive Props Destructure is not enabled by default. In order to declare props default values with type-based declaration, the `withDefaults` compiler macro is needed:
+3.5 ve sonraki sürümlerde tepkisel prop'larda yapı bozumu sırasında varsayılan değerleri doğrudan bildirebilirsiniz. Ancak 3.4 ve önceki sürümlerde tepkisel prop'larda yapı bozumu varsayılan olarak etkin değildir. Türe dayalı bildirimlerde prop'lara varsayılan değer vermek için `withDefaults` derleyici makrosu gerekir:
 
 ```ts
 interface Props {
@@ -261,42 +261,42 @@ const props = withDefaults(defineProps<Props>(), {
 })
 ```
 
-This will be compiled to equivalent runtime props `default` options. In addition, the `withDefaults` helper provides type checks for the default values, and ensures the returned `props` type has the optional flags removed for properties that do have default values declared.
+Bu kod derlendiğinde prop'lar için eş değer `default` seçenekleri oluşturulur ve bunlar çalışma zamanında kullanılır. Ayrıca `withDefaults` yardımcısı varsayılan değerlerin türlerini denetler ve döndürülen `props` türünde varsayılan değeri bildirilen özelliklerden isteğe bağlılık işaretini kaldırır.
 
 :::info
-Note that default values for mutable reference types (like arrays or objects) should be wrapped in functions when using `withDefaults` to avoid accidental modification and external side effects. This ensures each component instance gets its own copy of the default value. This is **not** necessary when using default values with destructure.
+`withDefaults` kullanırken yanlışlıkla değişiklik yapılmasını ve dışarıya yansıyan yan etkileri (side effect) önlemek için dizi ve nesne gibi değiştirilebilir referans türlerinin (mutable reference type) varsayılan değerlerini fonksiyonlarla sarmalamalısınız. Böylece her bileşen örneği varsayılan değerin kendi kopyasını alır. Varsayılan değerleri yapı bozumu sırasında belirtiyorsanız buna **gerek yoktur**.
 :::
 
 ## defineModel() {#definemodel}
 
-- Only available in 3.4+
+- Yalnızca 3.4+ sürümlerinde kullanılabilir
 
-This macro can be used to declare a two-way binding prop that can be consumed via `v-model` from the parent component. Example usage is also discussed in the [Component `v-model`](/guide/components/v-model) guide.
+Bu makroyla çift yönlü bağlama (two-way binding) sağlayan bir prop bildirebilirsiniz. Üst bileşen bu prop'u `v-model` ile kullanabilir. Örnek kullanım, [Bileşende `v-model`](/guide/components/v-model) rehberinde de ele alınır.
 
-Under the hood, this macro declares a model prop and a corresponding value update event. If the first argument is a literal string, it will be used as the prop name; Otherwise the prop name will default to `"modelValue"`. In both cases, you can also pass an additional object which can include the prop's options and the model ref's value transform options.
+Arka planda bu makro, bir model prop'u ve buna karşılık gelen bir değer güncelleme olayı bildirir. İlk argüman bir dize değişmezi (string literal) ise prop adı olarak kullanılır. Aksi hâlde prop adı varsayılan olarak `"modelValue"` olur. Her iki durumda da prop'un seçeneklerini ve model ref'inin değer dönüştürme seçeneklerini içerebilen ek bir nesne aktarabilirsiniz.
 
 ```js
-// declares "modelValue" prop, consumed by parent via v-model
+// "modelValue" prop'unu bildirir, üst bileşen v-model ile kullanır
 const model = defineModel()
-// OR: declares "modelValue" prop with options
+// VEYA: "modelValue" prop'unu seçeneklerle bildirir
 const model = defineModel({ type: String })
 
-// emits "update:modelValue" when mutated
+// değiştirildiğinde "update:modelValue" emit eder
 model.value = 'hello'
 
-// declares "count" prop, consumed by parent via v-model:count
+// "count" prop'unu bildirir, üst bileşen v-model:count ile kullanır
 const count = defineModel('count')
-// OR: declares "count" prop with options
+// VEYA: "count" prop'unu seçeneklerle bildirir
 const count = defineModel('count', { type: Number, default: 0 })
 
 function inc() {
-  // emits "update:count" when mutated
+  // değiştirildiğinde "update:count" emit eder
   count.value++
 }
 ```
 
 :::warning
-If you have a `default` value for `defineModel` prop and you don't provide any value for this prop from the parent component, it can cause a de-synchronization between parent and child components. In the example below, the parent's `myRef` is undefined, but the child's `model` is 1:
+`defineModel` ile bildirdiğiniz prop için bir `default` değeri belirtirseniz ve üst bileşenden bu prop'a hiçbir değer aktarmazsanız üst ve alt bileşenler arasındaki senkronizasyon bozulabilir. Aşağıdaki örnekte üst bileşenin `myRef` değeri undefined, alt bileşenin `model` değeri ise 1'dir:
 
 ```vue [Child.vue]
 <script setup>
@@ -314,47 +314,47 @@ const myRef = ref()
 </template>
 ```
 
-Also, when using `withDefaults` with `defineProps`, default values for mutable reference types (like arrays or objects) should be wrapped in functions in `defineModel` to avoid accidental modification and external side effects.
+Ayrıca `defineProps` ile `withDefaults` kullanırken dizi ve nesne gibi değiştirilebilir referans türlerinin varsayılan değerlerini, yanlışlıkla değiştirilmelerini ve dışarıda yan etkilere yol açmalarını önlemek için `defineModel` içinde birer fonksiyonla sarmalamalısınız.
 :::
 
-### Modifiers and Transformers {#modifiers-and-transformers}
+### Değiştiriciler ve Dönüştürücüler {#modifiers-and-transformers}
 
-To access modifiers used with the `v-model` directive, we can destructure the return value of `defineModel()` like this:
+`v-model` yönergesiyle kullanılan değiştiricilere (modifier) erişmek için `defineModel()`'in dönüş değerine şu şekilde yapı bozumu uygulayabiliriz:
 
 ```js
 const [modelValue, modelModifiers] = defineModel()
 
-// corresponds to v-model.trim
+// v-model.trim karşılığı
 if (modelModifiers.trim) {
   // ...
 }
 ```
 
-When a modifier is present, we likely need to transform the value when reading or syncing it back to the parent. We can achieve this by using the `get` and `set` transformer options:
+Bir değiştirici varsa değeri okurken veya üst bileşendeki değerle yeniden eşitlerken büyük olasılıkla dönüştürmemiz gerekir. Bunu `get` ve `set` dönüştürücü seçenekleriyle yapabiliriz:
 
 ```js
 const [modelValue, modelModifiers] = defineModel({
-  // get() omitted as it is not needed here
+  // burada gerekmediği için get() yazılmadı
   set(value) {
-    // if the .trim modifier is used, return trimmed value
+    // .trim değiştiricisi kullanıldıysa kırpılmış değeri döndür
     if (modelModifiers.trim) {
       return value.trim()
     }
-    // otherwise, return the value as-is
+    // aksi hâlde değeri olduğu gibi döndür
     return value
   }
 })
 ```
 
-### Usage with TypeScript <sup class="vt-badge ts" /> {#usage-with-typescript}
+### TypeScript ile Kullanım <sup class="vt-badge ts" /> {#usage-with-typescript}
 
-Like `defineProps` and `defineEmits`, `defineModel` can also receive type arguments to specify the types of the model value and the modifiers:
+`defineProps` ve `defineEmits` gibi `defineModel` de model değerinin ve değiştiricilerin türlerini belirtmek için tür argümanları alabilir:
 
 ```ts
 const modelValue = defineModel<string>()
 //    ^? Ref<string | undefined>
 
-// default model with options, required removes possible undefined values
+// seçenekli varsayılan model, required olası undefined değerlerini kaldırır
 const modelValue = defineModel<string>({ required: true })
 //    ^? Ref<string>
 
@@ -364,9 +364,9 @@ const [modelValue, modifiers] = defineModel<string, 'trim' | 'uppercase'>()
 
 ## defineExpose() {#defineexpose}
 
-Components using `<script setup>` are **closed by default** - i.e. the public instance of the component, which is retrieved via template refs or `$parent` chains, will **not** expose any of the bindings declared inside `<script setup>`.
+`<script setup>` kullanan bileşenler **varsayılan olarak kapalıdır**. Yani bileşenin şablon ref'leri (template ref) veya `$parent` zincirleri üzerinden alınan herkese açık örneği, `<script setup>` içinde bildirilen bağlamaların hiçbirini **dışa açmaz**.
 
-To explicitly expose properties in a `<script setup>` component, use the `defineExpose` compiler macro:
+Bir `<script setup>` bileşeninde özellikleri açıkça dışa açmak için `defineExpose` derleyici makrosunu kullanın:
 
 ```vue
 <script setup>
@@ -382,13 +382,13 @@ defineExpose({
 </script>
 ```
 
-When a parent gets an instance of this component via template refs, the retrieved instance will be of the shape `{ a: number, b: number }` (refs are automatically unwrapped just like on normal instances).
+Bir üst bileşen bu bileşenin örneğini şablon ref'leri üzerinden aldığında, elde ettiği örnek `{ a: number, b: number }` biçiminde olur (ref'lerin değerleri, normal örneklerde olduğu gibi otomatik olarak açılır).
 
 ## defineOptions() {#defineoptions}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-This macro can be used to declare component options directly inside `<script setup>` without having to use a separate `<script>` block:
+Bu makro, ayrı bir `<script>` bloğu kullanmanız gerekmeden bileşen seçeneklerini doğrudan `<script setup>` içinde bildirmek için kullanılabilir:
 
 ```vue
 <script setup>
@@ -401,17 +401,17 @@ defineOptions({
 </script>
 ```
 
-- This is a macro. The options will be hoisted to module scope and cannot access local variables in `<script setup>` that are not literal constants.
+- Bu bir makrodur. Seçenekler modül kapsamına taşınır ve `<script setup>` içinde bir değişmezle tanımlanmış sabitler dışındaki yerel değişkenlere erişemez.
 
 ## defineSlots()<sup class="vt-badge ts"/> {#defineslots}
 
-- Only supported in 3.3+
+- Yalnızca 3.3+ sürümlerinde desteklenir
 
-This macro can be used to provide type hints to IDEs for slot name and props type checking.
+Bu makroyla IDE'lere slot adını ve slot prop'larının türlerini denetlemeleri için tür ipuçları verebilirsiniz.
 
-`defineSlots()` only accepts a type parameter and no runtime arguments. The type parameter should be a type literal where the property key is the slot name, and the value type is the slot function. The first argument of the function is the props the slot expects to receive, and its type will be used for slot props in the template. The return type is currently ignored and can be `any`, but we may leverage it for slot content checking in the future.
+`defineSlots()` yalnızca bir tür parametresi kabul eder, çalışma zamanı argümanı almaz. Tür parametresi, özellik anahtarının slot adı, değer türünün ise slot fonksiyonu olduğu bir tür değişmezi olmalıdır. Fonksiyonun ilk argümanı slot'un almayı beklediği prop'ları içerir. Şablondaki slot prop'ları için bu argümanın türü kullanılır. Dönüş türü şu anda yok sayılır ve `any` olabilir, ancak gelecekte slot içeriğini denetlemek için bundan yararlanabiliriz.
 
-It also returns the `slots` object, which is equivalent to the `slots` object exposed on the setup context or returned by `useSlots()`.
+Makro ayrıca `slots` nesnesini döndürür. Bu nesne, setup bağlamında sunulan veya `useSlots()`'un döndürdüğü `slots` nesnesine eş değerdir.
 
 ```vue
 <script setup lang="ts">
@@ -421,9 +421,9 @@ const slots = defineSlots<{
 </script>
 ```
 
-## `useSlots()` & `useAttrs()` {#useslots-useattrs}
+## `useSlots()` ve `useAttrs()` {#useslots-useattrs}
 
-Usage of `slots` and `attrs` inside `<script setup>` should be relatively rare, since you can access them directly as `$slots` and `$attrs` in the template. In the rare case where you do need them, use the `useSlots` and `useAttrs` helpers respectively:
+Şablonda `slots` ve `attrs` nesnelerine doğrudan `$slots` ve `$attrs` olarak erişebildiğiniz için bunları `<script setup>` içinde kullanmaya nadiren ihtiyaç duyarsınız. Gerektiğinde sırasıyla `useSlots` ve `useAttrs` yardımcılarını kullanın:
 
 ```vue
 <script setup>
@@ -434,22 +434,22 @@ const attrs = useAttrs()
 </script>
 ```
 
-`useSlots` and `useAttrs` are actual runtime functions that return the equivalent of `setupContext.slots` and `setupContext.attrs`. They can be used in normal composition API functions as well.
+`useSlots` ve `useAttrs`, sırasıyla `setupContext.slots` ve `setupContext.attrs` ile eş değer nesneler döndüren gerçek çalışma zamanı fonksiyonlarıdır. Normal Composition API fonksiyonlarında da kullanılabilirler.
 
-## Usage alongside normal `<script>` {#usage-alongside-normal-script}
+## Normal `<script>` ile birlikte kullanım {#usage-alongside-normal-script}
 
-`<script setup>` can be used alongside normal `<script>`. A normal `<script>` may be needed in cases where we need to:
+`<script setup>`, normal `<script>` ile birlikte kullanılabilir. Şu durumlarda normal bir `<script>` bloğuna ihtiyaç duyabilirsiniz:
 
-- Declare options that cannot be expressed in `<script setup>`, for example `inheritAttrs` or custom options enabled via plugins (Can be replaced by [`defineOptions`](/api/sfc-script-setup#defineoptions) in 3.3+).
-- Declaring named exports.
-- Run side effects or create objects that should only execute once.
+- `inheritAttrs` veya plugin'lerle etkinleştirilen özel seçenekler gibi `<script setup>` içinde ifade edilemeyen seçenekleri bildirmek (3.3+ sürümlerinde bunun yerine [`defineOptions`](/api/sfc-script-setup#defineoptions) kullanılabilir).
+- Adlandırılmış dışa aktarımlar (named export) bildirmek.
+- Bir yan etkiyi yalnızca bir kez çalıştırmak veya bir nesneyi yalnızca bir kez oluşturmak.
 
 ```vue
 <script>
-// normal <script>, executed in module scope (only once)
+// normal <script>, modül kapsamında çalışır (yalnızca bir kez)
 runSideEffectOnce()
 
-// declare additional options
+// ek seçenekleri bildir
 export default {
   inheritAttrs: false,
   customOptions: {}
@@ -457,20 +457,20 @@ export default {
 </script>
 
 <script setup>
-// executed in setup() scope (for each instance)
+// setup() kapsamında çalışır (her örnek için)
 </script>
 ```
 
-Support for combining `<script setup>` and `<script>` in the same component is limited to the scenarios described above. Specifically:
+Aynı bileşende `<script setup>` ile `<script>`'i birleştirme desteği yukarıda açıklanan senaryolarla sınırlıdır. Özellikle:
 
-- Do **NOT** use a separate `<script>` section for options that can already be defined using `<script setup>`, such as `props` and `emits`.
-- Variables created inside `<script setup>` are not added as properties to the component instance, making them inaccessible from the Options API. Mixing APIs in this way is strongly discouraged.
+- `props` ve `emits` gibi `<script setup>` ile zaten tanımlanabilen seçenekler için ayrı bir `<script>` bölümü **KULLANMAYIN**.
+- `<script setup>` içinde oluşturulan değişkenler bileşen örneğine özellik olarak eklenmez, bu nedenle Options API'den erişilemez. API'leri bu şekilde karıştırmamanızı şiddetle öneririz.
 
-If you find yourself in one of the scenarios that is not supported then you should consider switching to an explicit [`setup()`](/api/composition-api-setup) function, instead of using `<script setup>`.
+Kullanım senaryonuz desteklenmiyorsa `<script setup>` yerine [`setup()`](/api/composition-api-setup) fonksiyonunu açıkça tanımlamayı düşünmelisiniz.
 
-## Top-level `await` {#top-level-await}
+## Üst düzey `await` {#top-level-await}
 
-Top-level `await` can be used inside `<script setup>`. The resulting code will be compiled as `async setup()`:
+Üst düzey `await`, `<script setup>` içinde kullanılabilir. Ortaya çıkan kod `async setup()` olarak derlenir:
 
 ```vue
 <script setup>
@@ -478,16 +478,16 @@ const post = await fetch(`/api/post/1`).then((r) => r.json())
 </script>
 ```
 
-In addition, the awaited expression will be automatically compiled in a format that preserves the current component instance context after the `await`.
+Ayrıca sonucu beklenen ifade, `await` sonrasında geçerli bileşen örneğinin bağlamını koruyan bir biçimde otomatik olarak derlenir.
 
-:::warning Note
-`async setup()` must be used in combination with [`Suspense`](/guide/built-ins/suspense.html), which is currently still an experimental feature. We plan to finalize and document it in a future release - but if you are curious now, you can refer to its [tests](https://github.com/vuejs/core/blob/main/packages/runtime-core/__tests__/components/Suspense.spec.ts) to see how it works.
+:::warning Not
+`async setup()` fonksiyonunun şu anda hâlâ deneysel bir özellik olan [`Suspense`](/guide/built-ins/suspense.html) ile birlikte kullanılması gerekir. Bu özelliği gelecekteki bir sürümde son hâline getirip belgelemeyi planlıyoruz. Şimdiden merak ediyorsanız nasıl çalıştığını görmek için [testlerine](https://github.com/vuejs/core/blob/main/packages/runtime-core/__tests__/components/Suspense.spec.ts) bakabilirsiniz.
 :::
 
-## Import Statements {#imports-statements}
+## İçe Aktarma Deyimleri {#imports-statements}
 
-Import statements in vue follow [ECMAScript module specification](https://nodejs.org/api/esm.html).
-In addition, you can use aliases defined in your build tool configuration:
+Vue'daki içe aktarma deyimleri [ECMAScript modül belirtimine](https://nodejs.org/api/esm.html) uyar.
+Ayrıca derleme aracınızın yapılandırmasında tanımlanan takma adları kullanabilirsiniz:
 
 ```vue
 <script setup>
@@ -498,9 +498,9 @@ import { componentC } from '~/Components'
 </script>
 ```
 
-## Generics <sup class="vt-badge ts" /> {#generics}
+## Generic'ler <sup class="vt-badge ts" /> {#generics}
 
-Generic type parameters can be declared using the `generic` attribute on the `<script>` tag:
+Generic tür parametreleri, `<script>` etiketindeki `generic` niteliğiyle bildirilebilir:
 
 ```vue
 <script setup lang="ts" generic="T">
@@ -511,7 +511,7 @@ defineProps<{
 </script>
 ```
 
-The value of `generic` works exactly the same as the parameter list between `<...>` in TypeScript. For example, you can use multiple parameters, `extends` constraints, default types, and reference imported types:
+`generic` değeri, TypeScript'te `<...>` arasındaki parametre listesiyle tamamen aynı şekilde çalışır. Örneğin birden fazla parametre, `extends` kısıtlamaları ve varsayılan türler kullanabilir, içe aktarılan türlere başvurabilirsiniz:
 
 ```vue
 <script
@@ -527,7 +527,7 @@ defineProps<{
 </script>
 ```
 
-You can use `@vue-generic` the directive to pass in explicit types, for when the type cannot be inferred:
+Tür çıkarılamadığında, türleri açıkça aktarmak için `@vue-generic` yönergesini kullanabilirsiniz:
 
 ```vue
 <template>
@@ -539,7 +539,7 @@ You can use `@vue-generic` the directive to pass in explicit types, for when the
 </template>
 ```
 
-In order to use a reference to a generic component in a `ref` you need to use the [`vue-component-type-helpers`](https://www.npmjs.com/package/vue-component-type-helpers) library as `InstanceType` won't work.
+Bir `ref` içinde generic bir bileşene başvurmak için [`vue-component-type-helpers`](https://www.npmjs.com/package/vue-component-type-helpers) kütüphanesini kullanmanız gerekir, çünkü `InstanceType` çalışmaz.
 
 ```vue
 <script
@@ -551,13 +551,13 @@ import genericComponent from '../generic-component.vue';
 
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
-// Works for a component without generics
+// Generic içermeyen bir bileşen için çalışır
 ref<InstanceType<typeof componentWithoutGenerics>>();
 
 ref<ComponentExposed<typeof genericComponent>>();
 ```
 
-## Restrictions {#restrictions}
+## Kısıtlamalar {#restrictions}
 
-- Due to the difference in module execution semantics, code inside `<script setup>` relies on the context of an SFC. When moved into external `.js` or `.ts` files, it may lead to confusion for both developers and tools. Therefore, **`<script setup>`** cannot be used with the `src` attribute.
-- `<script setup>` does not support In-DOM Root Component Template.([Related Discussion](https://github.com/vuejs/core/issues/8391))
+- Modüllerin çalıştırılma biçimindeki fark nedeniyle `<script setup>` içindeki kod, SFC bağlamına dayanır. Bu kod harici `.js` veya `.ts` dosyalarına taşındığında hem geliştiriciler hem de araçlar için kafa karışıklığına yol açabilir. Bu nedenle **`<script setup>`**, `src` niteliğiyle birlikte kullanılamaz.
+- `<script setup>`, DOM içi kök bileşen şablonunu desteklemez. ([İlgili tartışma](https://github.com/vuejs/core/issues/8391))
