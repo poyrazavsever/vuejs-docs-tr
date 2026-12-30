@@ -39,7 +39,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
 
 - **Ayrıca bakınız**
   - [Rehber - Provide / Inject](/guide/components/provide-inject)
-  - [Rehber - Provide / Inject Türlerini Belirtme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
+  - [Rehber - Provide / Inject'e Tür Verme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
 
 ## inject() {#inject}
 
@@ -105,7 +105,7 @@ Alt ağaçtaki bileşenlerin inject edebileceği bir değer sağlar.
   
 - **Ayrıca bakınız**
   - [Rehber - Provide / Inject](/guide/components/provide-inject)
-  - [Rehber - Provide / Inject Türlerini Belirtme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
+  - [Rehber - Provide / Inject'e Tür Verme](/guide/typescript/composition-api#typing-provide-inject) <sup class="vt-badge ts" />
 
 ## hasInjectionContext() {#has-injection-context}
 

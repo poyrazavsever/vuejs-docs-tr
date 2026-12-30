@@ -91,7 +91,7 @@ count.value++
 console.log(count.value) // 1
 ```
 
-> Ayrıca bakınız: [Ref Türleri](/guide/typescript/composition-api#typing-ref) <sup class="vt-badge ts" />
+> Ayrıca bakınız: [`ref()`'e Tür Verme](/guide/typescript/composition-api#typing-ref) <sup class="vt-badge ts" />
 
 Bileşen şablonunda ref'lere erişmek için bunları bileşenin `setup()` fonksiyonunda tanımlayıp döndürün:
 
@@ -381,7 +381,7 @@ import { reactive } from 'vue'
 const state = reactive({ count: 0 })
 ```
 
-> Ayrıca bakınız: [Reactive Türleri](/guide/typescript/composition-api#typing-reactive) <sup class="vt-badge ts" />
+> Ayrıca bakınız: [`reactive()`'e Tür Verme](/guide/typescript/composition-api#typing-reactive) <sup class="vt-badge ts" />
 
 Şablonda kullanım:
 

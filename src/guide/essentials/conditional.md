@@ -1,11 +1,11 @@
-# Conditional Rendering {#conditional-rendering}
+# Koşullu Render Etme {#conditional-rendering}
 
 <div class="options-api">
-  <VueSchoolLink href="https://vueschool.io/lessons/conditional-rendering-in-vue-3" title="Free Vue.js Conditional Rendering Lesson"/>
+  <VueSchoolLink href="https://vueschool.io/lessons/conditional-rendering-in-vue-3" title="Ücretsiz Vue.js Koşullu Render Etme Dersi"/>
 </div>
 
 <div class="composition-api">
-  <VueSchoolLink href="https://vueschool.io/lessons/vue-fundamentals-capi-conditionals-in-vue" title="Free Vue.js Conditional Rendering Lesson"/>
+  <VueSchoolLink href="https://vueschool.io/lessons/vue-fundamentals-capi-conditionals-in-vue" title="Ücretsiz Vue.js Koşullu Render Etme Dersi"/>
 </div>
 
 <script setup>
@@ -15,7 +15,7 @@ const awesome = ref(true)
 
 ## `v-if` {#v-if}
 
-The directive `v-if` is used to conditionally render a block. The block will only be rendered if the directive's expression returns a truthy value.
+`v-if` yönergesi (directive), bir bloğu koşula bağlı olarak render eder. Vue, bloğu yalnızca yönergenin ifadesi doğru değerli (truthy) bir sonuç döndürdüğünde render eder.
 
 ```vue-html
 <h1 v-if="awesome">Vue is awesome!</h1>
@@ -23,7 +23,7 @@ The directive `v-if` is used to conditionally render a block. The block will onl
 
 ## `v-else` {#v-else}
 
-You can use the `v-else` directive to indicate an "else block" for `v-if`:
+`v-if` için bir "else bloğu" belirtmek üzere `v-else` yönergesini kullanabilirsiniz:
 
 ```vue-html
 <button @click="awesome = !awesome">Toggle</button>
@@ -40,20 +40,20 @@ You can use the `v-else` directive to indicate an "else block" for `v-if`:
 
 <div class="composition-api">
 
-[Try it in the Playground](https://play.vuejs.org/#eNpFjkEOgjAQRa8ydIMulLA1hegJ3LnqBskAjdA27RQXhHu4M/GEHsEiKLv5mfdf/sBOxux7j+zAuCutNAQOyZtcKNkZbQkGsFjBCJXVHcQBjYUSqtTKERR3dLpDyCZmQ9bjViiezKKgCIGwM21BGBIAv3oireBYtrK8ZYKtgmg5BctJ13WLPJnhr0YQb1Lod7JaS4G8eATpfjMinjTphC8wtg7zcwNKw/v5eC1fnvwnsfEDwaha7w==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpFjkEOgjAQRa8ydIMulLA1hegJ3LnqBskAjdA27RQXhHu4M/GEHsEiKLv5mfdf/sBOxux7j+zAuCutNAQOyZtcKNkZbQkGsFjBCJXVHcQBjYUSqtTKERR3dLpDyCZmQ9bjViiezKKgCIGwM21BGBIAv3oireBYtrK8ZYKtgmg5BctJ13WLPJnhr0YQb1Lod7JaS4G8eATpfjMinjTphC8wtg7zcwNKw/v5eC1fnvwnsfEDwaha7w==)
 
 </div>
 <div class="options-api">
 
-[Try it in the Playground](https://play.vuejs.org/#eNpFjj0OwjAMha9iMsEAFWuVVnACNqYsoXV/RJpEqVOQqt6DDYkTcgRSWoplWX7y56fXs6O1u84jixlvM1dbSoXGuzWOIMdCekXQCw2QS5LrzbQLckje6VEJglDyhq1pMAZyHidkGG9hhObRYh0EYWOVJAwKgF88kdFwyFSdXRPBZidIYDWvgqVkylIhjyb4ayOIV3votnXxfwrk2SPU7S/PikfVfsRnGFWL6akCbeD9fLzmK4+WSGz4AA5dYQY=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpFjj0OwjAMha9iMsEAFWuVVnACNqYsoXV/RJpEqVOQqt6DDYkTcgRSWoplWX7y56fXs6O1u84jixlvM1dbSoXGuzWOIMdCekXQCw2QS5LrzbQLckje6VEJglDyhq1pMAZyHidkGG9hhObRYh0EYWOVJAwKgF88kdFwyFSdXRPBZidIYDWvgqVkylIhjyb4ayOIV3votnXxfwrk2SPU7S/PikfVfsRnGFWL6akCbeD9fLzmK4+WSGz4AA5dYQY=)
 
 </div>
 
-A `v-else` element must immediately follow a `v-if` or a `v-else-if` element - otherwise it will not be recognized.
+`v-else` kullandığınız elementin hemen öncesinde `v-if` veya `v-else-if` kullandığınız bir element olması gerekir. Aksi hâlde Vue, `v-else` yönergesini tanımaz.
 
 ## `v-else-if` {#v-else-if}
 
-The `v-else-if`, as the name suggests, serves as an "else if block" for `v-if`. It can also be chained multiple times:
+`v-else-if`, adından da anlaşılacağı gibi, `v-if` için bir "else if bloğu" görevi görür. Birden fazla `v-else-if` bloğunu art arda kullanabilirsiniz:
 
 ```vue-html
 <div v-if="type === 'A'">
@@ -70,11 +70,11 @@ The `v-else-if`, as the name suggests, serves as an "else if block" for `v-if`. 
 </div>
 ```
 
-Similar to `v-else`, a `v-else-if` element must immediately follow a `v-if` or a `v-else-if` element.
+`v-else` için olduğu gibi, `v-else-if` kullandığınız elementin de hemen öncesinde `v-if` veya `v-else-if` kullandığınız bir element olması gerekir.
 
-## `v-if` on `<template>` {#v-if-on-template}
+## `<template>` Üzerinde `v-if` {#v-if-on-template}
 
-Because `v-if` is a directive, it has to be attached to a single element. But what if we want to toggle more than one element? In this case we can use `v-if` on a `<template>` element, which serves as an invisible wrapper. The final rendered result will not include the `<template>` element.
+`v-if` bir yönerge olduğu için tek bir elemente uygulanması gerekir. Peki birden fazla elementi birlikte gösterip gizlemek istersek ne yaparız? Bu durumda `v-if` yönergesini görünmez bir sarmalayıcı (wrapper) görevi gören `<template>` elementi üzerinde kullanabiliriz. Render edilen son çıktıda `<template>` elementi yer almaz.
 
 ```vue-html
 <template v-if="ok">
@@ -84,34 +84,34 @@ Because `v-if` is a directive, it has to be attached to a single element. But wh
 </template>
 ```
 
-`v-else` and `v-else-if` can also be used on `<template>`.
+`v-else` ve `v-else-if` yönergelerini de `<template>` üzerinde kullanabilirsiniz.
 
 ## `v-show` {#v-show}
 
-Another option for conditionally displaying an element is the `v-show` directive. The usage is largely the same:
+Bir elementi koşula bağlı olarak göstermek için bir diğer seçenek `v-show` yönergesidir. `v-show`, büyük ölçüde `v-if` gibi kullanılır:
 
 ```vue-html
 <h1 v-show="ok">Hello!</h1>
 ```
 
-The difference is that an element with `v-show` will always be rendered and remain in the DOM; `v-show` only toggles the `display` CSS property of the element.
+Aralarındaki fark, `v-show` kullanılan elementin her zaman render edilmesi ve DOM'da kalmasıdır. `v-show`, elementi gösterip gizlemek için yalnızca elementin `display` CSS özelliğini değiştirir.
 
-`v-show` doesn't support the `<template>` element, nor does it work with `v-else`.
+`v-show`, `<template>` elementini desteklemez ve `v-else` ile birlikte çalışmaz.
 
-## `v-if` vs. `v-show` {#v-if-vs-v-show}
+## `v-if` ve `v-show` Karşılaştırması {#v-if-vs-v-show}
 
-`v-if` is "real" conditional rendering because it ensures that event listeners and child components inside the conditional block are properly destroyed and re-created during toggles.
+`v-if` bir bloğu "gerçek" anlamda koşullu olarak render eder. Çünkü blok gizlenip gösterilirken içindeki olay dinleyicilerinin ve alt bileşenlerin gerektiği gibi yok edilip yeniden oluşturulmasını sağlar.
 
-`v-if` is also **lazy**: if the condition is false on initial render, it will not do anything - the conditional block won't be rendered until the condition becomes true for the first time.
+`v-if` aynı zamanda **tembel** (lazy) çalışır. İlk render sırasında koşul yanlışsa `v-if` hiçbir işlem yapmaz. Koşul ilk kez doğru olana kadar koşullu blok render edilmez.
 
-In comparison, `v-show` is much simpler - the element is always rendered regardless of initial condition, with CSS-based toggling.
+`v-show` ise çok daha sade çalışır. Başlangıçtaki koşul ne olursa olsun element her zaman render edilir, gösterip gizleme işlemi CSS ile yapılır.
 
-Generally speaking, `v-if` has higher toggle costs while `v-show` has higher initial render costs. So prefer `v-show` if you need to toggle something very often, and prefer `v-if` if the condition is unlikely to change at runtime.
+Genel olarak gösterip gizleme maliyeti `v-if` için, ilk render maliyeti ise `v-show` için daha yüksektir. Bu nedenle bir elementi çok sık gösterip gizlemeniz gerekiyorsa `v-show`, koşulun çalışma zamanında değişme olasılığı düşükse `v-if` kullanmayı tercih edin.
 
-## `v-if` with `v-for` {#v-if-with-v-for}
+## `v-if` ve `v-for`'u Birlikte Kullanma {#v-if-with-v-for}
 
-When `v-if` and `v-for` are both used on the same element, `v-if` will be evaluated first. See the [list rendering guide](list#v-for-with-v-if) for details.
+`v-if` ve `v-for` aynı elementte kullanıldığında önce `v-if` değerlendirilir. Ayrıntılar için [Liste Render Etme](list#v-for-with-v-if) rehberine bakın.
 
-::: warning Note
-It's **not** recommended to use `v-if` and `v-for` on the same element due to implicit precedence. Refer to [list rendering guide](list#v-for-with-v-if) for details.
+::: warning Not
+Örtük öncelik (implicit precedence) nedeniyle `v-if` ve `v-for` yönergelerini aynı elementte kullanmanızı **önermeyiz**. Ayrıntılar için [Liste Render Etme](list#v-for-with-v-if) rehberine bakın.
 :::

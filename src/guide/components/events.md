@@ -203,7 +203,7 @@ const emit = defineEmits<{
 </script>
 ```
 
-Daha fazla ayrıntı: [Bileşenin Emit Ettiği Olayların Türlerini Belirtme](/guide/typescript/composition-api#typing-component-emits) <sup class="vt-badge ts" />
+Daha fazla ayrıntı: [Bileşen Emit'lerine Tür Verme](/guide/typescript/composition-api#typing-component-emits) <sup class="vt-badge ts" />
 
 </div>
 <div class="options-api">
@@ -219,7 +219,7 @@ export default {
 }
 ```
 
-Ayrıca bakınız: [Bileşenin Emit Ettiği Olayların Türlerini Belirtme](/guide/typescript/options-api#typing-component-emits) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Bileşen Emit'lerine Tür Verme](/guide/typescript/options-api#typing-component-emits) <sup class="vt-badge ts" />
 
 </div>
 

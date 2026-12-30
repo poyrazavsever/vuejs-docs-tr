@@ -1,16 +1,16 @@
-# Computed Properties {#computed-properties}
+# Hesaplanan Özellikler {#computed-properties}
 
 <div class="options-api">
-  <VueSchoolLink href="https://vueschool.io/lessons/computed-properties-in-vue-3" title="Free Vue.js Computed Properties Lesson"/>
+  <VueSchoolLink href="https://vueschool.io/lessons/computed-properties-in-vue-3" title="Ücretsiz Vue.js Hesaplanan Özellikler Dersi"/>
 </div>
 
 <div class="composition-api">
-  <VueSchoolLink href="https://vueschool.io/lessons/vue-fundamentals-capi-computed-properties-in-vue-with-the-composition-api" title="Free Vue.js Computed Properties Lesson"/>
+  <VueSchoolLink href="https://vueschool.io/lessons/vue-fundamentals-capi-computed-properties-in-vue-with-the-composition-api" title="Ücretsiz Vue.js Hesaplanan Özellikler Dersi"/>
 </div>
 
-## Basic Example {#basic-example}
+## Temel Örnek {#basic-example}
 
-In-template expressions are very convenient, but they are meant for simple operations. Putting too much logic in your templates can make them bloated and hard to maintain. For example, if we have an object with a nested array:
+Şablon içindeki ifadeler çok kullanışlıdır, ancak basit işlemler için tasarlanmıştır. Şablonlarda çok fazla işlem yaparsanız şablonlar kalabalıklaşabilir ve bakımları zorlaşabilir. Örneğin, içinde bir dizi bulunan bir nesnemiz olsun.
 
 <div class="options-api">
 
@@ -47,16 +47,16 @@ const author = reactive({
 
 </div>
 
-And we want to display different messages depending on if `author` already has some books or not:
+`author` nesnesindeki yazarın daha önce kitap yayımlayıp yayımlamadığına göre farklı mesajlar göstermek istiyoruz.
 
 ```vue-html
 <p>Has published books:</p>
 <span>{{ author.books.length > 0 ? 'Yes' : 'No' }}</span>
 ```
 
-At this point, the template is getting a bit cluttered. We have to look at it for a second before realizing that it performs a calculation depending on `author.books`. More importantly, we probably don't want to repeat ourselves if we need to include this calculation in the template more than once.
+Şablon bu hâliyle biraz kalabalıklaşmaya başlar. `author.books` değerine bağlı bir hesaplama yaptığını anlamak için bir an durup bakmamız gerekir. Daha da önemlisi, bu hesaplamaya şablonda birden fazla yerde ihtiyaç duyarsak muhtemelen aynı ifadeyi tekrar yazmak istemeyiz.
 
-That's why for complex logic that includes reactive data, it is recommended to use a **computed property**. Here's the same example, refactored:
+Bu yüzden tepkisel veri kullanan karmaşık işlemlerde **hesaplanan özellik** (computed property) kullanmanızı öneririz. Aşağıda aynı örneği bu yaklaşımla yeniden düzenledik.
 
 <div class="options-api">
 
@@ -75,9 +75,9 @@ export default {
     }
   },
   computed: {
-    // a computed getter
+    // hesaplanan özelliğin getter'ı
     publishedBooksMessage() {
-      // `this` points to the component instance
+      // `this`, bileşen örneğini ifade eder
       return this.author.books.length > 0 ? 'Yes' : 'No'
     }
   }
@@ -89,15 +89,15 @@ export default {
 <span>{{ publishedBooksMessage }}</span>
 ```
 
-[Try it in the Playground](https://play.vuejs.org/#eNqFkN1KxDAQhV/l0JsqaFfUq1IquwiKsF6JINaLbDNui20S8rO4lL676c82eCFCIDOZMzkzXxetlUoOjqI0ykypa2XzQtC3ktqC0ydzjUVXCIAzy87OpxjQZJ0WpwxgzlZSp+EBEKylFPGTrATuJcUXobST8sukeA8vQPzqCNe4xJofmCiJ48HV/FfbLLrxog0zdfmn4tYrXirC9mgs6WMcBB+nsJ+C8erHH0rZKmeJL0sot2tqUxHfDONuyRi2p4BggWCr2iQTgGTcLGlI7G2FHFe4Q/xGJoYn8SznQSbTQviTrRboPrHUqoZZ8hmQqfyRmTDFTC1bqalsFBN5183o/3NG33uvoWUwXYyi/gdTEpwK)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqFkN1KxDAQhV/l0JsqaFfUq1IquwiKsF6JINaLbDNui20S8rO4lL676c82eCFCIDOZMzkzXxetlUoOjqI0ykypa2XzQtC3ktqC0ydzjUVXCIAzy87OpxjQZJ0WpwxgzlZSp+EBEKylFPGTrATuJcUXobST8sukeA8vQPzqCNe4xJofmCiJ48HV/FfbLLrxog0zdfmn4tYrXirC9mgs6WMcBB+nsJ+C8erHH0rZKmeJL0sot2tqUxHfDONuyRi2p4BggWCr2iQTgGTcLGlI7G2FHFe4Q/xGJoYn8SznQSbTQviTrRboPrHUqoZZ8hmQqfyRmTDFTC1bqalsFBN5183o/3NG33uvoWUwXYyi/gdTEpwK)
 
-Here we have declared a computed property `publishedBooksMessage`.
+Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık.
 
-Try to change the value of the `books` array in the application `data` and you will see how `publishedBooksMessage` is changing accordingly.
+Uygulamanın `data` seçeneğindeki `books` dizisinin değerini değiştirmeyi deneyin. `publishedBooksMessage` değerinin de buna göre değiştiğini göreceksiniz.
 
-You can data-bind to computed properties in templates just like a normal property. Vue is aware that `this.publishedBooksMessage` depends on `this.author.books`, so it will update any bindings that depend on `this.publishedBooksMessage` when `this.author.books` changes.
+Şablonlarda, normal özelliklerde olduğu gibi hesaplanan özelliklere de veri bağlayabilirsiniz. Vue, `this.publishedBooksMessage` özelliğinin `this.author.books` değerine bağlı olduğunu bilir. Bu yüzden `this.author.books` değiştiğinde `this.publishedBooksMessage` özelliğine bağlı tüm bağlamaları günceller.
 
-See also: [Typing Computed Properties](/guide/typescript/options-api#typing-computed-properties) <sup class="vt-badge ts" />
+Ayrıca [Hesaplanan Özelliklere Tür Verme](/guide/typescript/options-api#typing-computed-properties) <sup class="vt-badge ts" /> bölümüne bakın.
 
 </div>
 
@@ -116,7 +116,7 @@ const author = reactive({
   ]
 })
 
-// a computed ref
+// hesaplanan ref
 const publishedBooksMessage = computed(() => {
   return author.books.length > 0 ? 'Yes' : 'No'
 })
@@ -128,19 +128,19 @@ const publishedBooksMessage = computed(() => {
 </template>
 ```
 
-[Try it in the Playground](https://play.vuejs.org/#eNp1kE9Lw0AQxb/KI5dtoTainkoaaREUoZ5EEONhm0ybYLO77J9CCfnuzta0vdjbzr6Zeb95XbIwZroPlMySzJW2MR6OfDB5oZrWaOvRwZIsfbOnCUrdmuCpQo+N1S0ET4pCFarUynnI4GttMT9PjLpCAUq2NIN41bXCkyYxiZ9rrX/cDF/xDYiPQLjDDRbVXqqSHZ5DUw2tg3zP8lK6pvxHe2DtvSasDs6TPTAT8F2ofhzh0hTygm5pc+I1Yb1rXE3VMsKsyDm5JcY/9Y5GY8xzHI+wnIpVw4nTI/10R2rra+S4xSPEJzkBvvNNs310ztK/RDlLLjy1Zic9cQVkJn+R7gIwxJGlMXiWnZEq77orhH3Pq2NH9DjvTfpfSBSbmA==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1kE9Lw0AQxb/KI5dtoTainkoaaREUoZ5EEONhm0ybYLO77J9CCfnuzta0vdjbzr6Zeb95XbIwZroPlMySzJW2MR6OfDB5oZrWaOvRwZIsfbOnCUrdmuCpQo+N1S0ET4pCFarUynnI4GttMT9PjLpCAUq2NIN41bXCkyYxiZ9rrX/cDF/xDYiPQLjDDRbVXqqSHZ5DUw2tg3zP8lK6pvxHe2DtvSasDs6TPTAT8F2ofhzh0hTygm5pc+I1Yb1rXE3VMsKsyDm5JcY/9Y5GY8xzHI+wnIpVw4nTI/10R2rra+S4xSPEJzkBvvNNs310ztK/RDlLLjy1Zic9cQVkJn+R7gIwxJGlMXiWnZEq77orhH3Pq2NH9DjvTfpfSBSbmA==)
 
-Here we have declared a computed property `publishedBooksMessage`. The `computed()` function expects to be passed a [getter function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description), and the returned value is a **computed ref**. Similar to normal refs, you can access the computed result as `publishedBooksMessage.value`. Computed refs are also auto-unwrapped in templates so you can reference them without `.value` in template expressions.
+Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık. `computed()` fonksiyonu argüman olarak bir [getter fonksiyonu](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) bekler ve bir **hesaplanan ref** (computed ref) döndürür. Normal ref'lerde olduğu gibi hesaplanan sonuca `publishedBooksMessage.value` ile erişebilirsiniz. Hesaplanan ref'ler de şablonlarda otomatik olarak açılır. Böylece şablon ifadelerinde bu ref'lere `.value` eklemeden erişebilirsiniz.
 
-A computed property automatically tracks its reactive dependencies. Vue is aware that the computation of `publishedBooksMessage` depends on `author.books`, so it will update any bindings that depend on `publishedBooksMessage` when `author.books` changes.
+Hesaplanan bir özellik, tepkisel bağımlılıklarını otomatik olarak izler. Vue, `publishedBooksMessage` değerinin `author.books` değerine bağlı olduğunu bilir. Bu yüzden `author.books` değiştiğinde `publishedBooksMessage` özelliğine bağlı tüm bağlamaları günceller.
 
-See also: [Typing Computed](/guide/typescript/composition-api#typing-computed) <sup class="vt-badge ts" />
+Ayrıca [`computed()`'a Tür Verme](/guide/typescript/composition-api#typing-computed) <sup class="vt-badge ts" /> bölümüne bakın.
 
 </div>
 
-## Computed Caching vs. Methods {#computed-caching-vs-methods}
+## Hesaplanan Özelliklerde Önbelleğe Alma ve Metotlar {#computed-caching-vs-methods}
 
-You may have noticed we can achieve the same result by invoking a method in the expression:
+İfade içinde bir metot çağırarak da aynı sonucu elde edebileceğimizi fark etmiş olabilirsiniz.
 
 ```vue-html
 <p>{{ calculateBooksMessage() }}</p>
@@ -149,7 +149,7 @@ You may have noticed we can achieve the same result by invoking a method in the 
 <div class="options-api">
 
 ```js
-// in component
+// bileşen içinde
 methods: {
   calculateBooksMessage() {
     return this.author.books.length > 0 ? 'Yes' : 'No'
@@ -162,7 +162,7 @@ methods: {
 <div class="composition-api">
 
 ```js
-// in component
+// bileşen içinde
 function calculateBooksMessage() {
   return author.books.length > 0 ? 'Yes' : 'No'
 }
@@ -170,9 +170,9 @@ function calculateBooksMessage() {
 
 </div>
 
-Instead of a computed property, we can define the same function as a method. For the end result, the two approaches are indeed exactly the same. However, the difference is that **computed properties are cached based on their reactive dependencies.** A computed property will only re-evaluate when some of its reactive dependencies have changed. This means as long as `author.books` has not changed, multiple access to `publishedBooksMessage` will immediately return the previously computed result without having to run the getter function again.
+Aynı fonksiyonu hesaplanan özellik yerine metot olarak da tanımlayabiliriz. İki yaklaşım da tam olarak aynı sonucu verir. Ancak **Vue, hesaplanan özelliklerin değerlerini tepkisel bağımlılıklarına göre önbelleğe alır (caching).** Hesaplanan bir özellik, yalnızca tepkisel bağımlılıklarından en az biri değiştiğinde yeniden hesaplanır. Yani `author.books` değişmediği sürece `publishedBooksMessage` değerine her eriştiğimizde getter fonksiyonunu tekrar çalıştırmaya gerek kalmadan önceki hesaplamanın sonucunu hemen alırız.
 
-This also means the following computed property will never update, because `Date.now()` is not a reactive dependency:
+`Date.now()` tepkisel bir bağımlılık değildir. Bu nedenle aşağıdaki hesaplanan özellik hiçbir zaman güncellenmez.
 
 <div class="options-api">
 
@@ -194,13 +194,13 @@ const now = computed(() => Date.now())
 
 </div>
 
-In comparison, a method invocation will **always** run the function whenever a re-render happens.
+İfadede bir metot çağırırsanız bileşen her yeniden render edildiğinde fonksiyon **mutlaka** çalışır.
 
-Why do we need caching? Imagine we have an expensive computed property `list`, which requires looping through a huge array and doing a lot of computations. Then we may have other computed properties that in turn depend on `list`. Without caching, we would be executing `list`’s getter many more times than necessary! In cases where you do not want caching, use a method call instead.
+Önbelleğe almaya neden ihtiyaç duyarız? `list` adlı bir hesaplanan özelliğimiz olduğunu ve bu özelliği hesaplamanın maliyetli olduğunu düşünün. Değerini bulmak için çok büyük bir dizinin tüm elemanlarını dolaşmamız ve çok sayıda hesaplama yapmamız gerekir. `list` özelliğine bağlı başka hesaplanan özelliklerimiz de olabilir. Önbelleğe alma olmasaydı `list` özelliğinin getter'ını gerekenden çok daha fazla çalıştırırdık! Sonucu önbelleğe almak istemiyorsanız bir metot çağırın.
 
-## Writable Computed {#writable-computed}
+## Yazılabilir Hesaplanan Özellikler {#writable-computed}
 
-Computed properties are by default getter-only. If you attempt to assign a new value to a computed property, you will receive a runtime warning. In the rare cases where you need a "writable" computed property, you can create one by providing both a getter and a setter:
+Varsayılan olarak hesaplanan özelliklerin yalnızca getter'ı vardır. Bir hesaplanan özelliğe yeni bir değer atamaya çalışırsanız çalışma zamanında bir uyarı alırsınız. Yazılabilir hesaplanan özelliğe (writable computed) ihtiyaç duyduğunuz nadir durumlarda hem getter hem de setter sağlayarak böyle bir özellik oluşturabilirsiniz.
 
 <div class="options-api">
 
@@ -220,7 +220,7 @@ export default {
       },
       // setter
       set(newValue) {
-        // Note: we are using destructuring assignment syntax here.
+        // Burada yapı bozumu atamasının söz dizimini kullandığımıza dikkat edin.
         [this.firstName, this.lastName] = newValue.split(' ')
       }
     }
@@ -228,7 +228,7 @@ export default {
 }
 ```
 
-Now when you run `this.fullName = 'John Doe'`, the setter will be invoked and `this.firstName` and `this.lastName` will be updated accordingly.
+Artık `this.fullName = 'John Doe'` satırını çalıştırdığınızda setter çağrılır ve `this.firstName` ile `this.lastName` buna göre güncellenir.
 
 </div>
 
@@ -248,29 +248,29 @@ const fullName = computed({
   },
   // setter
   set(newValue) {
-    // Note: we are using destructuring assignment syntax here.
+    // Burada yapı bozumu atamasının söz dizimini kullandığımıza dikkat edin.
     [firstName.value, lastName.value] = newValue.split(' ')
   }
 })
 </script>
 ```
 
-Now when you run `fullName.value = 'John Doe'`, the setter will be invoked and `firstName` and `lastName` will be updated accordingly.
+Artık `fullName.value = 'John Doe'` satırını çalıştırdığınızda setter çağrılır ve `firstName` ile `lastName` buna göre güncellenir.
 
 </div>
 
-## Getting the Previous Value {#previous}
+## Önceki Değeri Alma {#previous}
 
-- Only supported in 3.4+
+- Yalnızca 3.4+ sürümlerinde desteklenir
 
 <p class="options-api">
-In case you need it, you can get the previous value returned by the computed property accessing
-the second argument of the getter:
+Gerekirse hesaplanan özelliğin döndürdüğü önceki değeri
+getter'ın ikinci argümanından alabilirsiniz.
 </p>
 
 <p class="composition-api">
-In case you need it, you can get the previous value returned by the computed property accessing
-the first argument of the getter:
+Gerekirse hesaplanan özelliğin döndürdüğü önceki değeri
+getter'ın ilk argümanından alabilirsiniz.
 </p>
 
 <div class="options-api">
@@ -283,9 +283,9 @@ export default {
     }
   },
   computed: {
-    // This computed will return the value of count when it's less or equal to 3.
-    // When count is >=4, the last value that fulfilled our condition will be returned
-    // instead until count is less or equal to 3
+    // Bu hesaplanan özellik, count 3 veya daha küçükse count değerini döndürür.
+    // count >=4 olduğunda ise count yeniden 3 veya daha küçük olana kadar
+    // koşulu sağlayan son değeri döndürür.
     alwaysSmall(_, previous) {
       if (this.count <= 3) {
         return this.count
@@ -306,9 +306,9 @@ import { ref, computed } from 'vue'
 
 const count = ref(2)
 
-// This computed will return the value of count when it's less or equal to 3.
-// When count is >=4, the last value that fulfilled our condition will be returned
-// instead until count is less or equal to 3
+// Bu hesaplanan özellik, count 3 veya daha küçükse count değerini döndürür.
+// count >=4 olduğunda ise count yeniden 3 veya daha küçük olana kadar
+// koşulu sağlayan son değeri döndürür.
 const alwaysSmall = computed((previous) => {
   if (count.value <= 3) {
     return count.value
@@ -320,7 +320,7 @@ const alwaysSmall = computed((previous) => {
 ```
 </div>
 
-In case you're using a writable computed:
+Yazılabilir bir hesaplanan özellik kullanıyorsanız önceki değeri şöyle alabilirsiniz.
 
 <div class="options-api">
 
@@ -375,12 +375,12 @@ const alwaysSmall = computed({
 </div>
 
 
-## Best Practices {#best-practices}
+## En İyi Uygulamalar {#best-practices}
 
-### Getters should be side-effect free {#getters-should-be-side-effect-free}
+### Getter'lar yan etki oluşturmamalı {#getters-should-be-side-effect-free}
 
-It is important to remember that computed getter functions should only perform pure computation and be free of side effects. For example, **don't mutate other state, make async requests, or mutate the DOM inside a computed getter!** Think of a computed property as declaratively describing how to derive a value based on other values - its only responsibility should be computing and returning that value. Later in the guide we will discuss how we can perform side effects in reaction to state changes with [watchers](./watchers).
+Hesaplanan özelliklerin getter fonksiyonlarının yalnızca saf hesaplama (pure computation) yapması ve yan etki (side effect) oluşturmaması gerektiğini unutmayın. Örneğin, **bir hesaplanan özelliğin getter'ı içinde başka bir durumu (state) değiştirmeyin, asenkron istek göndermeyin ve DOM'u değiştirmeyin!** Hesaplanan özelliği, bir değerin başka değerlerden nasıl türetileceğini bildirimsel (declarative) biçimde tarif etmenin bir yolu olarak düşünün. Tek sorumluluğu, o değeri hesaplayıp döndürmek olmalıdır. Rehberin [İzleyiciler](./watchers) bölümünde, durum değiştiğinde izleyicilerle (watcher) nasıl yan etki oluşturabileceğimizi göreceğiz.
 
-### Avoid mutating computed value {#avoid-mutating-computed-value}
+### Hesaplanan değeri değiştirmekten kaçının {#avoid-mutating-computed-value}
 
-The returned value from a computed property is derived state. Think of it as a temporary snapshot - every time the source state changes, a new snapshot is created. It does not make sense to mutate a snapshot, so a computed return value should be treated as read-only and never be mutated - instead, update the source state it depends on to trigger new computations.
+Hesaplanan özelliğin döndürdüğü değer, türetilmiş durumdur (derived state). Bunu geçici bir anlık görüntü (snapshot) gibi düşünün. Kaynak durum her değiştiğinde yeni bir anlık görüntü oluşur. Anlık görüntüyü değiştirmek anlamlı değildir. Bu yüzden hesaplanan özelliğin döndürdüğü değeri salt okunur kabul edin ve hiçbir zaman değiştirmeyin. Değerin yeniden hesaplanması için özelliğin bağlı olduğu kaynak durumu güncelleyin.

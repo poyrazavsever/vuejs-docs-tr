@@ -1,28 +1,28 @@
-# Template Syntax {#template-syntax}
+# Şablon Söz Dizimi {#template-syntax}
 
-<ScrimbaLink href="https://scrimba.com/links/vue-template-syntax" title="Free Vue.js Template Syntax Lesson" type="scrimba">
-  Watch an interactive video lesson on Scrimba
+<ScrimbaLink href="https://scrimba.com/links/vue-template-syntax" title="Ücretsiz Vue.js Şablon Söz Dizimi Dersi" type="scrimba">
+  Scrimba'da etkileşimli video dersini izleyin
 </ScrimbaLink>
 
-Vue uses an HTML-based template syntax that allows you to declaratively bind the rendered DOM to the underlying component instance's data. All Vue templates are syntactically valid HTML that can be parsed by spec-compliant browsers and HTML parsers.
+Vue, render edilen DOM'u ilgili bileşen örneğinin (instance) verilerine bildirimsel (declarative) olarak bağlamanızı sağlayan HTML tabanlı bir şablon söz dizimi kullanır. Tüm Vue şablonları söz dizimi açısından geçerli HTML'dir. Standartlara uyan tarayıcılar ve HTML ayrıştırıcıları bu şablonları ayrıştırabilir.
 
-Under the hood, Vue compiles the templates into highly-optimized JavaScript code. Combined with the reactivity system, Vue can intelligently figure out the minimal number of components to re-render and apply the minimal amount of DOM manipulations when the app state changes.
+Vue, arka planda şablonları yüksek düzeyde optimize edilmiş JavaScript koduna derler. Uygulamanın durumu (state) değiştiğinde Vue, derlenen kod ve tepkisellik (reactivity) sistemi sayesinde hangi bileşenlerin yeniden render edilmesi gerektiğini belirleyebilir. Böylece yeniden render edilen bileşen sayısını ve DOM'da yapılan değişiklikleri en aza indirebilir.
 
-If you are familiar with Virtual DOM concepts and prefer the raw power of JavaScript, you can also [directly write render functions](/guide/extras/render-function) instead of templates, with optional JSX support. However, do note that they do not enjoy the same level of compile-time optimizations as templates.
+Sanal DOM kavramlarına aşinaysanız ve JavaScript'in sunduğu olanaklardan doğrudan yararlanmayı tercih ediyorsanız [Render Fonksiyonları ve JSX](/guide/extras/render-function) bölümünde anlatıldığı gibi şablonlar yerine doğrudan render fonksiyonları (render function) yazabilir, isterseniz JSX de kullanabilirsiniz. Ancak render fonksiyonlarının derleme zamanında şablonlar kadar optimize edilmediğini unutmayın.
 
-## Text Interpolation {#text-interpolation}
+## Metin İnterpolasyonu {#text-interpolation}
 
-The most basic form of data binding is text interpolation using the "Mustache" syntax (double curly braces):
+Veri bağlamanın en temel biçimi olan metin interpolasyonu (interpolation), aşağıdaki gibi çift süslü parantez (mustache) söz dizimini kullanır.
 
 ```vue-html
 <span>Message: {{ msg }}</span>
 ```
 
-The mustache tag will be replaced with the value of the `msg` property [from the corresponding component instance](/guide/essentials/reactivity-fundamentals#declaring-reactive-state). It will also be updated whenever the `msg` property changes.
+Vue, çift süslü parantezli etiketin yerine [ilgili bileşen örneğindeki](/guide/essentials/reactivity-fundamentals#declaring-reactive-state) `msg` özelliğinin değerini koyar. `msg` özelliği her değiştiğinde gösterilen değeri de günceller.
 
-## Raw HTML {#raw-html}
+## Ham HTML {#raw-html}
 
-The double mustaches interpret the data as plain text, not HTML. In order to output real HTML, you will need to use the [`v-html` directive](/api/built-in-directives#v-html):
+Vue, çift süslü parantezlerin içindeki veriyi HTML olarak yorumlamaz, düz metin olarak gösterir. Veriyi HTML olarak göstermek için aşağıdaki gibi [`v-html` yönergesini](/api/built-in-directives#v-html) kullanmanız gerekir.
 
 ```vue-html
 <p>Using text interpolation: {{ rawHtml }}</p>
@@ -38,67 +38,67 @@ The double mustaches interpret the data as plain text, not HTML. In order to out
   <p>Using v-html directive: <span v-html="rawHtml"></span></p>
 </div>
 
-Here we're encountering something new. The `v-html` attribute you're seeing is called a **directive**. Directives are prefixed with `v-` to indicate that they are special attributes provided by Vue, and as you may have guessed, they apply special reactive behavior to the rendered DOM. Here, we're basically saying "keep this element's inner HTML up-to-date with the `rawHtml` property on the current active instance."
+Burada yeni bir kavramla karşılaşıyoruz. Gördüğünüz `v-html` niteliğine **yönerge** (directive) denir. `v-` öneki, yönergelerin Vue'nun sağladığı özel nitelikler olduğunu gösterir. Tahmin edebileceğiniz gibi yönergeler, render edilen DOM'a özel tepkisel davranışlar uygular. Bu örnekte Vue'ya “Bu elementin iç HTML'ini şu anda etkin olan örneğin `rawHtml` özelliğiyle uyumlu tut” diyoruz.
 
-The contents of the `span` will be replaced with the value of the `rawHtml` property, interpreted as plain HTML - data bindings are ignored. Note that you cannot use `v-html` to compose template partials, because Vue is not a string-based templating engine. Instead, components are preferred as the fundamental unit for UI reuse and composition.
+Vue, `span` elementinin içeriğini `rawHtml` özelliğinin değeriyle değiştirir, değeri düz HTML olarak yorumlar ve veri bağlamalarını yok sayar. Vue, dizelerle (string) çalışan bir şablon motoru olmadığı için `v-html` ile şablon parçalarını birleştiremezsiniz. Kullanıcı arayüzünü oluşturmak ve arayüzün parçalarını yeniden kullanmak için temel birim olarak bileşenler tercih edilir.
 
-:::warning Security Warning
-Dynamically rendering arbitrary HTML on your website can be very dangerous because it can easily lead to [XSS vulnerabilities](https://en.wikipedia.org/wiki/Cross-site_scripting). Only use `v-html` on trusted content and **never** on user-provided content.
+:::warning Güvenlik Uyarısı
+Web sitenizde herhangi bir HTML içeriğini dinamik olarak render etmek, [XSS açıklarına](https://en.wikipedia.org/wiki/Cross-site_scripting) yol açabileceği için çok tehlikeli olabilir. `v-html`'i yalnızca güvenilir içerikte kullanın ve kullanıcıların sağladığı içerikte **asla** kullanmayın.
 :::
 
-## Attribute Bindings {#attribute-bindings}
+## Nitelik Bağlamaları {#attribute-bindings}
 
-Mustaches cannot be used inside HTML attributes. Instead, use a [`v-bind` directive](/api/built-in-directives#v-bind):
+HTML niteliklerinin içinde çift süslü parantez kullanamazsınız. Aşağıdaki gibi [`v-bind` yönergesini](/api/built-in-directives#v-bind) kullanın.
 
 ```vue-html
 <div v-bind:id="dynamicId"></div>
 ```
 
-The `v-bind` directive instructs Vue to keep the element's `id` attribute in sync with the component's `dynamicId` property. If the bound value is `null` or `undefined`, then the attribute will be removed from the rendered element.
+`v-bind` yönergesi, Vue'ya elementin `id` niteliğini bileşenin `dynamicId` özelliğiyle uyumlu tutmasını söyler. Bağlanan değer `null` veya `undefined` ise Vue, niteliği render edilen elementten kaldırır.
 
-### Shorthand {#shorthand}
+### Kısa Yazım {#shorthand}
 
-Because `v-bind` is so commonly used, it has a dedicated shorthand syntax:
+`v-bind` çok sık kullanıldığı için aşağıdaki gibi kendine özgü bir kısa yazımı vardır.
 
 ```vue-html
 <div :id="dynamicId"></div>
 ```
 
-Attributes that start with `:` may look a bit different from normal HTML, but it is in fact a valid character for attribute names and all Vue-supported browsers can parse it correctly. In addition, they do not appear in the final rendered markup. The shorthand syntax is optional, but you will likely appreciate it when you learn more about its usage later.
+`:` ile başlayan nitelikler alıştığınız HTML'den biraz farklı görünebilir. Yine de `:` nitelik adlarında geçerli bir karakterdir ve Vue'nun desteklediği tüm tarayıcılar bu karakteri doğru ayrıştırabilir. Ayrıca bu nitelikler, render sonucunda oluşan HTML'de görünmez. Kısa yazımı kullanmak isteğe bağlıdır. İleride kullanımını daha ayrıntılı öğrendiğinizde muhtemelen kısa yazımı yararlı bulacaksınız.
 
-> For the rest of the guide, we will be using the shorthand syntax in code examples, as that's the most common usage for Vue developers.
+> Vue geliştiricileri en çok kısa yazımı tercih ettiği için rehberin geri kalanındaki kod örneklerinde kısa yazım kullanacağız.
 
-### Same-name Shorthand {#same-name-shorthand}
+### Aynı Adla Kısa Yazım {#same-name-shorthand}
 
-- Only supported in 3.4+
+- Yalnızca 3.4+ sürümlerinde desteklenir
 
-If the attribute has the same name as the variable name of the JavaScript value being bound, the syntax can be further shortened to omit the attribute value:
+Niteliğin adı, değerini bağladığınız JavaScript değişkeninin adıyla aynıysa nitelik değerini yazmayarak söz dizimini daha da kısaltabilirsiniz.
 
 ```vue-html
-<!-- same as :id="id" -->
+<!-- :id="id" ile aynı -->
 <div :id></div>
 
-<!-- this also works -->
+<!-- bu da çalışır -->
 <div v-bind:id></div>
 ```
 
-This is similar to the property shorthand syntax when declaring objects in JavaScript. Note this is a feature that is only available in Vue 3.4 and above.
+Bu söz dizimi, JavaScript'te nesne tanımlarken özellikler için kullanılan kısa yazıma benzer. Bu özelliğin yalnızca Vue 3.4 ve üzeri sürümlerde kullanılabildiğini unutmayın.
 
-### Boolean Attributes {#boolean-attributes}
+### Boolean Nitelikleri {#boolean-attributes}
 
-[Boolean attributes](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes) are attributes that can indicate true / false values by their presence on an element. For example, [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled) is one of the most commonly used boolean attributes.
+[Boolean nitelikleri](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes), bir elementte bulunup bulunmadıklarına göre doğru veya yanlış değerini belirtebilen niteliklerdir. Örneğin [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled), en sık kullanılan Boolean niteliklerinden biridir.
 
-`v-bind` works a bit differently in this case:
+Bu durumda `v-bind` biraz farklı çalışır. Aşağıdaki örneğe bakalım.
 
 ```vue-html
 <button :disabled="isButtonDisabled">Button</button>
 ```
 
-The `disabled` attribute will be included if `isButtonDisabled` has a [truthy value](https://developer.mozilla.org/en-US/docs/Glossary/Truthy). It will also be included if the value is an empty string, maintaining consistency with `<button disabled="">`. For other [falsy values](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) the attribute will be omitted.
+`isButtonDisabled` [doğru değerliyse](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) (truthy) Vue, `disabled` niteliğini ekler. Değer boş dizeyse Vue, `<button disabled="">` ile tutarlılığı korumak için niteliği yine ekler. `isButtonDisabled` [yanlış değerliyse](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) (falsy) ve boş dize değilse Vue niteliği eklemez.
 
-### Dynamically Binding Multiple Attributes {#dynamically-binding-multiple-attributes}
+### Birden Çok Niteliği Dinamik Olarak Bağlama {#dynamically-binding-multiple-attributes}
 
-If you have a JavaScript object representing multiple attributes that looks like this:
+Birden çok niteliği temsil eden aşağıdaki gibi bir JavaScript nesneniz olduğunu varsayalım.
 
 <div class="composition-api">
 
@@ -126,15 +126,15 @@ data() {
 
 </div>
 
-You can bind them to a single element by using `v-bind` without an argument:
+Bu nitelikleri tek bir elemente bağlamak için `v-bind`'i aşağıdaki gibi argüman vermeden kullanabilirsiniz.
 
 ```vue-html
 <div v-bind="objectOfAttrs"></div>
 ```
 
-## Using JavaScript Expressions {#using-javascript-expressions}
+## JavaScript İfadelerini Kullanma {#using-javascript-expressions}
 
-So far we've only been binding to simple property keys in our templates. But Vue actually supports the full power of JavaScript expressions inside all data bindings:
+Şimdiye kadar şablonlarımızdaki bağlamalarda yalnızca basit özellik anahtarları kullandık. Oysa aşağıdaki örneklerde görüldüğü gibi Vue'daki tüm veri bağlamalarında JavaScript ifadelerinin sunduğu olanakların tamamından yararlanabilirsiniz.
 
 ```vue-html
 {{ number + 1 }}
@@ -146,30 +146,30 @@ So far we've only been binding to simple property keys in our templates. But Vue
 <div :id="`list-${id}`"></div>
 ```
 
-These expressions will be evaluated as JavaScript in the data scope of the current component instance.
+Vue, bu ifadeleri mevcut bileşen örneğinin veri kapsamında JavaScript olarak değerlendirir.
 
-In Vue templates, JavaScript expressions can be used in the following positions:
+Vue şablonlarında JavaScript ifadelerini şu yerlerde kullanabilirsiniz.
 
-- Inside text interpolations (mustaches)
-- In the attribute value of any Vue directives (special attributes that start with `v-`)
+- Metin interpolasyonlarında (çift süslü parantezlerin içinde)
+- Herhangi bir Vue yönergesinin (`v-` ile başlayan özel bir niteliğin) değerinde
 
-### Expressions Only {#expressions-only}
+### Yalnızca İfadeler {#expressions-only}
 
-Each binding can only contain **one single expression**. An expression is a piece of code that can be evaluated to a value. A simple check is whether it can be used after `return`.
+Her bağlama **yalnızca tek bir ifade** içerebilir. İfade, değerlendirildiğinde bir değer üreten kod parçasıdır. Bir kod parçasının ifade olup olmadığını anlamanın bir yolu, `return`'den sonra kullanılıp kullanılamadığına bakmaktır.
 
-Therefore, the following will **NOT** work:
+Bu nedenle aşağıdaki örnekler **çalışmaz**.
 
 ```vue-html
-<!-- this is a statement, not an expression: -->
+<!-- bu kod parçası bir deyimdir, ifade değildir: -->
 {{ var a = 1 }}
 
-<!-- flow control won't work either, use ternary expressions -->
+<!-- akış denetimi de çalışmaz, üçlü ifadeler kullanın -->
 {{ if (ok) { return message } }}
 ```
 
-### Calling Functions {#calling-functions}
+### Fonksiyon Çağırma {#calling-functions}
 
-It is possible to call a component-exposed method inside a binding expression:
+Bir bileşenin dışa açtığı metodu aşağıdaki gibi bağlama ifadesi içinde çağırabilirsiniz.
 
 ```vue-html
 <time :title="toTitleDate(date)" :datetime="date">
@@ -178,114 +178,114 @@ It is possible to call a component-exposed method inside a binding expression:
 ```
 
 :::tip
-Functions called inside binding expressions will be called every time the component updates, so they should **not** have any side effects, such as changing data or triggering asynchronous operations.
+Vue, bağlama ifadelerindeki fonksiyonları bileşen her güncellendiğinde çağırır. Bu yüzden bu fonksiyonların verileri değiştirmek veya asenkron işlemleri tetiklemek gibi yan etkileri (side effect) **olmamalıdır**.
 :::
 
-### Restricted Globals Access {#restricted-globals-access}
+### Global Değerlere Sınırlı Erişim {#restricted-globals-access}
 
-Template expressions are sandboxed and only have access to a [restricted list of globals](https://github.com/vuejs/core/blob/main/packages/shared/src/globalsAllowList.ts#L3). The list exposes commonly used built-in globals such as `Math` and `Date`.
+Şablon ifadeleri yalıtılmış bir ortamda (sandbox) değerlendirilir ve yalnızca [sınırlı bir listedeki global değerlere](https://github.com/vuejs/core/blob/main/packages/shared/src/globalsAllowList.ts#L3) erişebilir. Bu liste, `Math` ve `Date` gibi sık kullanılan yerleşik global değerleri dışa açar.
 
-Globals not explicitly included in the list, for example user-attached properties on `window`, will not be accessible in template expressions. You can, however, explicitly define additional globals for all Vue expressions by adding them to [`app.config.globalProperties`](/api/application#app-config-globalproperties).
+Şablon ifadeleri, kullanıcıların `window` nesnesine eklediği özellikler gibi listede açıkça yer almayan global değerlere erişemez. Ancak ek global değerleri [`app.config.globalProperties`](/api/application#app-config-globalproperties) üzerinden açıkça tanımlayıp tüm Vue ifadelerinin kullanımına sunabilirsiniz.
 
-## Directives {#directives}
+## Yönergeler {#directives}
 
-Directives are special attributes with the `v-` prefix. Vue provides a number of [built-in directives](/api/built-in-directives), including `v-html` and `v-bind` which we have introduced above.
+Yönergeler, `v-` öneki taşıyan özel niteliklerdir. Vue, yukarıda tanıttığımız `v-html` ve `v-bind` dahil olmak üzere bir dizi [yerleşik yönerge](/api/built-in-directives) sağlar.
 
-Directive attribute values are expected to be single JavaScript expressions (with the exception of `v-for`, `v-on` and `v-slot`, which will be discussed in their respective sections later). A directive's job is to reactively apply updates to the DOM when the value of its expression changes. Take [`v-if`](/api/built-in-directives#v-if) as an example:
+Vue, her yönergenin nitelik değerinin tek bir JavaScript ifadesi olmasını bekler. İleride kendi bölümlerinde ele alacağımız `v-for`, `v-on` ve `v-slot` bunun istisnalarıdır. Bir yönergenin görevi, ifadesinin değeri değiştiğinde DOM'u tepkisel olarak güncellemektir. Örnek olarak [`v-if`](/api/built-in-directives#v-if) yönergesine bakalım.
 
 ```vue-html
 <p v-if="seen">Now you see me</p>
 ```
 
-Here, the `v-if` directive would remove or insert the `<p>` element based on the truthiness of the value of the expression `seen`.
+Burada `seen` ifadesi doğru değerliyse `v-if` yönergesi `<p>` elementini DOM'a ekler, aksi hâlde DOM'dan kaldırır.
 
-### Arguments {#arguments}
+### Argümanlar {#arguments}
 
-Some directives can take an "argument", denoted by a colon after the directive name. For example, the `v-bind` directive is used to reactively update an HTML attribute:
+Bazı yönergeler bir “argüman” alabilir. Argüman, yönergenin adından sonra iki nokta konarak belirtilir. Örneğin `v-bind` yönergesi, aşağıdaki gibi bir HTML niteliğini tepkisel olarak güncellemek için kullanılır.
 
 ```vue-html
 <a v-bind:href="url"> ... </a>
 
-<!-- shorthand -->
+<!-- kısa yazım -->
 <a :href="url"> ... </a>
 ```
 
-Here, `href` is the argument, which tells the `v-bind` directive to bind the element's `href` attribute to the value of the expression `url`. In the shorthand, everything before the argument (i.e., `v-bind:`) is condensed into a single character, `:`.
+Buradaki `href` argümanı, `v-bind` yönergesine elementin `href` niteliğini `url` ifadesinin değerine bağlamasını söyler. Kısa yazımda argümandan önce gelen kısmın tamamı (`v-bind:`) tek bir karaktere (`:`) iner.
 
-Another example is the `v-on` directive, which listens to DOM events:
+Bir başka örnek, DOM olaylarını dinleyen `v-on` yönergesidir.
 
 ```vue-html
 <a v-on:click="doSomething"> ... </a>
 
-<!-- shorthand -->
+<!-- kısa yazım -->
 <a @click="doSomething"> ... </a>
 ```
 
-Here, the argument is the event name to listen to: `click`. `v-on` has a corresponding shorthand, namely the `@` character. We will talk about event handling in more detail too.
+Burada `click` argümanı, dinlenecek olayın adıdır. `v-on` yönergesinin kısa yazımı `@` karakteridir. Olay işlemeyi de daha ayrıntılı ele alacağız.
 
-### Dynamic Arguments {#dynamic-arguments}
+### Dinamik Argümanlar {#dynamic-arguments}
 
-It is also possible to use a JavaScript expression in a directive argument by wrapping it with square brackets:
+Köşeli parantez içine alarak bir JavaScript ifadesini de yönerge argümanı olarak kullanabilirsiniz.
 
 ```vue-html
 <!--
-Note that there are some constraints to the argument expression,
-as explained in the "Dynamic Argument Value Constraints" and "Dynamic Argument Syntax Constraints" sections below.
+Argüman ifadesi bazı kısıtlamalara tabidir.
+Aşağıdaki "Dinamik Argüman Değeri Kısıtlamaları" ve "Dinamik Argüman Söz Dizimi Kısıtlamaları" bölümlerinde bu kısıtlamalar açıklanır.
 -->
 <a v-bind:[attributeName]="url"> ... </a>
 
-<!-- shorthand -->
+<!-- kısa yazım -->
 <a :[attributeName]="url"> ... </a>
 ```
 
-Here, `attributeName` will be dynamically evaluated as a JavaScript expression, and its evaluated value will be used as the final value for the argument. For example, if your component instance has a data property, `attributeName`, whose value is `"href"`, then this binding will be equivalent to `v-bind:href`.
+Vue, burada `attributeName`'i bir JavaScript ifadesi olarak dinamik biçimde değerlendirir ve elde ettiği değeri argümanın son değeri olarak kullanır. Örneğin bileşen örneğinizde `"href"` değerine sahip `attributeName` adlı bir veri özelliği varsa bu bağlama `v-bind:href` ile eşdeğer olur.
 
-Similarly, you can use dynamic arguments to bind a handler to a dynamic event name:
+Benzer biçimde, bir olay işleyicisini dinamik bir olay adına bağlamak için de aşağıdaki gibi dinamik argüman kullanabilirsiniz.
 
 ```vue-html
 <a v-on:[eventName]="doSomething"> ... </a>
 
-<!-- shorthand -->
+<!-- kısa yazım -->
 <a @[eventName]="doSomething"> ... </a>
 ```
 
-In this example, when `eventName`'s value is `"focus"`, `v-on:[eventName]` will be equivalent to `v-on:focus`.
+Bu örnekte `eventName`'in değeri `"focus"` olduğunda `v-on:[eventName]`, `v-on:focus` ile eşdeğer olur.
 
-#### Dynamic Argument Value Constraints {#dynamic-argument-value-constraints}
+#### Dinamik Argüman Değeri Kısıtlamaları {#dynamic-argument-value-constraints}
 
-Dynamic arguments are expected to evaluate to a string, with the exception of `null`. The special value `null` can be used to explicitly remove the binding. Any other non-string value will trigger a warning.
+Dinamik bir argüman değerlendirildiğinde sonucun bir dize olması beklenir. Tek istisna `null` değeridir. Bağlamayı açıkça kaldırmak için `null` özel değerini kullanabilirsiniz. Dize olmayan diğer tüm değerler uyarıya yol açar.
 
-#### Dynamic Argument Syntax Constraints {#dynamic-argument-syntax-constraints}
+#### Dinamik Argüman Söz Dizimi Kısıtlamaları {#dynamic-argument-syntax-constraints}
 
-Dynamic argument expressions have some syntax constraints because certain characters, such as spaces and quotes, are invalid inside HTML attribute names. For example, the following is invalid:
+Boşluk ve tırnak işareti gibi bazı karakterler HTML nitelik adlarında geçersiz olduğu için dinamik argüman ifadelerinin söz diziminde bazı kısıtlamalar vardır. Örneğin aşağıdaki kullanım geçersizdir.
 
 ```vue-html
-<!-- This will trigger a compiler warning. -->
+<!-- Bu kullanım derleyici uyarısına yol açar. -->
 <a :['foo' + bar]="value"> ... </a>
 ```
 
-If you need to pass a complex dynamic argument, it's probably better to use a [computed property](./computed), which we will cover shortly.
+Karmaşık bir dinamik argüman vermeniz gerekiyorsa bir [hesaplanan özellik](./computed) (computed property) kullanmak muhtemelen daha iyi olur. Hesaplanan özellikleri birazdan ele alacağız.
 
-When using in-DOM templates (templates directly written in an HTML file), you should also avoid naming keys with uppercase characters, as browsers will coerce attribute names into lowercase:
+DOM içi şablonlar (doğrudan bir HTML dosyasına yazılan şablonlar) kullanırken anahtar adlarında büyük harf kullanmaktan da kaçınmalısınız. Tarayıcılar nitelik adlarını küçük harfe dönüştürür.
 
 ```vue-html
 <a :[someAttr]="value"> ... </a>
 ```
 
-The above will be converted to `:[someattr]` in in-DOM templates. If your component has a `someAttr` property instead of `someattr`, your code won't work. Templates inside Single-File Components are **not** subject to this constraint.
+DOM içi şablonlarda yukarıdaki nitelik adı `:[someattr]` biçimine dönüşür. Bileşeninizde `someattr` yerine `someAttr` adlı bir özellik varsa kodunuz çalışmaz. Tek Dosyalı Bileşenlerdeki (SFC) şablonlar bu kısıtlamaya tabi **değildir**.
 
-### Modifiers {#modifiers}
+### Değiştiriciler {#modifiers}
 
-Modifiers are special postfixes denoted by a dot, which indicate that a directive should be bound in some special way. For example, the `.prevent` modifier tells the `v-on` directive to call `event.preventDefault()` on the triggered event:
+Değiştiriciler (modifier), noktayla başlayan ve bir yönergenin özel bir biçimde bağlanması gerektiğini belirten son eklerdir. Örneğin `.prevent` değiştiricisi, `v-on` yönergesine tetiklenen olay üzerinde `event.preventDefault()` metodunu çağırmasını söyler.
 
 ```vue-html
 <form @submit.prevent="onSubmit">...</form>
 ```
 
-You'll see other examples of modifiers later, [for `v-on`](./event-handling#event-modifiers) and [for `v-model`](./forms#modifiers), when we explore those features.
+İleride [`v-on`](./event-handling#event-modifiers) ve [`v-model`](./forms#modifiers) özelliklerini incelerken başka değiştirici örnekleri de göreceksiniz.
 
-And finally, here's the full directive syntax visualized:
+Son olarak aşağıdaki şema, yönerge söz diziminin tamamını gösterir.
 
-![Diagram visualizing the full directive syntax, including directive name, argument, modifiers, and value](./images/directive.png)
+![Yönerge adı, argüman, değiştiriciler ve değer dahil olmak üzere yönerge söz diziminin tamamını gösteren şema](./images/directive.png)
 
 <!-- https://www.figma.com/file/BGWUknIrtY9HOmbmad0vFr/Directive -->

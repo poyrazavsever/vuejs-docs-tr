@@ -35,7 +35,7 @@ Bileşen örneğinin yaşam döngüsünün (lifecycle) farklı aşamalarında ç
 
 <div class="options-api">
 
-Her yaşam döngüsü kancası çağrıldığında `this` bağlamı, kancayı çağıran etkin bileşen örneğini işaret eder. Bu nedenle yaşam döngüsü kancalarını tanımlarken ok fonksiyonu kullanmaktan kaçınmalısınız. Aksi halde bileşen örneğine `this` üzerinden erişemezsiniz.
+Her yaşam döngüsü kancası çağrıldığında `this` bağlamı, kancayı çağıran etkin bileşen örneğini işaret eder. Bu nedenle yaşam döngüsü kancalarını tanımlarken ok fonksiyonu kullanmaktan kaçınmalısınız. Aksi hâlde bileşen örneğine `this` üzerinden erişemezsiniz.
 
 </div>
 
@@ -51,7 +51,7 @@ setTimeout(() => {
 }, 100)
 ```
 
-Ancak bu, çağrıyı doğrudan `setup()` veya `<script setup>` içine yazmanız gerektiği anlamına gelmez. Çağrı yığını (call stack) `setup()` içinde başladığı ve tüm çağrılar senkron olduğu sürece `onMounted()` fonksiyonunu dışarıda tanımladığınız bir fonksiyonun içinde de çağırabilirsiniz.
+Ancak bu, çağrıyı doğrudan `setup()` veya `<script setup>` içine yazmanız gerektiği anlamına gelmez. Çağrı yığını `setup()` içinde başladığı ve tüm çağrılar senkron olduğu sürece `onMounted()` fonksiyonunu dışarıda tanımladığınız bir fonksiyonun içinde de çağırabilirsiniz.
 
 </div>
 
@@ -63,7 +63,7 @@ Aşağıdaki diyagram bir bileşen örneğinin yaşam döngüsünü gösterir. �
 
 <!-- https://www.figma.com/file/Xw3UeNMOralY6NV7gSjWdS/Vue-Lifecycle -->
 
-Tüm yaşam döngüsü kancaları ve her birinin kullanım senaryoları hakkında ayrıntılı bilgi için <span class="composition-api">[Yaşam Döngüsü Kancaları API Referansı](/api/composition-api-lifecycle)</span><span class="options-api">[Yaşam Döngüsü Kancaları API Referansı](/api/options-lifecycle)</span> sayfasına bakın.
+Tüm yaşam döngüsü kancaları ve her birinin kullanım senaryoları hakkında ayrıntılı bilgi için API referansındaki <span class="composition-api">[Yaşam Döngüsü Kancaları](/api/composition-api-lifecycle)</span><span class="options-api">[Seçenekler: Yaşam Döngüsü](/api/options-lifecycle)</span> sayfasına bakın.
 
 Böylece Vue'nun _Temeller_ bölümünü tamamladınız. Tebrikler! Daha öğrenecek çok şey var ama önce rehbere ara verip Vue'yu kendi başınıza denemenizi öneririz. Eğlenceli bir şeyler geliştirin ya da henüz göz atmadıysanız [Örnekler](/examples/) sayfasındaki örneklerden birkaçını inceleyin.
 

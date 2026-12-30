@@ -120,12 +120,12 @@ Metot işleyicisi, kendisini tetikleyen yerel DOM Event nesnesini otomatik olara
 
 <div class="composition-api">
 
-Ayrıca bakınız: [Olay İşleyicilerinin Türlerini Belirtme](/guide/typescript/composition-api#typing-event-handlers) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Olay İşleyicilerine Tür Verme](/guide/typescript/composition-api#typing-event-handlers) <sup class="vt-badge ts" />
 
 </div>
 <div class="options-api">
 
-Ayrıca bakınız: [Olay İşleyicilerinin Türlerini Belirtme](/guide/typescript/options-api#typing-event-handlers) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Olay İşleyicilerine Tür Verme](/guide/typescript/options-api#typing-event-handlers) <sup class="vt-badge ts" />
 
 </div>
 

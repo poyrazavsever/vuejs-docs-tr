@@ -96,7 +96,7 @@ Bu tanım bileşeninizi belgelemekle kalmaz, bileşeninizi kullanan diğer geli�
 
 <div class="options-api">
 
-Ayrıca bakınız: [Bileşen Prop'larının Türlerini Belirtme](/guide/typescript/options-api#typing-component-props) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Bileşen Prop'larına Tür Verme](/guide/typescript/options-api#typing-component-props) <sup class="vt-badge ts" />
 
 </div>
 
@@ -113,7 +113,7 @@ defineProps<{
 </script>
 ```
 
-Daha fazla ayrıntı: [Bileşen Prop'larının Türlerini Belirtme](/guide/typescript/composition-api#typing-component-props) <sup class="vt-badge ts" />
+Daha fazla ayrıntı: [Bileşen Prop'larına Tür Verme](/guide/typescript/composition-api#typing-component-props) <sup class="vt-badge ts" />
 
 </div>
 
