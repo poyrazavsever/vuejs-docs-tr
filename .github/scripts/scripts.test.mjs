@@ -7,21 +7,21 @@ const title = (text) => read(text).title
 
 test('eksik emojiyi ekler, yanlış olanı düzeltir', () => {
   assert.equal(
-    title('ceviri(essentials): computed sayfasını çevir'),
-    '🌐 ceviri(essentials): computed sayfasını çevir'
+    title('i18n(essentials): translate the computed page'),
+    '🌐 i18n(essentials): translate the computed page'
   )
-  assert.equal(title('🎉 fix: kırık linki düzelt.'), '🐛 fix: kırık linki düzelt')
-  assert.equal(title('♻️ refactor: betiği sadeleştir'), '♻️ refactor: betiği sadeleştir')
+  assert.equal(title('🎉 fix: repair a broken link.'), '🐛 fix: repair a broken link')
+  assert.equal(title('♻️ refactor: simplify the script'), '♻️ refactor: simplify the script')
 })
 test('sync ve deps kapsamlarının kendi emojisi ve etiketi var', () => {
-  assert.equal(title('chore(sync): vuejs/docs ile eşitle'), '🔄 chore(sync): vuejs/docs ile eşitle')
+  assert.equal(title('chore(sync): merge vuejs/docs'), '🔄 chore(sync): merge vuejs/docs')
   assert.equal(title('⬆️ chore(deps): bump vue'), '⬆️ chore(deps): bump vue')
   assert.deepEqual(read('chore(sync): a').labels, ['sync'])
-  assert.deepEqual(read('ceviri(api): a').labels, ['translation'])
+  assert.deepEqual(read('i18n(api): a').labels, ['translation'])
   assert.deepEqual(read('chore: a').labels, [])
 })
 test('diğer başlıkları reddeder', () => {
-  for (const bad of ['Update README', 'çeviri: a', 'feature: a', 'fix:', 'constructor: a', ''])
+  for (const bad of ['Update README', 'çeviri: a', 'ceviri: a', 'feature: a', 'fix:', 'constructor: a', ''])
     assert.ok(read(bad).error, bad)
 })
 

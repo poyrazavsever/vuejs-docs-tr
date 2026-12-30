@@ -1,7 +1,7 @@
 <!--
-Başlık commit mesajı olur: tür(kapsam): ne değişti
-Örnek: ceviri(essentials): computed sayfasını çevir
-Türler: ceviri, fix, feat, docs, style, refactor, test, ci, chore. Emojiyi bize bırakabilirsiniz.
+Başlık commit mesajı olur: İngilizce yazın, biçimi tür(kapsam): what changed
+Örnek: i18n(essentials): translate the computed page
+Türler: i18n, fix, feat, docs, style, refactor, test, ci, chore. Emojiyi bize bırakabilirsiniz.
 -->
 
 ## 📝 Ne değişti?
