@@ -109,7 +109,7 @@ watchEffect(() => {
 })
 ```
 
-Ayrıca bakınız: [Şablon Ref'lerinin Türlerini Belirtme](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Şablon Ref'lerine Tür Verme](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
 
 </div>
 
@@ -209,7 +209,7 @@ defineExpose({
 
 `defineExpose`, herhangi bir `await` işleminden önce çağrılmalıdır. Aksi takdirde `await` işleminden sonra dışa açılan özelliklere ve metotlara erişilemez.
 
-Ayrıca bakınız: [Bileşen Şablon Ref'lerinin Türlerini Belirtme](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
+Ayrıca bakınız: [Bileşen Şablon Ref'lerine Tür Verme](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
 
 </div>
 <div class="options-api">
