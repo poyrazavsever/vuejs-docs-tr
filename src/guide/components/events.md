@@ -208,7 +208,7 @@ Daha fazla detay: [Bileşen Emit’lerinin Tiplenmesi](/guide/typescript/composi
 </div>
 <div class="options-api">
 
-```js
+```ts
 export default {
   emits: {
     submit(payload: { email: string, password: string }) {
