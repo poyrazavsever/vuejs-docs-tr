@@ -37,7 +37,7 @@ onMounted(() => window.addEventListener('mousemove', update))
 onUnmounted(() => window.removeEventListener('mousemove', update))
 </script>
 
-<template>Mouse position is at: {{ x }}, {{ y }}</template>
+<template>Fare konumu: {{ x }}, {{ y }}</template>
 ```
 
 Peki aynı mantığı birden fazla bileşende yeniden kullanmak istersek ne yapabiliriz? Mantığı ayrı bir dosyaya composable olarak taşıyabiliriz:
@@ -76,14 +76,14 @@ import { useMouse } from './mouse.js'
 const { x, y } = useMouse()
 </script>
 
-<template>Mouse position is at: {{ x }}, {{ y }}</template>
+<template>Fare konumu: {{ x }}, {{ y }}</template>
 ```
 
 <div class="demo">
   Fare imlecinin konumu: {{ x }}, {{ y }}
 </div>
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNkj1rwzAQhv/KocUOGKVzSAIdurVjoQUvJj4XlfgkJNmxMfrvPcmJkkKHLrbu69H7SlrEszFyHFDsxN6drDIeHPrBHGtSvdHWwwKDwzfNHwjQWd1DIbd9jOW3K2qq6aTJxb6pgpl7Dnmg3NS0365YBnLgsTfnxiNHACvUaKe80gTKQeN3sDAIQqjignEhIvKYqMRta1acFVrsKtDEQPLYxuU7cV8Msmg2mdTilIa6gU5p27tYWKKq1c3ENphaPrGFW25+yMXsHWFaFlfiiOSvFIBJjs15QJ5JeWmaL/xYS/Mfpc9YYrPxl52ULOpwhIuiVl9k07Yvsf9VOY+EtizSWfR6xKK6itgkvQ/+fyNs6v4XJXIsPwVL+WprCiL8AEUxw5s=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNkU9rhDAQxb/KkIsK4vYsKvTQnrrHQgtegs4W280k5I+rSL57idlmt9BDb5k3b355k2zsUalqdshq1phBT8qCQetU19MklNQWNnAGj9IZBA8nLQVk1UGEuvo0WU89DZJM8C0lrOChTQN50VNziNguOBuLQp25xa4ngGeuEb4kOeFq2DZYwPsyHFbwPkwmNyvZz42sZimYxlMJko7SkcUxHF9JxCJlnR3uIXHZh06OBjtJussIWwgTl1igDdT8obhp650W1BtCjdxijjOSvVIAlmrmZ4fQwq5Xin/gW2ytf7TeQ8tHcNokzwtoO7hMNMpLxcfxKfhfJmORUOfZ/hZCzpiV1xBFEQFp/98Ivbv/RQkcjdZpSj/ak2f+GxR6wEk=)
 
 Gördüğünüz gibi temel mantık aynı kaldı. Mantığı ayrı bir fonksiyona taşıyıp dışa açmak istediğimiz durumu döndürdük. Tıpkı bileşenlerde olduğu gibi composable'larda da [Composition API fonksiyonlarının](/api/#composition-api) tümünü kullanabilirsiniz. Artık `useMouse()` ile fare konumunu istediğiniz bileşende izleyebilirsiniz.
 
@@ -143,12 +143,12 @@ fetch('...')
 </script>
 
 <template>
-  <div v-if="error">Oops! Error encountered: {{ error.message }}</div>
+  <div v-if="error">Bir hata oluştu: {{ error.message }}</div>
   <div v-else-if="data">
-    Data loaded:
+    Veri yüklendi:
     <pre>{{ data }}</pre>
   </div>
-  <div v-else>Loading...</div>
+  <div v-else>Yükleniyor...</div>
 </template>
 ```
 
@@ -236,7 +236,7 @@ export function useFetch(url) {
 
 `useFetch()`'in bu sürümü sabit URL dizelerini, ref'leri ve getter'ları kabul ettiği için çok daha esnektir. İzleme etkisi (watch effect) hemen çalışır ve `toValue(url)` çalışırken erişilen tüm bağımlılıkları takip eder. Takip edilen bir bağımlılık yoksa (örneğin URL zaten bir dizeyse) etki yalnızca bir kez çalışır. Aksi hâlde, takip edilen bir bağımlılık her değiştiğinde yeniden çalışır.
 
-[`useFetch()`'in güncellenmiş sürümünü](https://play.vuejs.org/#eNp9Vdtu20YQ/ZUpUUA0qpAOjL4YktCbC7Rom8BN8sSHrMihtfZql9iLZEHgv2dml6SpxMiDIWkuZ+acmR2fs1+7rjgEzG6zlaut7Dw49KHbVFruO2M9nMFiu4Ta7LvgsYEeWmv2sKCkxSwoOPwTfb2b/EU5mopHR5GVro12HrbC4UerYA2Lnfeduy3LR2d0p0SNO6MatIU/dbI2DRZUtPSmMa4kgJQuG8qkjvLF28XVaAwRb2wxz69gvZkK/UQ5xUGogBQ/ZpyhEV4sAa01lnpeTwRyApsFWvT2RO6Eea40THBMgfq6NLwlS1/pVZnUJB3ph8c98fNIvwD+MaKBzkQut2xYbYP3RsPhTWvsusokSA0/Vxn8UitZP7GFSX/+8Sz7z1W2OZ9BQt+vypQXS1R+1cgDQciW4iMrimR0wu8270znfoC7SBaJWdAeLTa3QFgxuNijc+IBIy5PPyYOjU19RDEI954/Z/UptKTy6VvqA5XD1AwLTTl/0Aco4s5lV51F5sG+VJJ+v4qxYbmkfiiKYvSvyknPbJnNtoyW+HJpj4Icd22LtV+CN5/ikC4XuNL4HFPaoGsvie3FIqSJp1WIzabl00HxkoyetEVfufhv1kAu3EnX8z0CKEtKofcGzhMb2CItAELL1SPlFMV1pwVj+GROc/vWPoc26oDgdxhfSArlLnbWaBOcOoEzIP3CgbeifqLXLRyICaDBDnVD+3KC7emCSyQ4sifspOx61Hh4Qy/d8BsaOEdkYb1sZS2FoiJKnIC6FbqhsaTVZfk8gDgK6cHLPZowFGUzAQTNWl/BUSrFbzRYHXmSdeAp28RMsI0fyFDaUJg9Spd0SbERZcvZDBRleCPdQMCPh8ARwdRRnBCTjGz5WkT0i0GlSMqixTR6VKyHmmWEHIfV+naSOETyRx8vEYwMv7pa8dJU+hU9Kz2t86ReqjcgaTzCe3oGpEOeD4uyJOcjTXe+obScHwaAi82lo9dC/q/wuyINjrwbuC5uZrS4WAQeyTN9ftOXIVwy537iecoX92kR4q/F1UvqIMsSbq6vo5XF6ekCeEcTauVDFJpuQESvMv53IBXadx3r4KqMrt0w0kwoZY5/R5u3AZejvd5h/fSK/dE9s63K3vN7tQesssnnhX1An9x3//+Hz/R9cu5NExRFf8d5zyIF7jGF/RZ0Q23P4mK3f8XLRmfhg7t79qjdSIobjXLE+Cqju/b7d6i/tHtT3MQ8VrH/Ahstp5A=) burada görebilirsiniz. Nasıl çalıştığını göstermek için örneğe yapay bir gecikme ekledik ve rastgele hata üretmesini sağladık.
+[`useFetch()`'in güncellenmiş sürümünü](https://play.vuejs.org/#eNp9Vctu20YU/ZWLQQFSqEI6MLoRJKJN4aIt+gjS1EAALjImL6WxhjPEPGgrAr/Fy6y98co7qf9VzAxJUU6QhSDhPs8998zVnvzUNElrkSzIUheKNQY0GttkuWB1I5WBPSis5lDIurEGS+igUrKGqLUYTYKsxl/QFJvRn6SDKbnVUS5yUUihDdxQjf8qDiuINsY0epGmt1qKhtMCN5KXqBKza1ghS0wKWadGllKn0ZDOSlg5RHH0OpoNRuvrDRDjeAarbGz0PbAyaSm3ODuh2ENJDZ0DKiUVdLAaB4it4pNAhUbtYAWh5j4XMJZzI0QvDa+jXHS5WKaBzcxVWhqsG04NZi76D0lLaKSfZeEMyxtrjBTQvqqkWuWEARPwQ07gx4KzYussbuiP3+1Z9zEn2X4PDLpumYY83yI3y5K10L5i1Sonfqqc+HYAyyZ7wxRsqKEguf3vwdgF7Pdh9qRGrekafcFmyOgRjQA8CznJPqBgJQooUeCkP8AyLVkbfgUcyDUGMI7onGTXqBjsDs9bjqJkC1g2Ct0ozh2aK8y+Wib7ELLYTqokSYaYZTrSSuZkIjayIOfavaOm2FxVFRZmDkZe+12d6zgXeO9TKisKw6Q410NYfFCEBxw0KCx3Whk8QUwvXO4zARBTvRPFVE4AaQqtY+fwGbc1On4PT6JAKK2ytQV9fKyOj4rTJAnxDsGoONcomMM+v7SPTaYwZnBDjw/Hx5ofH/nxcQuSU0W3YOiWNYBGMwEl2+GY7N5YiccHVEww0Ci2Sooh6/D58PQphI4v8roH0hPev6sTIPeuegJ8gx1t6A7WWLBtjZCCotqskaMXrmfSANA7ygwYVqO0Jp4NZodPONpnc8e+p5MzpXECuTw8ifLwrA7Pyr2XCfG8xk+nUJC8tMcHC2t28yLLgzfDYdCw6vFUg1CuhzNjvthTiFSoE3fu4p6KDgq3FIhxdiLjfJH9Cjr31fnLBO4qWSVeXjF/eXLxkstcjKIeiQvN+jIC7+CtkjXTGMcKteQtOh5vsTBTnWo07/sCZ/oFYBXEf1KzSRQVpazjGWRwkVxOZnLNfOFhcje7e93nIa5l7PBcuZHi6N0ggl+podHslNuTMofLi4vZQE1H5sToQoqKrT3NZEF8+Zy4PwfGUf3dOCJ0ThZD45xQzuXd795mlMX5YC82WGy/Yr/V986Wk7cKNaoWczL6DFVrNMF99c9feG8mzlqWluM3ne8cS9ZhDGFvrCg5qkmcR/ubP3BMrN/rq3uDQg9DOaCejnmYu7X48zdGP8G9TC59nmOx+x9fVL4E) burada görebilirsiniz. Nasıl çalıştığını göstermek için örneğe yapay bir gecikme ekledik ve rastgele hata üretmesini sağladık.
 
 ## Yaygın Kurallar ve İyi Uygulamalar {#conventions-and-best-practices}
 
@@ -283,7 +283,7 @@ console.log(mouse.x)
 ```
 
 ```vue-html
-Mouse position is at: {{ mouse.x }}, {{ mouse.y }}
+Fare konumu: {{ mouse.x }}, {{ mouse.y }}
 ```
 
 ### Yan Etkiler {#side-effects}

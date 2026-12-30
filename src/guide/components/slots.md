@@ -12,7 +12,7 @@ Bileşenlerin, herhangi bir türdeki JavaScript değerini prop olarak kabul edeb
 
 ```vue-html{2}
 <FancyButton>
-  Click me! <!-- slot içeriği -->
+  Bana tıkla! <!-- slot içeriği -->
 </FancyButton>
 ```
 
@@ -33,17 +33,17 @@ Bileşenlerin, herhangi bir türdeki JavaScript değerini prop olarak kabul edeb
 Render sonucunda oluşan DOM şöyledir:
 
 ```html
-<button class="fancy-btn">Click me!</button>
+<button class="fancy-btn">Bana tıkla!</button>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpdUdlqAyEU/ZVbQ0kLMdNsXabTQFvoV8yLcRkkjopLSQj596oTwqRvnuM9y9UT+rR2/hs5qlHjqZM2gOch2m2rZW+NC/BDND1+xRCMBuFMD9N5NeKyeNrqphrUSZdA4L1VJPCEAJrRdCEAvpWke+g5NHcYg1cmADU6cB0A4zzThmYckqimupqiGfpXILe/zdwNhaki3n+0SOR5vAu6ReU++efUajtqYGJQ/FIg5w8Wt9FlOx+OKh/nV1c4ZVNqlHE1TIQQ7xnvCN13zkTNalBSc+Jw5wiTac2H1WLDeDeDyXrJVm9LWG7uE3hev3AhHge1cYwnO200L4QljEnd1bCxB1g82UNhe+I6qQs5kuGcE30NrxeaRudzOWtkemeXuHP5tLIKOv8BN+mw3w==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptkU1OwzAQha8yuEIFqWnoHz+piUQXnMIbJ3GiKMnYsieoVdWzsGSdMxDuhZygqiB29pt5ft+Tj+zFmPlbq1jEuEttaQicotbEAsvGaEvwKjE97FoijZBb3cB0Hl5o3jwVyMPRHQsUyEk1ppakYoEA/GJ7EAB2EiVQ31W1BH4VBOBqTZBqJIUEQeDXBPHwt5OH53fZjP1h8AV+xyYjc1pL554Fy/1+kBAKNswFcZ8axhcEnx99V/Xd1zugrki6vhthPEvyD8ZQ1tGh9sf5OQGOPiDVtbYRTPI83/p7ItOqsLrFLIK6RCVtUFiZlQrpZrXYZKqYwWS9zFZPS1hurmcwuV8/qDy/Hd3aZspGgBrVIBiZZSUWEWzMHhZ3Zj+ojbRFiYN4YQt8TusiePyR09Y6D2d0iaTsVuBp+MOhCjt9A8MCumU=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpdUdtOwzAM/RUThAbSurIbl1ImARJf0ZesSapoqROlKdo07d9x0jF1SHmIT+xzcY7sw7nZTy9Zwcqu9tqFTYW6ddYH+OZYHz77ECyC8raFySwfYXFsUiFAhXKfBoRUvDcBjhGtLbGgxNAVcLziOlVIp8wvelQE2TrDg6QKoBx1JwDgy+h6B62E8ibLoDM2kAAGoocsiz1VKMfmCCrzCymbsn/GY95rze1grja8694rpmJ/tg1YsfRO/FE134wc2D4YeTYQ9QeKa+mUrgsHE6+zC+vfjoz1Bdwqpd5iveX1rvG2R1GA0Si5zxrPhaaY98v5WshmCrerhVi+LmCxvqPiafUslXoYpq0XkuiQ1p4Ax4XQ2BSwdnuYP7p9QlvuG40JHI1lUaenv3o5w3Xvu2jOWU179oQNn5aisNMvLBvDOg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptkU1OwzAQha8ypEIFqWmgP/ykphJdcApvnMSJojhjy56gVlXPwpJ1zkC4F3JKqxSxs9/Mm/eNvQ9ejZm+NzKIA+ZSWxpacyxroy3Bm8B0t2mINEJudQ3jaTTQvG3MEYCj3PaGTOaiUQR7r6a6NholkothfzHrwPHAkUXnPI6MZG2UILn2Vjbo7gWAjUAB1LWVEsCuwhCc0gSpRpJIEIa+jROLLp0sOs8NJsEfdr/yZWxy5EuVcO6FB7nvDxNCHvR1TsynRusBwddn11Zd+/0BqCsSrmuPMJ4l+QejX9bRTvnj9JxwejKlbQyjPM9X/p6ItCqsbjCLQZUohQ0LK7JSIt3M75eZLCYwWsyy+fMMZsvrCYweFo8yz2+Pbm0zaWNAjbIXjMiyEosYlmYL93dm26u1sEWJvTiwhT6ncTE8/cppY52HM7pEknZ1+sN+leDwA8qYzMA=)
 
 </div>
 
@@ -53,7 +53,7 @@ Slot'ları anlamanın bir başka yolu da onları JavaScript fonksiyonlarına ben
 
 ```js
 // Üst bileşen slot içeriğini aktarır
-FancyButton('Click me!')
+FancyButton('Bana tıkla!')
 
 // FancyButton, slot içeriğini kendi şablonunda render eder
 function FancyButton(slotContent) {
@@ -67,19 +67,19 @@ Slot içeriği metinle sınırlı değildir. Herhangi bir geçerli şablon içer
 
 ```vue-html
 <FancyButton>
-  <span style="color:red">Click me!</span>
+  <span style="color:red">Bana tıkla!</span>
   <AwesomeIcon name="plus" />
 </FancyButton>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp1UmtOwkAQvspQYtCEgrx81EqCJibeoX+W7bRZaHc3+1AI4QyewH8ewvN4Aa/gbgtNIfFf5+vMfI/ZXbCQcvBmMYiCWFPFpAGNxsp5wlkphTLwQjjdPlljBIdMiRJ6g2EL88O9pnnxjlqU+EpbzS3s0BwPaypH4gqDpSyIQVcBxK3VFQDwXDC6hhJdlZi4zf3fRKwl4aDNtsDHJKCiECqiW8KTYH5c1gEnwnUdJ9rCh/XeM6Z42AgN+sFZAj6+Ux/LOjFaEK2diMz3h0vjNfj/zokuhPFU3lTdfcpShVOZcJ+DZgHs/HxtCrpZlj34eknoOlfC8jSCgnEkKswVSRlyczkZzVLM+9CdjtPJ/RjGswtX3ExvMcuu6mmhUnTruOBYAZKkKeN5BDO5gdG13FRoSVTOeAW2xkLPY3UEdweYWqW9OCkYN6gctq9uXllx2Z09CJ9dJwzBascI7nBYihWDldUGMqEgdTVIq6TQqCEMfUpNSD+fX7/fH+3b7P8AdGP6wA==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptUktu2zAUvMoLjSItYFmJE/ejMAKSRYDegZtnihJUU48ESTVxgpwhJ8guQNbeBN3HJ+kFeoWCUmqwRpYczrx5M+Qdu7B29rNXrGDcS9faAF6F3paC2s4aF+AKSa4v+xAMQe1MB4ezPMGi+HBHvrhW3nTqu0zICfZG5vloVQoSxIPqrMagSkEAPBk9AACXSAhhu1lpFAQi8Hyf846Ie4sEPqy1OhdMGm1cIddIgpXJvAPgeST+E6Xr5+PoPTOe79ZlU7bXQyzx/zTLsTep0ftzwerIz5YhrhHvReBemxCtYq7lOy5DRUOOUtBsNwDuon7MBZO6rs/ieYly1TjTU1WAbkmhyxqHVasofDw5XlSqmcLkdF6dfJvDfPFhCpPPp19UXX8a1cZVyhVAhtQAWKyqlpoCFvYGjo/szYB26JqWBjCRZdGn9wV8fYNl73xczpqWgnJngu6Hlx+isCnb+xaxu4MsA9WZHy2sUdN2cysRXl8cqRVgh6/PerupthsHWVam/+b349OfXw/py9z/BWjTAVI=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNptUltu2zAQvMpGQZEWsOzGiftQ1QBpgQK9g35oaikwkUiCj9aGkTPkBPnLIXKeXCBXyJKKBdoIoA/tYGd3doa74tqY+b+ARVXUjltp/FWj5GC09fCHKb79FbzXCoTVA5zNFxkWaWdT8/V/dHrAvzxrzrC3ZoBG4SYRWhQs9B52EeWapihU3lWwyxfPDgbfNYq+ejEppcLjYHrmkSqAOqMmAOB3L/ktDEhV4+v8gMR/l1M7wxQ4v+3xZ1Nw3Wtb8S1TTXG1H3cCJIO69oxc5mLUcrSrXkxSi1lxZGT0//CS9Wg875lzJELE/nLto4bko69dr31cFc8auw+3JHvSEfQ7nwbsHY9HwakQ4kes14zfdlYH1VbQS4XMlp1lraRMPl6cr1rsZnB6uWwvvi9hufpAxZfLryjEp5GtbYs0TlGICTCsbaXqKliZDZx/NpuEDsx2UiUwo5VxT6Dkv73BPFgXxRktlUdL2Jh6OoW8O3pX0buTsoTgaCNQcDjoGwk3wXkQ2tJLGzSYYI126KAso0uTSc8Pjy9P93k2d6+NyRKa)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1UkFu2zAQ/MqGRpAWkKzGiZtEUQQkhwL9Ay80SQmqqSVBUq1dw2/oC3or0LMvQe/xS/qBfqEgHRu00R45mNmdmeWKPBoz/jxIUpLKcdsZX1PseqOthw8M+fJp8F4jNFb3cDEuEizILg7kxy/S6V5+5Ak5wV7JABTlIgqEbNigPKwCynVvNEr0roRVujg7GrymuKZYFQenFCsve6OYl3WYUyXSCAA8MWTgt5u5YhSB+qo45vxHVjnDEJxfKvlACddK25IvGVJSJxPPoCoCcS9KzRY7RyfrquJgmGTkpM5wheM8s139XDHnHihpAj+f+WAjtukrp7QPq0Ky2T+2xJJijpri+DBg33vIBaOmae7De8b4vLV6QFGC6lAym7eWiU6if3N1ORWyzWB0PRFXdxOYTM8zGL2/vpFN83an1lZIWwJqlBEwTIgO2xKmZgGX78wioj2zbYcRTGR52DO4Em5fYT5YF8wZ3aGX9n5/+xiFZOTkd4XuzvIcZK8/dbBkCrebr5zBy7NFOQfWs5efarsR242FPK/Tn/P7+48/v76ll1n/BeK9GR0=)
 
 </div>
 
@@ -116,12 +116,12 @@ Bazen bir slot için, yalnızca içerik sağlanmadığında render edilecek bir 
 </button>
 ```
 
-Üst bileşen slot içeriği sağlamazsa "Submit" metninin `<button>` içinde render edilmesini isteyebiliriz. "Submit" metnini yedek içerik olarak belirlemek için `<slot>` etiketlerinin arasına yazabiliriz:
+Üst bileşen slot içeriği sağlamazsa "Gönder" metninin `<button>` içinde render edilmesini isteyebiliriz. "Gönder" metnini yedek içerik olarak belirlemek için `<slot>` etiketlerinin arasına yazabiliriz:
 
 ```vue-html{3}
 <button type="submit">
   <slot>
-    Submit <!-- yedek içerik -->
+    Gönder <!-- yedek içerik -->
   </slot>
 </button>
 ```
@@ -132,32 +132,32 @@ Bazen bir slot için, yalnızca içerik sağlanmadığında render edilecek bir 
 <SubmitButton />
 ```
 
-Bu kullanımda yedek içerik olan "Submit" metni render edilir:
+Bu kullanımda yedek içerik olan "Gönder" metni render edilir:
 
 ```html
-<button type="submit">Submit</button>
+<button type="submit">Gönder</button>
 ```
 
 Ancak içerik sağlarsak:
 
 ```vue-html
-<SubmitButton>Save</SubmitButton>
+<SubmitButton>Kaydet</SubmitButton>
 ```
 
 Yedek içeriğin yerine sağladığımız içerik render edilir:
 
 ```html
-<button type="submit">Save</button>
+<button type="submit">Kaydet</button>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp1kMsKwjAQRX9lzMaNbfcSC/oL3WbT1ikU8yKZFEX8d5MGgi2YVeZxZ86dN7taWy8B2ZlxP7rZEnikYFuhZ2WNI+jCoGa6BSKjYXJGwbFufpNJfhSaN1kflTEgVFb2hDEC4IeqguARpl7KoR8fQPgkqKpc3Wxo1lxRWWeW+Y4wBk9x9V9d2/UL8g1XbOJN4WAntodOnrecQ2agl8WLYH7tFyw5olj10iR3EJ+gPCxDFluj0YS6EAqKR8mi9M3Td1ifLxWShcU=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptjzFuwzAMRa/CaslSx3ugCmiXDhm7cpFtBhAsUYJMBXCDXisXyMUK2W1QF9mIz//Ax4t6TWl/LqQOSk99dklgIinJILuQYhb4KF1w8lZEIsMpxwC7ffs3rPgOWbcrb5CRtVBI3goZZAD91DQw00AjBBJ2MBbvLUPTrOvNiXbJ7tjt+km+Yo7hTPkhY452Hkj0RstUpbuGelb/nevLW81uNZA50Quqaemjqg8JgJ58lKUHgPJ+u/JAeXU8We8724/QRxZi+ZVE0e0PVcfukdfXN61XhtY=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp1UEEOwiAQ/MrKxYu1d4Mm+gWvXChuk0YKpCyNxvh3lxIb28SEA8zuDDPzEucQ9mNCcRAymqELdFKu64MfCK6p6Tu6JCLvoB18D9t9/Qtm4lY5AOXwMVFu2OpkCV4ZNZ51HDqKhwLAQjIjb+X4yHr+mh+EfbCakF8AclNVkCJCq61ttLkD4YOgqsp0YbGesJkVBj92NwSTIrH3v7zTVY8oF8F4SdazD7ET69S5rqXPpnigZ8CjEnHaVyInIp5G63O6XIGiIlZMzrGMd8RVfR0q4lIKKV+L+srW+wNTTZq3)
+[Playground'da Deneyin](https://play.vuejs.org/#eNptkLFuwyAQhl/lypKljveIIrVLh45dWbB9lpDhQPiI6kZ+rbxAXqwipFFdZUM/98H330m8xrg/ZhQHIec+2chKk/UxJIbP3HnLb5k5EIwpeNjt279hAXeaADTh1xUZcDTZMZxK2gcfAyHxfKgBbJ4syapp1STb+9eaJKOPzjCqMiCfmgYWHHACj0wWpuycIWiaer1xbFWVuWGX8ze6glmCI6aHjPowy4AsN71UUbpriGfxv3TZ1lazqwa8RHzRYr7Oa1EKMYCcXWBVN6D5/XKmAVN1HI1znekn6AMxEv9KapbtjSrH7pHX+gPrEpvI)
 
 </div>
 
@@ -220,16 +220,16 @@ Aşağıdaki kod, kısa yazım söz dizimini kullanarak `<BaseLayout>` bileşeni
 ```vue-html
 <BaseLayout>
   <template #header>
-    <h1>Here might be a page title</h1>
+    <h1>Burada bir sayfa başlığı olabilir</h1>
   </template>
 
   <template #default>
-    <p>A paragraph for the main content.</p>
-    <p>And another one.</p>
+    <p>Ana içerik için bir paragraf.</p>
+    <p>Bir tane daha.</p>
   </template>
 
   <template #footer>
-    <p>Here's some contact info</p>
+    <p>Burada iletişim bilgileri var</p>
   </template>
 </BaseLayout>
 ```
@@ -239,15 +239,15 @@ Bir bileşen hem varsayılan slot'u hem de isimli slot'ları kabul ettiğinde, `
 ```vue-html
 <BaseLayout>
   <template #header>
-    <h1>Here might be a page title</h1>
+    <h1>Burada bir sayfa başlığı olabilir</h1>
   </template>
 
   <!-- örtük varsayılan slot -->
-  <p>A paragraph for the main content.</p>
-  <p>And another one.</p>
+  <p>Ana içerik için bir paragraf.</p>
+  <p>Bir tane daha.</p>
 
   <template #footer>
-    <p>Here's some contact info</p>
+    <p>Burada iletişim bilgileri var</p>
   </template>
 </BaseLayout>
 ```
@@ -257,26 +257,26 @@ Bu durumda `<template>` elementlerinin içindeki her şey ilgili slot'lara aktar
 ```html
 <div class="container">
   <header>
-    <h1>Here might be a page title</h1>
+    <h1>Burada bir sayfa başlığı olabilir</h1>
   </header>
   <main>
-    <p>A paragraph for the main content.</p>
-    <p>And another one.</p>
+    <p>Ana içerik için bir paragraf.</p>
+    <p>Bir tane daha.</p>
   </main>
   <footer>
-    <p>Here's some contact info</p>
+    <p>Burada iletişim bilgileri var</p>
   </footer>
 </div>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9UsFuwjAM/RWrHLgMOi5o6jIkdtphn9BLSF0aKU2ixEVjiH+fm8JoQdvRfu/5xS8+ZVvvl4cOsyITUQXtCSJS5zel1a13geBdRvyUR9cR1MG1MF/mt1YvnZdW5IOWVVwQtt5IQq4AxI2cau5ccZg1KCsMlz4jzWrzgQGh1fuGYIcgwcs9AmkyKHKGLyPykcfD1Apr2ZmrHUN+s+U5Qe6D9A3ULgA1bCK1BeUsoaWlyPuVb3xbgbSOaQGcxRH8v3XtHI0X8mmfeYToWkxmUhFoW7s/JvblJLERmj1l0+T7T5tqK30AZWSMb2WW3LTFUGZXp/u8o3EEVrbI9AFjLn8mt38fN9GIPrSp/p4/Yoj7OMZ+A/boN9KInPeZZpAOLNLRDAsPZDgN4p0L/NQFOV/Ayn9x6EZXMFNKvQ4E5YwLBczW6/WlU3NIi6i/sYDn5Qu2qX1OF51MsvMPkrIEHg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9Uktu4zAMvQqhLLKZxpNNUGRUA826R9CGtumGGFkSKDloJuhZspx1zzDpvQrbTWMn6KwEvQ+fSPGgHkNY7FpSa6VjKRwSREptyI3jJnhJsMFIT7j3bYJafAPzRXaBOuvcOJ0N3tw443SiJlhMlBsHoC/i/g7wxcNsS1iRfOIAervMN61ghVCwQMR9jVDg+9Ge3k7H0xt4iwVbFp1tl+dq2SjuJqCiGlubLgkhf3QI/O8vCf/uTnZ9VkDBZ8F6obMwVm9YIKEjqHCLI/L/sbX3adxXOLfFlhK/H7mBgu0zWxKGHco3dbvrZHwjVv1Q02/ofnDqrXgHpcUYH4wqvUvIjsSoc9L18KP1CRw29GDUwBmV66yDvx438egG2U391/qRQl8PZZw3cLd5I4/OKt5NZ9BvW0x7OzQ8iOEwmAsvFcld8mENy/AC0VuuYFaW5a9BUHrrZQ2z1Wr1idTepbvIf2gNPxf31PTwa7/efYh6/QAvFw4B)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9UkFuwjAQ/MoqHLiUpFxQlaZI9NRDn5CLSTbEkmNb9oKgiL934wRwQK3ky87O7njGPicba9PDHpM8KXzlpKV1qWVnjSP4FB6/xcnsCRpnOpin2R3qh+alBig1HgO9xkbsFcG5RyvDOzRq8vkAQLSury+l5lNkN1EuCDurBCFXAMWdH2pGrn2YtShqdCPOnXa5/kKH0MldS7BFEGDFDoEkKSwybo8rskjjaevo4L7Wrje8x4mdE7aFxjiglkWE1GxQE9tLi8xO+LoGoQ3THLD/qP2/dGMMxYZs8DP34E2HQUxUBFI35o+NfTlJLOomL8n04frXns7W8gCVEt5/lElQkxpdmVyVHvP2yhBo0SHThx5z+TEZvl1uMlP0oU3nH/kRo3iMI9Ybes960UyRsZ9pBuGDeTqpwfBAvn7NrXF81QUZm8PSHjl0JWuYVVX1PhAqo4zLYbZarUak4ZAWXv5gDq/pG3YBHn50EEkuv5irGBk=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp9UktOwzAQvcrIXbCBhm4qFEwkuuYI3kySCR3h2JbtVi1Vz9Ila85AuRdK049TBCvL7zPPM56NeHZuvFyQyIUMlWcXC2W4ddZHmGGgF1zbRYTG2xZuxtkF6kw3ygAoQ6uDvKYGFzrCpkMr2zpryMSQ9wAk5br7VpmtMjI7hyojI7VOY6SiE8iLvugLnHkYzQlr8kccQM4nxWzhsUYo2UPAdYNQ4vdO7z/3u/0nWI0la/Yym09O1bIk7lfAsZlLgiueDQJ/fZDnt+5kc8hy6PHVYzOWmUvVM/YQ0RDUOMeE/D+2sTamfblTW6wp8veOWyhZv7Imz7BE/0fd7joYX8KKWzH8xe7rh96al1BpDOFJicqaiGzIK3FKuh5+0DaCwZaelOg5JQqZdfD5cQOPbJHN0H+tTxTyeihpXs/9zks8Mqt5OZzBYdtCXOu+4V582tPS+pr8XbQuh4lbQbCaaxhVVfXYCyqrrc9hNJ1Oj0hjTbwL/E453I8fqH08brjM+hCx/QE43iH8)
 
 </div>
 
@@ -327,7 +327,7 @@ Bu slot'lardan birine içerik sağlandığında ek stil uygulamak için o içeri
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqVVMtu2zAQ/BWCLZBLIjVoTq4aoA1yaA9t0eaoCy2tJcYUSZCUKyPwv2dJioplOw4C+EDuzM4+ONYT/aZ1tumBLmhhK8O1IxZcr29LyTutjCN3zNRkZVRHLrLcXzz9opRFHvnIxIuDTgvmAG+EFJ4WTnhOCPnQAqvBjHFE2uvbh5Zbgj/XAolwkWN4TM33VI/UalixXvjyo5yeqVVKOpCuyP0ob6utlHL7vUE3U4twkWP4hJq/jiPP4vSSOouNrHiTPVolcclPnl3SSnWaCzC/teNK2pIuSEA8xoRQ/3+GmDM9XKZ41UK1PhF/tIOPlfSPAQtmAyWdMMdMAy7C9/9+wYDnCexU3QtknwH/glWi9z1G2vde1tj2Hi90+yNYhcvmwd4PuHabhvKNeuYu8EuK1rk7M/pLu5+zm5BXyh1uMdnOu3S+95pvSCWYtV9xQcgqaXogj2yu+AqBj1YoZ7NosJLOEq5S9OXtPZtI1gFSppx8engUHs+vVhq9eVhq9ORRrXdpRyseSqfo6SmmnONK6XTw9yis24q448wXSG+0VAb3sSDXeiBoDV6TpWDV+ktENatrdMGCfAoBfL1JYNzzpINJjVFoJ9yKUKho19ul6OFQ6UYPx1rjIpPYeXIc/vXCgjetawzbni0dPnhhJ3T3DMVSruI=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVVMlu2zAQ/ZUBWyAXR6rRnBTZQBPk0B7aou2RF1ocS4wpkuCi2jD8Pf2J3vJjBbV5jZHehm/evFmlLflkTNIEJBnJXWGF8eDQBzOnStRGWw+PzHJYWl3DTZLGR6TfUJWnHX9OFVW5x9pI5nFOFUAeaa0FMHrgXYWMo+1xgLyazh8CvPx1HhZCliJPq+kQlR4InglxXLIg/V7JRCHx8getWOWpeZPIUmt/WA3WUYTJsRisL+nEZ9/eEU4mxLtCq6Uok2enFcnINrIpKXRthET7zXihlaMkg20nTAmTUv/+0mLeBpwMeFFhsbqAP7t1xCj5btGhbZCS0eeZLdF37qefX3HtD5y15kHiVecPdFqGWGNHewiKS7QHvLbaz+1ZCFX+ck9rj8oNTcVCI3M36fpuAj5eaX1f7sfkro2jakcmZDixeJHHc+eigUIy52aUFMxySoYFRU9zK5YzSt47qb1Luluj5CjgdkD3W49sUKzGGSVjTDounoumt1/N1B/jaapCK4/Kn+X6L+3uRk+lB/RyF2PMeabBOvkwcuc3sptxEhMMO1poy9FmMDVrcFoKDgvJitV95zWMc6HKDD7c99sbBfo5jzqsWJVWBxWnIrXNwK02CxnwVOnOrM+1+kEOYtfJXfOvJ5airHxp2eZq6vbn1s6E7P4Bi7+oqA==)
 
 ## Dinamik Slot Adları {#dynamic-slot-names}
 
@@ -367,7 +367,7 @@ Tıpkı bir bileşene prop aktardığımız gibi bir slot çıkış noktasına n
 <!-- Alt bileşenin şablonu (slot tanımı) -->
 <!-- prop'larla render edin! -->
 <slot
-  text="hello"
+  text="merhaba"
   :count="1"
 />
 ```
@@ -380,12 +380,12 @@ Slot prop'larını nasıl alacağınız, tek bir varsayılan slot mu yoksa isiml
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNplj8EKgzAQRH9l2UsvrdKrWKH4A/2AXIpuMRCzIVmlIP57EwMF9TgzyczbBZ/OFfNEWGEdOq+dQCCZXKOsHh17gXbQpm85CktW4ON5hEtR7u1UcVG2LnNH/B2F0OjMWygqgPrQM9+CYXko9NSRnql/eXZB4fYYYFlgFxRCX4F1PQcdTzYl28gBq0lIfwy84pk6Hb4HTVwZIm1GwoGMYYXZq7a96N6zUx421h9AQHet)
+[Playground'da Deneyin](https://play.vuejs.org/#eNplj00Kg0AMha8SsnHTKt2KDhQv0ANkYzVFwflhJkpBvHsZBwrq9r3wvi8rPp3Ll5mxxCp0fnQCgWV2isyonfUCzTBOfWO1s4aNwMdbDVleHOM4kZGpirShyJCphLWbWmFFBqA67Sz3MFmpCT13PC7cv7x1gXA/BlhXOBS58Fdg265FZ2cTmx1y0lJR6a+BN7xax8ePotErSURmTajZD+27JUxpuRNrwkdKihNl+wE1/Xhp)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNplkEEKhDAMRa8SunEzo8xWnMLgBeYA3YhGLNS21ChC8e7TWkZQoZv8n/S/xLOPtfkyIytZNbVOWuJCy9EaR1APUnW1CYVGTdA7M0KWF2c5DmdCC43rPtRh38yKwAsN0P67pjIJcPk0apvQ4VXFER8KwtGqhpDHhuoCsjwnZegtmMMW5YLd1xk7CcZTgvdwMnLClWDb7kZrZh2dPeSyF49IBwZ7sPva8WZn0MiVIGJmIBxQKSNY0so9L6ivpBSXjO0HDQ2NBg==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNplkMEKgzAMhl8l5LLLpuwqKoy9wB4gF6cZE2xaahRB+u6jlg101/9P+n3pijfnsnliLLAcW987rUl646xXuL/7obtb46ywKLy8NXDK8n0cl08kJLxsSx2/mmlQWEkA2u/UWKQADo/GLJAEkjL/4UlKZeOGRrmOA+VBZL6Mg9WK0HPL/czdw1s3EtaJsK6wKzLlRSGE/6K1k8RmgxzuqqPSTwPP+H92/LO9aPRKEpFZERr27+bZEKa02IgV4TUl+YESPi18jcI=)
 
 </div>
 
@@ -403,7 +403,7 @@ ChildComponent({
 
 function ChildComponent(slots) {
   // Slot fonksiyonunu prop'larla çağırın!
-  return slots.default({ text: 'hello', count: 1 })
+  return slots.default({ text: 'merhaba', count: 1 })
 }
 ```
 
@@ -440,17 +440,17 @@ Kapsamlı slot'lar derlendiğinde ortaya bu örneğe çok benzeyen bir kod çık
 İsimli bir slot'a prop'ları şöyle aktarırsınız:
 
 ```vue-html
-<slot name="header" message="hello" />
+<slot name="header" message="merhaba" />
 ```
 
-`name`, slot'un adı için ayrıldığından prop'lara dahil edilmez. Dolayısıyla `headerProps` değeri `{ message: 'hello' }` olur.
+`name`, slot'un adı için ayrıldığından prop'lara dahil edilmez. Dolayısıyla `headerProps` değeri `{ message: 'merhaba' }` olur.
 
 İsimli slot'ları varsayılan kapsamlı slot'la birlikte kullanıyorsanız varsayılan slot için açıkça bir `<template>` etiketi kullanmanız gerekir. `v-slot` yönergesini doğrudan bileşene eklemeye çalışırsanız derleme hatası alırsınız. Bu kural, varsayılan slot'un prop'larının kapsamıyla ilgili belirsizliği önler. Örneğin:
 
 ```vue-html
 <!-- <MyComponent> şablonu -->
 <div>
-  <slot message="hello" />
+  <slot message="merhaba" />
   <slot name="footer" />
 </div>
 ```
@@ -476,7 +476,7 @@ Varsayılan slot'u bir `<template>` etiketiyle açıkça belirttiğinizde `messa
   </template>
 
   <template #footer>
-    <p>Here's some contact info</p>
+    <p>Burada iletişim bilgileri var</p>
   </template>
 </MyComponent>
 ```
@@ -490,7 +490,7 @@ Kapsamlı slot'ların hangi kullanım senaryolarında işe yaradığını merak 
   <template #item="{ body, username, likes }">
     <div class="item">
       <p>{{ body }}</p>
-      <p>by {{ username }} | {{ likes }} likes</p>
+      <p>yazan: {{ username }} | {{ likes }} beğeni</p>
     </div>
   </template>
 </FancyList>
@@ -508,12 +508,12 @@ Kapsamlı slot'ların hangi kullanım senaryolarında işe yaradığını merak 
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFU2Fv0zAQ/StHJtROapNuZTBCNwnQQKBpTGxCQss+uMml8+bYlu2UlZL/zjlp0lQa40sU3/nd3Xv3vA7eax0uSwziYGZTw7UDi67Up4nkhVbGwScm09U5tw5yowoYhFEX8cBBImdRgyQMHRwWWjCHdAKYbdFM83FpxEkS0DcJINZoxpotkCIHkySo7xOixcMep19KrmGustUISotGsgJHIPgDWqg6DKEyvoRUMGsJ4HG9HGX16bqpAlU1izy5baqDFegYweYroMttMwLAHx/Y9Kyan36RWUTN2+mjXfpbrei8k6SjdSuBYFOlMaNI6AeAtcflSrqx5b8xhkl4jMU7H0yVUCaGvVeH8+PjKYWqWnpf5DQYBTtb+fc612Awh2qzzGaBiUyVpBVpo7SFE8gw5xIv/Wl4M9gsbjCCQbuywe3+FuXl9iiqO7xpElEEhUofKFQo2mTGiFiOLr3jcpFImuiaF6hKNxzuw8lpw7kuEy6ZKJGK3TR6NluLYXBVqwRXQjkLn0ueIc3TLonyZ0sm4acqKVovKIbDCVQjGsb1qvyg2telU4Yzz6eHv6ARBWdwjVqUNCbbFjqgQn6aW1J8RKfJhDg+5/lStG4QHJZjnpO5XjT0BMqFu+uZ81yxjEQJw7A1kOA76FyZjaWBy0akvu8tCQKeQ+d7wsy5zLpz1FlzU3kW1QP+x40ApWgWAySEJTv6/NitNMkllcTakwCaZZ5ADEf6cROas/RhYVQps5igEpkZLwzRROmG04OjDBcj7+Js+vYQDo9e0uH1qzeY5/s1vtaaqG969+vTTrsmBTMLLv12nuy7l+d5W673SBzxkzlfhPdWSXokdZMkSFWhuUDzTTtOnk6CuG2fBEwI9etrHXOmRLJUE0/vMH14In5vH30sCS4Nkr+WmARdztHQ6Jr02dUFPtJ/lyxUVgq6/UzyO1olSj9jc+0DcaWxe/fqab/UT51Uu7Znjw6lbUn5QWtR6vtJQM//4zPUt+NOw+lGzCqo/gLm1QS8)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqFU01v20YQ/SvTNQrKAEXJUty6NEWgLVygTZAGiVEg8OawIof0RsvdxX6wVlT+lh577r235IcVS+qDDlL3Rs7b92bmzcyOfK910nokKclsYbh2YNF5nVPJG62Mg5+YLLYvuHVQGdVAlMyOkUCMqMxmAzOnksrMYaMFc5hTCZCd2EzzqTdiRYk3ghJINZqpZjWuKLmYU9K/Bzjy4Yw7bFaU7GCtym0M3qKRrMEYBN+ghe7IAchK3kIhmLUrSgJvhAFkOt8NKtB12Uw/go60Bh2jJF9vYbc7JoOugz9CYJ+zGz7GItms5O2h+tnj9k9e5cGnEUhlZt1WINhCaSxzKpNQAOwCr1LSTS3/gCnMkytsrkOwUEKZFM6eLdZXV8trKrve+iCSk5g8msp/j3MHBivo9sMcBkhloaR1oI3SFlZQYsUlvgp/k7toP7gohugwsujd+YkV7A4sg9XkbgBmM/Af2MYxCS0aDh//wk2D4NhG8JJTadHd8gaVd5PJOazyoeteKGmZ8AgruBscHeaWQvScacsa8elveCOUg9d4v0bDo9NepBDdtEzCW+Wj/Y6ksJhDF1NJ3UjpN49w8+lP7njzGf8lc0xwBreohb/nkp2ELubQhYreUdnFcDGfz8+f3nwvDjshOLRTXq0o+WpoUaCs3f1oRd9+/GcjUPKtMkmSHFZJ8EcKlTL75QYuB7PGF2CDK6GP4wVAO11zWR7/Z/lnytmsL/J/9hLAi2FAAIJbN+3xqdtqTEEqidcDpllZclmncKkf9qE1Kza1UV6WKQgukZlpbVjJUbrJ8uKyxDoO+1wuv1vA4vLrGM6+efYtVtV5z+/9FvyQe6wPi/kxScNMzWWY0BfznlVVdZAbnYuzhZIVr5P3VkmSkj4JJYVqNBdoftWOK2kpSQ/pKWFCqN9/6WPOeIwP8eIei80X4u/tQ4hR8sqgRdMiJUfMMVOjG+CbNy/xwY3ARpVe4JPga7RK+FDj8OwHL0uBZvSur/bn/ui5rG/tzYNDaQ9NhUJ7U+Kh79bjj0+0fip3mSz3Znak+xfvYAt9)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNVNtq20AQ/ZWpQnECujhO0qaqY+hD25fQl4RCifKwllbKktXushcT1/W/d1bSSnYJNCCEZmbPmcuZ1S76olS6cTTKo6UpNVN2VQjWKqktfCOi3N4yY6HWsoVZmo0eD5kVAqAQ9KU7XNGaOG5h572lRAZBhTV574CJzJv7QuCzzMaMaFjaKk4sRQtgOeUmiiVO85siwncRQa6oThRpKHrO50XUnUdEwMMJw08M7mAtq20MzlAtSEtj4OyZGkweMIiq2AZKToxBgMcdxDCqVrueBfb7ZaaOQiOspZYgbL0FPBySIQD+eMeQc99/HJIsM0weqs+O258mjfZREE1jt5yCKaWiFXpSX0A/5loKmxj2m+YwT69p+7kXg0udw8nlYn19fYGufvSeZBXF0ZGmR2vwmrJKS4WiPswGWWYxzIIgs8fYH6mIJadnQXdNrdMiWAB+yJ7gsXdgLfjqcK10wtJqgmYZ+spnpGgl6up5oaa2fGKi6U8Yau9ZS6Wzpwi7WU1p7BMzaZcLbuBh0q2XM4fZXTc+uOPSGvjuWEWxlaAexr9uiIBf0qG3Uy6HxXwo9B+mn47CvbNSM+LHccDxAyvmjMA9Vdxh1WQiO0eywBVGEaN3Pj972wVxPKwOZ7BJWI2b+K5rOOVUNPbpYJNvJalwZmmahm3j7AhdSz3sPzDRS3R4SQwOCXxP4yVBzJqJarSzcY8H5mXWFfif1QVwPGjGcQWTLp7YrcLxCfyDdAuMW0cq30AOV+plcK1J+dxoXJkqR6igRCeNxjbxp3N6cX5V0Sb2K19dfFrA4uo9Gh8uP9K6Puvw3eyx9SH3IT/qPCZpiW6Y8Gq9mvekrutAN96o/V99ALPj)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNUz1v2zAQ/StXGYViQB+2k7SpLAvokC4tOrRBgSDMQFsnmzBFEiRl1HH1Wzp27t4t+WEFLUuygwCtJvGO997x3rud916paFOhl3ipWWimbEYEK5XUFj5Qsdh+YsZCoWUJfhR3EVfiEwFABH7fX86xoBW3sHPRhSyVFCisSZoA9GDuWBNRE5HGHSMRqcVScWoxcxfSnpsqFlaaz4hXaU48SBTqUNElzog3HhEva/C7ehgwi+WMeDuYy3wbQGVQC1piAJyt0UDd1QCkOdvAglNjZsRzdUc5gFRluwYF6jqN1UmqKyvRUuJl8y3sdh0Z1DX8cIEDZ938HIOkcc42bffx6fP7SWduTkdJIlJjtxzBLKTCPCMicg00Yy6ksKFhD5jAKLrCctqIwaVOYHAxmV9dnU/b0TuQzAu8E01PbPCSskpLZRK48w+y+AH4rSD+feCu5NTSs2Gru0ZbadGeANyQHcB9E6j3dtjXlbISFvO+NI6heqBrSwVsUDN4/IXrEsHSNWc5a+4YtDesRFnZs7MhzLKeyK6YifZsMIO7XrlG0AT8j1QZWvKn3/CVSwtfcDVHzfzeMAn41xsq4FZW/sE8CUxGh3afoX2rEK6ffjLLymcYn6mlnFG4QcWrFRO0BxuPmgG4rx1IAOPRaDT8vzWpeGsgzmATsmJGvFf7R0ccxdKujvx8+/hnzVGwrdRRFLW+4+wEoZD6sAnARCPW8boYNyn3rm5dYBPOmci7c5w9Q07jfZP/MDFAxVvtODM23OdDu1WYgJACp01O0TxnYpnApfp+CM3pYr3UshJ5ApwJpDpcapozFPbsfHyZ4zJw5s/P301gcvk6gMGbi7dYFMPpYcaOseU+xofJqCMpqV4y4RR7kXdQFEUL1+1W/RcocLqk)
 
 </div>
 
@@ -527,18 +527,18 @@ Fare imlecinin anlık konumunu izleme mantığını kapsülleyen bir bileşen, r
 
 ```vue-html
 <MouseTracker v-slot="{ x, y }">
-  Mouse is at: {{ x }}, {{ y }}
+  Fare konumu: {{ x }}, {{ y }}
 </MouseTracker>
 ```
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNUcFqhDAQ/ZUhF12w2rO4Cz301t5aaCEX0dki1SQko6uI/96J7i4qLPQQmHmZ9+Y9ZhQvxsRdiyIVmStsZQgcUmtOUlWN0ZbgXbcOP2xe/KKFs9UNBHGyBj09kCpLFj4zuSFsTJ0T+o6yjUb35GpNRylG6CMYYJKCpwAkzWNQOcgphZG/YZoiX/DQNAttFjMrS+6LRCT2rh6HGsHiOQKtmKIIS19+qmZpYLrmXIKxM1Vo5Yj9HD0vfD7ckGGF3LDWlOyHP/idYPQCfdzldTtjscl/8MuDww78lsqHVHdTYXjwCpdKlfoS52X52qGit8oRKrRhwHYdNrrDILouPbCNVZCtgJ1n/6Xx8JYAmT8epD3fr5cC0oGLQYpkd4zpD27R0vA=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqNkc1qwzAQhF9l0MU2uE7Pxjb00J6aWwst6GLibTGJVkKWHBujdy/KH0kg0Jv2QzOzwy7ixZhi9CRKUQ0b2xuHgZw3jeReGW0d1toP9GHbzZYsfqxWSIrVNYzyRHK1OuobyZIrR8rsWkdxctWNx/g07LSrpVgw5ZgRpGgkA9K9tZaw1eyVL7EsmBBCHh8zQjgY3QQ3MfQSJHJxv9XjUgss/eTQvNaeHXXx+cnqOCCceh6LAZI3mgeHCXXUpc/ZmcxX5My86VpHqEGoGyzRYCrGducPrDDtL31FON/Bb8mxJF+WStMsOux77vS+aLvudSR27/3giMmmiYp1lR4pyU+hWRbllyK3Bvbw918eD28JVPF4KKdaikkKlHMtxSzF6u4Y4Q/j8dMz)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqVUU1rwzAM/SvCl7SQJTuHdLDDbttthw18MbW6hjW2seU0oeS/T0lounQfUDBGepaenvxO4tG5rIkoClGGra8cPUhT1c56ghcbA756tf1EDztva0iy/Ds4NCbSAEiD7diicafigeA0oFvLPAYNhWICYEE5IL00fMp8Hs0JYe0OinDIqFyIaO7CwdJGihO0KXTcLriK59NYBlUARTyMn6Hv0yHgIp7ARAvl3FXm8yCRiuu1Fv/x23JakVqtz3t5pOjNOQNoC7hPz0nHyRSzEr7Ghxppb/XlZ6JjRlzhTAlA+ypkLWwAM6c+8G2BdzP+/pPbRkOoL/KOldH2mCmtnxr247kKhAb9KuHKgLVtMEkn2knG+sIVzV9sfmy8hfB/swHKwV0oWja4lQKKjoNOivzKrf4L/JPqaQ==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVkctqwzAQRX9l0MYJuE7Wxg500a7aXRctaCOiSWsSPZBHjozRvxfZJK7TB3SnuWLO3DszsHtri84jK1nV7l1jacd1o6xxBM/Gt/jixP6IDg7OKMiKzVcxNWZcA3CNYWyReBD+RDAkdW+UNRo1teUkwAKZlMh15LraXEdzXREqexKEqaJqYaK7a0+Gas4GCDn0EDnbjfPpUTiEo9Fe+RKGAQLEmKdHDzGOoIXzXRp6HcRydhtrsY+fwklBYrW+5HJI3ulLBRBK2OaXoi9hO73jmHn8UEgfRs6b8VYKwhWuZwh9NG0RoAYsrHjH14XeX/W372zjNaGc7Z0bLc25EFI+dKjpqWkJNbpVplJsZTrM8gk72VjPLK9/o7mx8T/Av48NUKXrQhlqzgJnUPY1Zz1nm5trxU96Zeqs)
 
 </div>
 

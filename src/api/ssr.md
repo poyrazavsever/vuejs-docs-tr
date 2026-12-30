@@ -20,7 +20,7 @@
   import { renderToString } from 'vue/server-renderer'
 
   const app = createSSRApp({
-    data: () => ({ msg: 'hello' }),
+    data: () => ({ msg: 'merhaba' }),
     template: `<div>{{ msg }}</div>`
   })
 

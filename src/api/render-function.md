@@ -47,7 +47,7 @@ Sanal DOM düğümleri (vnode) oluşturur.
 
   // props içinde hem nitelikler hem de özellikler kullanılabilir
   // Vue, atama için doğru yolu otomatik olarak seçer
-  h('div', { class: 'bar', innerHTML: 'hello' })
+  h('div', { class: 'bar', innerHTML: 'merhaba' })
 
   // class ve style, şablonlardaki gibi
   // nesne / dizi değerlerini destekler
@@ -57,14 +57,14 @@ Sanal DOM düğümleri (vnode) oluşturur.
   h('div', { onClick: () => {} })
 
   // alt düğümler argümanı bir dize olabilir
-  h('div', { id: 'foo' }, 'hello')
+  h('div', { id: 'foo' }, 'merhaba')
 
   // prop yoksa props argümanı atlanabilir
-  h('div', 'hello')
-  h('div', [h('span', 'hello')])
+  h('div', 'merhaba')
+  h('div', [h('span', 'merhaba')])
 
   // alt düğüm dizisi hem sanal düğümler hem de dizeler içerebilir
-  h('div', ['hello', h('span', 'hello')])
+  h('div', ['merhaba', h('span', 'merhaba')])
   ```
 
   Bileşen oluşturma:
@@ -74,20 +74,20 @@ Sanal DOM düğümleri (vnode) oluşturur.
 
   // prop aktarma
   h(Foo, {
-    // some-prop="hello" eş değeri
-    someProp: 'hello',
+    // some-prop="merhaba" eş değeri
+    someProp: 'merhaba',
     // @update="() => {}" eş değeri
     onUpdate: () => {}
   })
 
   // tek bir varsayılan slot aktarma
-  h(Foo, () => 'default slot')
+  h(Foo, () => 'varsayılan slot')
 
   // isimli slot'lar aktarma
   // slot nesnesinin prop olarak değerlendirilmemesi için
   // `null` vermeniz gerektiğine dikkat edin
   h(MyComponent, null, {
-    default: () => 'default slot',
+    default: () => 'varsayılan slot',
     foo: () => h('div', 'foo'),
     bar: () => [h('span', 'one'), h('span', 'two')]
   })

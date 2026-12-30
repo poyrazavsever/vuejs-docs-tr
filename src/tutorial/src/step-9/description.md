@@ -5,7 +5,7 @@
 <a target="_blank" href="/api/built-in-special-attributes.html#ref">Özel `ref` niteliğini</a> kullanarak bir **şablon ref'i** (template ref), yani şablondaki bir elementin referansını isteyebiliriz:
 
 ```vue-html
-<p ref="pElementRef">hello</p>
+<p ref="pElementRef">merhaba</p>
 ```
 
 <div class="composition-api">

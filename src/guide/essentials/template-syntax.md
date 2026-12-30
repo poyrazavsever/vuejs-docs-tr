@@ -15,7 +15,7 @@ Sanal DOM kavramlarına aşinaysanız ve JavaScript'in sunduğu olanaklardan do�
 Veri bağlamanın en temel biçimi olan metin interpolasyonu (interpolation), aşağıdaki gibi çift süslü parantez (mustache) söz dizimini kullanır:
 
 ```vue-html
-<span>Message: {{ msg }}</span>
+<span>Mesaj: {{ msg }}</span>
 ```
 
 Vue, çift süslü parantezli etiketin yerine [ilgili bileşen örneğindeki](/guide/essentials/reactivity-fundamentals#declaring-reactive-state) `msg` özelliğinin değerini koyar. `msg` özelliği her değiştiğinde gösterilen değeri de günceller.
@@ -25,17 +25,17 @@ Vue, çift süslü parantezli etiketin yerine [ilgili bileşen örneğindeki](/g
 Vue, çift süslü parantezlerin içindeki veriyi HTML olarak yorumlamaz, düz metin olarak gösterir. Veriyi HTML olarak göstermek için aşağıdaki gibi [`v-html` yönergesini](/api/built-in-directives#v-html) kullanmanız gerekir:
 
 ```vue-html
-<p>Using text interpolation: {{ rawHtml }}</p>
-<p>Using v-html directive: <span v-html="rawHtml"></span></p>
+<p>Metin interpolasyonuyla: {{ rawHtml }}</p>
+<p>v-html yönergesiyle: <span v-html="rawHtml"></span></p>
 ```
 
 <script setup>
-  const rawHtml = '<span style="color: red">This should be red.</span>'
+  const rawHtml = '<span style="color: red">Bu kırmızı olmalı.</span>'
 </script>
 
 <div class="demo">
-  <p>Using text interpolation: {{ rawHtml }}</p>
-  <p>Using v-html directive: <span v-html="rawHtml"></span></p>
+  <p>Metin interpolasyonuyla: {{ rawHtml }}</p>
+  <p>v-html yönergesiyle: <span v-html="rawHtml"></span></p>
 </div>
 
 Burada yeni bir kavramla karşılaşıyoruz. Gördüğünüz `v-html` niteliğine **yönerge** (directive) denir. `v-` ön eki, yönergelerin Vue'nun sağladığı özel nitelikler olduğunu gösterir. Tahmin edebileceğiniz gibi yönergeler, render edilen DOM'a özel tepkisel davranışlar uygular. Bu örnekte Vue'ya "Bu elementin iç HTML'ini şu anda etkin olan örneğin `rawHtml` özelliğiyle uyumlu tut" diyoruz.
@@ -91,7 +91,7 @@ Bu söz dizimi, JavaScript'te nesne tanımlarken özellikler için kullanılan k
 Bu durumda `v-bind` biraz farklı çalışır. Aşağıdaki örneğe bakalım:
 
 ```vue-html
-<button :disabled="isButtonDisabled">Button</button>
+<button :disabled="isButtonDisabled">Düğme</button>
 ```
 
 `isButtonDisabled` [doğru değerliyse](https://developer.mozilla.org/en-US/docs/Glossary/Truthy) (truthy) Vue, `disabled` niteliğini ekler. Değer boş dizeyse Vue, `<button disabled="">` ile tutarlılığı korumak için niteliği yine ekler. `isButtonDisabled` [yanlış değerliyse](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) (falsy) ve boş dize değilse Vue niteliği eklemez.
@@ -194,7 +194,7 @@ Yönergeler, `v-` ön eki taşıyan özel niteliklerdir. Vue, yukarıda tanıtt�
 Vue, her yönergenin nitelik değerinin tek bir JavaScript ifadesi olmasını bekler. İleride kendi bölümlerinde ele alacağımız `v-for`, `v-on` ve `v-slot` bunun istisnalarıdır. Bir yönergenin görevi, ifadesinin değeri değiştiğinde DOM'u tepkisel olarak güncellemektir. Örnek olarak [`v-if`](/api/built-in-directives#v-if) yönergesine bakalım:
 
 ```vue-html
-<p v-if="seen">Now you see me</p>
+<p v-if="seen">Şimdi beni görüyorsun</p>
 ```
 
 Burada `seen` ifadesi doğru değerliyse `v-if` yönergesi `<p>` elementini DOM'a ekler, aksi hâlde DOM'dan kaldırır.

@@ -140,7 +140,7 @@ JavaScript'te yineleyiciler (iterator) için kullanılan söz dizimine daha yak�
 
 ```js
 const myObject = reactive({
-  title: 'How to do lists in Vue',
+  title: 'Vue ile liste yapmak',
   author: 'Jane Doe',
   publishedAt: '2016-04-10'
 })
@@ -153,7 +153,7 @@ const myObject = reactive({
 data() {
   return {
     myObject: {
-      title: 'How to do lists in Vue',
+      title: 'Vue ile liste yapmak',
       author: 'Jane Doe',
       publishedAt: '2016-04-10'
     }
@@ -189,12 +189,12 @@ data() {
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jjFvgzAQhf/KE0sSCQKpqg7IqRSpQ9WlWycvBC6KW2NbcKaNEP+9B7Tx4nt33917Y3IKYT9ESspE9XVnAqMnjuFZO9MG3zFGdFTVbAbChEvnW2yE32inXe1dz2hv7+dPqhnHO7kdtQPYsKUSm1f/DfZoPKzpuYdx+JAL6cxUka++E+itcoQX/9cO8SzslZoTy+yhODxlxWN2KMR22mmn8jWrpBTB1AZbMc2KVbTyQ56yBkN28d1RJ9uhspFSfNEtFf+GfnZzjP/oOll2NQPjuM4xTftZyIaU5VwuN0SsqMqtWZxUvliq/J4jmX4BTCp08A==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNo9jsFqwzAQRH9l0EUJOLFTSg9GMQR66qW3nnRRnA1RLcvCXpkao38vtsG3nd3ZmTeLWwjnMZIohRrq3gbGQBxDpb1tQ9czZvRkarYjIeHZdy3kGElqr33d+YHRTt/3X6oZ1915mLUH2LKjEvInEqwjODswYTKhNY3MFoeJ/Or6EvLLeMJnR9s6xLuzw4seNy4h34rLx6l4P10KqX06aq/yjbRaGBRTG5xhWhSr6KolAVDOYjw9u/6qxWE0LlKGhqYM1j/o7wjrd3At1l/NwDxvd6R0XkRDE1Iql3HNQEqbVeXOrk0qXytVvnOI9A+2RnSk)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9T8FqwzAM/RWRS1pImnSMHYI3KOwwdtltJ1/cRqXe3Ng4ctYS8u+TbVJjLD3rPelpLg7O7aaARVeI8eS1ozc54M1ZT9DjWQVDMMsBoFekNtucS/JIwQ8RSQI+1/vX8QdP1K2E+EmaDHZQftg/IAu9BaNHGkEP8B2wrFYxgAp0sZ6pn2pAeLepmEuSXDiy7oL9gduXT+3+pW6f631bZoqkJY/kkB6+onnswoDw6owijIhEMByjUBgNU322/lUWm0mZgBX84r1ifz3ettHmupYskjbanedch2XZRcAKTnnvGVIPBpkqGqPTJNGkkaJ5+CiWf4KkfBs=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNo9T0FqwzAQ/MrgixNwYqeUHowaCPTUS2896aLEG6JaloW9MjFGfy+yiG87OzM7s0t2ce44ecrqTIy3QTs+S0tP1w+Mhu7KG8YiLdAoVrt9miUPxH6wEUkGgG7+uf7RjeuXIC5Zs6Ea+a8naEMwemTCrFyn2rx4WQHl+dEPNfJvZQlfPUUyUZKdvxo9Pqi5cI38rTp9HKr3w6nKk0RySIEh3gvSBmlFuX0irWDqnFFMEbHw5pyMwmhMh3s/fMpsNynjqUBLcwFtG3ruoe32lMxWb6y7LIlHCMcIWpoRQh3H9QZCSFJRGr0miXKNFOXWIwv/5+J7zw==)
 
 </div>
 
@@ -310,12 +310,12 @@ Ancak bileşenlerin kendilerine ait yalıtılmış kapsamları olduğundan, bu k
 
 <div class="composition-api">
 
-Her bileşen örneğine (instance) farklı veri aktararak `v-for` ile bir bileşen listesinin nasıl render edildiğini görmek için [bu basit yapılacaklar listesi örneğine](https://play.vuejs.org/#eNp1U8Fu2zAM/RXCGGAHTWx02ylwgxZYB+ywYRhyq3dwLGYRYkuCJTsZjPz7KMmK3ay9JBQfH/meKA/Rk1Jp32G0jnJdtVwZ0Gg6tSkEb5RsDQzQ4h4usG9lAzGVxldoK5n8ZrAZsTQLCduRygAKUUmhDQg8WWyLZwMPtmESx4sAGkL0mH6xrMH+AHC2hvuljw03Na4h/iLBHBAY1wfUbsTFVcwoH28o2/KIIDuaQ0TTlvrwNu/TDe+7PDlKXZ6EZxTiN4kuRI3W0dk4u4yUf7bZfScqw6WAkrEf3m+y8AOcw7Qv6w5T1elDMhs7Nbq7e61gdmme60SQAvgfIhExiSSJeeb3SBukAy1D1aVBezL5XrYN9Csp1rrbNdykqsUehXkookl0EVGxlZHX5Q5rIBLhNHFlbRD6xBiUzlOeuZJQz4XqjI+BxjSSYe2pQWwRBZizV01DmsRWeJA1Qzv0Of2TwldE5hZRlVd+FkbuOmOksJLybIwtkmfWqg+7qz47asXpSiaN3lxikSVwwfC8oD+/sEnV+oh/qcxmU85mebepgLjDBD622Mg+oDrVquYVJm7IEu4XoXKTZ1dho3gnmdJhedEymn9ab3ysDPdc4M9WKp28xE5JbB+rzz/Trm3eK3LAu8/E7p2PNzYM/i3ChR7W7L7hsSIvR7L2Aal1EhqTp80vF95sw3WcG7r8A0XaeME=) göz atın.
+Her bileşen örneğine (instance) farklı veri aktararak `v-for` ile bir bileşen listesinin nasıl render edildiğini görmek için [bu basit yapılacaklar listesi örneğine](https://play.vuejs.org/#eNp1Uz1v2zAQ/SsHoYAkxJaQtpMhGWmBoCgCFB2yhR1k8YQQpkiCohQbhub+g64dM3vJ1E3u/ypIWv5KuhDke/fu3vHITfBJqaRrMZgFWVNqpgw0aFo1J4LVSmoDG9BYQQ+VljWEXYvhgbqXVH41WO+5JB2BxIcBEFFK0RgQ+GS5e1wZyG3CKAzjkTSSymYPP1jVxi4AjM7geuL3hhmOMwg/t7z4+3u3XfJC77aw3m2XhavUTy6U7y+Uw8/hRQ1/YHi2Gv226MMrEas5agYLNjx7CRE/YiKI4GjbWhnXM4UcPlq0akVpmBRQUPrNNx3FvoJrM+kK3mKi2uYxOql7THR1dW7h5Oa81pmI7fqKghzCkIieiCz1w5xbT5nBWvHCoD2ZrJK6hm4qxaxpFzUzidLYoTA5CY6mSTD3NjJeLJBDJXVOAoFPU+PZL8OLxg5wyTFLXcwoYEK1xu8BumktKXKvHd2SYKQZPcs6wooXJT5KTtFWHX5pkcAdUrZmsMCG4xiZjjUXrTFSzG+dm/3BUllqu/Xb9uDQFpsyg/XRpe8vsswEmKC4ioEJP7Ojr9kS1zkJLJoweoK7YY2MOxzJG4217Ea2SRrFWYmRKzKB63iMnGfpwdjevLOcpYf5BZPg9Iu98WkpVkzgdy1VEz2Ezklo36vHb2tmLO4dOeK/L8WOnu1vbLPxzxH6/uzC4abkrFzmJHiHNTPRmDgmwfyu4HS31RfjcClPO+r/ASoKhwQ=) göz atın.
 
 </div>
 <div class="options-api">
 
-Her bileşen örneğine farklı veri aktararak `v-for` ile bir bileşen listesinin nasıl render edildiğini görmek için [bu basit yapılacaklar listesi örneğine](https://play.vuejs.org/#eNqNVE2PmzAQ/SsjVIlEm4C27Qmx0a7UVuqhPVS5lT04eFKsgG2BSVJF+e8d2xhIu10tihR75s2bNx9wiZ60To49RlmUd2UrtNkUUjRatQa2iquvBhvYt6qBOEmDwQbEhQQoJJ4dlOOe9bWBi7WWiuIlStNlcJlYrivr5MywxdIDAVo0fSvDDUDiyeK3eDYZxLGLsI8hI7H9DHeYQuwjeAb3I9gFCFMjUXxSYCoELroKO6fZP17Mf6jev0i1ZQcE1RtHaFrWVW/l+/Ai3zd1clQ1O8k5Uzg+j1HUZePaSFwfvdGhfNIGTaW47bV3Mc6/+zZOfaaslegS18ZE9121mIm0Ep17ynN3N5M8CB4g44AC4Lq8yTFDwAPNcK63kPTL03HR6EKboWtm0N5MvldtA8e1klnX7xphEt3ikTbpoYimsoqIwJY0r9kOa6Ag8lPeta2PvE+cA3M7k6cOEvBC6n7UfVw3imPtQ8eiouAW/IY0mElsiZWqOdqkn5NfCXxB5G6SJRvj05By1xujpJWUp8PZevLUluqP/ajPploLasmk0Re3sJ4VCMnxvKQ//0JMqrID/iaYtSaCz+xudsHjLpPzscVGHYO3SzpdixIXLskK7pcBucnTUdgg3kkmcxhetIrmH4ebr8m/n4jC6FZp+z7HTlLsVx1p4M7odcXPr6+Lnb8YOne5+C2F6/D6DH2Hx5JqOlCJ7yz7IlBTbZsf7vjXVBzjvLDrH5T0lgo=) göz atın.
+Her bileşen örneğine farklı veri aktararak `v-for` ile bir bileşen listesinin nasıl render edildiğini görmek için [bu basit yapılacaklar listesi örneğine](https://play.vuejs.org/#eNqNVD1v2zAQ/SsHoYBsRJaQtpMgG2mBoigCdMpWZpDNM0yYIgmKchwYmvsPunbM7CVTN7n/qyBpSnI/gmoi7z2+e3c88RC9UyrdNRjlUVGvNFNmQQSrlNQG7iSVnwxWsNaygjjNQsAeiIkAIAL3jkpxXTbcwMFGV7JSUqAwdQ6HQaVNLEhLU06mngig0TRahB2AwAfLv8O9ySGOkxA3kso6hy9hD8MR+zGaw3UyjhhmOOYQv294+fP76bjlpT4d4fF03JbxQGyTFxRf/1Wx+9o9q+4HdE9WS/+v2Jt/iLGKo2awZN3TWCos75OhNXvjeklzeOuDjuWzVmg2ktqGe6ik9LPv5dBsALNhdep6maqm3kxGLq1HBw95rq5Gns+Oz5T+lgKhnV7kGDFgDnE89ktES0SR9dNGRGGwUrw0aHemWEtdwW4mRV43y4qZVGncoTBzEg1lkWjhRQteLpHDWuo5iQQ+zIxHP3bPGneAW45F5jjhABOq6Y3vZpWkyP3ZvqoowIxeqIaw4uUKN5JTtFm7b1qkcIuUPTJYYs0xMLOQc9kYI8Xig3Nz3lioyGy1ftn0Dm2yGTNYDS59fROLJMAExf0UmPA/xuAr3+LjnEQ2mjI6irvrC4jbDOCNxkruAlqnteJshROXJIHraWAuiqw3djbvLBdZf39REo0fiYtX5c+nghilpbL/dewsxX7asWLGBb2v+P7libEjwM6dOxz8oELbXjQeblacrbZzEr2y6pMgPSXR4rbk9HTUv12LkxxX1v4COFWkTQ==) göz atın.
 
 </div>
 

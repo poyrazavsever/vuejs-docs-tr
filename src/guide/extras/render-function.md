@@ -37,7 +37,7 @@ h('div', { id: 'foo' })
 
 // prop'larda hem nitelikler hem de özellikler kullanılabilir
 // Vue uygun atama biçimini otomatik olarak seçer
-h('div', { class: 'bar', innerHTML: 'hello' })
+h('div', { class: 'bar', innerHTML: 'merhaba' })
 
 // `.prop` ve `.attr` gibi prop değiştiricileri sırasıyla
 // `.` ve `^` ön ekleriyle eklenebilir
@@ -51,14 +51,14 @@ h('div', { class: [foo, { bar }], style: { color: 'red' } })
 h('div', { onClick: () => {} })
 
 // alt düğümler argümanı bir dize olabilir
-h('div', { id: 'foo' }, 'hello')
+h('div', { id: 'foo' }, 'merhaba')
 
 // prop yoksa bu argüman atlanabilir
-h('div', 'hello')
-h('div', [h('span', 'hello')])
+h('div', 'merhaba')
+h('div', [h('span', 'merhaba')])
 
 // alt düğüm dizisi hem sanal düğümler hem de dizeler içerebilir
-h('div', ['hello', h('span', 'hello')])
+h('div', ['merhaba', h('span', 'merhaba')])
 ```
 
 Oluşan sanal düğümün yapısı aşağıdaki gibidir:
@@ -105,7 +105,7 @@ Tek bir sanal düğümün yanı sıra dize veya dizi de döndürebilirsiniz:
 ```js
 export default {
   setup() {
-    return () => 'hello world!'
+    return () => 'merhaba dünya!'
   }
 }
 ```
@@ -140,7 +140,7 @@ import { h } from 'vue'
 export default {
   data() {
     return {
-      msg: 'hello'
+      msg: 'merhaba'
     }
   },
   render() {
@@ -156,7 +156,7 @@ Tek bir sanal düğümün yanı sıra dize veya dizi de döndürebilirsiniz:
 ```js
 export default {
   render() {
-    return 'hello world!'
+    return 'merhaba dünya!'
   }
 }
 ```
@@ -182,7 +182,7 @@ Render fonksiyonu kullanan bir bileşende her bileşen örneğine özgü bir dur
 
 ```js
 function Hello() {
-  return 'hello world!'
+  return 'merhaba dünya!'
 }
 ```
 
@@ -222,16 +222,16 @@ function render() {
 <script setup>
 import { h } from 'vue'
 
-const vnode = h('button', ['Hello'])
+const vnode = h('button', ['Merhaba'])
 </script>
 
 <template>
   <!-- <component /> üzerinden -->
-  <component :is="vnode">Hi</component>
+  <component :is="vnode">Selam</component>
 
   <!-- Veya doğrudan element olarak -->
   <vnode />
-  <vnode>Hi</vnode>
+  <vnode>Selam</vnode>
 </template>
 ```
 
@@ -248,7 +248,7 @@ Bu yaklaşımı dikkatli kullanmalı ve normal bileşenlerin yerini tutmadığı
 [JSX](https://react.dev/learn/writing-markup-with-jsx), JavaScript için XML benzeri bir uzantıdır ve aşağıdaki gibi kod yazmanıza olanak tanır:
 
 ```jsx
-const vnode = <div>hello</div>
+const vnode = <div>merhaba</div>
 ```
 
 JSX ifadelerinin içine dinamik değerler yerleştirmek için süslü parantez kullanın:
@@ -296,8 +296,8 @@ Aşağıdaki örnekler, şablon özelliklerinin karşılıklarını render fonks
 
 ```vue-html
 <div>
-  <div v-if="ok">yes</div>
-  <span v-else>no</span>
+  <div v-if="ok">evet</div>
+  <span v-else>hayır</span>
 </div>
 ```
 
@@ -310,7 +310,7 @@ h('div', [ok.value ? h('div', 'yes') : h('span', 'no')])
 ```
 
 ```jsx
-<div>{ok.value ? <div>yes</div> : <span>no</span>}</div>
+<div>{ok.value ? <div>evet</div> : <span>hayır</span>}</div>
 ```
 
 </div>
@@ -321,7 +321,7 @@ h('div', [this.ok ? h('div', 'yes') : h('span', 'no')])
 ```
 
 ```jsx
-<div>{this.ok ? <div>yes</div> : <span>no</span>}</div>
+<div>{this.ok ? <div>evet</div> : <span>hayır</span>}</div>
 ```
 
 </div>
@@ -394,7 +394,7 @@ h(
       /* ... */
     }
   },
-  'Click Me'
+  'Bana Tıkla'
 )
 ```
 
@@ -404,7 +404,7 @@ h(
     /* ... */
   }}
 >
-  Click Me
+  Bana Tıkla
 </button>
 ```
 
@@ -576,13 +576,13 @@ Bileşenlere alt düğüm aktarmak, elementlere alt düğüm aktarmaktan biraz f
 
 ```js
 // tek bir varsayılan slot
-h(MyComponent, () => 'hello')
+h(MyComponent, () => 'merhaba')
 
 // isimli slot'lar
 // slot nesnesinin prop olarak ele alınmasını önlemek için
 // `null` vermeniz gerektiğine dikkat edin
 h(MyComponent, null, {
-  default: () => 'default slot',
+  default: () => 'varsayılan slot',
   foo: () => h('div', 'foo'),
   bar: () => [h('span', 'one'), h('span', 'two')]
 })
@@ -592,13 +592,13 @@ JSX karşılığı:
 
 ```jsx
 // varsayılan
-<MyComponent>{() => 'hello'}</MyComponent>
+<MyComponent>{() => 'merhaba'}</MyComponent>
 
 // isimli
 <MyComponent>{{
-  default: () => 'default slot',
+  default: () => 'varsayılan slot',
   foo: () => <div>foo</div>,
-  bar: () => [<span>one</span>, <span>two</span>]
+  bar: () => [<span>bir</span>, <span>iki</span>]
 }}</MyComponent>
 ```
 

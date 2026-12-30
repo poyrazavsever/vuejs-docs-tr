@@ -7,7 +7,7 @@ export default {
     // sarmalamamız gerekmez, ancak değeri değiştirmek
     // istediğimizde bunun neden gerekli olduğunu
     // bir sonraki örnekte göreceğiz.
-    const message = ref('Hello World!')
+    const message = ref('Merhaba Dünya!')
 
     return {
       message

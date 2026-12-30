@@ -84,7 +84,7 @@ export default defineComponent({
       type: Object as PropType<Book>,
       // TypeScript sürümünüz 4.7'den eskiyse ok fonksiyonları kullandığınızdan emin olun
       default: () => ({
-        title: 'Arrow Function Expression'
+        title: 'Ok Fonksiyonu İfadesi'
       }),
       validator: (book: Book) => !!book.title
     }
@@ -130,7 +130,7 @@ import { defineComponent } from 'vue'
 export default defineComponent({
   data() {
     return {
-      message: 'Hello!'
+      message: 'Merhaba!'
     }
   },
   computed: {
@@ -152,7 +152,7 @@ import { defineComponent } from 'vue'
 export default defineComponent({
   data() {
     return {
-      message: 'Hello!'
+      message: 'Merhaba!'
     }
   },
   computed: {

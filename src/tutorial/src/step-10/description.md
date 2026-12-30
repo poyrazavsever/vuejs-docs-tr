@@ -11,7 +11,7 @@ const count = ref(0)
 
 watch(count, (newCount) => {
   // evet, console.log() bir yan etkidir
-  console.log(`new count is: ${newCount}`)
+  console.log(`yeni sayaç değeri: ${newCount}`)
 })
 ```
 
@@ -30,7 +30,7 @@ export default {
   watch: {
     count(newCount) {
       // evet, console.log() bir yan etkidir
-      console.log(`new count is: ${newCount}`)
+      console.log(`yeni sayaç değeri: ${newCount}`)
     }
   }
 }

@@ -6,9 +6,9 @@ export default {
     return {
       newTodo: '',
       todos: [
-        { id: id++, text: 'Learn HTML' },
-        { id: id++, text: 'Learn JavaScript' },
-        { id: id++, text: 'Learn Vue' }
+        { id: id++, text: 'HTML öğren' },
+        { id: id++, text: 'JavaScript öğren' },
+        { id: id++, text: 'Vue öğren' }
       ]
     }
   },

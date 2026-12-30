@@ -11,7 +11,7 @@ Vue Tek Dosyalı Bileşenleri (Single-File Component, yani `*.vue` dosyaları, k
 export default {
   data() {
     return {
-      greeting: 'Hello World!'
+      greeting: 'Merhaba Dünya!'
     }
   }
 }
@@ -36,7 +36,7 @@ export default {
 ```vue
 <script setup>
 import { ref } from 'vue'
-const greeting = ref('Hello World!')
+const greeting = ref('Merhaba Dünya!')
 </script>
 
 <template>

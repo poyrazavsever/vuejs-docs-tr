@@ -90,10 +90,10 @@ Elementin [innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/i
 
   ```vue-html
   <div v-if="Math.random() > 0.5">
-    Now you see me
+    Şimdi beni görüyorsun
   </div>
   <div v-else>
-    Now you don't
+    Şimdi görmüyorsun
   </div>
   ```
 
@@ -210,7 +210,7 @@ Elemente bir olay dinleyicisi ekler.
   <button v-on:[event]="doThis"></button>
 
   <!-- satır içi deyim -->
-  <button v-on:click="doThat('hello', $event)"></button>
+  <button v-on:click="doThat('merhaba', $event)"></button>
 
   <!-- kısa yazım -->
   <button @click="doThis"></button>
@@ -390,15 +390,15 @@ Bir form girdisi elementinde veya bileşende çift yönlü bağlama (two-way bin
   <!-- İsimli slot'lar -->
   <BaseLayout>
     <template v-slot:header>
-      Header content
+      Üst bilgi içeriği
     </template>
 
     <template v-slot:default>
-      Default slot content
+      Varsayılan slot içeriği
     </template>
 
     <template v-slot:footer>
-      Footer content
+      Alt bilgi içeriği
     </template>
   </BaseLayout>
 
@@ -413,7 +413,7 @@ Bir form girdisi elementinde veya bileşende çift yönlü bağlama (two-way bin
 
   <!-- Yapı bozumuyla prop alan varsayılan slot -->
   <Mouse v-slot="{ x, y }">
-    Mouse position: {{ x }}, {{ y }}
+    Fare konumu: {{ x }}, {{ y }}
   </Mouse>
   ```
 
@@ -433,7 +433,7 @@ Bu elementin ve tüm alt elementlerinin derlenmesini atlar.
 - **Örnek**
 
   ```vue-html
-  <span v-pre>{{ this will not be compiled }}</span>
+  <span v-pre>{{ bu derlenmeyecek }}</span>
   ```
 
 ## v-once {#v-once}
@@ -448,10 +448,10 @@ Elementi ve bileşeni yalnızca bir kez render eder, sonraki güncellemeleri atl
 
   ```vue-html
   <!-- tek element -->
-  <span v-once>This will never change: {{msg}}</span>
+  <span v-once>Bu hiç değişmeyecek: {{msg}}</span>
   <!-- alt elementleri olan element -->
   <div v-once>
-    <h1>Comment</h1>
+    <h1>Yorum</h1>
     <p>{{msg}}</p>
   </div>
   <!-- bileşen -->
@@ -494,8 +494,8 @@ Elementi ve bileşeni yalnızca bir kez render eder, sonraki güncellemeleri atl
 
   ```vue-html
   <div v-for="item in list" :key="item.id" v-memo="[item.id === selected]">
-    <p>ID: {{ item.id }} - selected: {{ item.id === selected }}</p>
-    <p>...more child nodes</p>
+    <p>ID: {{ item.id }} - seçili: {{ item.id === selected }}</p>
+    <p>...diğer alt düğümler</p>
   </div>
   ```
 

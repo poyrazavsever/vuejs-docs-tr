@@ -51,14 +51,14 @@ const currentView = computed(() => {
 </script>
 
 <template>
-  <a href="#/">Home</a> |
-  <a href="#/about">About</a> |
-  <a href="#/non-existent-path">Broken Link</a>
+  <a href="#/">Ana Sayfa</a> |
+  <a href="#/about">Hakkında</a> |
+  <a href="#/non-existent-path">Kırık Link</a>
   <component :is="currentView" />
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNptUk1vgkAQ/SsTegAThZp4MmhikzY9mKanXkoPWxjLRpgly6JN1P/eWb5Eywlm572ZN2/m5GyKwj9U6CydsIy1LAyUaKpiHZHMC6UNnEDjbgqxyovKYAIX2GmVg8sktwe9qhzbdz+wga15TW++VWX6fB3dAt6UeVEVJT2me2hhEcWKSgOamVjCCk4RAbiBu6xbT5tI2ML8VDeI6HLlxZXWSOZdmJTJPJB3lJSoo5+pWBipyE9FmU4soU2IJHk+MGUrS4OE2nMtIk4F/aA7BW8Cq3WjYlDbP4isQu4wVp0F1Q1uFH1IPDK+c9cb1NW8B03tyJ//uvhlJmP05hM4n60TX/bb2db0CoNmpbxMDgzmRSYMcgQQCkjZhlXkPASRs7YmhoFYw/k+WXvKiNrTcQgpmuFv7ZOZFSyQ4U9a7ZFgK2lvSTXFDqmIQbCUJTMHFkQOBAwKg16kM3W6O7K3eSs+nbeK+eee1V/XKK0dY4Q3vLhR6uJxMUK8/AFKaB6k)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1UsGq2zAQ/JVFPdiBPLuBdwq2IIeWB32UQqGXqgc9e1OLxCsjr5KWJB+Vf8iHFdmJ6zTuyax2ZnZnvAexappk51EsRdYWzjQMLbJvpCJTN9YxHMDheg6FrRvPWMIJ1s7WEO08RgPoxdZ4fU/SUCR37dWb9Tz0u+oe8NnyR+upHDC3hytMUWGpZXDWM7aQw0ERQJRGy270vK90EI6W/ThFp7+8wjuHxF80V5AHQ/HeUGn3ydYWmo2lpNJtNQuEa0OX5YcdEr+alpHQxVFAFJWmnxjNIZ5BLvstRtrJTm89Qg5T6opOs4eNvhncQz6kG490HbJ3dLX8/WFK0m5NgfFiBsdjSOJH+N5i62dlaf9LZRibMdbNVjPKIJ5pqByucyXepUrIFWn4qn+vdZZqCcd/EV2wSsgXvdlczlT+B0aWnvBXFxg/NZorJeSny9ldzht4NbQJrI4T7FpCYliaNldiFIYSkMqw+rCumIvbRYUrvbdRLca7V4sH6nBsk9yRoQnu+Agn6c/vnyeIpz9FWyfj)
 
 </div>
 
@@ -95,13 +95,13 @@ export default {
 </script>
 
 <template>
-  <a href="#/">Home</a> |
-  <a href="#/about">About</a> |
-  <a href="#/non-existent-path">Broken Link</a>
+  <a href="#/">Ana Sayfa</a> |
+  <a href="#/about">Hakkında</a> |
+  <a href="#/non-existent-path">Kırık Link</a>
   <component :is="currentView" />
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNptUstO6zAQ/ZVR7iKtVJKLxCpKK3Gli1ggxIoNZmGSKbFoxpEzoUi0/87YeVBKNonHPmfOmcdndN00yXuHURblbeFMwxtFpm6sY7i1NcLW2RriJPWBB8bT8/WL7Xh6D9FPwL3lG9tROWHGiwGmqLDUMjhhYgtr+FQEEKdxFqRXfaR9YrkKAoqOnocfQaDEre523PNKzXqx7M8ADrlzNEYAReccEj9orjLYGyrtPtnZQrOxlFS6rXqgZJdPUC5s3YivMhuTDCkeDe6/dSalvognrkybnIgl7c4UuLhcwuHgS3v2/7EPvzRruRXJ7/SDU12W/98l451pGQndIvaWi0rTK8YrEPx64ymKFQOce5DOzlfs4cdlkA+NzdNpBSRgrJudZpQIINdQOdyuVfQnVdHGzydP9QYO549hXIII45qHkKUL/Ail8EUjBgX+z9k3JLgz9OZJgeInYElAkJlWmCcDUBGkAsrTyWS0isYV9bv803x1OTiWwzlrWtxZ2lDGDO90mWepV3+vZojHL3QQKQE=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1UkFu2zAQ/MqCPcgGHKkGchIkAT60CNCgKFCgl7IHRlxXhK2lQC3jFLEe5T/4YQUlS1ES50StOLMzw91nsWma+NGjSEXWls40XEgydWMdw52tEbbO1hDFSSgCMJquNw/W83TfV68B3y1/tZ70hBl/XGCSSkstg7OesYUcniUBREmU9tKroVKhcZQOcpK6wMOnXkDjVvk9DzytWC2WwzeAQ/aOxgqg9M4h8Q/FVQoHQ9oe4r0tFRtLcaXaagB24eh65dLWjWfU6djk0uKXwcOLzqQ0hPjNlWnjmVjc7k2Ji/USjscQ7U84x3d4p1lbT4z6pf3FqdL6yyMS35uWkdAtomC5rBT9xWgFiyXkRaBIlgzw1gPkHyQO8G7Zy/cPmyXTCkjKGOtmrxiLAMgUVA63uRSfEimKDSn4qf5tVZaoAo5vEf3MpCju1G53PpH+AEaWbvCpz8Q3jeJKiuLb+eTOpx3cG9oFVs8Js7CExJCaNpdiNgopICmC9cmuWIlxWcNWv45Rrefeq/U76rTHV7mzQFe48/2+Sr/9fHuF2P0HM/kyQA==)
 
 </div>

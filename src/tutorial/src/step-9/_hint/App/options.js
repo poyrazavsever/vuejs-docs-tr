@@ -1,5 +1,5 @@
 export default {
   mounted() {
-    this.$refs.pElementRef.textContent = 'mounted!'
+    this.$refs.pElementRef.textContent = 'mount edildi!'
   }
 }

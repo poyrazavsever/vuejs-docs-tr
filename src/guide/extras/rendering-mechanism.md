@@ -18,7 +18,7 @@ Sanal DOM, belirli bir teknolojiden çok bir kalıp olduğu için standart kabul
 const vnode = {
   type: 'div',
   props: {
-    id: 'hello'
+    id: 'merhaba'
   },
   children: [
     /* diğer sanal düğümler */

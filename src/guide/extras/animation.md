@@ -51,8 +51,8 @@ export default {
 
 ```vue-html
 <div :class="{ shake: disabled }">
-  <button @click="warnDisabled">Click me</button>
-  <span v-if="disabled">This feature is disabled!</span>
+  <button @click="warnDisabled">Bana tıkla</button>
+  <span v-if="disabled">Bu özellik devre dışı!</span>
 </div>
 ```
 
@@ -128,7 +128,7 @@ export default {
   :style="{ backgroundColor: `hsl(${x}, 80%, 50%)` }"
   class="movearea"
 >
-  <p>Move your mouse across this div...</p>
+  <p>Farenizi bu div üzerinde gezdirin...</p>
   <p>x: {{ x }}</p>
 </div>
 ```
@@ -168,7 +168,7 @@ watch(number, (n) => {
 ```
 
 ```vue-html
-Type a number: <input v-model.number="number" />
+Bir sayı yazın: <input v-model.number="number" />
 <p>{{ tweened.number.toFixed(0) }}</p>
 ```
 
@@ -196,7 +196,7 @@ export default {
 ```
 
 ```vue-html
-Type a number: <input v-model.number="number" />
+Bir sayı yazın: <input v-model.number="number" />
 <p>{{ tweened.toFixed(0) }}</p>
 ```
 
@@ -206,11 +206,11 @@ Type a number: <input v-model.number="number" />
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpNUstygzAM/BWNLyEzBDKd6YWSdHrpsacefSGgJG7xY7BImhL+vTKv9ILllXYlr+jEm3PJpUWRidyXjXIEHql1e2mUdrYh6KDBY8yfoiR1wRiuBZVn6OHYWA0r5q6W2pMv3ISHkBPSlNZ4AtPqAzawC2LRdj3DdEU0WA34qB910sBUnsFWmp6LpRmaRo9UHMLIrGG3h4EBQ/OEbDRpxjx51TYFKWtYKHmOF9WP4Qzs+x22EDoA9NLwmaejC/x+vhBqVxeEfAPIK3WBsi6830lRobZSDDjA580hFIt8roxrCS4bbSuskxFmzhhIAenEy92id1CnzZzfd91szETmZ72rH6zYOej7PA3rYXrKE3GUp//m5KunWx3C5CE6enS0hjZXVKczZXCwdfWyoF79YgZPqBliJ9iGSUTEYlzuRrO9X94a/lUGNTklvBTZvAMpwhYCIMWZyPksTVvjvk9JaXUacq9sSlujFJPnvej/AElH3FQ=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpNkcFuozAQhl9l5EtAIoAq9eISVruHPfYJ5uLAJPEuHlvYkKaUh+o79MFWBpLuyaN/PN8/+mcSP53Lx4GEFJVveu0CeAqDq5G1cbYPMEFPpwx6Uk3QI2VwVaG5wAyn3hrYjQPtHn/PXrlNj+UOGbmx7APwYI7UwyHCkjK9y+FKxNQu+spPJmTYvksokec0UhbT5LuVxTLhFA41LBOwmOfBJhszgwnaoVdBW5ZQ5s/Zg/q6vHH64wNKiA4AM3KKXBVrCnU0rQIZ16lAdfxQtXqEplPeH1C0ZCyKenX+pXvw6vb1CTf1/vXJEirNbggw7o1tqctX4wOKtUABxTZauQfyqM/7e7+epns223Ae7G/9Rm1SpjDPVeHWnYpWj3Vc+79VkSsfbl0s82/oGtPJcthfSZ8vQcLRdu3LQ/X6nSQ8kXlBnpckNojIxHrfvVEu/+MtCykWGm4Nj0Lez4AiHiIKKC4hOC+LYmD395w31hSx98PYdugIxRb7LOZ/ttje3g==)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpNUctugzAQ/JWVLyESj6hSL5Sm6qXHnnr0xYENuAXbwus8Svj3GlxIJEvendHMvgb2bkx6cshyVtiyl4b2XMnO6J6gtsLAsdcdbKZwwxVXeJmpCo/CtQQDVwCVIBFtQwzQI7leLRmAct0B+xx28YLQGVFh5aGAjNM3zvRZUNnkizhII7V6w9xTSjqiRtoYBqhcL0hq5c3S5/hu/blKbzfYwbh9LMWVf0W2zusTws60gnDK6OtqEMTaeSGVcQSnpNMVtmmAXzkLAWeQzarCQNkKaz1zkHWysPthWNryjX/IC1bRbgvjWGTG64rssbQqLF3bKUzvHmH6o1aUnFHWDeVw0G31sqJW/mIOT9h5KEw2m7CYhUsmnV/at9XKX3n24v+E5WxdNmfTbieAs4bI2DzLnDI/dVrqLpu4Nz+/a5GzZYls/AM3dcFx)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpNUctuwjAQ/JWVLw0SeahSLyZQtYce+wW+GGKC23htxWteIR/FP/BhlZMGOHl3RjM7u+7Yh3PZPijGWek3rXa0EqiNsy1B7aWDbWsNvMTyRaBAdRyoSm1laAg6gQCVJJnMxhqgVRRanDoADGatWg7FfELooBSqikMxIn18+oE+SNrs+CQepQnOHm4xSEY2oZ32c+igCq0kbZFDkb3NH9bfd+nlAgX0s+dRAnuBZX7fV2BJyrhGkoodfeoWvDzdrnCS59sVOZQaXSDYp8ZWqsnGYEvBxkIwyAdh6WDTSO+Xgq11nU7squumZBnZL31UVVLMoO/L3K1ikufpWHo6NbHMHh7jAbYWKT0oXe+Iw9o21eKOen1WHF6VWUzLDSZszsbPTI102Y+3yDgbvMQ/4QW731uweN4ICLYjcp7neUD3W2cba/LIvRtbhUYJNt2R9X8xgMP7)
 
 </div>

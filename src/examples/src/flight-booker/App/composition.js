@@ -17,8 +17,8 @@ export default {
     function book() {
       alert(
         isReturn.value
-          ? `You have booked a return flight leaving on ${departureDate.value} and returning on ${returnDate.value}.`
-          : `You have booked a one-way flight leaving on ${departureDate.value}.`
+          ? `Gidiş dönüş biletiniz ayrıldı. Gidiş: ${departureDate.value}, dönüş: ${returnDate.value}.`
+          : `Tek yön biletiniz ayrıldı. Gidiş: ${departureDate.value}.`
       )
     }
 

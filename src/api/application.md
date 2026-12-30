@@ -247,7 +247,7 @@ Uygulamadaki tüm alt bileşenlerin inject edebileceği bir değer sağlar.
 
   const app = createApp(/* ... */)
 
-  app.provide('message', 'hello')
+  app.provide('message', 'merhaba')
   ```
 
   Uygulamadaki bir bileşenin içinde:
@@ -259,7 +259,7 @@ Uygulamadaki tüm alt bileşenlerin inject edebileceği bir değer sağlar.
 
   export default {
     setup() {
-      console.log(inject('message')) // 'hello'
+      console.log(inject('message')) // 'merhaba'
     }
   }
   ```
@@ -271,7 +271,7 @@ Uygulamadaki tüm alt bileşenlerin inject edebileceği bir değer sağlar.
   export default {
     inject: ['message'],
     created() {
-      console.log(this.message) // 'hello'
+      console.log(this.message) // 'merhaba'
     }
   }
   ```
@@ -336,7 +336,7 @@ Uygulamayı oluşturmak için kullanılan Vue sürümünü verir. [Plugin'lerde]
     install(app) {
       const version = Number(app.version.split('.')[0])
       if (version < 3) {
-        console.warn('This plugin requires Vue 3')
+        console.warn('Bu eklenti Vue 3 gerektirir')
       }
     }
   }
@@ -564,7 +564,7 @@ Uygulamadaki tüm bileşen örneklerinden erişilebilen global özellikleri kayd
 - **Kullanım**
 
   ```js
-  app.config.globalProperties.msg = 'hello'
+  app.config.globalProperties.msg = 'merhaba'
   ```
 
   Böylece `msg` özelliğini uygulamadaki tüm bileşenlerin şablonlarında kullanabilir ve her bileşen örneğinde `this` üzerinden bu özelliğe erişebilirsiniz:
@@ -572,7 +572,7 @@ Uygulamadaki tüm bileşen örneklerinden erişilebilen global özellikleri kayd
   ```js
   export default {
     mounted() {
-      console.log(this.msg) // 'hello'
+      console.log(this.msg) // 'merhaba'
     }
   }
   ```

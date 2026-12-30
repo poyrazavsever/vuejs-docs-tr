@@ -40,7 +40,7 @@ const vHighlight = {
 </script>
 
 <template>
-  <p v-highlight>This sentence is important!</p>
+  <p v-highlight>Bu cümle önemli!</p>
 </template>
 ```
 
@@ -62,7 +62,7 @@ export default {
 ```
 
 ```vue-html
-<p v-highlight>This sentence is important!</p>
+<p v-highlight>Bu cümle önemli!</p>
 ```
 
 </div>
@@ -257,13 +257,13 @@ app.directive('color', (el, binding) => {
 Yönergeniz birden fazla değere ihtiyaç duyuyorsa bir JavaScript nesne değişmezi (object literal) de verebilirsiniz. Yönergelerin geçerli herhangi bir JavaScript ifadesi alabileceğini unutmayın.
 
 ```vue-html
-<div v-demo="{ color: 'white', text: 'hello!' }"></div>
+<div v-demo="{ color: 'white', text: 'merhaba!' }"></div>
 ```
 
 ```js
 app.directive('demo', (el, binding) => {
   console.log(binding.value.color) // => "white"
-  console.log(binding.value.text) // => "hello!"
+  console.log(binding.value.text) // => "merhaba!"
 })
 ```
 
@@ -283,7 +283,7 @@ Bileşenlerde kullanılan özel yönergeler de aktarılan nitelikler (fallthroug
 <!-- MyComponent bileşeninin şablonu -->
 
 <div> <!-- v-demo yönergesi buraya uygulanır -->
-  <span>My component content</span>
+  <span>Bileşenimin içeriği</span>
 </div>
 ```
 

@@ -185,14 +185,14 @@ const props = defineProps({
 function renameTodo() {
   // Üst bileşenin tepkisel nesnesini prop üzerinden değiştirir
   // Yani alt bileşen, üst bileşene ait duruma erişip onu değiştirir.
-  props.todo.text = 'renamed by child'
+  props.todo.text = 'alt bileşen yeniden adlandırdı'
 }
 </script>
 
 <template>
   <span>
     {{ todo.text }}
-    <button @click="renameTodo">rename</button>
+    <button @click="renameTodo">yeniden adlandır</button>
   </span>
 </template>
 ```
@@ -232,14 +232,14 @@ const emit = defineEmits(['update:todo'])
 
 function renameTodo() {
   // Yeni bir nesne emit edin, güncelleme üst bileşenin sorumluluğundadır.
-  emit('update:todo', { ...props.todo, text: 'renamed by parent' })
+  emit('update:todo', { ...props.todo, text: 'üst bileşen yeniden adlandırdı' })
 }
 </script>
 
 <template>
   <span>
     {{ todo.text }}
-    <button @click="renameTodo">rename</button>
+    <button @click="renameTodo">yeniden adlandır</button>
   </span>
 </template>
 ```

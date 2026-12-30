@@ -55,7 +55,7 @@ Yapay zekâ yardımıyla yapılan çeviriler kabul edilir. Yazarı sizsiniz: her
 - **"Sadece", "kolayca", "basitçe" yazmayın.** O adımda zorlanan okuyucuyu kötü hissettirir.
 - **Anchor'ları koruyun.** `## Hesaplanan Özellikler {#computed-properties}` içindeki `{#...}` ve başlık sonundaki `\*` işaretleri aynen kalır.
 - **Link yollarını koruyun.** Yalnızca görünen metni çevirin.
-- **Kodu değiştirmeyin.** Yalnızca içindeki yorum satırlarını çevirin.
+- **Kodu değiştirmeyin.** Yalnızca yorum satırlarını çevirin. Ekrana yazılan metinler `translation/kod-metinleri.json` tablosundan gelir.
 
 Görseller ve ayrıntılar için [`translation/TR-CEVIRI-KURALLARI-VE-ISLEYIS.md`](../translation/TR-CEVIRI-KURALLARI-VE-ISLEYIS.md) dosyasına bakın.
 

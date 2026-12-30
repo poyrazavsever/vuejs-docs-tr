@@ -18,7 +18,7 @@ const awesome = ref(true)
 `v-if` yönergesi (directive), bir bloğu koşula bağlı olarak render eder. Vue, bloğu yalnızca yönergenin ifadesi doğru değerli (truthy) bir sonuç döndürdüğünde render eder.
 
 ```vue-html
-<h1 v-if="awesome">Vue is awesome!</h1>
+<h1 v-if="awesome">Vue harika!</h1>
 ```
 
 ## `v-else` {#v-else}
@@ -26,26 +26,26 @@ const awesome = ref(true)
 `v-if` için bir "else bloğu" belirtmek üzere `v-else` yönergesini kullanabilirsiniz:
 
 ```vue-html
-<button @click="awesome = !awesome">Toggle</button>
+<button @click="awesome = !awesome">Değiştir</button>
 
-<h1 v-if="awesome">Vue is awesome!</h1>
-<h1 v-else>Oh no 😢</h1>
+<h1 v-if="awesome">Vue harika!</h1>
+<h1 v-else>Olamaz 😢</h1>
 ```
 
 <div class="demo">
-  <button @click="awesome = !awesome">Toggle</button>
-  <h1 v-if="awesome">Vue is awesome!</h1>
-  <h1 v-else>Oh no 😢</h1>
+  <button @click="awesome = !awesome">Değiştir</button>
+  <h1 v-if="awesome">Vue harika!</h1>
+  <h1 v-else>Olamaz 😢</h1>
 </div>
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpFjkEOgjAQRa8ydIMulLA1hegJ3LnqBskAjdA27RQXhHu4M/GEHsEiKLv5mfdf/sBOxux7j+zAuCutNAQOyZtcKNkZbQkGsFjBCJXVHcQBjYUSqtTKERR3dLpDyCZmQ9bjViiezKKgCIGwM21BGBIAv3oireBYtrK8ZYKtgmg5BctJ13WLPJnhr0YQb1Lod7JaS4G8eATpfjMinjTphC8wtg7zcwNKw/v5eC1fnvwnsfEDwaha7w==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpFjjsOwjAQRK+yuAEKiNIiY8EJ6Ki2MdGGWPgnex0kUO5Bh8QJOQLiI9KNNG+e5iq2MS77QmIlZG6SiQyZuESF3rgYEsMVErUwQJuCg2lfaIoefRN8ZtBnysERrN/MjFOhOXpZfUXqzUkmF61mUugB5KEwBw+bxprmtEYxCia/iEJxOB4tyeoLfzTIsquhX5h2HKFQ+0LQ6WROeiKrrlYjSDaT2lnt9AWe99vjV8vq/0cML7byWiI=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpFjj0OwjAMha9iMsEAFWuVVnACNqYsoXV/RJpEqVOQqt6DDYkTcgRSWoplWX7y56fXs6O1u84jixlvM1dbSoXGuzWOIMdCekXQCw2QS5LrzbQLckje6VEJglDyhq1pMAZyHidkGG9hhObRYh0EYWOVJAwKgF88kdFwyFSdXRPBZidIYDWvgqVkylIhjyb4ayOIV3votnXxfwrk2SPU7S/PikfVfsRnGFWL6akCbeD9fLzmK4+WSGz4AA5dYQY=)
+[Playground'da Deneyin](https://play.vuejs.org/#eNpFjjEOwjAMRa/iZoIBKlYUIjgBG5MX0xpaNU2j1AEE6j3YkDghR0ClFd2+9d9/8kPtvF9eIqu10m0WSi8GHd98EwRyPlG0Ag90ADkJzeZDRgksMbj+QgEAoCu3Tc1rkBB5QLq+69B16HT6V6PTwrW3JGx6Th+jSONgm9kyqzaoRhNsIBkjKiPN+WxZpwP806DoYgWXRXmaRqjMITIUFMqKEp0WKzOBbFs2e0s13eHzer7HWqf/f1T3BfFTYDk=)
 
 </div>
 
@@ -78,9 +78,9 @@ const awesome = ref(true)
 
 ```vue-html
 <template v-if="ok">
-  <h1>Title</h1>
-  <p>Paragraph 1</p>
-  <p>Paragraph 2</p>
+  <h1>Başlık</h1>
+  <p>1. Paragraf</p>
+  <p>2. Paragraf</p>
 </template>
 ```
 
@@ -91,7 +91,7 @@ const awesome = ref(true)
 Bir elementi koşula bağlı olarak göstermek için bir diğer seçenek `v-show` yönergesidir. `v-show`, büyük ölçüde `v-if` gibi kullanılır:
 
 ```vue-html
-<h1 v-show="ok">Hello!</h1>
+<h1 v-show="ok">Merhaba!</h1>
 ```
 
 Aralarındaki fark, `v-show` kullanılan elementin her zaman render edilmesi ve DOM'da kalmasıdır. `v-show`, elementi gösterip gizlemek için yalnızca elementin `display` CSS özelliğini değiştirir.

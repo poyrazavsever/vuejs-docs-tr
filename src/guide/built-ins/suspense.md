@@ -18,10 +18,10 @@ outline: deep
 <Suspense>
 └─ <Dashboard>
    ├─ <Profile>
-   │  └─ <FriendStatus> (component with async setup())
+   │  └─ <FriendStatus> (async setup() kullanan bileşen)
    └─ <Content>
-      ├─ <ActivityFeed> (async component)
-      └─ <Stats> (async component)
+      ├─ <ActivityFeed> (asenkron bileşen)
+      └─ <Stats> (asenkron bileşen)
 ```
 
 Bu ağaçta iç içe yer alan birden fazla bileşenin render edilebilmesi için önce bir asenkron kaynağın hazır olması gerekir. `<Suspense>` kullanılmadığında her bileşen yükleme sırasında, bir hata oluştuğunda ve yükleme tamamlandığında kendi durumunu yönetmek zorunda kalır. En kötü durumda sayfada üç ayrı yükleme göstergesinin döndüğünü ve içeriklerin farklı zamanlarda belirdiğini görebiliriz.
@@ -80,7 +80,7 @@ Asenkron bileşenin seçeneklerinde `suspensible: false` belirterek `Suspense` d
 
   <!-- #fallback slot'u üzerinden yükleme durumu -->
   <template #fallback>
-    Loading...
+    Yükleniyor...
   </template>
 </Suspense>
 ```
@@ -122,7 +122,7 @@ Aşağıdaki örnek, hepsinin beklendiği gibi davranması için bu bileşenleri
 
           <!-- yükleme durumu -->
           <template #fallback>
-            Loading...
+            Yükleniyor...
           </template>
         </Suspense>
       </KeepAlive>

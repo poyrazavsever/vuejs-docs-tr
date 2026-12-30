@@ -13,7 +13,7 @@ Bu söz dizimini etkinleştirmek için `<script>` bloğuna `setup` niteliğini e
 
 ```vue
 <script setup>
-console.log('hello script setup')
+console.log('merhaba script setup')
 </script>
 ```
 
@@ -26,7 +26,7 @@ Vue bu bloğun içindeki kodu bileşenin `setup()` fonksiyonunun gövdesi olarak
 ```vue
 <script setup>
 // değişken
-const msg = 'Hello!'
+const msg = 'Merhaba!'
 
 // fonksiyonlar
 function log() {
@@ -47,7 +47,7 @@ import { capitalize } from './helpers'
 </script>
 
 <template>
-  <div>{{ capitalize('hello') }}</div>
+  <div>{{ capitalize('merhaba') }}</div>
 </template>
 ```
 
@@ -122,7 +122,7 @@ import * as Form from './form-components'
 
 <template>
   <Form.Input>
-    <Form.Label>label</Form.Label>
+    <Form.Label>etiket</Form.Label>
   </Form.Input>
 </template>
 ```
@@ -140,7 +140,7 @@ const vMyDirective = {
 }
 </script>
 <template>
-  <h1 v-my-directive>This is a Heading</h1>
+  <h1 v-my-directive>Bu bir Başlık</h1>
 </template>
 ```
 
@@ -242,7 +242,7 @@ interface Props {
   labels?: string[]
 }
 
-const { msg = 'hello', labels = ['one', 'two'] } = defineProps<Props>()
+const { msg = 'merhaba', labels = ['one', 'two'] } = defineProps<Props>()
 ```
 
 ### Tür bildirimi kullanırken varsayılan prop değerleri <sup class="vt-badge ts" /> {#default-props-values-when-using-type-declaration}
@@ -256,7 +256,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  msg: 'hello',
+  msg: 'merhaba',
   labels: () => ['one', 'two']
 })
 ```
@@ -282,7 +282,7 @@ const model = defineModel()
 const model = defineModel({ type: String })
 
 // değiştirildiğinde "update:modelValue" emit eder
-model.value = 'hello'
+model.value = 'merhaba'
 
 // "count" prop'unu bildirir, üst bileşen v-model:count ile kullanır
 const count = defineModel('count')

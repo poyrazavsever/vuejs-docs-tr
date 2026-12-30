@@ -21,9 +21,9 @@ export default {
       author: {
         name: 'John Doe',
         books: [
-          'Vue 2 - Advanced Guide',
-          'Vue 3 - Basic Guide',
-          'Vue 4 - The Mystery'
+          'Vue 2 - İleri Düzey Rehber',
+          'Vue 3 - Temel Rehber',
+          'Vue 4 - Gizem'
         ]
       }
     }
@@ -38,9 +38,9 @@ export default {
 const author = reactive({
   name: 'John Doe',
   books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
+    'Vue 2 - İleri Düzey Rehber',
+    'Vue 3 - Temel Rehber',
+    'Vue 4 - Gizem'
   ]
 })
 ```
@@ -50,8 +50,8 @@ const author = reactive({
 `author` nesnesindeki yazarın daha önce kitap yayımlayıp yayımlamadığına göre farklı mesajlar göstermek istiyoruz:
 
 ```vue-html
-<p>Has published books:</p>
-<span>{{ author.books.length > 0 ? 'Yes' : 'No' }}</span>
+<p>Yayımlanmış kitabı var mı:</p>
+<span>{{ author.books.length > 0 ? 'Evet' : 'Hayır' }}</span>
 ```
 
 Şablon bu hâliyle biraz kalabalıklaşmaya başlar. `author.books` değerine bağlı bir hesaplama yaptığını anlamak için bir an durup bakmamız gerekir. Daha da önemlisi, bu hesaplamaya şablonda birden fazla yerde ihtiyaç duyarsak muhtemelen aynı ifadeyi tekrar yazmak istemeyiz.
@@ -67,9 +67,9 @@ export default {
       author: {
         name: 'John Doe',
         books: [
-          'Vue 2 - Advanced Guide',
-          'Vue 3 - Basic Guide',
-          'Vue 4 - The Mystery'
+          'Vue 2 - İleri Düzey Rehber',
+          'Vue 3 - Temel Rehber',
+          'Vue 4 - Gizem'
         ]
       }
     }
@@ -78,18 +78,18 @@ export default {
     // hesaplanan özelliğin getter'ı
     publishedBooksMessage() {
       // `this`, bileşen örneğini ifade eder
-      return this.author.books.length > 0 ? 'Yes' : 'No'
+      return this.author.books.length > 0 ? 'Evet' : 'Hayır'
     }
   }
 }
 ```
 
 ```vue-html
-<p>Has published books:</p>
+<p>Yayımlanmış kitabı var mı:</p>
 <span>{{ publishedBooksMessage }}</span>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqFkN1KxDAQhV/l0JsqaFfUq1IquwiKsF6JINaLbDNui20S8rO4lL676c82eCFCIDOZMzkzXxetlUoOjqI0ykypa2XzQtC3ktqC0ydzjUVXCIAzy87OpxjQZJ0WpwxgzlZSp+EBEKylFPGTrATuJcUXobST8sukeA8vQPzqCNe4xJofmCiJ48HV/FfbLLrxog0zdfmn4tYrXirC9mgs6WMcBB+nsJ+C8erHH0rZKmeJL0sot2tqUxHfDONuyRi2p4BggWCr2iQTgGTcLGlI7G2FHFe4Q/xGJoYn8SznQSbTQviTrRboPrHUqoZZ8hmQqfyRmTDFTC1bqalsFBN5183o/3NG33uvoWUwXYyi/gdTEpwK)
+[Playground'da Deneyin](https://play.vuejs.org/#eNqVUEFKxEAQ/EqRyyi4iainECLKiiJ4ERHEeJhs2k3YzGSYmSzuhrzFL5i7N+O/JImb7MWDp67urqKrq3IulHLXJTm+E5iFzpQNI0lvqtAWCb3yMreoIgkk3PKDwwEDmmyp5a4DeGnTQvvTAJBckA92W6QS84LY0bSKi2JlfDxPE4A9loQTzNB+5KQzzL8+t7TBPaUx6X3xL/UUMzyQoPxvyhlmuM62JNi0etnBegB9qXvtohCqtJSMX6gyzjOTUnLZ+b0jY/iSpgzGFGyaGXdIwO1fc3OSS5sixDHOwa7WZBl8sBu+aRvN9i9Hso5k4I3RRzKwJFTOLYUdIVDhU6cSOZeibb7fscosj9sGa64h2sYPPDUwjeIyrCr8wwnqOvB6XWdiPOzUP/BBqrs=)
 
 Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık.
 
@@ -110,25 +110,25 @@ import { reactive, computed } from 'vue'
 const author = reactive({
   name: 'John Doe',
   books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
+    'Vue 2 - İleri Düzey Rehber',
+    'Vue 3 - Temel Rehber',
+    'Vue 4 - Gizem'
   ]
 })
 
 // hesaplanan ref
 const publishedBooksMessage = computed(() => {
-  return author.books.length > 0 ? 'Yes' : 'No'
+  return author.books.length > 0 ? 'Evet' : 'Hayır'
 })
 </script>
 
 <template>
-  <p>Has published books:</p>
+  <p>Yayımlanmış kitabı var mı:</p>
   <span>{{ publishedBooksMessage }}</span>
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp1kE9Lw0AQxb/KI5dtoTainkoaaREUoZ5EEONhm0ybYLO77J9CCfnuzta0vdjbzr6Zeb95XbIwZroPlMySzJW2MR6OfDB5oZrWaOvRwZIsfbOnCUrdmuCpQo+N1S0ET4pCFarUynnI4GttMT9PjLpCAUq2NIN41bXCkyYxiZ9rrX/cDF/xDYiPQLjDDRbVXqqSHZ5DUw2tg3zP8lK6pvxHe2DtvSasDs6TPTAT8F2ofhzh0hTygm5pc+I1Yb1rXE3VMsKsyDm5JcY/9Y5GY8xzHI+wnIpVw4nTI/10R2rra+S4xSPEJzkBvvNNs310ztK/RDlLLjy1Zic9cQVkJn+R7gIwxJGlMXiWnZEq77orhH3Pq2NH9DjvTfpfSBSbmA==)
+[Playground'da Deneyin](https://play.vuejs.org/#eNp1kM9Kw0AQxl/lI5dtwTainkIaUSqK4EVEEONh006b0OwfdjeBNuRZfAVz92Z8L9mm9qS34ZtvZn7fNMGV1tO6oiAKYrswhXaw5CqdpLIQWhmHBob4whU1nWChhK4cLdFiZZQAqytiqUzlQknrwCuXK4PZcWLUpBKQXFAEdq9yibkiduLFTKmNjfDqa4A9V4QzTNB/lGQKzL8+d7TFI+UZmWHgYDrHBE8kqPyreYEJbosdCebFt1S2Y08XhsjJcl1yySWywsDQ6hdaV1lZ2JyW157ogazla8LsmHU0GmOWYJ/EkKuMPOSc7iNMS5JrlyPBKS7BbmpyDBHYHd/2nWEDQhwOv008TexI6JI7SvzKWCcv3ipKLkXffb9jUzie9R1qbiD6LopDPTit5jJpmn+I2zYO9w5/7ngiaH8AQ5qpMA==)
 
 Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık. `computed()` fonksiyonu argüman olarak bir [getter fonksiyonu](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) bekler ve bir **hesaplanan ref** (computed ref) döndürür. Normal ref'lerde olduğu gibi hesaplanan sonuca `publishedBooksMessage.value` ile erişebilirsiniz. Hesaplanan ref'ler de şablonlarda otomatik olarak açılır. Böylece şablon ifadelerinde bu ref'lere `.value` eklemeden erişebilirsiniz.
 
@@ -152,7 +152,7 @@ Ayrıca [`computed()`'a Tür Verme](/guide/typescript/composition-api#typing-com
 // bileşen içinde
 methods: {
   calculateBooksMessage() {
-    return this.author.books.length > 0 ? 'Yes' : 'No'
+    return this.author.books.length > 0 ? 'Evet' : 'Hayır'
   }
 }
 ```
@@ -164,7 +164,7 @@ methods: {
 ```js
 // bileşen içinde
 function calculateBooksMessage() {
-  return author.books.length > 0 ? 'Yes' : 'No'
+  return author.books.length > 0 ? 'Evet' : 'Hayır'
 }
 ```
 

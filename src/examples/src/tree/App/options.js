@@ -1,22 +1,22 @@
 import TreeItem from './TreeItem.vue'
 
 const treeData = {
-  name: 'My Tree',
+  name: 'Ağacım',
   children: [
-    { name: 'hello' },
-    { name: 'wat' },
+    { name: 'merhaba' },
+    { name: 'nasıl' },
     {
-      name: 'child folder',
+      name: 'alt klasör',
       children: [
         {
-          name: 'child folder',
-          children: [{ name: 'hello' }, { name: 'wat' }]
+          name: 'alt klasör',
+          children: [{ name: 'merhaba' }, { name: 'nasıl' }]
         },
-        { name: 'hello' },
-        { name: 'wat' },
+        { name: 'merhaba' },
+        { name: 'nasıl' },
         {
-          name: 'child folder',
-          children: [{ name: 'hello' }, { name: 'wat' }]
+          name: 'alt klasör',
+          children: [{ name: 'merhaba' }, { name: 'nasıl' }]
         }
       ]
     }

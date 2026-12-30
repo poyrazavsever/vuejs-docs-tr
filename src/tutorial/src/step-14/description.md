@@ -6,7 +6,7 @@
 
 ```vue-html
 <ChildComp>
-  This is some slot content!
+  Bu bir slot içeriği!
 </ChildComp>
 ```
 
@@ -15,7 +15,7 @@
 
 ```vue-html
 <child-comp>
-  This is some slot content!
+  Bu bir slot içeriği!
 </child-comp>
 ```
 
@@ -43,7 +43,7 @@ Alt bileşen, `<slot>` elementini slot çıkış noktası (slot outlet) olarak k
 `<slot>` etiketleri arasına yazılanlar "yedek içerik" olarak kullanılır. Üst bileşen herhangi bir slot içeriği aktarmadığında bu içerik gösterilir:
 
 ```vue-html
-<slot>Fallback content</slot>
+<slot>Yedek içerik</slot>
 ```
 
 Şu anda `<ChildComp>` bileşenine herhangi bir slot içeriği aktarmıyoruz, bu yüzden yedek içeriği görmeniz gerekir. Üst bileşenin `msg` durumunu (state) kullanarak alt bileşene slot içeriği sağlayalım.

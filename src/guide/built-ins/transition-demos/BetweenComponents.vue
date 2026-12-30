@@ -1,8 +1,8 @@
 <script setup>
 import { h, ref } from 'vue'
 
-const CompA = () => h('div', 'Component A')
-const CompB = () => h('div', 'Component B')
+const CompA = () => h('div', 'A Bileşeni')
+const CompB = () => h('div', 'B Bileşeni')
 
 const activeComponent = ref(CompA)
 </script>

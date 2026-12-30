@@ -149,7 +149,7 @@ watchEffect(() => {
 Ayrıca prop'ların varsayılan değerlerini JavaScript'in kendi varsayılan değer söz dizimiyle tanımlayabilirsiniz. Bu, özellikle prop'ları tür tabanlı tanımlarken kullanışlıdır:
 
 ```ts
-const { foo = 'hello' } = defineProps<{ foo?: string }>()
+const { foo = 'merhaba' } = defineProps<{ foo?: string }>()
 ```
 
 Yapı bozumuyla alınan prop'ların IDE'nizde normal değişkenlerden görsel olarak daha kolay ayırt edilmesini isterseniz Vue'nun VSCode eklentisinde bu prop'lar için satır içi ipuçlarını (inlay hints) etkinleştiren bir ayar vardır.
@@ -216,7 +216,7 @@ export default {
 Teknik olarak prop'ları bir alt bileşene aktarırken de camelCase kullanabilirsiniz ([DOM içi şablonlar](/guide/essentials/component-basics#in-dom-template-parsing-caveats) hariç). Ancak yaygın kural, HTML nitelikleriyle uyumlu olması için her durumda kebab-case kullanmaktır:
 
 ```vue-html
-<MyComponent greeting-message="hello" />
+<MyComponent greeting-message="merhaba" />
 ```
 
 Mümkün olduğunda [bileşen etiketlerinde PascalCase](/guide/components/registration#component-name-casing) kullanırız. Bu, Vue bileşenlerini yerleşik elementlerden ayırarak şablonun okunabilirliğini artırır. Prop aktarırken camelCase kullanmanın ise o kadar pratik bir faydası yoktur. Bu nedenle her dilin kendi kurallarına uymayı tercih ederiz.
@@ -226,7 +226,7 @@ Mümkün olduğunda [bileşen etiketlerinde PascalCase](/guide/components/regist
 Şimdiye kadar prop'ların aşağıdaki gibi statik değerler olarak aktarıldığını gördünüz:
 
 ```vue-html
-<BlogPost title="My journey with Vue" />
+<BlogPost title="Vue ile yolculuğum" />
 ```
 
 Prop'ların `v-bind` veya kısa yazımı olan `:` ile dinamik olarak atandığını da gördünüz:
@@ -307,7 +307,7 @@ export default {
     return {
       post: {
         id: 1,
-        title: 'My Journey with Vue'
+        title: 'Vue ile Yolculuğum'
       }
     }
   }
@@ -320,7 +320,7 @@ export default {
 ```js
 const post = {
   id: 1,
-  title: 'My Journey with Vue'
+  title: 'Vue ile Yolculuğum'
 }
 ```
 
@@ -495,7 +495,7 @@ defineProps({
     // (factory function) döndürülmelidir. Bu fonksiyon, bileşenin
     // aldığı ham prop'ları argüman olarak alır.
     default(rawProps) {
-      return { message: 'hello' }
+      return { message: 'merhaba' }
     }
   },
   // Özel doğrulama fonksiyonu
@@ -512,7 +512,7 @@ defineProps({
     // Nesne veya dizi varsayılanından farklı olarak bu bir fabrika
     // fonksiyonu değil, varsayılan değer olarak kullanılacak fonksiyondur
     default() {
-      return 'Default function'
+      return 'Varsayılan fonksiyon'
     }
   }
 })
@@ -555,7 +555,7 @@ export default {
       // (factory function) döndürülmelidir. Bu fonksiyon, bileşenin
       // aldığı ham prop'ları argüman olarak alır.
       default(rawProps) {
-        return { message: 'hello' }
+        return { message: 'merhaba' }
       }
     },
     // Özel doğrulama fonksiyonu
@@ -572,7 +572,7 @@ export default {
       // Nesne veya dizi varsayılanından farklı olarak bu bir fabrika
       // fonksiyonu değil, varsayılan değer olarak kullanılacak fonksiyondur
       default() {
-        return 'Default function'
+        return 'Varsayılan fonksiyon'
       }
     }
   }

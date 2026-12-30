@@ -51,7 +51,7 @@ Bir [şablon ref'ini](/guide/essentials/template-refs) (template ref) belirtir.
 
   ```vue-html
   <!-- this.$refs.p olarak saklanır -->
-  <p ref="p">hello</p>
+  <p ref="p">merhaba</p>
   ```
 
   Composition API'de referans, aynı adla oluşturulan bir ref'te saklanır:
@@ -64,7 +64,7 @@ Bir [şablon ref'ini](/guide/essentials/template-refs) (template ref) belirtir.
   </script>
 
   <template>
-    <p ref="p">hello</p>
+    <p ref="p">merhaba</p>
   </template>
   ```
 
