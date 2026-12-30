@@ -112,6 +112,16 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 
 | İngilizce | Türkçe |
 | :--- | :--- |
+| API reference | API referansı |
+| Related (sayfa sonu) | İlgili Bağlantılar |
+| Try it in the Playground | Playground'da Deneyin |
+| Single-Page Application (SPA) | Tek Sayfalık Uygulama (SPA) |
+| Static Site Generation (SSG) | Statik Site Üretimi (SSG) |
+| test runner | test yürütücüsü |
+| lazy loading | tembel yükleme |
+| separation of concerns | sorumlulukların ayrılması |
+| type annotation / type guard | tür anotasyonu / tür koruyucusu |
+| inheritance | kalıtım |
 | typing X (başlık ve link) | X'e Tür Verme |
 | type augmentation | tür genişletme |
 | synchronous / asynchronous | senkron / asenkron |

@@ -111,7 +111,7 @@ const YASAK = [
 export function uyarilar(en, tr, liste) {
   const temizle = (x) =>
     ayir(x)
-      .metin.filter((y) => !/^(#|:::)/.test(y))
+      .metin.filter((y) => !/^\s*(#|:::)/.test(y))
       .join('\n')
       .replace(/`[^`\n]*`|\]\([^)]*\)|<[^>]*>|\{#[^}]*\}/g, ' ')
   const a = temizle(en)
