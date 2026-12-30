@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
 import {
   defineConfigWithTheme,
   type HeadConfig,
@@ -9,6 +10,7 @@ import type { Config as ThemeConfig } from '@vue/theme'
 import llmstxt from 'vitepress-plugin-llms'
 import baseConfig from '@vue/theme/config'
 import { headerPlugin } from './headerMdPlugin'
+import { search } from './search'
 // import { textAdPlugin } from './textAdMdPlugin'
 import {
   groupIconMdPlugin,
@@ -753,14 +755,8 @@ export default defineConfigWithTheme<ThemeConfig>({
       }
     ],
 
-    algolia: {
-      indexName: 'vuejs',
-      appId: 'ML0LEBN7FQ',
-      apiKey: '10e7a8b13e6aec4007343338ab134e05',
-      searchParameters: {
-        facetFilters: ['version:v3']
-      }
-    },
+    // @ts-ignore temanın tipinde yok, VitePress okuyor
+    search,
 
     carbonAds: {
       code: 'CEBDT27Y',
@@ -796,6 +792,23 @@ export default defineConfigWithTheme<ThemeConfig>({
   },
 
   vite: {
+    resolve: {
+      alias: [
+        {
+          // Temanın Algolia aramasını Türkçe yerel aramayla değiştir
+          find: /^.*\/VPNavBarSearch\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/components/LocalSearch.vue', import.meta.url)
+          )
+        },
+        {
+          // Doğrudan import edilince vue-tsc paketin kaynağını da denetliyor
+          find: '#VPLocalSearchBox',
+          replacement:
+            'vitepress/dist/client/theme-default/components/VPLocalSearchBox.vue'
+        }
+      ]
+    },
     define: {
       __VUE_OPTIONS_API__: false
     },
