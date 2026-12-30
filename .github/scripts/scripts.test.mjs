@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { karsilastir, oran } from './ceviri.mjs'
+import { karsilastir, oran, uyarilar } from './ceviri.mjs'
 import { read } from './pr-title.mjs'
 
 const title = (text) => read(text).title
@@ -37,4 +37,17 @@ test('bozulan anchor, link, işaret ve kod bloğunu bulur', () => {
   assert.equal(karsilastir(en, en.replace(' \\*', '')).length, 1)
   assert.equal(karsilastir(en, en.replace('/guide/x', '/rehber/x')).length, 1)
   assert.equal(karsilastir(en, en.replace('note\n```', 'note\n')).length, 1)
+})
+test('kodda yorum dışındaki değişikliği bulur', () => {
+  const kod = '```js\n// note\nconst a = 1\n```\n'
+  assert.deepEqual(karsilastir(kod, kod.replace('note', 'not')), [])
+  assert.equal(karsilastir(kod, kod.replace('const a', 'const b')).length, 1)
+})
+test('terimin ilk geçişte bir kez açıklanmasını ister', () => {
+  const liste = [['lifecycle', 'yaşam döngüsü']]
+  const asil = 'The lifecycle of a component.'
+  assert.equal(uyarilar(asil, 'Yaşam döngüsü böyledir.', liste).length, 1)
+  assert.equal(uyarilar(asil, 'Yaşam döngüsü (lifecycle) böyledir.', liste).length, 0)
+  assert.equal(uyarilar(asil, 'Yaşam döngüsü (lifecycle), döngü (lifecycle).', liste).length, 1)
+  assert.equal(uyarilar(asil, 'Bir direktif.', liste).length, 1)
 })

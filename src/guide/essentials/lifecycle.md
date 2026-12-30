@@ -1,10 +1,10 @@
-# Lifecycle Hooks {#lifecycle-hooks}
+# Yaşam Döngüsü Kancaları {#lifecycle-hooks}
 
-Each Vue component instance goes through a series of initialization steps when it's created - for example, it needs to set up data observation, compile the template, mount the instance to the DOM, and update the DOM when data changes. Along the way, it also runs functions called lifecycle hooks, giving users the opportunity to add their own code at specific stages.
+Her Vue bileşen örneği (instance) oluşturulurken bir dizi başlatma adımından geçer. Örneğin Vue'nun verileri izlemeye başlaması, şablonu derlemesi, örneği DOM'a mount etmesi ve veriler değiştiğinde DOM'u güncellemesi gerekir. Vue bu süreçte yaşam döngüsü kancası (lifecycle hook) adı verilen fonksiyonları da çalıştırır. Böylece belirli aşamalarda kendi kodunuzu ekleyebilirsiniz.
 
-## Registering Lifecycle Hooks {#registering-lifecycle-hooks}
+## Yaşam Döngüsü Kancalarını Kaydetme {#registering-lifecycle-hooks}
 
-For example, the <span class="composition-api">`onMounted`</span><span class="options-api">`mounted`</span> hook can be used to run code after the component has finished the initial rendering and created the DOM nodes:
+Örneğin bileşen ilk render işlemini tamamlayıp DOM düğümlerini oluşturduktan sonra kod çalıştırmak için <span class="composition-api">`onMounted`</span><span class="options-api">`mounted`</span> kancasını kullanabilirsiniz.
 
 <div class="composition-api">
 
@@ -31,40 +31,40 @@ export default {
 
 </div>
 
-There are also other hooks which will be called at different stages of the instance's lifecycle, with the most commonly used being <span class="composition-api">[`onMounted`](/api/composition-api-lifecycle#onmounted), [`onUpdated`](/api/composition-api-lifecycle#onupdated), and [`onUnmounted`](/api/composition-api-lifecycle#onunmounted).</span><span class="options-api">[`mounted`](/api/options-lifecycle#mounted), [`updated`](/api/options-lifecycle#updated), and [`unmounted`](/api/options-lifecycle#unmounted).</span>
+Bileşen örneğinin yaşam döngüsünün (lifecycle) farklı aşamalarında çağrılan başka kancalar da vardır. En sık kullanılanlar <span class="composition-api">[`onMounted`](/api/composition-api-lifecycle#onmounted), [`onUpdated`](/api/composition-api-lifecycle#onupdated) ve [`onUnmounted`](/api/composition-api-lifecycle#onunmounted) kancalarıdır.</span><span class="options-api">[`mounted`](/api/options-lifecycle#mounted), [`updated`](/api/options-lifecycle#updated) ve [`unmounted`](/api/options-lifecycle#unmounted) kancalarıdır.</span>
 
 <div class="options-api">
 
-All lifecycle hooks are called with their `this` context pointing to the current active instance invoking it. Note this means you should avoid using arrow functions when declaring lifecycle hooks, as you won't be able to access the component instance via `this` if you do so.
+Her yaşam döngüsü kancası çağrıldığında `this` bağlamı, kancayı çağıran etkin bileşen örneğini işaret eder. Bu nedenle yaşam döngüsü kancalarını tanımlarken ok fonksiyonu kullanmaktan kaçınmalısınız. Aksi halde bileşen örneğine `this` üzerinden erişemezsiniz.
 
 </div>
 
 <div class="composition-api">
 
-When calling `onMounted`, Vue automatically associates the registered callback function with the current active component instance. This requires these hooks to be registered **synchronously** during component setup. For example, do not do this:
+`onMounted` fonksiyonunu çağırdığınızda Vue, kaydettiğiniz callback fonksiyonunu o anda etkin olan bileşen örneğiyle otomatik olarak ilişkilendirir. Bu nedenle kancaları bileşenin kurulum aşamasında **senkron olarak** kaydetmeniz gerekir. Örneğin aşağıdaki gibi bir kod yazmayın.
 
 ```js
 setTimeout(() => {
   onMounted(() => {
-    // this won't work.
+    // Bu kod çalışmaz.
   })
 }, 100)
 ```
 
-Do note this doesn't mean that the call must be placed lexically inside `setup()` or `<script setup>`. `onMounted()` can be called in an external function as long as the call stack is synchronous and originates from within `setup()`.
+Ancak bu, çağrıyı doğrudan `setup()` veya `<script setup>` içine yazmanız gerektiği anlamına gelmez. Çağrı yığını (call stack) `setup()` içinde başladığı ve tüm çağrılar senkron olduğu sürece `onMounted()` fonksiyonunu dışarıda tanımladığınız bir fonksiyonun içinde de çağırabilirsiniz.
 
 </div>
 
-## Lifecycle Diagram {#lifecycle-diagram}
+## Yaşam Döngüsü Diyagramı {#lifecycle-diagram}
 
-Below is a diagram for the instance lifecycle. You don't need to fully understand everything going on right now, but as you learn and build more, it will be a useful reference.
+Aşağıdaki diyagram bir bileşen örneğinin yaşam döngüsünü gösterir. Şu anda diyagramdaki her şeyi tam olarak anlamanız gerekmez. Vue'yu daha iyi tanıyıp daha fazla uygulama geliştirdikçe bu diyagram başvurabileceğiniz yararlı bir kaynak olacaktır.
 
-![Diagram showing the full lifecycle of a Vue component, from creation to destruction, including all major lifecycle hooks and the internal processes like template compilation and mounting](./images/lifecycle.png)
+![Bir Vue bileşeninin oluşturulmasından yok edilmesine kadar tüm yaşam döngüsünü, başlıca yaşam döngüsü kancalarının tamamını ve şablonu derleme, bileşeni mount etme gibi dahili işlemleri gösteren diyagram](./images/lifecycle.png)
 
 <!-- https://www.figma.com/file/Xw3UeNMOralY6NV7gSjWdS/Vue-Lifecycle -->
 
-Consult the <span class="composition-api">[Lifecycle Hooks API reference](/api/composition-api-lifecycle)</span><span class="options-api">[Lifecycle Hooks API reference](/api/options-lifecycle)</span> for details on all lifecycle hooks and their respective use cases.
+Tüm yaşam döngüsü kancaları ve her birinin kullanım senaryoları hakkında ayrıntılı bilgi için <span class="composition-api">[Yaşam Döngüsü Kancaları API Referansı](/api/composition-api-lifecycle)</span><span class="options-api">[Yaşam Döngüsü Kancaları API Referansı](/api/options-lifecycle)</span> sayfasına bakın.
 
-And that's the end of Vue's _Essentials_. Congratulations! There's still more to learn, but first, we recommend taking a break to play with Vue yourself - build something fun, or check out some of the [Examples](/examples/) if you haven't already.
+Böylece Vue'nun _Temeller_ bölümünü tamamladınız. Tebrikler! Daha öğrenecek çok şey var ama önce rehbere ara verip Vue'yu kendi başınıza denemenizi öneririz. Eğlenceli bir şeyler geliştirin ya da henüz göz atmadıysanız [Örnekler](/examples/) sayfasındaki örneklerden birkaçını inceleyin.
 
-Once you feel comfortable with the knowledge you've just digested, move on with the guide to learn more about components in depth.
+Yeni öğrendiklerinizi iyice kavradığınızı hissettiğinizde bileşenleri daha derinlemesine öğrenmek için rehbere devam edin.

@@ -1,32 +1,138 @@
-# 📖 Vue.js Türkçe Terminoloji Sözlüğü (Glossary)
+# 📖 Terim Sözlüğü
 
-Bu sözlük, Vue.js dokümantasyon çevirilerinde dil birliğini ve teknik tutarlılığı sağlamak amacıyla oluşturulmuştur. Lütfen çeviri yaparken bu karşılıklara sadık kalın.
+Çevirideki terimlerin tek kaynağı bu dosyadır. Nasıl kullanılacakları [çeviri kurallarında](translation/TR-CEVIRI-KURALLARI-VE-ISLEYIS.md#2-terimler) yazar. `pnpm ceviri:kontrol <dosya>` ilk tabloyu okur, bu yüzden tablo biçimini bozmayın.
 
-| İngilizce Terim | Türkçe Karşılığı | Notlar |
+## Parantezle açıklanan kavramlar
+
+Sayfada düz metinde ilk geçtiği yerde İngilizcesi parantez içinde verilir: "yaşam döngüsü (lifecycle)". Sonrasında yalnızca Türkçesi yazılır.
+
+| İngilizce | Türkçe | Notlar |
 | :--- | :--- | :--- |
-| **Component** | Bileşen | Uygulamanın en küçük yapı taşı. |
-| **Directive** | Yönerge | `v-if`, `v-for` gibi Vue'ya özel HTML nitelikleri. |
-| **Props** | Props | Teknik terim olarak korunmuştur. |
-| **State** | Durum | Bileşenin sahip olduğu veri. |
-| **Reactivity** | Tepkisellik | Veri değiştiğinde arayüzün güncellenme sistemi. |
-| **Template** | Şablon | HTML yapısının tanımlandığı bölüm. |
-| **Hook** | Kanca (Hook) | Yaşam döngüsü olayları için kullanılır. |
-| **Event** | Olay | Kullanıcı etkileşimleri (tıklama, form gönderme vb.). |
-| **Composable** | Composable | Mantık paylaşımı sağlayan fonksiyonlar. |
-| **Provide / Inject** | Sağlamak / Enjekte Etmek | Veri iletim mekanizması. |
-| **Slot** | Slot | Teknik terim olarak korunmuştur. |
-| **Watcher** | İzleyici (watcher) | `watch` ve `watchEffect` ile oluşturulur. |
-| **Mount** | Mount etmek | Bileşenin DOM'a yerleştirilmesi. |
-| **Render** | Render etmek | Teknik terim olarak korunmuştur. |
-| **Teleport** | Işınlama | İçeriği DOM hiyerarşisinde başka yere taşıma. |
-| **Single File Component** | Tek Dosyalı Bileşen | `.vue` uzantılı dosyaların genel adı. |
-| **Instance** | Örnek | Bir uygulama veya bileşen kopyası. |
-| **Bundler** | Paketleyici | Vite, Webpack gibi araçlar. |
+| accessibility | erişilebilirlik | |
+| async component | asenkron bileşen | |
+| build step | derleme adımı | |
+| bundler | paketleyici | Vite, webpack gibi araçlar |
+| computed property | hesaplanan özellik | |
+| declarative | bildirimsel | |
+| dependency injection | bağımlılık enjeksiyonu | |
+| dependency tracking | bağımlılık takibi | |
+| destructure | yapı bozumu | |
+| directive | yönerge | "Direktif" yazılmaz |
+| fallthrough attribute | aktarılan nitelik | |
+| functional component | fonksiyonel bileşen | |
+| imperative | buyurgan | Bildirimselin karşıtı |
+| instance | örnek | Uygulama örneği, bileşen örneği |
+| interpolation | interpolasyon | Metin interpolasyonu |
+| lifecycle | yaşam döngüsü | |
+| lifecycle hook | yaşam döngüsü kancası | Tek başına "hook" da "kanca" olur |
+| modifier | değiştirici | `.prevent`, `.trim` gibi |
+| reactivity | tepkisellik | |
+| render function | render fonksiyonu | |
+| scoped slot | kapsamlı slot | |
+| side effect | yan etki | |
+| Single-File Component | Tek Dosyalı Bileşen | Kısaltması SFC olarak kalır |
+| state | durum | |
+| state management | durum yönetimi | |
+| template ref | şablon ref'i | |
+| two-way binding | çift yönlü bağlama | |
+| type inference | tür çıkarımı | "Type" her zaman "tür" olur, "tip" yazılmaz |
+| watcher | izleyici | |
 
----
+## Parantezsiz yazılan Türkçe terimler
 
-## 💡 Genel Çeviri Prensipleri
+Herkesin bildiği veya anlamı açık olan terimler. Her yerde yalnızca Türkçesi yazılır.
 
-1. **Teknik Terimlerin Korunması:** Eğer bir terimin Türkçesi yazılım dünyasında kafa karıştırıyorsa (örn: `Props`), olduğu gibi bırakmak veya parantez içinde belirtmek daha iyidir.
-2. **Eylem Odaklı Dil:** Kullanıcıya yönelik talimatlarda emir kipi veya geniş zaman kullanın (Örn: "Düğmeye tıklayın" veya "Düğmeye tıklanır").
-3. **Bilişsel Yük:** "Zaten", "basitçe", "sadece" gibi kelimelerden kaçınarak okuyucunun motivasyonunu koruyun.
+| İngilizce | Türkçe | Notlar |
+| :--- | :--- | :--- |
+| argument | argüman | Fonksiyona verilen değer. `v-on:click` içindeki `click` için de geçerli |
+| attribute | nitelik | HTML niteliği. "Öznitelik" yazılmaz |
+| binding | bağlama | |
+| built-in | yerleşik | |
+| child component | alt bileşen | |
+| compiler | derleyici | |
+| component | bileşen | |
+| conditional rendering | koşullu render etme | |
+| custom directive | özel yönerge | |
+| dynamic component | dinamik bileşen | |
+| event | olay | |
+| event handler | olay işleyicisi | |
+| event listener | olay dinleyicisi | |
+| inline | satır içi | |
+| list rendering | liste render etme | |
+| method | metot | "Yöntem" yazılmaz. Eklerde "metodu", "metotlar" |
+| named slot | isimli slot | |
+| parent component | üst bileşen | "Ebeveyn" yazılmaz |
+| property | özellik | |
+| reactive | tepkisel | "Reaktif" yazılmaz |
+| reusability | yeniden kullanılabilirlik | |
+| root component | kök bileşen | |
+| runtime | çalışma zamanı | |
+| style guide | stil rehberi | |
+| template | şablon | |
+
+## İngilizcesi kullanılan terimler
+
+Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler kesme işaretiyle gelir: "prop'lar", "slot'un", "ref'i". Fiilleri "etmek" ile kurulur.
+
+| İngilizce | Kullanım | Notlar |
+| :--- | :--- | :--- |
+| backend | backend | "Arka uç" yazılmaz |
+| boilerplate | boilerplate | |
+| bundle | bundle | Çıktı dosyası. Araç için "paketleyici" |
+| callback | callback | |
+| composable | composable | |
+| Composition API | Composition API | |
+| custom element | custom element | Web standardının adı |
+| devtools | devtools | |
+| emit | emit etmek | |
+| framework | framework | "Çerçeve" yazılmaz |
+| frontend | frontend | "Ön uç" yazılmaz |
+| getter / setter | getter / setter | |
+| hoisting | hoisting | |
+| hydration | hydration, hydrate etmek | |
+| mount / unmount | mount etmek / unmount etmek | |
+| Options API | Options API | |
+| patch | patch etmek | |
+| playground | playground | |
+| plugin | plugin | "Eklenti" yalnızca tarayıcı ve editör eklentileri için |
+| prop | prop, prop'lar | Bir seçenek olarak `props` |
+| provide / inject | provide / inject | Fiil olarak "sağlamak" ve "inject etmek" |
+| proxy | proxy | |
+| ref | ref | |
+| render | render etmek | |
+| router / routing | router / yönlendirme | |
+| slot | slot | "Yuva" yazılmaz |
+| SSR / SSG / SPA | SSR / SSG / SPA | Açılımı ilk geçişte Türkçe verilir: "sunucu tarafında render etme (SSR)" |
+| store | store | |
+| Suspense, Teleport, Transition, KeepAlive | aynı | Yerleşik bileşen adlarıdır, çevrilmez |
+| tree-shaking | tree-shaking | |
+| virtual DOM | sanal DOM | |
+
+## Sık geçen diğer karşılıklar
+
+| İngilizce | Türkçe |
+| :--- | :--- |
+| caveat | dikkat edilmesi gereken nokta |
+| arrow function | ok fonksiyonu |
+| call stack | çağrı yığını |
+| custom | özel |
+| custom renderer | özel render edici |
+| debugging | hata ayıklama |
+| default value | varsayılan değer |
+| deprecated | kullanımdan kaldırılacak |
+| DOM node / element | DOM düğümü / elementi |
+| edge case | uç durum |
+| expose | dışa açmak |
+| fallback content | yedek içerik |
+| global / local | global / yerel |
+| in-DOM template | DOM içi şablon |
+| nested | iç içe |
+| opt-in / opt-out | isteğe bağlı etkinleştirme / devre dışı bırakma |
+| out of the box | hazır olarak |
+| performance overhead | performans maliyeti |
+| shorthand | kısa yazım |
+| syntax | söz dizimi |
+| trade-off | ödünleşim |
+| under the hood | arka planda |
+| use case | kullanım senaryosu |
+| utility | yardımcı |
