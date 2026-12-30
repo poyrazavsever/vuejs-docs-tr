@@ -20,7 +20,7 @@
 }
 
 .vt-badge.experimental:before {
-  content: 'Experimental';
+  content: 'Deneysel';
 }
 
 .vt-badge[data-text]:before {
