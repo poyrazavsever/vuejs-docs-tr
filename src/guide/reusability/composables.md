@@ -6,7 +6,7 @@ const { x, y } = useMouse()
 </script>
 
 :::tip
-Bu bölüm, Composition API'yi temel düzeyde bildiğinizi varsayar. Vue'yu şimdiye kadar yalnızca Options API ile öğrendiyseniz sol kenar çubuğunun üst kısmındaki anahtarı kullanarak API Tercihi'ni Composition API olarak ayarlayabilir ve [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ile [Yaşam Döngüsü Kancaları](/guide/essentials/lifecycle) bölümlerini yeniden okuyabilirsiniz.
+Bu bölüm, Composition API'yi temel düzeyde bildiğinizi varsayar. Vue'yu şimdiye kadar yalnızca Options API ile öğrendiyseniz sol kenar çubuğunun üst kısmındaki anahtarı kullanarak API Stili'ni Composition API olarak ayarlayabilir ve [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ile [Yaşam Döngüsü Kancaları](/guide/essentials/lifecycle) bölümlerini yeniden okuyabilirsiniz.
 :::
 
 ## Composable Nedir? {#what-is-a-composable}

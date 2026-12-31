@@ -317,7 +317,7 @@ export default {
 
 [Tepkisellik içeren eksiksiz provide + inject örneği](https://play.vuejs.org/#eNqNUUFugzAQ/MrKF0BK4Y4IUtVDPtBb3YMTb4ojvLaMQZUs3tLX9F8VmJCkjdScrPXMzs7OBvZsbT70yEpWdQenrK85KW2N8/DSqFbC0RkNSV7M1URNVkKAg9G29yhhXHgR54SfM0PiUfSth8AJZrIhJN+VEBb1cTMhUniRZpEF4ND3js4VgMauEx9YQqLRNWIvkoiM0xMFrDODkviAxtlxmmawrcE3qssXMLuW5TRyqoo1E06VR21b4bGeCJUi23sYnrSR2G45W0Q4i3Bcr6gnkbWRbdga473Ed06QvI398pU/nG3c49L52EJXw//avrVx4/2eHUUnPPgS3pIlluT93/m2jr5fjesJ9qrF7y8knE4nTiWEcD4ijPOJqsL+sjn+APMN9z0=)
 
-`computed()` fonksiyonu genellikle Composition API bileşenlerinde kullanılır. Options API'de de bazı kullanım senaryolarını tamamlamak için kullanılabilir. Kullanımı hakkında daha fazla bilgi için API Tercihi'ni Composition API olarak ayarlayıp [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ve [Hesaplanan Özellikler](/guide/essentials/computed) sayfalarını okuyabilirsiniz.
+`computed()` fonksiyonu genellikle Composition API bileşenlerinde kullanılır. Options API'de de bazı kullanım senaryolarını tamamlamak için kullanılabilir. Kullanımı hakkında daha fazla bilgi için API Stili'ni Composition API olarak ayarlayıp [Tepkiselliğin Temelleri](/guide/essentials/reactivity-fundamentals) ve [Hesaplanan Özellikler](/guide/essentials/computed) sayfalarını okuyabilirsiniz.
 
 </div>
 
