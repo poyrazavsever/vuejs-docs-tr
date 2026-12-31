@@ -17,7 +17,7 @@ Vue 2'den veya diğer framework'lerden gelen deneyimli bir geliştiriciyseniz, b
 <details>
 <summary>Eğitim Ayarlarının Ayrıntıları</summary>
 
-- Vue iki API stili sunar: Options API ve Composition API. Bu eğitim ikisiyle de çalışacak şekilde tasarlanmıştır. Üstteki **API Tercihi** anahtarlarını kullanarak istediğiniz stili seçebilirsiniz. <a target="_blank" href="/guide/introduction.html#api-styles">API stilleri hakkında daha fazla bilgi edinin</a>.
+- Vue iki API stili sunar: Options API ve Composition API. Bu eğitim ikisiyle de çalışacak şekilde tasarlanmıştır. Üstteki **API Stili** anahtarlarını kullanarak istediğiniz stili seçebilirsiniz. <a target="_blank" href="/guide/introduction.html#api-styles">API stilleri hakkında daha fazla bilgi edinin</a>.
 
 - SFC modu ile HTML modu arasında da geçiş yapabilirsiniz. SFC modu, kod örneklerini <a target="_blank" href="/guide/introduction.html#single-file-components">Tek Dosyalı Bileşen</a> (Single-File Component), yani SFC biçiminde gösterir. Vue'yu bir derleme adımıyla (build step) kullanan geliştiricilerin çoğu bu biçimi kullanır. HTML modu ise derleme adımı olmadan kullanımı gösterir.
 

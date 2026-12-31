@@ -4,8 +4,8 @@ outline: deep
 
 # Tepkiselliğin Temelleri {#reactivity-fundamentals}
 
-:::tip API Tercihi
-Bu sayfa ve rehberin ilerleyen bölümlerinin birçoğu, Options API ve Composition API için farklı içerikler sunar. Mevcut tercihiniz <span class="options-api">Options API</span><span class="composition-api">Composition API</span>. Sol kenar çubuğunun üst kısmındaki "API Tercihi" anahtarlarını kullanarak API stilleri arasında geçiş yapabilirsiniz.
+:::tip API Stili
+Bu sayfa ve rehberin ilerleyen bölümlerinin birçoğu, Options API ve Composition API için farklı içerikler sunar. Mevcut tercihiniz <span class="options-api">Options API</span><span class="composition-api">Composition API</span>. Sol kenar çubuğunun üst kısmındaki "API Stili" anahtarlarını kullanarak API stilleri arasında geçiş yapabilirsiniz.
 :::
 
 <div class="options-api">

@@ -256,7 +256,7 @@ Vue'da yeniyseniz genel önerimiz şudur:
 
   - Vue ile eksiksiz uygulamalar geliştirmeyi planlıyorsanız Composition API + Tek Dosyalı Bileşenler'i seçin.
 
-Öğrenme aşamasında tek bir stile bağlı kalmanız gerekmez. Dokümantasyonun geri kalanı, uygun olan yerlerde kod örneklerini iki stilde de sunar. Sol kenar çubuğunun üst kısmındaki **API Tercihi anahtarlarını** kullanarak istediğiniz zaman stiller arasında geçiş yapabilirsiniz.
+Öğrenme aşamasında tek bir stile bağlı kalmanız gerekmez. Dokümantasyonun geri kalanı, uygun olan yerlerde kod örneklerini iki stilde de sunar. Sol kenar çubuğunun üst kısmındaki **API Stili anahtarlarını** kullanarak istediğiniz zaman stiller arasında geçiş yapabilirsiniz.
 
 ## Başka Sorularınız mı Var? {#still-got-questions}
 
