@@ -436,7 +436,7 @@ export function useMachine(options) {
 
 Başka birçok framework, Vue'nun Composition API'sindeki ref'lere benzer tepkisellik yapı taşlarını (reactivity primitive) sinyal (signal) adıyla kullanıma sundu:
 
-- [Solid Sinyalleri](https://docs.solidjs.com/concepts/signals)
+- [Solid Sinyalleri](https://docs.solidjs.com/concepts/reactivity)
 - [Angular Sinyalleri](https://angular.dev/guide/signals)
 - [Preact Sinyalleri](https://preactjs.com/guide/v10/signals/)
 - [Qwik Sinyalleri](https://qwik.builder.io/docs/components/state/#usesignal)

@@ -33,7 +33,6 @@ Vue topluluğu inanılmaz bir hızla büyüyor. Bu satırları okuyorsanız büy
 ### Ekosistemi Keşfedin {#explore-the-ecosystem}
 
 - [Awesome Vue Sayfası](https://github.com/vuejs/awesome-vue): Harika insanların yayımladığı diğer harika kaynakları görün.
-- [Vue Telescope Explorer](https://vuetelescope.com/explore): Vue ile yapılmış web sitelerini keşfedin ve bu sitelerin hangi framework veya kütüphaneleri kullandığını öğrenin.
 - [Made with Vue.js](https://madewithvuejs.com/): Vue ile yapılmış proje ve kütüphanelerin vitrini.
 - ["Show and Tell" Alt Forumu](https://github.com/vuejs/core/discussions/categories/show-and-tell): Başkalarının hem büyüyen Vue ekosistemindeki araçlarla hem de bu ekosistem için neler geliştirdiğine göz atabileceğiniz bir başka harika yer.
 

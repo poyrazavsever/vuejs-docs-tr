@@ -441,7 +441,7 @@ const attrs = useAttrs()
 `<script setup>`, normal `<script>` ile birlikte kullanılabilir. Şu durumlarda normal bir `<script>` bloğuna ihtiyaç duyabilirsiniz:
 
 - `inheritAttrs` veya plugin'lerle etkinleştirilen özel seçenekler gibi `<script setup>` içinde ifade edilemeyen seçenekleri bildirmek (3.3+ sürümlerinde bunun yerine [`defineOptions`](/api/sfc-script-setup#defineoptions) kullanılabilir).
-- Adlandırılmış dışa aktarımlar (named export) bildirmek.
+- `export const version = 1` gibi adlandırılmış bir değeri dışa aktarmak (named export). `export interface Props { msg: string }` gibi yalnızca tür içeren dışa aktarımlara `<script setup lang="ts">` içinde izin verilir, çünkü TypeScript bunları derleme sırasında kaldırır.
 - Bir yan etkiyi yalnızca bir kez çalıştırmak veya bir nesneyi yalnızca bir kez oluşturmak.
 
 ```vue
