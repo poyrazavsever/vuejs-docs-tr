@@ -34,7 +34,7 @@ Bileşenin sanal DOM ağacını programatik olarak döndüren fonksiyon.
 
   ```ts
   interface ComponentOptions {
-    render?(this: ComponentPublicInstance) => VNodeChild
+    render?: (this: ComponentPublicInstance) => VNodeChild
   }
 
   type VNodeChild = VNodeChildAtom | VNodeArrayChildren
