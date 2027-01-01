@@ -124,7 +124,7 @@ Dış kullanıma yönelik prop'ların, yani üst bileşenin aktarabileceği prop
   ```
 
   :::tip
-  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
+  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#type-augmentation-placement) bölümüne bakın.
   :::
 
 - **Ayrıca bakınız** [Rehber - Global Özelliklerin Türlerini Genişletme](/guide/typescript/options-api#augmenting-global-properties)
@@ -146,7 +146,7 @@ Dış kullanıma yönelik prop'ların, yani üst bileşenin aktarabileceği prop
   ```
 
   :::tip
-  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
+  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#type-augmentation-placement) bölümüne bakın.
   :::
 
 - **Ayrıca bakınız** [Rehber - Özel Seçeneklerin Türlerini Genişletme](/guide/typescript/options-api#augmenting-custom-options)
@@ -173,7 +173,7 @@ TSX'te izin verilen prop'ların kapsamını genişletir. Böylece TSX elementler
   ```
 
   :::tip
-  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
+  Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#type-augmentation-placement) bölümüne bakın.
   :::
 
 ## CSSProperties {#cssproperties}
@@ -201,7 +201,7 @@ Stil özelliğine bağlanabilecek değerlerin kapsamını genişletmek için kul
   ```
 
 :::tip
-Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#augmenting-global-properties) bölümüne bakın.
+Tür genişletmelerini modül olarak işlenen bir `.ts` veya `.d.ts` dosyasına yazmanız gerekir. Daha fazla ayrıntı için [Tür Genişletmenin Yeri](/guide/typescript/options-api#type-augmentation-placement) bölümüne bakın.
 :::
 
 :::info Ayrıca bakınız

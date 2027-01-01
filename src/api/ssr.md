@@ -182,7 +182,7 @@ Girdiyi basit bir okuma arayüzüyle akış modunda (streaming mode) render eder
       push(chunk) {
         if (chunk === null) {
           // bitti
-          console(`render complete: ${res}`)
+          console.log(`render complete: ${res}`)
         } else {
           res += chunk
         }
