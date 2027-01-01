@@ -83,7 +83,7 @@ const { x, y } = useMouse()
   Fare imlecinin konumu: {{ x }}, {{ y }}
 </div>
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqNkU9rhDAQxb/KkIsK4vYsKvTQnrrHQgtegs4W280k5I+rSL57idlmt9BDb5k3b355k2zsUalqdshq1phBT8qCQetU19MklNQWNnAGj9IZBA8nLQVk1UGEuvo0WU89DZJM8C0lrOChTQN50VNziNguOBuLQp25xa4ngGeuEb4kOeFq2DZYwPsyHFbwPkwmNyvZz42sZimYxlMJko7SkcUxHF9JxCJlnR3uIXHZh06OBjtJussIWwgTl1igDdT8obhp650W1BtCjdxijjOSvVIAlmrmZ4fQwq5Xin/gW2ytf7TeQ8tHcNokzwtoO7hMNMpLxcfxKfhfJmORUOfZ/hZCzpiV1xBFEQFp/98Ivbv/RQkcjdZpSj/ak2f+GxR6wEk=)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNqNkU9rhDAQxb/KkIsK4vYsKvTQnrrHQgtegs4W280k5I+rSL57idlmt9BDb5k3b355k2zsUalqdshq1phBT8qCQetU19MklNQWNnAGj9IZBA8nLQVk1UGEuvo0WU89DZJM8C0lrOChTQN50VNziNguOBuLQp25xa4ngGeuEb4kOeFq2DZYwPsyHFbwPkwmNyvZz42sZimYxlMJko7SkcUxHF9JxCJlnR3uIXHZh06OBjtJussIWwgTl1igDdT8obhp650W1BtCjdxijjOSvVIAlmrmZ4fQwq5Xin/gW2ytf7TeQ8tHcNokzwtoO7hMNMpLxcfxKfhfJmORUOfZ/hZCzpiV1xBFEQFp/98Ivbv/RQkcjdZpSj/ak2f+GxR6wEk=)
 
 Gördüğünüz gibi temel mantık aynı kaldı. Mantığı ayrı bir fonksiyona taşıyıp dışa açmak istediğimiz durumu döndürdük. Tıpkı bileşenlerde olduğu gibi composable'larda da [Composition API fonksiyonlarının](/api/#composition-api) tümünü kullanabilirsiniz. Artık `useMouse()` ile fare konumunu istediğiniz bileşende izleyebilirsiniz.
 

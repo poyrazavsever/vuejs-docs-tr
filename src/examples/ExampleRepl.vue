@@ -72,6 +72,14 @@ onMounted(() => {
   <div ref="heightProvider">
     <Repl
       :editor="CodeMirror"
+      :editorOptions="{
+        showErrorText: 'Hataları Göster',
+        autoSaveText: 'Oto Kayıt'
+      }"
+      :splitPaneOptions="{
+        codeTogglerText: '< Kod',
+        outputTogglerText: 'Çıktı >'
+      }"
       :store="store"
       :showImportMap="!preferSFC"
       :showCompileOutput="false"

@@ -10,7 +10,7 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 
 ## Vue'yu Çevrimiçi Deneyin {#try-vue-online}
 
-- Vue'yu hızlıca tanımak için doğrudan [Playground](https://play.vuejs.org/#eNo9Tb0KwjAQfpUzS3XQ0rXEgODqG2SJ9mwLzTUkl6KEvJmbLyah2Om+/0vi4txpiShaIcPDj46VJny52TN0+DRxYkiaADrDZn9YMYBHjp7+DMCGvoXqhn4wdwPX74feZletbi4na8qaZL390CQZrZsMoyoBOTQqpTIEOct6aFZ1JBcZlqOdO5zOWtjQa6HK0tYW+QfXdkKz) üzerinden deneyebilirsiniz.
+- Vue'yu hızlıca tanımak için doğrudan [Oyun Alanı](https://play.vuejs.org/#eNo9Tb0KwjAQfpUzS3XQ0rXEgODqG2SJ9mwLzTUkl6KEvJmbLyah2Om+/0vi4txpiShaIcPDj46VJny52TN0+DRxYkiaADrDZn9YMYBHjp7+DMCGvoXqhn4wdwPX74feZletbi4na8qaZL390CQZrZsMoyoBOTQqpTIEOct6aFZ1JBcZlqOdO5zOWtjQa6HK0tYW+QfXdkKz) üzerinden deneyebilirsiniz.
 
 - Herhangi bir derleme adımı (build step) olmadan düz bir HTML kurulumunu tercih ederseniz, başlangıç noktası olarak bu [JSFiddle](https://jsfiddle.net/yyx990803/2ke1ab0z/)'ı kullanabilirsiniz.
 
