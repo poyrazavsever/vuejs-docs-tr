@@ -79,12 +79,12 @@ const items = [{ message: 'Foo' }, { message: 'Bar' }]
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpdTsuqwjAQ/ZVDNlFQu5d64bpwJ7g3LopOJdAmIRlFCPl3p60PcDWcM+eV1X8Iq/uN1FrV6RxtYCTiW/gzzvbBR0ZGpBYFbfQ9tEi1ccadvUuM0ERyvKeUmithMyhn+jCSev4WWaY+vZ7HjH5Sr6F33muUhTR8uW0ThTuJua6mPbJEgGSErmEaENedxX3Z+rgxajbEL2DdhR5zOVOdUSIEDOf8M7IULCHsaPgiMa1eK4QcS6rOSkhdfapVeQLQEWnH)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNpdTsuqwjAQ/ZVDNlFQu5d64bpwJ7g3LopOJdAmIRlFCPl3p60PcDWcM+eV1X8Iq/uN1FrV6RxtYCTiW/gzzvbBR0ZGpBYFbfQ9tEi1ccadvUuM0ERyvKeUmithMyhn+jCSev4WWaY+vZ7HjH5Sr6F33muUhTR8uW0ThTuJua6mPbJEgGSErmEaENedxX3Z+rgxajbEL2DdhR5zOVOdUSIEDOf8M7IULCHsaPgiMa1eK4QcS6rOSkhdfapVeQLQEWnH)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVTssKwjAQ/JUllyr0cS9V0IM3wbvxEOxWAm0a0m0phPy7m1aqhpDsDLMz48XJ2nwaUZSiGp5OWzpKg7PtHUGNjRpbAi8NQK1I7fbrLMkhjc5EJAn4WOXQ0BWHQb2whOS24CSN6qjXhN1Qwt1Dt2kufZ9ASOGXOyvH3GMNCdGdH75VsZVjwGa2VYQRUdVqmLKmdwcpdjEnBW1qnPf8wZIrBQujoff/RSEEyIDZZeGLeCn/dGJyCSlazSZVsUWL8AYme21i)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNpVTssKwjAQ/JUllyr0cS9V0IM3wbvxEOxWAm0a0m0phPy7m1aqhpDsDLMz48XJ2nwaUZSiGp5OWzpKg7PtHUGNjRpbAi8NQK1I7fbrLMkhjc5EJAn4WOXQ0BWHQb2whOS24CSN6qjXhN1Qwt1Dt2kufZ9ASOGXOyvH3GMNCdGdH75VsZVjwGa2VYQRUdVqmLKmdwcpdjEnBW1qnPf8wZIrBQujoff/RSEEyIDZZeGLeCn/dGJyCSlazSZVsUWL8AYme21i)
 
 </div>
 
@@ -189,12 +189,12 @@ data() {
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jsFqwzAQRH9l0EUJOLFTSg9GMQR66qW3nnRRnA1RLcvCXpkao38vtsG3nd3ZmTeLWwjnMZIohRrq3gbGQBxDpb1tQ9czZvRkarYjIeHZdy3kGElqr33d+YHRTt/3X6oZ1915mLUH2LKjEvInEqwjODswYTKhNY3MFoeJ/Or6EvLLeMJnR9s6xLuzw4seNy4h34rLx6l4P10KqX06aq/yjbRaGBRTG5xhWhSr6KolAVDOYjw9u/6qxWE0LlKGhqYM1j/o7wjrd3At1l/NwDxvd6R0XkRDE1Iql3HNQEqbVeXOrk0qXytVvnOI9A+2RnSk)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNo9jsFqwzAQRH9l0EUJOLFTSg9GMQR66qW3nnRRnA1RLcvCXpkao38vtsG3nd3ZmTeLWwjnMZIohRrq3gbGQBxDpb1tQ9czZvRkarYjIeHZdy3kGElqr33d+YHRTt/3X6oZ1915mLUH2LKjEvInEqwjODswYTKhNY3MFoeJ/Or6EvLLeMJnR9s6xLuzw4seNy4h34rLx6l4P10KqX06aq/yjbRaGBRTG5xhWhSr6KolAVDOYjw9u/6qxWE0LlKGhqYM1j/o7wjrd3At1l/NwDxvd6R0XkRDE1Iql3HNQEqbVeXOrk0qXytVvnOI9A+2RnSk)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9T0FqwzAQ/MrgixNwYqeUHowaCPTUS2896aLEG6JaloW9MjFGfy+yiG87OzM7s0t2ce44ecrqTIy3QTs+S0tP1w+Mhu7KG8YiLdAoVrt9miUPxH6wEUkGgG7+uf7RjeuXIC5Zs6Ea+a8naEMwemTCrFyn2rx4WQHl+dEPNfJvZQlfPUUyUZKdvxo9Pqi5cI38rTp9HKr3w6nKk0RySIEh3gvSBmlFuX0irWDqnFFMEbHw5pyMwmhMh3s/fMpsNynjqUBLcwFtG3ruoe32lMxWb6y7LIlHCMcIWpoRQh3H9QZCSFJRGr0miXKNFOXWIwv/5+J7zw==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNo9T0FqwzAQ/MrgixNwYqeUHowaCPTUS2896aLEG6JaloW9MjFGfy+yiG87OzM7s0t2ce44ecrqTIy3QTs+S0tP1w+Mhu7KG8YiLdAoVrt9miUPxH6wEUkGgG7+uf7RjeuXIC5Zs6Ea+a8naEMwemTCrFyn2rx4WQHl+dEPNfJvZQlfPUUyUZKdvxo9Pqi5cI38rTp9HKr3w6nKk0RySIEh3gvSBmlFuX0irWDqnFFMEbHw5pyMwmhMh3s/fMpsNynjqUBLcwFtG3ruoe32lMxWb6y7LIlHCMcIWpoRQh3H9QZCSFJRGr0miXKNFOXWIwv/5+J7zw==)
 
 </div>
 

@@ -40,12 +40,12 @@ const awesome = ref(true)
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpFjjsOwjAQRK+yuAkUENEiY8EJ6Ki2MWGjWMQf2esggbgHXSTOAvfhCIiPSDfSvHmas1iHMOsyiYWQqYomMCTiHBQ6Y4OPDGeIVMMF6ugtFF2mAh26yrvEoI+UvCVYvpkxx0wTdLL8itSbk0w2tJpJoQOQu8zsHayq1lSHJYpBMPpFFGpP9948ejZRlt/BR4Usmzl0U1MPQxRqmwkaHc1Bj2TZzNUAUptIbVpt9Qme/fX2q2X5/yQuL68AXOg=)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNpFjjsOwjAQRK+yuAkUENEiY8EJ6Ki2MWGjWMQf2esggbgHXSTOAvfhCIiPSDfSvHmas1iHMOsyiYWQqYomMCTiHBQ6Y4OPDGeIVMMF6ugtFF2mAh26yrvEoI+UvCVYvpkxx0wTdLL8itSbk0w2tJpJoQOQu8zsHayq1lSHJYpBMPpFFGpP9948ejZRlt/BR4Usmzl0U1MPQxRqmwkaHc1Bj2TZzNUAUptIbVpt9Qme/fX2q2X5/yQuL68AXOg=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpFjjFuwzAMRa/CaEqHRshqyEJzgmyduLA2AwuRZUGm0qCG79HNQM/S3qdHKFwb8faJ//4DB3WK8XDLrApl+iq5KBYD32OXBGq+UPYCAwaAmoT2T0tGSSw5hflCAQCgd+67lguQlHlBxrkbMYwYjH6oMRjhNnoStjNn3rJIF+Cl8q66lqhWE5SwWyMqW/P35H4mccnoZfCvQjHNEW7P7rINUdnXzNBQclfaGd0c7Qay79mePbX0Ab/T59daG/34SY1/Acxi/w==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNpFjjFuwzAMRa/CaEqHRshqyEJzgmyduLA2AwuRZUGm0qCG79HNQM/S3qdHKFwb8faJ//4DB3WK8XDLrApl+iq5KBYD32OXBGq+UPYCAwaAmoT2T0tGSSw5hflCAQCgd+67lguQlHlBxrkbMYwYjH6oMRjhNnoStjNn3rJIF+Cl8q66lqhWE5SwWyMqW/P35H4mccnoZfCvQjHNEW7P7rINUdnXzNBQclfaGd0c7Qay79mePbX0Ab/T59daG/34SY1/Acxi/w==)
 
 </div>
 

@@ -33,7 +33,7 @@ export default {
 }
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpFkL1uwjAQgF/llAkkFNSOESD1GbpmyBFfwcK5RGcHlUZ5lozMWTKx2bxXZdLCdD75u+9+uuSjadJzS0mWbGwpunG7nOm7qcWBoi9sjYMuZwCFDhfL+Q0g5Frh/wygrFt2GbzNeR9Dv8o5xvUaiip+kypWoPCIYGsWBPTXMJ4MXrDEMISxCuMP7LXABe8DVqD8xAd/s/4GJ+QSbRhVGCU6/3yveWITd9S2WMFeG7oPxOAnYQqDZg0HP1lHoiWd8bJmWxtKTX1YxLL0Mf8yara7uMXTeibRoKLmPjgt2tBeGy2gaEZe1bCF98feOfc5b9bPa+a8cVQ1Bh3tIvCJF/TXDLpuPhv0D/7JJP0vP+GVtQ==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNpFkL1uwjAQgF/llAkkFNSOESD1GbpmyBFfwcK5RGcHlUZ5lozMWTKx2bxXZdLCdD75u+9+uuSjadJzS0mWbGwpunG7nOm7qcWBoi9sjYMuZwCFDhfL+Q0g5Frh/wygrFt2GbzNeR9Dv8o5xvUaiip+kypWoPCIYGsWBPTXMJ4MXrDEMISxCuMP7LXABe8DVqD8xAd/s/4GJ+QSbRhVGCU6/3yveWITd9S2WMFeG7oPxOAnYQqDZg0HP1lHoiWd8bJmWxtKTX1YxLL0Mf8yara7uMXTeibRoKLmPjgt2tBeGy2gaEZe1bCF98feOfc5b9bPa+a8cVQ1Bh3tIvCJF/TXDLpuPhv0D/7JJP0vP+GVtQ==)
 
 Vue bu özellikleri bileşen örneğine yalnızca örnek ilk kez oluşturulurken ekler. Bu nedenle hepsinin `data` fonksiyonunun döndürdüğü nesnede yer aldığından emin olmalısınız. Asıl değeri henüz hazır olmayan özellikler için gerektiğinde `null`, `undefined` veya başka bir yer tutucu değer kullanın.
 
@@ -180,7 +180,7 @@ function increment() {
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jUEKgzAQRa8yZKMiaNcllvYe2dgwQqiZhDhxE3L3jrW4/DPvv1/UK8Zhz6juSm82uciwIef4MOR8DImhQMIFKiwpeGgEbQwZsoE2BhsyMUwH0d66475ksuwCgSOb0CNx20ExBCc77POase8NVUN6PBdlSwKjj+vMKAlAvzOzWJ52dfYzGXXpjPoBAKX856uopDGeFfnq8XKp+gWq4FAi)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNo9jUEKgzAQRa8yZKMiaNcllvYe2dgwQqiZhDhxE3L3jrW4/DPvv1/UK8Zhz6juSm82uciwIef4MOR8DImhQMIFKiwpeGgEbQwZsoE2BhsyMUwH0d66475ksuwCgSOb0CNx20ExBCc77POase8NVUN6PBdlSwKjj+vMKAlAvzOzWJ52dfYzGXXpjPoBAKX856uopDGeFfnq8XKp+gWq4FAi)
 
 `<script setup>` içinde tanımlanan üst düzey import'lar, değişkenler ve fonksiyonlar, aynı bileşenin şablonunda otomatik olarak kullanılabilir. Şablonu, aynı kapsamda tanımlanmış bir JavaScript fonksiyonu gibi düşünebilirsiniz; doğal olarak aynı kapsamda tanımlanan her şeye erişebilir.
 
@@ -266,7 +266,7 @@ Bileşen örneğinin diğer tüm özellikleri gibi `methods` içindekilere de bi
 <button @click="increment">{{ count }}</button>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNplj9EKwyAMRX8l+LSx0e65uLL9hy+dZlTWqtg4BuK/z1baDgZicsPJgUR2d656B2QN45P02lErDH6c9QQKn10YCKIwAKqj7nAsPYBHCt6sCUDaYKiBS8lpLuk8/yNSb9XUrKg20uOIhnYXAPV6qhbF6fRvmOeodn6hfzwLKkx+vN5OyIFwdENHmBMAfwQia+AmBy1fV8E2gWBtjOUASInXBcxLvN4MLH0BCe1i4Q==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNplj9EKwyAMRX8l+LSx0e65uLL9hy+dZlTWqtg4BuK/z1baDgZicsPJgUR2d656B2QN45P02lErDH6c9QQKn10YCKIwAKqj7nAsPYBHCt6sCUDaYKiBS8lpLuk8/yNSb9XUrKg20uOIhnYXAPV6qhbF6fRvmOeodn6hfzwLKkx+vN5OyIFwdENHmBMAfwQia+AmBy1fV8E2gWBtjOUASInXBcxLvN4MLH0BCe1i4Q==)
 
 Yukarıdaki örnekte `<button>` elementine tıklandığında `increment` metodu çağrılır.
 

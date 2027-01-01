@@ -41,7 +41,7 @@ const nav: ThemeConfig['nav'] = [
     ]
   },
   {
-    text: 'Playground',
+    text: 'Oyun Alanı',
     link: 'https://play.vuejs.org'
   },
   {
@@ -620,7 +620,7 @@ export default defineConfigWithTheme<ThemeConfig>({
 
   lang: 'tr-TR',
   title: 'Vue.js',
-  description: 'Vue.js - The Progressive JavaScript Framework',
+  description: "Vue.js - Aşamalı JavaScript Framework'ü",
   srcDir: 'src',
   srcExclude: ['tutorial/**/description.md'],
 
@@ -633,7 +633,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       'meta',
       {
         property: 'og:description',
-        content: 'Vue.js - The Progressive JavaScript Framework'
+        content: "Vue.js - Aşamalı JavaScript Framework'ü"
       }
     ],
     [
@@ -850,9 +850,9 @@ export default defineConfigWithTheme<ThemeConfig>({
         customLLMsTxtTemplate: `\
 # Vue.js
 
-Vue.js - The Progressive JavaScript Framework
+Vue.js - Aşamalı JavaScript Framework'ü
 
-## Table of Contents
+## İçindekiler
 
 {toc}`
       }) as Plugin,

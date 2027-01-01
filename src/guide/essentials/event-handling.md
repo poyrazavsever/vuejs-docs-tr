@@ -48,12 +48,12 @@ data() {
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jkEKwjAURK/yyUal0OhW0qILDyFkU9NfKGmTkP4UNOQsnqF7d/ZgUipdDryZN5FdncvHgOzMxKB86wgGpOBKadreWU8QwWMDCRpve9iNAXfSSKOsGQiUDYbQQ7Ew++NBGsHXlXKBBGHvuopwSSQegcgauKiuVbqQ7N/OMsnKE9x0h4KvzMq78h505eeprnQL9fczv3t8IsS4iVMCjS+gedJdZep5ygVfvgu+qVn6AWGcVZY=)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNo9jkEKwjAURK/yyUal0OhW0qILDyFkU9NfKGmTkP4UNOQsnqF7d/ZgUipdDryZN5FdncvHgOzMxKB86wgGpOBKadreWU8QwWMDCRpve9iNAXfSSKOsGQiUDYbQQ7Ew++NBGsHXlXKBBGHvuopwSSQegcgauKiuVbqQ7N/OMsnKE9x0h4KvzMq78h505eeprnQL9fczv3t8IsS4iVMCjS+gedJdZep5ygVfvgu+qVn6AWGcVZY=)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNo9jkFqwzAQRa/y0aolEKfboJp20UMEZqNaEzBSxkIdlbZGZ+kZvO+uPlgQDtnN/P/m/5nNa0r7z8LmaOzHkMekPQl/pSkrPJ9diYqZBPBO3cNjm0mBzFqybA5AOkxFlPMRh6aQ1oZVkkpiu3suiVW+pOiU26b2vahOgpchjkN4JnOL2e3I9E94C5FttzEbn/pTCS6vi3dhhP//W38v/M2YZ9xOUSsC/0DXJUQnfl32tkt9e+NebeoVBABbrQ==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNo9jkFqwzAQRa/y0aolEKfboJp20UMEZqNaEzBSxkIdlbZGZ+kZvO+uPlgQDtnN/P/m/5nNa0r7z8LmaOzHkMekPQl/pSkrPJ9diYqZBPBO3cNjm0mBzFqybA5AOkxFlPMRh6aQ1oZVkkpiu3suiVW+pOiU26b2vahOgpchjkN4JnOL2e3I9E94C5FttzEbn/pTCS6vi3dhhP//W38v/M2YZ9xOUSsC/0DXJUQnfl32tkt9e+NebeoVBABbrQ==)
 
 </div>
 
@@ -107,12 +107,12 @@ methods: {
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNpVj8FKxEAMhl8lDkJbkPYu3aLgdfUgeJpDszWtozOZYZopSOlD7Tvsg8l0UfAUknz5+LOqxxDqJZG6V+08RBMEZpIUOs3GBR8FVog0wgZj9A6KJVGhWfPgeRZgdASHDJTFW6L6cy6qvB0TD2I8wxSJpKSFWCpYNQOgpShlf6T4gSeE2zU76gVtou2mrzLSNNDvJ/0dMIpZCJ5ejuAtfl/O75dzzJAZ4Z/317zPasE4US7TMzrarZvmTXPbXL/scsxWyAWLQrmT9pREPMPDYM3wddBqD69V90oWncW2uQJdtvxdqu0HuFVziA==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNpVj8FKxEAMhl8lDkJbkPYu3aLgdfUgeJpDszWtozOZYZopSOlD7Tvsg8l0UfAUknz5+LOqxxDqJZG6V+08RBMEZpIUOs3GBR8FVog0wgZj9A6KJVGhWfPgeRZgdASHDJTFW6L6cy6qvB0TD2I8wxSJpKSFWCpYNQOgpShlf6T4gSeE2zU76gVtou2mrzLSNNDvJ/0dMIpZCJ5ejuAtfl/O75dzzJAZ4Z/317zPasE4US7TMzrarZvmTXPbXL/scsxWyAWLQrmT9pREPMPDYM3wddBqD69V90oWncW2uQJdtvxdqu0HuFVziA==)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNplkLFqw0AMhl9FNYUkEOw9uKGFrmmHQqcbrMSKo+Ysm7NsWoKfJWNnL3mBuO9VLsFuoMvpJKTv//kPwVNZhk1NwSKIq43jUpdG6LMsnEJKW6ytwsEIQIqK09n1D+BIaydDByCY0wIm7zWFH9XkOm19aef+zUl3RVothoPMEemUGhKd/UGiyC8WatH1nQCfv1lS2jMkuuMqmQPpngXWbOnnSALnkxPqjywM2flUKTl2AwstOZ0mK3I7XCPcHzwi9Dbbu2R2o5hcXCRzEFRuCJ5fV1BY/Oq7tO9GHG/hn91B5DIPFV1GvmQvmNOo0N5mYaQ1EkdjzkZipby0qOQ7jde1aiHwuLG82T+Y4JKTCZZvZDG3GEfXhaWnjJdB+wvIOJt2)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNplkLFqw0AMhl9FNYUkEOw9uKGFrmmHQqcbrMSKo+Ysm7NsWoKfJWNnL3mBuO9VLsFuoMvpJKTv//kPwVNZhk1NwSKIq43jUpdG6LMsnEJKW6ytwsEIQIqK09n1D+BIaydDByCY0wIm7zWFH9XkOm19aef+zUl3RVothoPMEemUGhKd/UGiyC8WatH1nQCfv1lS2jMkuuMqmQPpngXWbOnnSALnkxPqjywM2flUKTl2AwstOZ0mK3I7XCPcHzwi9Dbbu2R2o5hcXCRzEFRuCJ5fV1BY/Oq7tO9GHG/hn91B5DIPFV1GvmQvmNOo0N5mYaQ1EkdjzkZipby0qOQ7jde1aiHwuLG82T+Y4JKTCZZvZDG3GEfXhaWnjJdB+wvIOJt2)
 
 </div>
 
@@ -165,12 +165,12 @@ methods: {
 
 <div class="composition-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp9jrEOgkAQRH9lcw3SSG9Oop2Nf7DNgqsQjuXC7ZkYwrdY+iHG/zJIgrGxm5nMm8xg9t6vr5HNxthQ9rVXCKzR5yjnKKXWnUCg26rlEOjCKQwoAOS41yVDGVFsNuM5CopVbr0j5cmpLaJqJ7ArXV02WzTTYNJyX1FBSYomP84aTmyzufwHrLrX/fkgaMh94MPX/w7YbLlhxjchrlX2)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNp9jrEOgkAQRH9lcw3SSG9Oop2Nf7DNgqsQjuXC7ZkYwrdY+iHG/zJIgrGxm5nMm8xg9t6vr5HNxthQ9rVXCKzR5yjnKKXWnUCg26rlEOjCKQwoAOS41yVDGVFsNuM5CopVbr0j5cmpLaJqJ7ArXV02WzTTYNJyX1FBSYomP84aTmyzufwHrLrX/fkgaMh94MPX/w7YbLlhxjchrlX2)
 
 </div>
 <div class="options-api">
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNptjUEKwjAQRa8yZFO7sfsSi17AjdvZxHbUYjINzbQoJXeXsVAQ3M3/vD9vMacY9/NEpjY2tWMfpUGmVxxGgY5ubvICCzJAIHkMXao1oQAk994FSsndqVwJABTnaZSt1xYl6yAjZ2RbbQ5kKxSid0KaxF4nkYHh2Pq+fR7QqKBI5F0oSjTNRS/oyFYr2Ojz/yOm7+JMv7itNqHJHyEvV2o=)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNptjUEKwjAQRa8yZFO7sfsSi17AjdvZxHbUYjINzbQoJXeXsVAQ3M3/vD9vMacY9/NEpjY2tWMfpUGmVxxGgY5ubvICCzJAIHkMXao1oQAk994FSsndqVwJABTnaZSt1xYl6yAjZ2RbbQ5kKxSid0KaxF4nkYHh2Pq+fR7QqKBI5F0oSjTNRS/oyFYr2Ojz/yOm7+JMv7itNqHJHyEvV2o=)
 
 </div>
 

@@ -13,3 +13,13 @@
 .vt-doc.sponsor h3 .header-anchor {
   display: none;
 }
+
+/* @vue/repl bu başlığı çevirmeye izin vermiyor. Örnekler ve Eğitim sayfalarında
+   tek sekme olduğu için metin burada değiştiriliyor. */
+.vue-repl .tab-buttons button:only-child span {
+  font-size: 0;
+}
+.vue-repl .tab-buttons button:only-child span::after {
+  content: 'Önizleme';
+  font-size: 13px;
+}

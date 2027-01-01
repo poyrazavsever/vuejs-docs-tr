@@ -93,7 +93,7 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 | mount / unmount | mount etmek / unmount etmek | |
 | Options API | Options API | |
 | patch | patch etmek | |
-| playground | playground | |
+| playground | oyun alanı | |
 | plugin | plugin | "Eklenti" yalnızca tarayıcı ve editör eklentileri için |
 | prop | prop, prop'lar | Bir seçenek olarak `props` |
 | provide / inject | provide / inject | Fiil olarak "sağlamak" ve "inject etmek" |
@@ -115,7 +115,7 @@ Yazılımcılar arasında böyle yerleştikleri için çevrilmez. Türkçe ekler
 | :--- | :--- |
 | API reference | API referansı |
 | Related (sayfa sonu) | İlgili Bağlantılar |
-| Try it in the Playground | Playground'da Deneyin |
+| Try it in the Playground | Oyun Alanında Deneyin |
 | Single-Page Application (SPA) | Tek Sayfalık Uygulama (SPA) |
 | Static Site Generation (SSG) | Statik Site Üretimi (SSG) |
 | test runner | test yürütücüsü |

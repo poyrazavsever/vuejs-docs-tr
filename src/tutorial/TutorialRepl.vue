@@ -143,6 +143,14 @@ updateExample()
     <Repl
       layout="vertical"
       :editor="CodeMirror"
+      :editorOptions="{
+        showErrorText: 'Hataları Göster',
+        autoSaveText: 'Oto Kayıt'
+      }"
+      :splitPaneOptions="{
+        codeTogglerText: '< Kod',
+        outputTogglerText: 'Çıktı >'
+      }"
       :store="store"
       :showCompileOutput="false"
       :clearConsole="false"

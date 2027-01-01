@@ -6,16 +6,16 @@ import { VTCodeGroup, VTCodeGroupTab } from '@vue/theme'
 
 ## Çevrimiçi Deneyin {#try-it-online}
 
-Vue'nun Tek Dosyalı Bileşenlerini (SFC) denemek için bilgisayarınıza bir şey kurmanız gerekmez. Bunu doğrudan tarayıcıda yapabileceğiniz çevrimiçi playground'lar vardır:
+Vue'nun Tek Dosyalı Bileşenlerini (SFC) denemek için bilgisayarınıza bir şey kurmanız gerekmez. Bunu doğrudan tarayıcıda yapabileceğiniz çevrimiçi oyun alanları (playground) vardır:
 
-- [Vue SFC Playground](https://play.vuejs.org)
+- [Vue SFC Oyun Alanı](https://play.vuejs.org)
   - Her zaman en güncel commit'ten dağıtılır
   - Bileşen derleme sonuçlarını incelemek için tasarlanmıştır
 - [StackBlitz üzerinde Vue + Vite](https://vite.new/vue)
   - Tarayıcıda gerçek bir Vite geliştirme sunucusu çalıştıran, IDE benzeri bir ortam
   - Yerel kuruluma en yakın seçenek
 
-Hata raporlarken yeniden üretilebilir örnekler sağlamak için de bu çevrimiçi playground'ları kullanmanız önerilir.
+Hata raporlarken yeniden üretilebilir örnekler sağlamak için de bu çevrimiçi oyun alanlarını kullanmanız önerilir.
 
 ## Proje İskeleti Oluşturma {#project-scaffolding}
 
@@ -58,7 +58,7 @@ Bu komut, Vue'nun resmî proje iskeleti aracı olan [create-vue](https://github.
 - Vite hakkında daha fazla bilgi için [Vite belgelerine](https://vite.dev/) göz atın.
 - Bir Vite projesinde Vue'ya özgü davranışları yapılandırmak (örneğin Vue derleyicisine seçenek aktarmak) için [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue#readme) belgelerine bakın.
 
-Yukarıda bahsi geçen iki çevrimiçi playground da dosyaları Vite projesi olarak indirmeyi destekler.
+Yukarıda bahsi geçen iki çevrimiçi oyun alanı da dosyaları Vite projesi olarak indirmeyi destekler.
 
 ### Vue CLI {#vue-cli}
 
@@ -182,9 +182,9 @@ Vite içinde Vue SFC desteği sağlayan resmî plugin.
 
 webpack içinde Vue SFC desteği sağlayan resmî loader. Vue CLI kullanıyorsanız ayrıca [Vue CLI'da `vue-loader` seçeneklerini değiştirmeye ilişkin belgelere](https://cli.vuejs.org/guide/webpack.html#modifying-options-of-a-loader) göz atın.
 
-## Diğer Çevrimiçi Playground'lar {#other-online-playgrounds}
+## Diğer Çevrimiçi Oyun Alanları {#other-online-playgrounds}
 
-- [VueUse Playground](https://play.vueuse.org)
+- [VueUse Oyun Alanı](https://play.vueuse.org)
 - [Repl.it üzerinde Vue + Vite](https://replit.com/@templates/VueJS-with-Vite)
 - [CodeSandbox üzerinde Vue](https://codesandbox.io/p/devbox/github/codesandbox/sandbox-templates/tree/main/vue-vite)
 - [Codepen üzerinde Vue](https://codepen.io/pen/editor/vue)

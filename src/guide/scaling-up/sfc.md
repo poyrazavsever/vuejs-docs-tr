@@ -92,7 +92,7 @@ export default {
 
 SFC'lerin içindeki `<style>` etiketleri, geliştirme sırasında anlık güncellemeleri (hot updates) desteklemek için genellikle native `<style>` etiketleri olarak enjekte edilir. Üretimde ise çıkarılıp tek bir CSS dosyasında birleştirilebilir.
 
-SFC'lerle denemeler yapmak ve nasıl derlendiklerini görmek için [Vue SFC Playground'u](https://play.vuejs.org/) kullanabilirsiniz.
+SFC'lerle denemeler yapmak ve nasıl derlendiklerini görmek için [Vue SFC Oyun Alanı'nı](https://play.vuejs.org/) kullanabilirsiniz.
 
 Gerçek projelerde SFC derleyicisini genellikle [Vite](https://vite.dev/) veya [Vue CLI](http://cli.vuejs.org/) ([webpack](https://webpack.js.org/) tabanlı) gibi bir derleme aracıyla entegre ederiz. Vue, SFC'lerle mümkün olan en hızlı şekilde başlamanız için resmî proje iskeleti oluşturma araçları sağlar. Daha fazla ayrıntı için [Araçlar](/guide/scaling-up/tooling) sayfasına bakın.
 

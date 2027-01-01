@@ -89,7 +89,7 @@ export default {
 <span>{{ publishedBooksMessage }}</span>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNqVUEFKxEAQ/EqRyyi4iainECLKiiJ4ERHEeJhs2k3YzGSYmSzuhrzFL5i7N+O/JImb7MWDp67urqKrq3IulHLXJTm+E5iFzpQNI0lvqtAWCb3yMreoIgkk3PKDwwEDmmyp5a4DeGnTQvvTAJBckA92W6QS84LY0bSKi2JlfDxPE4A9loQTzNB+5KQzzL8+t7TBPaUx6X3xL/UUMzyQoPxvyhlmuM62JNi0etnBegB9qXvtohCqtJSMX6gyzjOTUnLZ+b0jY/iSpgzGFGyaGXdIwO1fc3OSS5sixDHOwa7WZBl8sBu+aRvN9i9Hso5k4I3RRzKwJFTOLYUdIVDhU6cSOZeibb7fscosj9sGa64h2sYPPDUwjeIyrCr8wwnqOvB6XWdiPOzUP/BBqrs=)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNqVUEFKxEAQ/EqRyyi4iainECLKiiJ4ERHEeJhs2k3YzGSYmSzuhrzFL5i7N+O/JImb7MWDp67urqKrq3IulHLXJTm+E5iFzpQNI0lvqtAWCb3yMreoIgkk3PKDwwEDmmyp5a4DeGnTQvvTAJBckA92W6QS84LY0bSKi2JlfDxPE4A9loQTzNB+5KQzzL8+t7TBPaUx6X3xL/UUMzyQoPxvyhlmuM62JNi0etnBegB9qXvtohCqtJSMX6gyzjOTUnLZ+b0jY/iSpgzGFGyaGXdIwO1fc3OSS5sixDHOwa7WZBl8sBu+aRvN9i9Hso5k4I3RRzKwJFTOLYUdIVDhU6cSOZeibb7fscosj9sGa64h2sYPPDUwjeIyrCr8wwnqOvB6XWdiPOzUP/BBqrs=)
 
 Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık.
 
@@ -128,7 +128,7 @@ const publishedBooksMessage = computed(() => {
 </template>
 ```
 
-[Playground'da Deneyin](https://play.vuejs.org/#eNp1kM9Kw0AQxl/lI5dtwTainkIaUSqK4EVEEONh006b0OwfdjeBNuRZfAVz92Z8L9mm9qS34ZtvZn7fNMGV1tO6oiAKYrswhXaw5CqdpLIQWhmHBob4whU1nWChhK4cLdFiZZQAqytiqUzlQknrwCuXK4PZcWLUpBKQXFAEdq9yibkiduLFTKmNjfDqa4A9V4QzTNB/lGQKzL8+d7TFI+UZmWHgYDrHBE8kqPyreYEJbosdCebFt1S2Y08XhsjJcl1yySWywsDQ6hdaV1lZ2JyW157ogazla8LsmHU0GmOWYJ/EkKuMPOSc7iNMS5JrlyPBKS7BbmpyDBHYHd/2nWEDQhwOv008TexI6JI7SvzKWCcv3ipKLkXffb9jUzie9R1qbiD6LopDPTit5jJpmn+I2zYO9w5/7ngiaH8AQ5qpMA==)
+[Oyun Alanında Deneyin](https://play.vuejs.org/#eNp1kM9Kw0AQxl/lI5dtwTainkIaUSqK4EVEEONh006b0OwfdjeBNuRZfAVz92Z8L9mm9qS34ZtvZn7fNMGV1tO6oiAKYrswhXaw5CqdpLIQWhmHBob4whU1nWChhK4cLdFiZZQAqytiqUzlQknrwCuXK4PZcWLUpBKQXFAEdq9yibkiduLFTKmNjfDqa4A9V4QzTNB/lGQKzL8+d7TFI+UZmWHgYDrHBE8kqPyreYEJbosdCebFt1S2Y08XhsjJcl1yySWywsDQ6hdaV1lZ2JyW157ogazla8LsmHU0GmOWYJ/EkKuMPOSc7iNMS5JrlyPBKS7BbmpyDBHYHd/2nWEDQhwOv008TexI6JI7SvzKWCcv3ipKLkXffb9jUzie9R1qbiD6LopDPTit5jJpmn+I2zYO9w5/7ngiaH8AQ5qpMA==)
 
 Burada `publishedBooksMessage` adlı bir hesaplanan özellik tanımladık. `computed()` fonksiyonu argüman olarak bir [getter fonksiyonu](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get#description) bekler ve bir **hesaplanan ref** (computed ref) döndürür. Normal ref'lerde olduğu gibi hesaplanan sonuca `publishedBooksMessage.value` ile erişebilirsiniz. Hesaplanan ref'ler de şablonlarda otomatik olarak açılır. Böylece şablon ifadelerinde bu ref'lere `.value` eklemeden erişebilirsiniz.
 
